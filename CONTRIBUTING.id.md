@@ -1,6 +1,6 @@
 # Berkontribusi
 
-[中文](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md) · [Ringkasan proyek](README.id.md)
+[中文](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md) · [Ringkasan proyek](README.md)
 
 ## Belum menerima Pull Request eksternal
 
