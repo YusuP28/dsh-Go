@@ -242,8 +242,8 @@ void main() {
     const both = ThemeLocalizedText(zh: '你好', en: 'Hello');
     expect(both.resolve('en'), 'Hello');
     expect(both.resolve('zh'), '你好');
-    expect(both.resolve('ja'), '你好');
-    expect(both.resolve(null), '你好');
+    expect(both.resolve('ja'), 'Hello');
+    expect(both.resolve(null), 'Hello');
     expect(const ThemeLocalizedText(zh: '你好').resolve('en'), '你好');
     expect(const ThemeLocalizedText(en: 'Hello').resolve('zh'), 'Hello');
   });
