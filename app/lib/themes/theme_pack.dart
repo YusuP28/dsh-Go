@@ -109,7 +109,7 @@ String? _imageAsset(Object? value, String path) {
 }
 
 /// Short copy a pack supplies itself. Packs only carry zh and en, so every
-/// other locale reads zh first.
+/// other locale reads en first.
 @immutable
 class ThemeLocalizedText {
   const ThemeLocalizedText({this.zh, this.en});
