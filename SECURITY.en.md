@@ -1,6 +1,6 @@
 # Reporting security issues
 
-[中文](SECURITY.md)
+[中文](SECURITY.md) · [Bahasa Indonesia](SECURITY.id.md)
 
 Keep exploit details, credentials, private keys, real user data and complete diagnostic archives out of public issues, comments and pull requests.
 

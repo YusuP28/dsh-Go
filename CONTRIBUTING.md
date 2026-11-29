@@ -1,6 +1,6 @@
 # 参与贡献
 
-[English](CONTRIBUTING.en.md) · [项目首页](README.md)
+[English](CONTRIBUTING.en.md) · [Bahasa Indonesia](CONTRIBUTING.id.md) · [项目首页](README.md)
 
 ## 暂不接受外部 Pull Request
 
