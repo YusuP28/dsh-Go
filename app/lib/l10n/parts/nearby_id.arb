@@ -1,0 +1,23 @@
+{
+  "nearbyThisChat": "Obrolan ini",
+  "nearbyPermissionTitle": "Izin untuk obrolan ini",
+  "nearbyNewChatDefault": "Obrolan baru: {name}",
+  "@nearbyNewChatDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbySetAsDefault": "Pakai untuk obrolan baru",
+  "nearbyManageModels": "Kelola model",
+  "nearbyPermissionPill": "Izin untuk obrolan ini: {name}",
+  "@nearbyPermissionPill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyChange": "Ubah"
+}

@@ -1,0 +1,55 @@
+{
+  "shellDeletePermanently": "Hapus permanen",
+  "shellDeleteNoUndo": "Tidak dapat dibatalkan; ini bukan pengarsipan",
+  "shellDeleteChecking": "Memeriksa apakah host ini mendukung penghapusan permanen…",
+  "shellDeleteUnsupported": "Host ini tidak mendukung penghapusan permanen yang aman. Pengarsipan tetap tersedia.",
+  "shellDeleteUnavailable": "Penghapusan permanen yang aman tidak tersedia. Sambungkan ulang atau perbarui host ini; tidak ada yang diarsipkan sebagai gantinya.",
+  "shellDeleteChatConfirmation": "Hapus permanen “{title}”?",
+  "@shellDeleteChatConfirmation": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shellDeleteChatsConfirmation": "{count, plural, =1{Hapus permanen 1 obrolan?} other{Hapus permanen {count} obrolan?}}",
+  "@shellDeleteChatsConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDeleteWarning": "Riwayat obrolan yang dipilih akan dihapus permanen dari host ini. Tindakan ini tidak dapat dibatalkan dan bukan pengarsipan.\n\nDirektori kerja, file yang dihasilkan, fork, lampiran bersama, dan tautan berbagi cloud yang diterbitkan tetap disimpan. Tautan berbagi cloud harus dihapus terpisah. Obrolan subagen ikut dihapus bersama obrolan ini. Host menolak obrolan yang sedang berjalan atau yang memiliki tugas terjadwal.",
+  "shellDeleteOwnerChanged": "Host atau koneksi berubah. Batalkan dan mulai penghapusan lagi; konfirmasi lama sudah tidak berlaku.",
+  "shellDeletingChats": "Menghapus obrolan…",
+  "shellChatsDeleted": "{count, plural, =1{1 obrolan dihapus permanen} other{{count} obrolan dihapus permanen}}",
+  "@shellChatsDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDeletePartial": "{deleted, plural, =1{1 obrolan dihapus} other{{deleted} obrolan dihapus}}; {failed, plural, =1{1 gagal} other{{failed} gagal}}",
+  "@shellDeletePartial": {
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDeleteRunning": "Hentikan pekerjaan yang berjalan sebelum menghapus. Host juga memeriksa tugas aktif dan jadwal.",
+  "shellDeleteRelated": "Obrolan ini masih memiliki tugas terjadwal. Host menolak penghapusan untuk melindunginya.",
+  "shellDeleteWriterHeld": "Proses lain sedang menggunakan obrolan ini. Tutup di sana lalu coba lagi.",
+  "shellDeleteNotFound": "Obrolan sudah tidak ada di host ini. Muat ulang daftar.",
+  "shellDeleteConnectionLost": "Koneksi terputus dan hasil penghapusan belum terkonfirmasi. Muat ulang daftar obrolan sebelum tindakan lebih lanjut.",
+  "shellDeleteArchivePending": "Operasi pengarsipan sedang tertunda. Selesaikan atau batalkan sebelum menghapus.",
+  "shellDeleteInventoryChanged": "Daftar obrolan berubah. Muat ulang dan pilih lagi obrolannya.",
+  "shellDeleteProtocolError": "Hasil penghapusan belum terkonfirmasi. Muat ulang daftar obrolan sebelum tindakan lebih lanjut.",
+  "shellDeleteNotAttempted": "Tidak dicoba. Periksa daftar obrolan sebelum mencoba lagi.",
+  "shellDeleteFailed": "Host tidak dapat mengonfirmasi penghapusan. Muat ulang sebelum coba lagi."
+}

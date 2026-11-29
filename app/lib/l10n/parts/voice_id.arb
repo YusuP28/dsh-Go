@@ -1,0 +1,149 @@
+{
+  "voiceSettingsTitle": "Suara",
+  "voiceModeAuto": "Otomatis",
+  "voiceModeSystem": "Sistem",
+  "voiceModeEngine": "Model suara",
+  "voiceModeAutoHint": "Memakai DeepSeek saat Anda sudah masuk atau memiliki kunci API, selain itu memakai model suara atau layanan ponsel",
+  "voiceModeSystemHint": "Gunakan layanan pengenalan yang dipilih di ponsel ini",
+  "voiceModeEngineHint": "Mengenali ucapan dengan model suara engine",
+  "voiceFallbackStarted": "Beralih ke model suara. Ucapkan lagi.",
+  "voiceChooseSystem": "Pilih layanan pengenalan ucapan di pengaturan sistem",
+  "voiceConfigureEngine": "Unduh model suara di pengaturan suara terlebih dahulu",
+  "voiceConfigureEither": "Layanan ponsel tidak tersedia. Unduh model suara di pengaturan suara.",
+  "voiceErrorNetworkTimeout": "Waktu pengenalan ucapan habis. Periksa koneksi Anda.",
+  "voiceErrorNetwork": "Pengenalan ucapan tidak dapat terhubung ke jaringan",
+  "voiceErrorAudio": "Perekaman audio gagal. Periksa mikrofon.",
+  "voiceErrorServer": "Layanan ucapan sistem gagal. Coba lagi nanti.",
+  "voiceErrorClient": "Pengenalan sistem tidak dapat dimulai. Periksa layanan ucapan.",
+  "voiceErrorSpeechTimeout": "Tidak terdeteksi ucapan. Ucapkan lagi.",
+  "voiceErrorNoMatch": "Tidak terdengar jelas. Coba lagi.",
+  "voiceErrorBusy": "Layanan ucapan sistem sedang sibuk. Coba lagi nanti.",
+  "voiceErrorPermission": "Input suara memerlukan akses mikrofon",
+  "voiceErrorTooManyRequests": "Terlalu banyak permintaan ucapan. Coba lagi nanti.",
+  "voiceErrorDisconnected": "Layanan ucapan sistem terputus",
+  "voiceErrorLanguageUnsupported": "Pengenalan sistem tidak mendukung bahasa ini",
+  "voiceErrorLanguageUnavailable": "Unduh bahasa ini di layanan ucapan terlebih dahulu",
+  "voiceErrorSupportCheck": "Layanan ucapan tidak dapat memeriksa dukungan pengenalan",
+  "voiceErrorDownloadEvents": "Layanan ucapan tidak dapat melaporkan progres unduhan model",
+  "voiceErrorUnknown": "Kesalahan layanan ucapan {code}. Coba layanan pengenalan lain.",
+  "@voiceErrorUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceSettingsFailed": "Gagal membaca pengaturan ucapan. Coba lagi.",
+  "voiceModeSection": "Pengenalan",
+  "voiceModelSection": "Model suara",
+  "voiceModelFooter": "Setelah diunduh, bahasa Tionghoa, Inggris, Kanton, Jepang, dan Korea dikenali di ponsel; rekaman tetap di ponsel.",
+  "voiceModelWaiting": "Tersedia setelah engine berjalan",
+  "voiceModelUnsupported": "Engine ini tidak memiliki model suara",
+  "voiceModelAbsent": "Belum diunduh",
+  "voiceModelDownloading": "Mengunduh",
+  "voiceModelPreparing": "Memeriksa dan memuat",
+  "voiceModelReady": "Siap",
+  "voiceModelFailed": "Unduhan gagal",
+  "voiceModelBytes": "{done} dari {total}",
+  "@voiceModelBytes": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelReadyNote": "Memakai {size}; bekerja luring",
+  "@voiceModelReadyNote": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelAbsentNote": "Sekitar {size} untuk diunduh",
+  "@voiceModelAbsentNote": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelWaitingNote": "Unduhan dimulai setelah engine berjalan",
+  "voiceModelFailNetwork": "Sumber unduhan tidak dapat dijangkau",
+  "voiceModelFailTimeout": "Progres unduhan berhenti",
+  "voiceModelFailCertificate": "Koneksi aman gagal; periksa tanggal ponsel",
+  "voiceModelFailServer": "Sumber unduhan belum tersedia",
+  "voiceModelFailIntegrity": "File tidak lolos verifikasi",
+  "voiceModelFailStorage": "Penyimpanan tidak cukup; masih dibutuhkan sekitar {size}",
+  "@voiceModelFailStorage": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelFailEngine": "Engine tidak merespons",
+  "voiceModelFailUnknown": "Unduhan belum selesai",
+  "voiceModelDownload": "Unduh",
+  "voiceModelResume": "Lanjutkan",
+  "voiceModelRedownload": "Unduh ulang",
+  "voiceModelMeteredTitle": "Unduh lewat data seluler?",
+  "voiceModelMeteredBody": "Model suara berukuran sekitar {size} dan akan memakai data seluler.",
+  "@voiceModelMeteredBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelDeleteTitle": "Hapus model suara?",
+  "voiceModelDeleteBody": "Input suara akan memakai layanan ponsel. Model dapat diunduh lagi kapan saja.",
+  "voiceModelDeleteFailed": "Gagal menghapus model suara. Coba lagi.",
+  "voiceModelDeleteStopping": "Unduhan masih dalam penghentian. Coba hapus lagi sebentar lagi.",
+  "voiceModelStartedToast": "Mengunduh model suara · sekitar {size}",
+  "@voiceModelStartedToast": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelResumedToast": "Melanjutkan unduhan model suara · sekitar {size} tersisa",
+  "@voiceModelResumedToast": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelReadyToast": "Input suara siap dipakai",
+  "voiceModelFailedToast": "Unduhan model suara gagal: {reason}",
+  "@voiceModelFailedToast": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelNoticeDownloading": "Mengunduh model suara {percent}%",
+  "@voiceModelNoticeDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceModelNoticePreparing": "Memeriksa model suara",
+  "voiceModelNoticeFailed": "Unduhan model suara gagal. Buka aplikasi untuk mencoba lagi.",
+  "voiceModeDeepseek": "DeepSeek",
+  "voiceModeDeepseekHint": "Pengenal DeepSeek, dikenakan biaya ke akun yang Anda masuki atau kunci API",
+  "voiceModeCloud": "Layanan cloud lain",
+  "voiceModeCloudHint": "API transkripsi yang kompatibel dengan OpenAI, seperti Whisper atau SiliconFlow",
+  "voiceCloudSection": "Layanan pengenalan cloud",
+  "voiceCloudFooter": "Rekaman dikirim ke layanan ini. Kunci tetap di ponsel ini.",
+  "voiceCloudBaseHelper": "Hingga /v1; aplikasi memanggil …/audio/transcriptions",
+  "voiceCloudModelHelper": "Misalnya whisper-1 atau FunAudioLLM/SenseVoiceSmall"
+}

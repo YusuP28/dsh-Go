@@ -1,0 +1,16 @@
+{
+  "workspaceRecoveryTitle": "Pemulihan indeks ruang kerja",
+  "workspaceRecoveryEnable": "Gunakan indeks ruang kerja pemulihan",
+  "workspaceRecoveryDisable": "Gunakan kembali indeks asli",
+  "workspaceRecoveryHint": "Hanya di ponsel ini: gunakan indeks terpisah untuk mengakses percakapan yang dapat dibaca saat indeks ruang kerja asli gagal.",
+  "workspaceRecoveryActive": "Indeks pemulihan terpisah dipilih. Indeks asli dan indeks pemulihan keduanya tetap disimpan.",
+  "workspaceRecoveryWorking": "Memproses…",
+  "workspaceRecoveryEnableBody": "Engine lokal akan berhenti, beralih ke indeks pemulihan terpisah, lalu mulai lagi. Indeks ruang kerja asli tidak diubah. File percakapan, plugin, dan kredensial tidak dihapus.\n\nPada penggunaan pertama, indeks baru dibuat dari percakapan yang dapat dibaca dan foldernya masih ada. Nama ruang kerja, urutan, nilai bawaan, status arsip, dan pin lama tidak diwariskan otomatis. Ruang kerja kosong dan percakapan yang foldernya hilang mungkin tidak muncul. Pengelompokan lokal dan preferensi pin yang lama tetap disimpan.\n\nIndeks pemulihan tetap disimpan dan dipakai lagi saat diaktifkan berikutnya. Ini melewati kegagalan indeks asli, bukan memperbaikinya.",
+  "workspaceRecoveryDisableBody": "Engine lokal akan berhenti, kembali ke indeks ruang kerja asli, lalu mulai lagi. Kegagalan lama mungkin muncul kembali.\n\nFile percakapan yang dibuat saat pemulihan dan indeks pemulihan keduanya tetap disimpan. Keanggotaan dan urutan ruang kerja tidak disinkronkan antara kedua indeks. Beberapa percakapan yang dibuat saat pemulihan mungkin tidak muncul dengan indeks asli. Aktifkan kembali indeks pemulihan untuk terus menggunakannya.",
+  "workspaceRecoveryEnableStart": "Aktifkan dan mulai ulang",
+  "workspaceRecoveryDisableStart": "Gunakan indeks asli dan mulai ulang",
+  "workspaceRecoveryUnavailable": "Versi ini tidak mendukung pemulihan indeks ruang kerja. Periksa status engine lokal dan perbarui aplikasi.",
+  "workspaceRecoveryRestartIncomplete": "Mode indeks sudah diubah, tetapi belum terkonfirmasi bahwa engine berhenti atau mulai ulang. Tunggu hingga berhenti sebelum memulainya lagi.",
+  "workspaceRecoverySaveFailed": "Mode indeks gagal disimpan. Tidak ada permintaan mulai ulang. Periksa status dan log engine lokal.",
+  "workspaceRecoveryFailed": "Operasi tidak selesai. Periksa status dan log engine lokal. Halaman ini menunjukkan apakah mode indeks berubah."
+}

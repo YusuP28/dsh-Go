@@ -1,0 +1,111 @@
+{
+  "marketDisclaimerTitle": "Risiko dan penafian pasar plugin",
+  "marketDisclaimerBody": "Plugin pihak ketiga dikirim dan dipelihara oleh pengembangnya. Dicantumkan di pasar atau lolos pemeriksaan otomatis bukan merupakan dukungan resmi DSH Go, juga bukan jaminan keamanan, privasi, atau kompatibilitas. Tautan eksternal, promosi, dan layanan berbayar di dalam plugin bukan layanan resmi DSH Go.\n\nPlugin dapat terhubung ke internet, memuat konten jarak jauh, atau membaca, mengubah, dan mengirim data dalam batas izin yang dimilikinya. Sebelum memasang atau memperbarui, periksa pengembang, sumber, izin, dan informasi privasinya. Jangan bagikan kata sandi, kunci API, atau informasi sensitif lain kepada plugin yang tidak tepercaya, dan jangan masuk atau membayar melalui tautan yang tidak dikenal.\n\nPengembang pihak ketiga bertanggung jawab atas plugin dan layanan mereka sesuai hukum. Penafian ini tidak membatasi hak hukum Anda atau mengecualikan tanggung jawab DSH Go berdasarkan hukum yang berlaku. Jika ada yang tampak janggal, nonaktifkan plugin dan laporkan nama, versi, serta kejadiannya melalui kanal masukan proyek. Jangan sertakan kunci atau log yang belum disamarkan.",
+  "marketDisclaimerLeave": "Nanti saja",
+  "marketDisclaimerAccept": "Saya sudah membaca. Lanjutkan",
+  "marketSectionOfficial": "Resmi",
+  "marketSectionAdapted": "Dibuat untuk DSH Go",
+  "marketSectionAll": "Semua",
+  "marketSectionLoading": "Memuat…",
+  "marketSectionFailed": "Katalog resmi gagal dimuat",
+  "marketSectionEmpty": "Belum ada",
+  "marketTierOfficial": "Resmi",
+  "marketTierAdapted": "Dibuat untuk DSH Go",
+  "marketRiskMedium": "Risiko sedang",
+  "marketRiskHigh": "Risiko tinggi",
+  "marketFlagInstallScripts": "Menjalankan skrip instalasi",
+  "marketFlagInstallScriptsBody": "Menjalankan skrip milik paket saat instalasi (preinstall, install, atau postinstall)",
+  "marketFlagNativeCode": "Kode native",
+  "marketFlagNativeCodeBody": "Berisi kode native terkompilasi (.node, binding.gyp, atau biner) yang tidak dapat dibaca sebagai sumber",
+  "marketFlagShell": "Menjalankan perintah",
+  "marketFlagShellBody": "Kodenya menjalankan perintah sistem (child_process)",
+  "marketFlagNetwork": "Akses jaringan",
+  "marketFlagNetworkBody": "Kodenya membuat permintaan jaringan (fetch, http, WebSocket)",
+  "marketFlagFilesystem": "Menulis di luar ruang kerja",
+  "marketFlagFilesystemBody": "Menulis ke path di luar ruang kerja",
+  "marketFlagObfuscated": "Sulit ditinjau",
+  "marketFlagObfuscatedBody": "Memiliki file besar yang dipadatkan atau dikaburkan; sulit diketahui fungsinya",
+  "marketFlagNotAdapted": "Tidak dibuat untuk DSH Go",
+  "marketFlagNotAdaptedBody": "Tidak mendeklarasikan protokol native DSH Go, sehingga tidak punya tampilan native di aplikasi",
+  "marketFlagOtherBody": "Ciri lain yang dilaporkan pemeriksaan otomatis",
+  "marketChecksTitle": "Pemeriksaan otomatis",
+  "marketChecksClean": "Tidak ditemukan ciri berisiko",
+  "marketChecksNote": "Ciri yang ditemukan pemeriksaan otomatis; tidak berarti plugin bersifat jahat",
+  "marketCheckedOn": "Diperiksa {date}",
+  "@marketCheckedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marketScreenshot": "Tangkapan layar {index}",
+  "@marketScreenshot": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "marketRiskConfirmTitle": "{name} memiliki ciri berisiko",
+  "@marketRiskConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketRiskConfirmAction": "Tetap pasang",
+  "marketPinnedVersion": "Versi terkunci",
+  "marketRequiresApp": "Memerlukan DSH Go",
+  "marketNeedsApp": "Memerlukan DSH Go {version} atau lebih baru",
+  "@marketNeedsApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUpdateAvailable": "Pembaruan tersedia",
+  "marketBlockedTitle": "Versi ini telah ditarik",
+  "marketBlockedMessage": "{version} yang terpasang telah ditarik dari pasar plugin. Sebaiknya hapus instalan plugin ini.",
+  "@marketBlockedMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBlockedRow": "Versi ditarik: sebaiknya hapus instalannya",
+  "marketBlockedBadge": "Ditarik",
+  "marketVerifying": "Memeriksa versi…",
+  "marketMismatchTitle": "Pemeriksaan versi gagal",
+  "marketMismatchMessage": "{version} di npm bukan paket yang diperiksa pasar plugin. Tidak ada yang dipasang.",
+  "@marketMismatchMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketSubmit": "Kirim plugin",
+  "marketSubmitHint": "Melalui GitHub; dicantumkan setelah lolos pemeriksaan otomatis",
+  "marketLinkNotFound": "{name} tidak ada di pasar plugin",
+  "@marketLinkNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketVerificationUnavailableTitle": "Versi tidak dapat diverifikasi",
+  "marketVerificationUnavailableBody": "npm tidak mengembalikan informasi integritas. Instalasi belum dimulai. Periksa koneksi lalu coba lagi.",
+  "marketCombinedCount": "{count} plugin",
+  "@marketCombinedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

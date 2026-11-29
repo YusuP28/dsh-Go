@@ -1,0 +1,87 @@
+{
+  "localEnvChooseTitle": "Di mana DSH harus berjalan?",
+  "localEnvChooseMessage": "Bisa diubah nanti di Pengaturan",
+  "localEnvThisPhoneDetail": "Penyimpanan {storage} MB · Memori {memory} MB",
+  "@localEnvThisPhoneDetail": {
+    "placeholders": {
+      "storage": {
+        "type": "int"
+      },
+      "memory": {
+        "type": "int"
+      }
+    }
+  },
+  "localEnvThisPhoneDetailShort": "Memori {memory} MB saat berjalan",
+  "@localEnvThisPhoneDetailShort": {
+    "placeholders": {
+      "memory": {
+        "type": "int"
+      }
+    }
+  },
+  "localEnvLowStorage": "Membutuhkan sekitar {needed} MB kosong",
+  "@localEnvLowStorage": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "localEnvRemoteDetail": "Gunakan DSH di komputer atau server Anda",
+  "localEnvUnavailable": "DSH belum bisa berjalan di perangkat ini",
+  "localEnvUnsupported": "Tidak didukung",
+  "localEnvRecommended": "Direkomendasikan",
+  "localEnvInstallTitle": "Pasang di ponsel ini",
+  "localEnvInstallMessage": "Jalankan DSH langsung di ponsel ini",
+  "localEnvFactStorage": "Sekitar {storage} MB penyimpanan",
+  "@localEnvFactStorage": {
+    "placeholders": {
+      "storage": {
+        "type": "int"
+      }
+    }
+  },
+  "localEnvFactMemory": "Sekitar {memory} MB memori saat berjalan",
+  "@localEnvFactMemory": {
+    "placeholders": {
+      "memory": {
+        "type": "int"
+      }
+    }
+  },
+  "localEnvUseRemote": "Gunakan host jarak jauh sebagai gantinya",
+  "localEnvNotInstalled": "Belum dipasang di ponsel ini",
+  "localEnvUninstall": "Hapus instalan runtime",
+  "localEnvUninstallHint": "Bebaskan penyimpanan",
+  "localEnvUninstallTitle": "Hapus instalan runtime?",
+  "localEnvUninstallBody": "Obrolan, ruang kerja, plugin, pengaturan, pengaturan tampilan, dan keterampilan di ponsel ini akan dihapus.",
+  "localEnvUninstallConfirm": "Hapus instalan",
+  "localEnvUninstallFailed": "Gagal menghapus instalan. Coba lagi.",
+  "localEnvPhoneNeedsRuntime": "Tersedia setelah dipasang di ponsel ini",
+  "localEnvSignInNeedsRuntime": "Memerlukan DSH di ponsel ini",
+  "localEnvSignInInstallFirst": "Pasang untuk masuk",
+  "engineStartReopensApp": "Engine hanya mulai sekali setiap kali aplikasi dibuka, jadi memulainya lagi akan membuka ulang aplikasi.",
+  "engineReopenFailed": "Engine memerlukan aplikasi dibuka ulang sebelum bisa dimulai lagi. Buka ulang aplikasi.",
+  "engineCapShell": "Baris perintah",
+  "engineCapShellBuiltin": "{count} perintah bawaan",
+  "@engineCapShellBuiltin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engineCapShellSystem": "Sistem",
+  "engineCapNodeScripts": "Skrip Node",
+  "engineCapMarket": "Plugin pasar",
+  "engineCapBackground": "Di latar belakang",
+  "engineCapMayFreeze": "Mungkin dijeda oleh sistem",
+  "engineCapKeepsRunning": "Tetap berjalan",
+  "engineCapYes": "Tersedia",
+  "engineCapNone": "Tidak tersedia",
+  "marketInstallRefused": "Engine ini tidak dapat memasang plugin pasar",
+  "localEnvChooseUseTitle": "Bagaimana Anda akan menggunakan dsh-Go?",
+  "localEnvTavernTitle": "Obrolan dengan karakter",
+  "localEnvTavernDetail": "Pindahkan percakapan DeepSeek ke sini juga · tidak perlu memasang apa pun"
+}

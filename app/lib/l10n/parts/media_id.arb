@@ -1,0 +1,258 @@
+{
+  "mediaGenerateTile": "Buat",
+  "mediaAiGenerated": "Dihasilkan AI",
+  "mediaCostEstimate": "Sekitar {amount}",
+  "@mediaCostEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSavedCount": "Menyimpan {count} ke Foto",
+  "@mediaSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaRegenerate": "Hasilkan ulang",
+  "mediaCopyPrompt": "Salin prompt",
+  "mediaFileGone": "File tidak ada",
+  "mediaKindImage": "Gambar",
+  "mediaKindVideo": "Video",
+  "mediaTitleImage": "Gambar baru",
+  "mediaTitleVideo": "Video baru",
+  "mediaOpenElsewhere": "Buka di aplikasi lain",
+  "mediaShowInFiles": "Tampilkan di file",
+  "mediaGenerating": "Menghasilkan",
+  "mediaGeneratingProgress": "Menghasilkan · {progress}",
+  "@mediaGeneratingProgress": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaCancelled": "Dibatalkan",
+  "mediaNotGenerated": "Tidak dibuat",
+  "mediaPartial": "{done} dari {total}",
+  "@mediaPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaCount": "{count, plural, =1{1 gambar} other{{count} gambar}}",
+  "@mediaCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaSeconds": "{seconds} s",
+  "@mediaSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaImageOf": "Gambar {index} dari {count}",
+  "@mediaImageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaPageOf": "{index} / {count}",
+  "@mediaPageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaErrorPolicyInput": "Deskripsi tidak lolos tinjauan konten",
+  "mediaErrorPolicyOutput": "Hasil tidak lolos tinjauan konten",
+  "mediaErrorAuth": "Layanan tidak diizinkan",
+  "mediaErrorBalance": "Saldo tidak cukup",
+  "mediaErrorQuota": "Batas harian sudah habis",
+  "mediaErrorUnavailable": "Layanan saat ini tidak tersedia",
+  "mediaErrorExpired": "Hasil sudah kedaluwarsa",
+  "mediaErrorGeneric": "Gagal membuatnya",
+  "mediaVary": "Variasi",
+  "mediaEdit": "Edit",
+  "mediaRevise": "Revisi",
+  "mediaUpscale": "Perbesar",
+  "mediaMakeVideo": "Buat video",
+  "mediaDetailModel": "Model",
+  "mediaDetailSize": "Ukuran",
+  "mediaDetailCost": "Biaya",
+  "mediaDetailProvenance": "Asal-usul",
+  "mediaDetailFile": "File",
+  "mediaOriginalPrompt": "Asli: {text}",
+  "@mediaOriginalPrompt": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaProvenanceC2pa": "C2PA",
+  "mediaProvenanceImplicit": "Tertanam",
+  "mediaProvenanceVisible": "Tanda terlihat",
+  "mediaModeExit": "Keluar dari mode buat",
+  "mediaModeLabel": "Pengaturan buat: {summary}",
+  "@mediaModeLabel": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaParamModel": "Model",
+  "mediaParamAspect": "Rasio",
+  "mediaParamCount": "Jumlah",
+  "mediaParamQuality": "Kualitas",
+  "mediaParamDuration": "Durasi",
+  "mediaQualityAuto": "Otomatis",
+  "mediaQualityStandard": "Standar",
+  "mediaQualityHigh": "HD",
+  "mediaQuality4k": "4K",
+  "mediaQualityLevelLow": "Rendah",
+  "mediaQualityLevelMedium": "Sedang",
+  "mediaQualityLevelHigh": "Tinggi",
+  "mediaModelPick": "Pilih",
+  "mediaPickModelFirst": "Pilih model dulu",
+  "mediaPricePerImage": "{price} / gambar",
+  "@mediaPricePerImage": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaPricePerSecond": "{price} / s",
+  "@mediaPricePerSecond": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaManageModels": "Kelola",
+  "mediaHintImage": "Jelaskan gambar yang diinginkan…",
+  "mediaHintVideo": "Jelaskan adegan dan pengambilan gambarnya…",
+  "mediaHintEdit": "Bagaimana gambar harus diubah…",
+  "mediaFirstFrame": "Pertama",
+  "mediaLastFrame": "Terakhir",
+  "mediaNoLastFrame": "Model ini tidak menerima bingkai terakhir",
+  "mediaNoRefs": "Model ini tidak menerima gambar referensi",
+  "mediaRefLimit": "Maksimal {count} gambar referensi",
+  "@mediaRefLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaNoDescription": "Jelaskan dulu",
+  "mediaDescriptionTooLong": "Terlalu panjang untuk dibuat. Persingkat deskripsinya",
+  "mediaInstallTitle": "Gambar dan video",
+  "mediaInstallBody": "Host ini belum memiliki plugin gambar dan video",
+  "mediaInstallAction": "Pasang di host ini",
+  "mediaUnavailableTitle": "Mode buat tidak tersedia",
+  "mediaUnavailableBody": "Plugin gambar dan video di host ini tidak kompatibel. Deskripsi yang diinginkan masih bisa ditulis di obrolan.",
+  "mediaUnavailableAction": "Kelola plugin",
+  "mediaSettingsTitle": "Gambar dan video",
+  "searchKwMediaGeneration": "generasi gambar,teks ke gambar,generasi video,seni AI,hasilkan gambar,hasilkan video",
+  "mediaSettingsDefaults": "Default",
+  "mediaSettingsLegacyDefault": "Default umum lama",
+  "mediaSettingsLegacyDefaultHint": "Pengaturan 0.2.x; dipakai jika suatu jenis tidak memiliki default sendiri",
+  "mediaSettingsLegacyDefaultStale": "Layanannya tidak tersedia; hapus agar pembuatan tidak gagal",
+  "mediaSettingsLegacyDefaultClear": "Hapus default umum lama",
+  "mediaSettingsDefaultModel": "Model default",
+  "mediaSettingsDefaultFooterLegacy": "Plugin lama hanya memiliki satu model default; perbarui untuk mengatur gambar dan video terpisah.",
+  "mediaSettingsDefaultsFooter": "Pilih model default untuk gambar dan video; biarkan Otomatis untuk memakai yang pertama tersedia.",
+  "mediaSettingsNoVideoModels": "Katalog host ini belum memiliki model video",
+  "mediaSettingsServices": "Layanan",
+  "mediaSettingsAddService": "Tambah layanan",
+  "mediaSettingsAddServiceHint": "Mulai dari preset penyedia; endpoint, protokol, dan model sudah terisi",
+  "mediaSettingsServiceLimit": "Maksimal {count} layanan",
+  "@mediaSettingsServiceLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaSettingsNoServices": "Belum ada layanan. Tambahkan penyedia untuk mulai membuat gambar atau video.",
+  "mediaSettingsNoModels": "Tidak ada model yang dipilih",
+  "mediaSettingsKeyMissing": "Tidak ada kunci API",
+  "mediaSettingsCatalogMissing": "Plugin di host ini tidak menyediakan katalog model. Layanan yang ada tetap bisa diedit, tetapi belum bisa menambah atau memilih default.",
+  "mediaSettingsCatalogBroken": "Katalog model tidak dapat dibaca (mungkin versi tidak kompatibel). Layanan yang ada tetap bisa diedit, tetapi belum bisa menambah atau memilih default.",
+  "mediaSettingsCatalogEmpty": "Katalog model belum memiliki model. Layanan yang ada tetap bisa diedit, tetapi belum bisa menambah atau memilih default.",
+  "mediaSettingsNoPresets": "Belum ada layanan yang bisa ditambahkan dari katalog ini.",
+  "mediaSettingsLimits": "Batas permintaan",
+  "mediaSettingsLimitsHint": "Membatasi jumlah gambar dan byte per permintaan; default adalah batas keras plugin",
+  "mediaSettingsMaxImages": "Gambar per permintaan",
+  "mediaSettingsMaxImageBytes": "Byte maksimal per file asli",
+  "mediaSettingsMaxResponseBytes": "Byte maksimal respons penyedia",
+  "mediaSettingsMaxTotalImageBytes": "Byte gambar maksimal per permintaan",
+  "mediaSettingsMaxVideoBytes": "Byte video maksimal",
+  "mediaSettingsBudget": "Perlindungan biaya",
+  "mediaSettingsDailyBudget": "Anggaran harian (CNY)",
+  "mediaSettingsDailyBudgetHint": "Diatur ulang sesuai tanggal Shanghai; pembuatan berhenti saat habis",
+  "mediaSettingsUnknownPriceHold": "Tahan per permintaan saat harga tidak diketahui (CNY)",
+  "mediaSettingsUnknownPriceHoldHint": "Dipesan per permintaan; bukan batas tagihan penyedia",
+  "mediaSettingsApiKey": "Kunci API",
+  "mediaSettingsReuseKey": "Gunakan ulang kunci",
+  "mediaSettingsReuseKeyHint": "Gambar dan video dari satu penyedia dapat memakai satu kunci API; tidak perlu memasukkan lagi.",
+  "mediaSettingsReuseKeyNone": "Belum ada layanan lain dari penyedia ini.",
+  "mediaSettingsReuseKeyShared": "Digunakan bersama",
+  "mediaSettingsModels": "Model",
+  "mediaSettingsModelsEmpty": "Katalog tidak memiliki model untuk protokol ini",
+  "mediaSettingsModelKeepOne": "Simpan minimal satu model",
+  "mediaSettingsModelMissing": "Tidak ada dalam katalog",
+  "mediaSettingsAdvanced": "Lanjutan",
+  "mediaSettingsBaseUrl": "URL dasar API",
+  "mediaSettingsBaseUrlInvalid": "Alamat harus diawali https://",
+  "mediaSettingsProvider": "ID penyedia",
+  "mediaSettingsKeyRef": "Nama kredensial",
+  "mediaSettingsKeyRefInvalid": "Gunakan hanya huruf, angka, dan garis bawah",
+  "mediaSettingsResponseFormat": "Format respons",
+  "mediaSettingsResponseFormatAuto": "Sesuai protokol",
+  "mediaSettingsServiceId": "ID layanan",
+  "mediaSettingsServiceGone": "Layanan ini sudah tidak ada",
+  "mediaSettingsServiceGoneBody": "Mungkin dihapus di tempat lain. Kembali untuk menambahkannya lagi.",
+  "mediaSettingsDelete": "Hapus layanan",
+  "mediaSettingsDeleteTitle": "Hapus “{name}”?",
+  "@mediaSettingsDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaSettingsDeleteBody": "Hanya entri layanan di host ini yang dihapus; kunci API tetap disimpan. Default yang mengarah ke sana juga dikosongkan.",
+  "mediaSettingsNoImageModels": "Katalog belum memiliki model gambar",
+  "mediaSettingsNoAvailableService": "Belum ada layanan yang siap (tambahkan dan masukkan kuncinya)",
+  "mediaSettingsNoImageService": "Belum ada layanan gambar yang siap (tambahkan dan masukkan kuncinya)",
+  "mediaSettingsNoVideoService": "Belum ada layanan video yang siap (tambahkan dan masukkan kuncinya)",
+  "mediaSettingsKeyExternal": "Dikelola pengaturan lain; hanya direferensikan di sini",
+  "mediaSettingsEnabledHint": "Menonaktifkan layanan ini untuk pembuatan"
+}

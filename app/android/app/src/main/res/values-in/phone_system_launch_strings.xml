@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_system_start_attempted">Mencoba %1$s. Periksa layar sebenarnya; panggilan sistem yang dikembalikan tidak mengonfirmasi penyelesaian.</string>
+    <string name="phone_system_start_rejected">Mencoba %1$s, tetapi panggilan sistem gagal. Periksa status sebenarnya sebelum mencoba lagi.</string>
+    <string name="phone_system_review_notice">Periksa apakah tindakan asli selesai. Jika belum, selesaikan sendiri, lalu ketuk Lanjutkan. DSH tidak akan mengirim permintaan asli lagi.</string>
+    <string name="phone_system_review_unavailable">Tinjauan manual tidak tersedia. Permintaan asli telah dicoba dan tidak akan diulang; periksa layar target secara langsung.</string>
+    <string name="phone_system_review_timeout">Tinjauan manual kehabisan waktu. Hasil sebenarnya dari tindakan asli masih tidak diketahui; periksa sendiri sebelum permintaan lebih lanjut.</string>
+    <string name="phone_system_review_continued">Kamu mengetuk Lanjutkan. Gunakan layar saat ini untuk memeriksa status; permintaan asli tidak dikirim lagi.</string>
+    <string name="phone_system_handler_unconfirmed">Pembacaan layar berikutnya tidak mengonfirmasi handler yang direncanakan di latar depan; tindakan tidak akan diulang.</string>
+    <string name="phone_system_attempt_stopped">%1$s (dicoba; dihentikan setelahnya)</string>
+    <string name="phone_system_choose_handler">Pilih aplikasi</string>
+    <string name="phone_system_unknown_app">Aplikasi tidak dikenal</string>
+    <string name="phone_system_confirm_unknown">Aplikasi penangan tidak dikenal. Izinkan operasi ini (%1$s)?</string>
+    <string name="phone_system_intent_unavailable">Tindakan sistem ini tidak dapat disiapkan. Tidak ada permintaan yang dikirim.</string>
+</resources>

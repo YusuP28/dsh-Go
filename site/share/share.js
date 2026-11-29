@@ -10,8 +10,8 @@
 
 (function () {
   var browserLanguage = typeof document !== 'undefined' && typeof navigator !== 'undefined' ? navigator.language || '' : '';
-  var lang = !browserLanguage || /^zh/i.test(browserLanguage) ? 'zh' : 'en';
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  var lang = !browserLanguage ? 'zh' : /^zh/i.test(browserLanguage) ? 'zh' : /^id/i.test(browserLanguage) ? 'id' : 'en';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'id' ? 'id' : 'en';
   var I18N = {
     "zh": {
       "defaultModel": "默认模型",
@@ -144,6 +144,83 @@
       "lineCount": {
         "one": "{n} line",
         "other": "{n} lines"
+      }
+    },
+    "id": {
+      "defaultModel": "Model default",
+      "defaultPreset": "Preset default",
+      "agent": "Agen",
+      "subagent": "Subagen",
+      "subagentModel": "Model subagen",
+      "deepseekModel": "Model DeepSeek",
+      "deepseekAccountModel": "Model akun DeepSeek",
+      "customProvider": "Penyedia model kustom",
+      "web": "Akses web",
+      "webSearch": "Pencarian web",
+      "webSearchApi": "API pencarian web",
+      "commands": "Eksekusi perintah",
+      "permissions": "Izin",
+      "chatLog": "Log obrolan",
+      "thinkingTranslation": "Terjemahan pemikiran",
+      "language": "Bahasa",
+      "webAppearance": "Tampilan DSH Web",
+      "webChat": "Obrolan DSH Web",
+      "webInput": "Kolom input DSH Web",
+      "dshOfficial": "DSH resmi",
+      "plugin": "Plugin",
+      "source": "Sumber",
+      "version": "Versi",
+      "checksum": "Checksum",
+      "checksumIncluded": "Checksum disertakan",
+      "pluginSuffix": " · plugin dsh-go",
+      "profile": "Profil dsh-go",
+      "official": "Resmi",
+      "settings": "Pengaturan",
+      "preset": "Preset",
+      "skill": "Keterampilan",
+      "globalInstructions": "Instruksi global",
+      "viewerTitle": "Lihat obrolan · dsh-go",
+      "incompleteLink": "Tautan ini tidak lengkap",
+      "wechatHint": "Ketuk “…” di kanan atas, lalu buka di browser",
+      "shareTitle": "Bagian dsh-go",
+      "viewInApp": "Lihat di dsh-go",
+      "errorNewer": "Perbarui dsh-go untuk membuka ini",
+      "errorGist": "Tidak dapat membaca Gist ini",
+      "errorCode": "Kode bagian ini tidak lengkap atau rusak",
+      "share": "Bagikan",
+      "reading": "Membaca…",
+      "openApp": "Buka di dsh-go",
+      "download": "Unduh dsh-go",
+      "plugins": "Plugin",
+      "presets": "Preset",
+      "skills": "Keterampilan",
+      "pluginCount": {
+        "one": "{n} plugin",
+        "other": "{n} plugin"
+      },
+      "settingCount": {
+        "one": "{n} pengaturan",
+        "other": "{n} pengaturan"
+      },
+      "presetCount": {
+        "one": "{n} preset",
+        "other": "{n} preset"
+      },
+      "skillCount": {
+        "one": "{n} keterampilan",
+        "other": "{n} keterampilan"
+      },
+      "itemCount": {
+        "one": "{n} item",
+        "other": "{n} item"
+      },
+      "fileCount": {
+        "one": "{n} file",
+        "other": "{n} file"
+      },
+      "lineCount": {
+        "one": "{n} baris",
+        "other": "{n} baris"
       }
     }
   };

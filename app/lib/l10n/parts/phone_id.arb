@@ -1,0 +1,931 @@
+{
+  "phoneDiagnosticsCollecting": "Mengumpulkan…",
+  "phoneDiagnosticsPacking": "Mengemas…",
+  "phoneDiagnosticsSharing": "Membuka panel berbagi…",
+  "phoneDiagnosticsSaving": "Menyimpan ke Downloads…",
+  "phoneDiagnosticsShare": "Bagikan paket diagnostik",
+  "phoneDiagnosticsShareHint": "Lampirkan ke laporan bug",
+  "phoneDiagnosticsSave": "Simpan ke Downloads",
+  "phoneDiagnosticsSaveHint": "Simpan di Downloads/DSH-Go",
+  "phoneDiagnosticsNote": "Berisi versi, info perangkat, log, dan crash terbaru. Tidak ada kunci API atau token.",
+  "phoneDiagnosticsExport": "Ekspor paket diagnostik",
+  "phoneSafeMode": "Mode aman",
+  "phoneEngineStartingSafeEllipsis": "Memulai dalam Mode aman…",
+  "phoneEngineStartingEllipsis": "Memulai…",
+  "phoneEngineTidyingFilesEllipsis": "Merapikan file plugin…",
+  "phoneEngineStoppingEllipsis": "Menghentikan…",
+  "phoneEngineStoppedNextSafe": "Dihentikan · Mulai berikutnya dalam Mode aman",
+  "phoneEngineInstallingRuntime": "Memasang runtime…",
+  "phoneEngineRuntimeNotInstalled": "Runtime belum dipasang",
+  "phoneEngineErrorSeeLogs": "Kesalahan engine. Lihat log untuk detail.",
+  "phoneEngineTitle": "Engine lokal",
+  "phoneEngineLocal": "Engine ponsel ini",
+  "phoneEngineLogs": "Log",
+  "phoneEngineAutoStart": "Mulai saat DSH Go dibuka",
+  "phoneEngineKeepAlive": "Berjalan di latar belakang",
+  "phoneEngineKeepAliveHint": "Cegah Android menghentikan engine",
+  "phoneEngineDiagnostics": "Diagnostik",
+  "phoneEngineDiagnosticsHint": "Info runtime dan laporan bug",
+  "phoneEngineRuntime": "Runtime",
+  "phoneEngineArchitecture": "Arsitektur",
+  "phoneEngineStopTitle": "Hentikan engine?",
+  "phoneEngineStopBody": "Obrolan aktif akan terputus. Anda dapat memulainya lagi kapan saja.",
+  "phoneEngineInstallRuntime": "Pasang runtime",
+  "phoneEngineStartAgain": "Mulai lagi",
+  "phoneEngineStart": "Mulai",
+  "phoneEngineRestart": "Mulai ulang",
+  "phoneEngineResetFailed": "Gagal mengatur ulang",
+  "phoneEngineReset": "Atur ulang runtime",
+  "phoneEngineResetHint": "Hapus obrolan dan file, lalu ekstrak lagi",
+  "phoneEngineResetTitle": "Atur ulang runtime?",
+  "phoneResetAlsoDeletes": "Semua hal lain di folder home (/root) ikut terhapus, termasuk file di ruang kerja Anda, AGENTS.md, dan data yang disimpan plugin sendiri, seperti memori.",
+  "phoneEngineKeepUiSkills": "Simpan pengaturan tampilan dan skill",
+  "phoneEngineKeepPluginsSettings": "Simpan plugin terpasang dan pengaturan",
+  "phoneEngineDeleteReset": "Hapus dan atur ulang",
+  "phoneEngineNotInstalled": "Belum dipasang",
+  "phoneEngineInstalling": "Memasang",
+  "phoneEngineStoppedSafe": "Dihentikan · Mode aman",
+  "phoneEngineStartingSafe": "Memulai dalam Mode aman",
+  "phoneEngineStarting": "Memulai",
+  "phoneEngineTidyingFiles": "Merapikan file plugin",
+  "phoneEngineRunningProbation": "Berjalan · Percobaan",
+  "phoneEngineStartupFailed": "Gagal memulai",
+  "phoneEngineCrashed": "Crash",
+  "phoneEngineKilled": "Dihentikan Android",
+  "phoneEngineError": "Ada yang salah",
+  "phoneEngineRuntimeCorrupt": "Runtime bawaan rusak. Pasang ulang DSH.",
+  "phoneEngineExited": "Engine keluar tanpa diduga",
+  "phoneEngineRuntimeMissing": "Runtime belum dipasang",
+  "phoneEngineSafeUnsupported": "Runtime ini tidak mendukung Mode aman. Perbarui DSH.",
+  "phoneEngineRuntimeIncomplete": "Runtime bawaan tidak lengkap. Pasang ulang DSH.",
+  "phoneLogEmpty": "Belum ada log",
+  "phoneLogShareTitle": "Log engine DSH",
+  "phoneLogCopyAll": "Salin semua",
+  "phoneBackgroundAllow": "Izinkan akses",
+  "phoneToolScreen": "Baca layar",
+  "phoneToolCollect": "Gulir dan kumpulkan",
+  "phoneToolTap": "Ketuk",
+  "phoneToolType": "Ketik",
+  "phoneToolScroll": "Geser",
+  "phoneToolKey": "Tekan tombol",
+  "phoneToolTapCoordinates": "Ketuk koordinat",
+  "phoneToolHandoff": "Serahkan kembali kepada Anda",
+  "phoneToolOpenApp": "Buka aplikasi",
+  "phoneToolListApps": "Lihat aplikasi",
+  "phoneToolIntent": "Aksi sistem",
+  "phoneToolNotify": "Kirim notifikasi",
+  "phoneToolClipboard": "Papan klip",
+  "phoneToolAction": "Aksi",
+  "phoneDecisionContinued": "Anda melanjutkan",
+  "phoneDecisionDone": "Dijalankan",
+  "phoneDecisionAllowed": "Anda mengizinkan",
+  "phoneDecisionPauseExpired": "Dijeda terlalu lama",
+  "phoneDecisionBlocked": "Diblokir",
+  "phoneDecisionTimeout": "Waktu habis",
+  "phoneDecisionUnavailable": "Tidak tersedia",
+  "phoneDecisionScreenChanged": "Layar berubah",
+  "phoneDecisionFailed": "Tidak berhasil",
+  "phoneActionLogTitle": "Log aksi",
+  "phoneActionLogSubtitle": "Mencatat aksi, bukan isi layar",
+  "phoneActionLogRefresh": "Segarkan",
+  "phoneActionLogEmpty": "Belum ada aksi",
+  "phoneActionLogEmptyHint": "Setiap langkah DSH di ponsel Anda muncul di sini",
+  "phoneAppRuleDeny": "Serahkan ke Anda",
+  "phoneAppRuleConfirm": "Setiap langkah",
+  "phoneAppRuleNormal": "Seperti biasa",
+  "phoneAppRuleDenyHint": "Tidak membaca atau mengetuk. Bawaan untuk aplikasi perbankan dan pembayaran.",
+  "phoneAppRuleConfirmHint": "Dapat membaca. Meminta izin sebelum mengetuk atau mengetik.",
+  "phoneAppRuleNormalHint": "Hanya meminta izin sebelum aksi sensitif, seperti mengirim",
+  "phoneAppRulesTitle": "Aturan aplikasi",
+  "phoneAppRulesSubtitle": "Aplikasi yang tidak terdaftar berjalan seperti biasa. Aksi sensitif tetap perlu persetujuan.",
+  "phoneAppRulesUnavailable": "Tidak dapat membaca aturan aplikasi",
+  "phoneTryLater": "Coba lagi nanti",
+  "phoneAppRulesChanged": "Seperti biasa · Diubah oleh Anda",
+  "phoneAppRulesAdd": "Tambah aplikasi",
+  "phoneAppRulesAddHint": "Tambah berdasarkan nama paket",
+  "phoneSensitiveActionsNote": "Kata sandi, kode verifikasi, pembayaran, dan pengaturan sistem tetap ada di tangan Anda",
+  "phoneAppRulesSaveFailed": "Gagal menyimpan. Coba lagi nanti.",
+  "phoneAppRulesAcceptRisk": "Tetap ubah",
+  "phoneAppRulesPackage": "Nama paket",
+  "phoneAppRulesPackageHint": "Lihat di Pengaturan → Aplikasi → Info aplikasi",
+  "phoneAlwaysAllowTitle": "Selalu izinkan",
+  "phoneAlwaysAllowOff": "Nonaktif",
+  "phoneAlwaysAllowCount": "{count} aplikasi diizinkan",
+  "@phoneAlwaysAllowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneAlwaysAllowSwitchHint": "Kirim konten ke aplikasi yang Anda pilih tanpa bertanya",
+  "phoneAlwaysAllowWarning": "Setelah aktif, DSH dapat mengirim konten ke aplikasi ini tanpa bertanya. Konten yang terkirim tidak dapat ditarik kembali.",
+  "phoneAlwaysAllowConfirm": "Aktifkan",
+  "phoneAlwaysAllowAdd": "Tambah aplikasi",
+  "phoneAlwaysAllowEmpty": "Belum ada aplikasi yang diizinkan",
+  "phoneAlwaysAllowRemove": "Hapus",
+  "phoneAlwaysAllowSaveFailed": "Gagal menyimpan",
+  "phoneDndRequiresAndroid": "Memerlukan Android 14 atau lebih baru",
+  "phoneDndHiddenScreen": "Berjalan di layar tersembunyi",
+  "phoneNotReadyYet": "Belum siap",
+  "phoneActionFailedLater": "Gagal diselesaikan. Coba lagi nanti.",
+  "phoneDndDisabled": "Mode tanpa gangguan nonaktif",
+  "phoneDndEnabled": "Mode tanpa gangguan aktif",
+  "phoneDndShizukuPermissionFailed": "Izin belum diberikan. Izinkan DSH Go di “Manajemen aplikasi” Shizuku.",
+  "phoneDndPairedConnect": "Sudah berpasangan. Ketuk “Hubungkan”.",
+  "phoneDndTitle": "Mode tanpa gangguan",
+  "phoneDndSubtitle": "Berjalan di layar tersembunyi saat Anda memakai ponsel",
+  "phoneDndUnsupported": "Ponsel ini memerlukan Android 14 atau lebih baru untuk memakai fitur ini.",
+  "phoneDndRequirements": "Persyaratan",
+  "phoneDndKeepUnlocked": "Biarkan layar menyala dan tidak terkunci.",
+  "phoneDndReactivate": "Aktifkan lagi setelah ponsel restart.",
+  "phoneDndKeepDebugging": "Dengan Shizuku atau ADB langsung, tetap terhubung ke Wi-Fi dengan Wireless debugging aktif.",
+  "phoneReady": "Siap",
+  "phoneDndDirectAdb": "ADB langsung",
+  "phoneDndChannels": "Koneksi",
+  "phoneDndShizukuFor": "Ponsel dengan aplikasi Shizuku",
+  "phoneDndSuiFor": "Modul Sui di Magisk atau KernelSU",
+  "phoneDndRootFor": "Ponsel dengan akses root",
+  "phoneDndAdbFor": "Tanpa aplikasi tambahan, memakai wireless debugging",
+  "phoneDndStateInUse": "Sedang digunakan",
+  "phoneDndStateNotReady": "Belum siap",
+  "phoneDndStateUsable": "Siap",
+  "phoneDndStateNeedsGrant": "Perlu izin",
+  "phoneDndStateNotRunning": "Tidak berjalan",
+  "phoneDndStateNotInstalled": "Belum dipasang",
+  "phoneDndStateNotFound": "Tidak ditemukan",
+  "phoneDndStateViaSui": "Melalui Sui",
+  "phoneDndStateWaiting": "Menunggu",
+  "phoneDndStateDisconnected": "Tidak terhubung",
+  "phoneDndStateNotPaired": "Belum berpasangan",
+  "phoneDndShizukuViaSui": "Di ponsel ini, antarmuka Shizuku berasal dari Sui. Gunakan Sui sebagai gantinya.",
+  "phoneDndSuiMissing": "Sui tidak ditemukan. Pasang modul Sui di Magisk atau KernelSU, restart ponsel, lalu kembali ke sini.",
+  "phoneDndSuiRunning": "Antarmuka Sui tersedia",
+  "phoneDndSuiStopped": "Antarmuka Sui tidak tersedia. Periksa apakah modul Sui aktif, restart ponsel, lalu coba lagi.",
+  "phoneDndSuiAllSet": "Sui berjalan dan sudah diotorisasi. Selanjutnya, hubungkan layar latar belakang.",
+  "phoneDndSuiPermissionFailed": "Gagal meminta izin ke Sui. Periksa apakah modul Sui aktif dan coba lagi.",
+  "phoneDndRootWaiting": "Menunggu akses root. Jawab permintaan pengelola root Anda.",
+  "phoneDndRootConnected": "Root terhubung. Jika terputus, pilih lagi di sini; DSH Go hanya meminta root sendiri jika “Pertahankan kanal root” aktif di Pengaturan lainnya.",
+  "phoneDndRootConnectedKept": "Root terhubung. Jika terputus, DSH Go akan meminta ke pengelola root Anda lagi dengan sendirinya.",
+  "phoneDndRootRetry": "Minta akses root lagi",
+  "phoneDndInstallShizuku": "Pasang Shizuku terlebih dahulu (gratis dan open source).",
+  "phoneDndOpenShizukuSite": "Buka situs Shizuku",
+  "phoneDndStartShizuku": "Buka Shizuku dan ikuti “Mulai via Wireless debugging” (memerlukan Wi-Fi). Halaman ini menyegarkan saat Anda kembali.",
+  "phoneDndGrantShizukuHint": "Shizuku berjalan. Selanjutnya, izinkan DSH Go memakainya.",
+  "phoneDndGrantShizuku": "Izinkan DSH Go",
+  "phoneDndShizukuAllSet": "Shizuku berjalan dan sudah diotorisasi. Selanjutnya, hubungkan layar latar belakang.",
+  "phoneDndShizukuInstalled": "Shizuku terpasang",
+  "phoneDndShizukuRunning": "Shizuku berjalan",
+  "phoneDndShizukuGranted": "DSH Go diizinkan",
+  "phoneDndShizukuCompatibility": "Versi Android ini memiliki masalah kompatibilitas dengan rilis resmi Shizuku.",
+  "phoneDndWirelessDebuggingOn": "Wireless debugging aktif",
+  "phoneDndPaired": "Sudah berpasangan",
+  "phoneDndConnected": "Terhubung",
+  "phoneDndDeveloperOptionsStep": "Aktifkan Opsi pengembang: ketuk “Nomor build” 7 kali di “Tentang ponsel”. Di Xiaomi, ketuk “Versi OS” di “Perangkat saya → Info dan spesifikasi detail”; di vivo, ketuk “Versi perangkat lunak”.",
+  "phoneDndWirelessDebuggingStep": "Aktifkan “Wireless debugging” di Opsi pengembang saat terhubung ke Wi-Fi. Opsi pengembang biasanya ada di “Sistem” atau “Pengaturan tambahan”.",
+  "phoneDndStartPairingStep": "Kembali ke sini dan ketuk “Mulai berpasangan”. DSH mengirim notifikasi.",
+  "phoneDndGetPairingCodeStep": "Di “Wireless debugging”, ketuk “Pasangkan perangkat dengan kode berpasangan” untuk melihat kode 6 digit.",
+  "phoneDndEnterPairingCodeStep": "Tarik notifikasi ke bawah dan masukkan kode di notifikasi DSH. Setelah berpasangan, ketuk “Hubungkan”.",
+  "phoneDndStartPairing": "Mulai berpasangan",
+  "phoneDndPairingNotificationSent": "Notifikasi terkirim. Ambil kode di “Wireless debugging”.",
+  "phoneDndManualEntry": "Masukkan manual",
+  "phoneDndConnect": "Hubungkan",
+  "phoneDndManualEntryHint": "Tidak ada kolom input di notifikasi? Gunakan “Masukkan manual”.",
+  "phoneDndXiaomiUsbHint": "Mengaktifkan “USB debugging (Pengaturan keamanan)” memerlukan kartu SIM dan akun Xiaomi.",
+  "phoneDndEnterCodeTitle": "Masukkan kode berpasangan",
+  "phoneDndCodeLabel": "Kode berpasangan 6 digit",
+  "phoneDndPortLabel": "Port (opsional)",
+  "phoneDndPortHint": "Angka setelah titik dua di “Alamat IP & port” di bawah kode berpasangan",
+  "phoneDndPair": "Pasangkan",
+  "phoneConfirmAsk": "Selalu tanya",
+  "phoneConfirmTask": "Tugas ini",
+  "phoneConfirmAlways": "Selalu lewati",
+  "phoneConfirmAskHint": "Bertanya sebelum memasuki aplikasi baru, mengirim, menghapus, atau membayar",
+  "phoneConfirmTaskHint": "Bertanya sekali putaran ini",
+  "phoneConfirmAlwaysHint": "Bertindak tanpa bertanya",
+  "phoneConfirmTitle": "Konfirmasi",
+  "phoneConfirmAlwaysTitle": "Selalu lewati konfirmasi?",
+  "phoneConfirmAlwaysBody": "Membuka aplikasi, mengetuk, mengirim, dan menghapus akan terjadi tanpa bertanya Anda.",
+  "phoneConfirmSaveFailed": "Gagal mengubah. Coba lagi nanti.",
+  "phoneEnableFailed": "Gagal mengaktifkan. Coba lagi nanti.",
+  "phoneDisableFailed": "Gagal menonaktifkan. Coba lagi nanti.",
+  "phoneEnabled": "Aktif",
+  "phoneDisabled": "Nonaktif",
+  "phoneOpenAccessibilityFailed": "Tidak dapat membuka pengaturan. Cari DSH di Pengaturan → Aksesibilitas.",
+  "phoneOpenAppInfoFailed": "Tidak dapat membuka info aplikasi. Cari DSH Go di Pengaturan → Aplikasi.",
+  "phoneStopFailed": "Gagal menghentikan. Ketuk “Hentikan” di bilah mengambang atau notifikasi.",
+  "phoneControlTitle": "Kontrol ponsel",
+  "phoneControlSubtitle": "Membaca layar dan mengetuk untuk Anda. Dapat dihentikan kapan saja.",
+  "phoneControlWorking": "Mengoperasikan ponsel Anda",
+  "phoneControlTaskNoConfirmHint": "Konfirmasi dilewati untuk tugas ini · Jeda atau hentikan dari bilah mengambang",
+  "phoneControlFloatingBarHint": "Jeda atau hentikan dari bilah mengambang",
+  "phoneControlAdvanced": "Pengaturan lainnya",
+  "phoneDndMoreChannels": "Koneksi lainnya (Root / Sui)",
+  "phoneDndChangeChannel": "Ubah koneksi",
+  "phoneDndPairingHelp": "Bantuan berpasangan / input manual",
+  "phoneDndConnectHelp": "Tidak dapat terhubung?",
+  "phoneDndPairNext": "Aktifkan Wireless debugging di Opsi pengembang, lalu mulai berpasangan dan masukkan kode berpasangan di notifikasi.",
+  "phoneControlKeepAliveHint": "Cegah Android mematikan aksesibilitas",
+  "phoneControlReadingEllipsis": "Membaca…",
+  "phoneControlNotReady": "Belum siap",
+  "phoneControlNotEnabled": "Nonaktif",
+  "phoneControlSafeModeNotLoaded": "Tidak dimuat dalam Mode aman",
+  "phoneControlLocalOnly": "Hanya tersedia dengan engine ponsel ini",
+  "phoneControlAfterEngineStarts": "Berlaku saat engine mulai",
+  "phoneControlNeedsAccessibility": "Satu langkah lagi: aktifkan aksesibilitas",
+  "phoneControlReady": "Siap mengontrol ponsel Anda",
+  "phoneControlSetup": "Penyiapan",
+  "phoneControlAccessibilityService": "Layanan aksesibilitas",
+  "phoneControlAccessibilityReady": "Siap membaca layar dan mengetuk",
+  "phoneControlAccessibilityReconnect": "Layanan terputus. Nonaktifkan lalu aktifkan lagi.",
+  "phoneControlAccessibilityHint": "Diperlukan untuk membaca layar dan mengetuk",
+  "phoneControlGoSettings": "Buka pengaturan",
+  "phoneControlGoEnable": "Aktifkan",
+  "phoneControlAccessibilityBlocked": "Sakelar aksesibilitas dinonaktifkan?",
+  "phoneControlRestrictedAfterAttempt": "Sepertinya tidak berhasil aktif. Aplikasi yang dipasang sideload perlu “Izinkan pengaturan terbatas” terlebih dahulu.",
+  "phoneControlRestrictedHint": "Aplikasi yang dipasang sideload perlu “Izinkan pengaturan terbatas” terlebih dahulu",
+  "phoneControlNotifications": "Notifikasi",
+  "phoneControlNotificationsPairingHint": "Dipakai untuk persetujuan, penghentian, dan kode berpasangan",
+  "phoneControlNotificationsHint": "Diperlukan untuk persetujuan dan tombol “Hentikan”",
+  "phoneControlAllowed": "Diizinkan",
+  "phoneControlTry": "Coba",
+  "phoneControlReadScreen": "Baca layar saat ini",
+  "phoneControlReadScreenHint": "Lihat apa yang dibaca DSH, tanpa mengirimnya ke model",
+  "phoneControlEnableAccessibilityFirst": "Aktifkan layanan aksesibilitas terlebih dahulu",
+  "phoneControlLoading": "Memuat",
+  "phoneControlRules": "Aturan",
+  "phoneControlRecentActions": "Aksi terbaru",
+  "phoneControlRecentActionsHint": "Setiap langkah dicatat, tanpa isi layar",
+  "phoneControlAllActions": "Semua aksi",
+  "phoneControlModuleNotReady": "Kontrol ponsel belum siap di versi ini",
+  "phoneControlSafeModeUnavailable": "Tidak tersedia dalam Mode aman",
+  "phoneControlSafeModeHint": "Mode aman melewati plugin. Beralih ke mode normal untuk memakainya.",
+  "phoneControlRemoteHost": "Terhubung ke host jarak jauh",
+  "phoneControlCapabilities": "Yang bisa Anda lakukan",
+  "phoneControlIntents": "Alarm, acara, peta, berbagi",
+  "phoneControlNoExtraPermissions": "Tidak perlu izin tambahan",
+  "phoneControlReadToTable": "Baca layar ke dalam tabel atau tugas",
+  "phoneControlNeedsAccessibilityHint": "Memerlukan aksesibilitas",
+  "phoneControlTapType": "Mengetuk dan mengetik untuk Anda",
+  "phoneControlSensitiveHint": "Bertanya sebelum mengirim atau membeli. Tidak pernah membayar.",
+  "phoneDisclosureWhatTitle": "Apa yang dibacanya",
+  "phoneDisclosureWhatBody": "Teks di layar saat ini. Dengan model penglihatan, tangkapan layar mungkin disertakan.",
+  "phoneDisclosureWhenTitle": "Kapan dibaca",
+  "phoneDisclosureWhenBody": "Hanya saat Anda memulai tugas atau mengetuk “Baca layar saat ini”. Tidak pernah selain itu.",
+  "phoneDisclosureWhoTitle": "Siapa yang menerimanya",
+  "phoneDisclosureWhoBody": "Model DeepSeek pilihan Anda di cloud. Nomor kartu bank dan KTP ditutupi terlebih dahulu.",
+  "phoneDisclosureNeverTitle": "Apa yang tidak dilakukannya secara bawaan",
+  "phoneDisclosureNeverBody": "Tidak memasukkan kata sandi atau kode verifikasi, dan tidak mengubah pengaturan sistem. Sebaliknya, menyerahkan kembali kepada Anda, serta tidak masuk ke aplikasi perbankan dan pembayaran.",
+  "phoneDisclosureStopTitle": "Dapat dihentikan kapan saja",
+  "phoneDisclosureStopBody": "Bilah mengambang memungkinkan Anda menjeda, menghentikan, atau mengarahkan. Biarkan layar menyala dan tidak terkunci.",
+  "phoneDisclosureTitle": "Sebelum mengaktifkan Kontrol ponsel",
+  "phoneDisclosureIntro": "DSH membaca layar dan mengetuk seperti Anda untuk menyelesaikan pekerjaan. Sebelum mengaktifkannya, ada yang perlu diketahui:",
+  "phoneDisclosureRestartNote": "Engine akan restart dan menghentikan balasan yang sedang berjalan",
+  "phoneDisclosureNotNow": "Nanti saja",
+  "phoneDisclosureAgreeEnable": "Setuju",
+  "phoneCheckUnknown": "Tidak yakin",
+  "phoneCheckYes": "Ya",
+  "phoneCheckNotYet": "Belum",
+  "phoneRomStock": "Bawaan / Lainnya",
+  "phoneRestrictedAccessibility": "Aksesibilitas",
+  "phoneRestrictedOpenAccessibility": "Aktifkan aksesibilitas",
+  "phoneRestrictedOverlay": "Jendela mengambang",
+  "phoneRestrictedOpenOverlay": "Aktifkan jendela mengambang",
+  "phoneRestrictedTryAccessibility": "Coba aktifkan DSH di “Aksesibilitas” terlebih dahulu. Saat “Pengaturan terbatas” muncul, ketuk “OK”. Opsi di bawah baru muncul setelah langkah ini.",
+  "phoneRestrictedOpenInfoStep": "Kembali ke sini dan ketuk “Buka info aplikasi”.",
+  "phoneRestrictedBackAccessibility": "Kembali ke “Aksesibilitas” dan aktifkan DSH.",
+  "phoneRestrictedMenuStep": "Ketuk tiga titik di kanan atas, pilih “Izinkan pengaturan terbatas”, lalu verifikasi kata sandi layar kunci Anda.",
+  "phoneRestrictedTryOverlay": "Coba aktifkan DSH Go di pengaturan jendela mengambang terlebih dahulu. Saat “Pengaturan terbatas” muncul, ketuk “OK”. Opsi di bawah baru muncul setelah langkah ini.",
+  "phoneRestrictedBackOverlay": "Kembali ke pengaturan jendela mengambang dan aktifkan DSH Go.",
+  "phoneRestrictedHuaweiOverlay": "HarmonyOS 4 dan sebelumnya biasanya melewati langkah ini. Aktifkan DSH Go langsung di pengaturan jendela mengambang.",
+  "phoneRestrictedHuaweiAccessibility": "HarmonyOS 4 dan sebelumnya biasanya melewati langkah ini. Aktifkan DSH langsung di “Aksesibilitas”.",
+  "phoneRestrictedVivoNote": "Lokasinya berbeda menurut versi OriginOS. Jika tidak ada tiga titik, gulir ke bawah Info aplikasi.",
+  "phoneRestrictedAdvancedStep": "Di “Pengaturan lanjutan”, cari “Izinkan pengaturan terbatas” dan aktifkan.",
+  "phoneRestrictedOppoNote": "ColorOS mungkin menyembunyikan opsi ini. Pakai aplikasi Files bawaan untuk menemukan installer DSH dan pasang ulang aplikasi yang sudah ada (tidak perlu menghapus instalan; obrolan dan pengaturan tetap ada). Lalu aktifkan aksesibilitas.",
+  "phoneRestrictedHuaweiNote": "Jika “Pengaturan terbatas” muncul di Aksesibilitas, ikuti langkah “Bawaan / Lainnya”.",
+  "phoneRestrictedTitle": "Izinkan pengaturan terbatas",
+  "phoneRestrictedSteps": "Langkah",
+  "phoneRestrictedDiagram": "Ilustrasi",
+  "phoneRestrictedOpenInfo": "Buka info aplikasi",
+  "phoneRestrictedOpenOverlayFailed": "Tidak dapat membuka pengaturan jendela mengambang. Cari “Jendela mengambang” di Pengaturan.",
+  "phoneRestrictedOpenAccessibilityFailed": "Tidak dapat membuka pengaturan aksesibilitas. Cari “Aksesibilitas” di Pengaturan.",
+  "phoneRestrictedFootnote": "Nama berbeda menurut sistem. Jika perlu, cari “Terbatas” di Pengaturan. Jika tetap tidak bisa dibuka, restart ponsel dan coba lagi.",
+  "phoneRestrictedAppInfo": "Info aplikasi",
+  "phoneRestrictedPermissionsManager": "Manajer izin",
+  "phoneRestrictedBatterySaver": "Penghemat baterai",
+  "phoneRestrictedAdvanced": "Pengaturan lanjutan",
+  "phoneRestrictedPermissions": "Izin",
+  "phoneRestrictedBattery": "Baterai",
+  "phoneRestrictedDiagramAdvanced": "Ilustrasi: Di Info aplikasi, ketuk “Pengaturan lanjutan”, lalu aktifkan “Izinkan pengaturan terbatas”.",
+  "phoneRestrictedDiagramMenu": "Ilustrasi: Di Info aplikasi, ketuk tiga titik di kanan atas, lalu pilih “Izinkan pengaturan terbatas”.",
+  "phoneRestrictedCaptionAdvanced": "① Ketuk “Pengaturan lanjutan”",
+  "phoneRestrictedCaptionMenu": "① Ketuk tiga titik",
+  "phoneRestrictedCaptionToggle": "② Aktifkan sakelar ini",
+  "phoneRestrictedCaptionOption": "② Pilih opsi ini",
+  "phoneScreenReadFailed": "Gagal membaca layar",
+  "phoneScreenUnknownReason": "Alasan tidak diketahui",
+  "phoneScreenReadFailedHint": "Periksa apakah aksesibilitas aktif. Android memblokir pembacaan layar kata sandi dan pembayaran.",
+  "phoneScreenCurrent": "Layar saat ini",
+  "phoneScreenEmpty": "(Tidak ada teks yang dapat dibaca di layar)",
+  "phoneScreenReadNote": "Ini yang akan dilihat model. Pembacaan ini tidak dikirim ke model.",
+  "phoneFailureSafeStartup": "Gagal memulai bahkan dalam Mode aman",
+  "phoneFailureSafeStartupHint": "Kemungkinan masalah konfigurasi global atau runtime",
+  "phoneFailureKilled": "Android menghentikan engine",
+  "phoneFailureKilledHint": "Kemungkinan memori rendah atau pembatasan baterai",
+  "phoneFailureLaunch": "Runtime lokal gagal dimulai",
+  "phoneFailureLaunchHint": "Periksa log, atau hubungkan ke host jarak jauh untuk melanjutkan",
+  "phoneFailureTawcHint": "PRoot tidak dapat menjalankan engine lokal. Coba mulai dengan tawcroot untuk memakai runtime dan data yang sudah ada.",
+  "phoneFailureRetryWithTawcroot": "Mulai dengan tawcroot",
+  "phoneFailureNoSpaceHint": "Kosongkan ruang dan coba lagi",
+  "phoneFailureStartup": "DSH gagal memulai",
+  "phoneFailureCrashedEarly": "DSH crash segera setelah dimulai",
+  "phoneFailureCrashedLate": "DSH crash saat berjalan",
+  "phoneFailureFatal": "Engine melaporkan kesalahan fatal",
+  "phoneFailureRestore": "Pulihkan konfigurasi",
+  "phoneFailureEnterSafe": "Masuk ke Mode aman",
+  "phoneFailureStartNormal": "Mulai seperti biasa",
+  "phoneFailureGlobalPatch": "Patch global",
+  "phoneFailureEnvironment": "Variabel lingkungan",
+  "phoneSafeMoveAsideTitle": "Pindahkan file ini ke samping dulu?",
+  "phoneSafeMoveAsideIntro": "File ini memengaruhi semua konfigurasi, termasuk Mode aman:",
+  "phoneSafeMoveAsideNote": "File hanya diganti namanya (dengan .off-timestamp), tidak pernah dihapus. Anda dapat mengembalikan namanya setelah masalah diperbaiki.",
+  "phoneSafeStartDirectly": "Mulai langsung",
+  "phoneSafeMoveAsideStart": "Pindahkan dan mulai",
+  "phoneSafeNoRestoreNeeded": "Konfigurasi sesuai versi terakhir yang berhasil. Tidak perlu memulihkan.",
+  "phoneSafeNoRestoreRecord": "Tidak ada catatan konfigurasi sebelumnya yang berhasil",
+  "phoneSafeRestoreTitle": "Pulihkan konfigurasi terakhir yang berhasil?",
+  "phoneSafeRestoreStart": "Pulihkan dan mulai",
+  "phoneSafeRestoredStarting": "Konfigurasi terakhir yang berhasil dipulihkan. Memulai…",
+  "phoneSafeRestoreFailed": "Gagal memulihkan",
+  "phoneSafeStopIncomplete": "Tidak dapat memastikan engine sudah berhenti. Konfigurasi tidak diubah. Periksa log engine sebelum mencoba lagi.",
+  "phoneSafeRestartIncomplete": "Operasi konfigurasi selesai, tetapi engine belum berhenti atau mulai ulang. Tunggu hingga berhenti sebelum memulainya lagi.",
+  "phoneSafeRestoreIntro": "DSH akan memulihkan konfigurasi terakhir yang berhasil:",
+  "phoneSafeRestoreSettings": "• Pulihkan pengaturan ke versi itu (simpan pengaturan saat ini sebagai cadangan)",
+  "phoneSafeRestoreNote": "Tidak ada plugin yang akan dihapus instalan. Tidak perlu internet. Anda dapat mengaktifkan lagi plugin yang dinonaktifkan nanti.",
+  "phoneSafeLeaveTitle": "Kembali ke mode normal?",
+  "phoneSafeLeaveBody": "Mulai dengan konfigurasi dan plugin asli Anda. Pengaturan web yang diubah dalam Mode aman tidak akan disimpan.",
+  "phoneSafeLeave": "Kembali ke mode normal",
+  "phoneSafeMovePatch": "Pindahkan patch ke samping",
+  "phoneSafeMoveFiles": "Pindahkan file ke samping",
+  "phoneSafeFailureLog": "Log di sekitar kegagalan",
+  "phoneSafeFailureLogEmpty": "Tidak ada output yang tercatat saat kegagalan",
+  "phoneSafeBannerTitle": "Mode aman · Plugin tidak dimuat",
+  "phoneSafeBannerProbation": "Mencoba mode normal",
+  "phoneSafeBannerProbationHint": "Jika tidak ada kesalahan dalam 2 menit, pemulihan selesai. Jika ada, Mode aman kembali otomatis.",
+  "phoneSafeBannerRunningHint": "Obrolan Anda aman. Perbaiki konfigurasi, lalu kembali ke mode normal.",
+  "phoneSafeBannerFailedHint": "Gagal memulai bahkan dalam Mode aman. Periksa halaman engine.",
+  "phoneSafeBannerStoppedHint": "Engine berhenti. Mulai berikutnya tetap memakai Mode aman.",
+  "phoneSafeRepair": "Bantu saya memperbaikinya",
+  "phoneSafeReasonStartup": "Gagal memulai dua kali berturut-turut",
+  "phoneSafeReasonProbation": "Crash lagi setelah pemulihan",
+  "phoneSafeReasonManual": "Diaktifkan manual",
+  "phoneSafeNormalSettingsHint": "Mulai ulang dengan konfigurasi dan plugin asli",
+  "phoneSafeStartSettings": "Mulai dalam Mode aman",
+  "phoneSafeStartSettingsHint": "Lewati plugin untuk mencari masalah saat mulai",
+  "phoneSafeAutoSettings": "Mode aman otomatis",
+  "phoneSafeAutoSettingsHint": "Aktifkan setelah berulang kali gagal memulai",
+  "phoneAccentMist": "Kabut",
+  "phoneAccentDaiqing": "Hijau biru",
+  "phoneAccentDusk": "Senja",
+  "phoneAccentTurquoise": "Turkuaz",
+  "phoneAccentAmber": "Ambar",
+  "phoneAccentGraphite": "Grafit",
+  "phoneAccentCustom": "Kustom",
+  "phoneEngineInstallPercent": "Memasang · {percent}%",
+  "@phoneEngineInstallPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneEngineStatusSemantics": "{prefix} engine: {status}",
+  "@phoneEngineStatusSemantics": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneLogLineCount": "{count, plural, =1{1 baris} other{{count} baris}}",
+  "@phoneLogLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneLogCopiedLines": "{count, plural, =1{Menyalin 1 baris} other{Menyalin {count} baris}}",
+  "@phoneLogCopiedLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneAppRuleDefault": "Bawaan: {rule}",
+  "@phoneAppRuleDefault": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneAppRulesLoosenTitle": "Izinkan DSH mengoperasikan “{app}”?",
+  "@phoneAppRulesLoosenTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneAppRulesSkipStepsTitle": "Berhenti mengonfirmasi setiap langkah di “{app}”?",
+  "@phoneAppRulesSkipStepsTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndBrowserFailed": "Tidak dapat membuka browser. URL: {url}",
+  "@phoneDndBrowserFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndChannelReady": "{channel} · Siap",
+  "@phoneDndChannelReady": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndChannelStatus": "{channel} · {reason}",
+  "@phoneDndChannelStatus": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndUsing": "Memakai {channel}",
+  "@phoneDndUsing": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndEnableWith": "{mode, select, shizuku{Aktifkan dengan Shizuku} sui{Aktifkan dengan Sui} root{Aktifkan dengan Root} adb{Aktifkan dengan ADB langsung} other{Aktifkan}}",
+  "@phoneDndEnableWith": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndSwitchTo": "{mode, select, shizuku{Beralih ke Shizuku} sui{Beralih ke Sui} root{Beralih ke Root} adb{Beralih ke ADB langsung} other{Beralih ke kanal ini}}",
+  "@phoneDndSwitchTo": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneControlWorkingApp": "Mengoperasikan “{app}”",
+  "@phoneControlWorkingApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneControlPolicySummary": "{denied, plural, =1{1 aplikasi tidak boleh disentuh} other{{denied} aplikasi tidak boleh disentuh}} · {confirmed, plural, =1{1 aplikasi mengonfirmasi setiap langkah} other{{confirmed} aplikasi mengonfirmasi setiap langkah}}",
+  "@phoneControlPolicySummary": {
+    "placeholders": {
+      "denied": {
+        "type": "int"
+      },
+      "confirmed": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneControlRemoteHint": "DSH di “{host}” tidak dapat mengontrol ponsel ini. Beralih ke “Ponsel ini” untuk memakainya.",
+  "@phoneControlRemoteHint": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneRestrictedSubtitle": "Izinkan ini untuk aplikasi yang dipasang sideload agar sakelar {place} dapat diaktifkan",
+  "@phoneRestrictedSubtitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneRestrictedDone": "{place} aktif. Anda dapat kembali.",
+  "@phoneRestrictedDone": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneFailurePlugins": "Mungkin terkait plugin “{plugins}”",
+  "@phoneFailurePlugins": {
+    "placeholders": {
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneFailureRequired": "Komponen wajib {components} gagal dalam pemeriksaan awal",
+  "@phoneFailureRequired": {
+    "placeholders": {
+      "components": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeRestoreAt": "DSH akan memulihkan konfigurasi yang berhasil dari {when}:",
+  "@phoneSafeRestoreAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeRestoreDisable": "• Nonaktifkan: {plugins}",
+  "@phoneSafeRestoreDisable": {
+    "placeholders": {
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeRestoreChanged": "  ({plugins} diperbarui sejak saat itu; untuk sementara hanya dapat dinonaktifkan)",
+  "@phoneSafeRestoreChanged": {
+    "placeholders": {
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeRestoreEnable": "• Aktifkan lagi: {plugins}",
+  "@phoneSafeRestoreEnable": {
+    "placeholders": {
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeTodayTime": "Hari ini {time}",
+  "@phoneSafeTodayTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSafeReasonPlugins": "Gagal memulai dua kali berturut-turut. Plugin yang diduga: {plugins}",
+  "@phoneSafeReasonPlugins": {
+    "placeholders": {
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneListSeparator": ", ",
+  "phonePluginQuoteSeparator": "”, “",
+  "phoneEngineRunningAt": "Berjalan · {address}",
+  "@phoneEngineRunningAt": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneEngineSafeAt": "Mode aman · {address}",
+  "@phoneEngineSafeAt": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneAppRulesLoosenBody": "Aplikasi perbankan dan pembayaran mendeteksi otomatisasi dan dapat membatasi masuk atau membekukan akun Anda. Secara bawaan, DSH tidak memasukkan kata sandi atau membayar.",
+  "phoneAppRulesSkipStepsBody": "Aplikasi seperti WeChat mengawasi otomatisasi, dan asisten ponsel pernah mengalami akun yang keluar. Dengan “Seperti biasa”, hanya aksi seperti mengirim pesan yang tetap bertanya terlebih dahulu.",
+  "phoneResetDeletesChatsWorkspaces": "obrolan dan ruang kerja",
+  "phoneResetBodyChatsWorkspaces": "Ini akan menghapus obrolan dan ruang kerja, lalu memasang ulang runtime.",
+  "phoneResetDeletesWithPlugins": "obrolan, ruang kerja, plugin, dan pengaturan",
+  "phoneResetBodyWithPlugins": "Ini akan menghapus obrolan, ruang kerja, plugin, dan pengaturan, lalu memasang ulang runtime.",
+  "phoneResetDeletesWithUi": "obrolan, ruang kerja, pengaturan tampilan, dan skill",
+  "phoneResetBodyWithUi": "Ini akan menghapus obrolan, ruang kerja, pengaturan tampilan, dan skill, lalu memasang ulang runtime.",
+  "phoneResetDeletesEverything": "obrolan, ruang kerja, plugin, pengaturan, pengaturan tampilan, dan skill",
+  "phoneResetBodyEverything": "Ini akan menghapus obrolan, ruang kerja, plugin, pengaturan, pengaturan tampilan, dan skill, lalu memasang ulang runtime.",
+  "phoneEngineStorageDetails": "Penyimpanan tidak cukup: sekitar {needed} MB dibutuhkan, {free} MB tersedia",
+  "@phoneEngineStorageDetails": {
+    "placeholders": {
+      "needed": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneControlEnabledRestarting": "Aktif · Memulai ulang engine",
+  "phoneControlDisabledRestarting": "Nonaktif · Memulai ulang engine",
+  "phoneControlEnabledPending": "Aktif · Berlaku saat engine mulai",
+  "phoneReturnAfterDone": "Kembali ke DSH Go setelah selesai",
+  "phoneReturnAfterDoneHint": "Menutup bilah, membuka obrolan",
+  "phoneFloatingBar": "Bilah mengambang",
+  "phoneIdleOpacity": "Opasitas saat menganggur",
+  "phoneAutoCollapse": "Ciutkan saat menganggur",
+  "phoneAutoCollapseHint": "Jika dibiarkan, kartu menutup dan bilah mengecil jadi bola; jika nonaktif, hanya saat Anda mengetuk",
+  "phoneEdgeGlow": "Cahaya tepi layar",
+  "phoneEdgeGlowHint": "Cahaya di sekitar layar saat DSH bekerja",
+  "phoneSystemIsland": "Tampilkan di island sistem",
+  "phoneSystemIslandHint": "Di HyperOS, ColorOS, dan MagicOS, progres masuk ke island milik sistem, bukan bilah mengambang",
+  "phoneSystemIslandOff": "Aktifkan Live activity di pengaturan notifikasi terlebih dahulu; sampai saat itu bilah mengambang yang tampil",
+  "phoneSystemIslandUnsupported": "Ponsel ini tidak punya island sistem yang bisa dipakai; bilah mengambang yang tampil",
+  "phoneDeveloperOptions": "Opsi pengembang",
+  "phoneDirectEngine": "Peluncuran langsung engine lokal",
+  "phoneDirectHint": "Eksperimen dan nonaktif secara bawaan; berlaku pada mulai berikutnya. Beberapa ponsel (misalnya Android 16) memblokir mulai langsung, maka aplikasi kembali ke peluncuran kompatibel dengan sendirinya. Data Anda tidak terpengaruh.",
+  "phoneDirectFailedHint": "Peluncuran langsung tidak berhasil di ponsel ini, jadi peluncuran kompatibel yang dipakai. Hentikan engine dan aktifkan opsi ini untuk mencoba lagi.",
+  "phoneDirectCompatibleHint": "Mulai ini memakai peluncuran kompatibel; alasannya di atas. Pilihan Anda tetap disimpan, dan mulai berikutnya mencoba lagi.",
+  "phoneDirectStopFirst": "Hentikan engine lokal sebelum mengubah metode peluncurannya.",
+  "phoneDirectSafeHint": "Mode aman memakai peluncuran kompatibel. Pilihan ini berlaku saat Anda kembali ke mode normal.",
+  "phoneDirectNeedsRuntime": "Opsi ini memerlukan runtime dengan dukungan peluncuran langsung.",
+  "phoneDirectChangeFailed": "Gagal mengubah metode peluncuran. Hentikan engine lokal dan coba lagi.",
+  "phoneTawcEngine": "Peluncuran cepat tawcroot",
+  "phoneTawcHint": "Aktif secara bawaan; perubahan berlaku pada mulai berikutnya. Hanya salah satu dari ini dan peluncuran langsung yang boleh aktif. Menjalankan engine lokal dengan tawcroot, bukan peluncuran kompatibel: mulai sekitar tiga kali lebih cepat, dan pemasangan paket serta apt juga lebih cepat. Jika gagal mulai, aplikasi kembali ke peluncuran kompatibel dengan sendirinya. Mulai pertama setelah menonaktifkannya mengubah hard link yang dibuatnya menjadi file biasa, yang bisa memakan waktu lebih lama.",
+  "phoneTawcFailedHint": "tawcroot tidak berhasil mulai di ponsel ini, jadi peluncuran kompatibel yang dipakai. Hentikan engine dan aktifkan opsi ini untuk mencoba lagi.",
+  "phoneTawcUnavailable": "Build ini tidak menyertakan tawcroot, atau ponsel memakai versi lebih lama dari Android 10.",
+  "phoneLaunchTawcroot": "tawcroot",
+  "phoneTawcLaunchFailed": "tawcroot gagal dimulai",
+  "phoneTawcUnsupported": "Pengaturan untuk mulai ini belum didukung tawcroot, sementara ini pakai peluncuran kompatibel",
+  "phoneActualLaunchMode": "Peluncuran saat ini",
+  "phoneLaunchNotObserved": "Tidak berjalan",
+  "phoneLastLaunchSelection": "Peluncuran terakhir",
+  "phoneDirectRejectedReason": "Alasan jatuh kembali",
+  "phoneLaunchFailureReason": "Kegagalan terakhir",
+  "phoneReturnCompatible": "Gunakan peluncuran kompatibel",
+  "phoneLaunchDirect": "Peluncuran langsung",
+  "phoneLaunchCompatible": "Peluncuran kompatibel",
+  "phoneDirectIncompatibleFiles": "File plugin belum dirapikan, sementara ini pakai peluncuran kompatibel",
+  "phoneDirectNotEnoughSpace": "Penyimpanan tidak cukup, sementara ini pakai peluncuran kompatibel",
+  "phoneDirectMigrationFailed": "Perapian file belum selesai, sementara ini pakai peluncuran kompatibel",
+  "phoneDirectLaunchFailed": "Peluncuran langsung gagal",
+  "phoneLaunchStartFailed": "Tidak selesai memulai",
+  "phoneLaunchExited": "Kode keluar {code}",
+  "@phoneLaunchExited": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDndManualConnect": "Hubungkan lewat port",
+  "phoneDndConnectPortLabel": "Port koneksi",
+  "phoneDndConnectPortHint": "Di halaman utama pengaturan Wireless debugging, cari “Alamat IP & port” dan masukkan port setelah titik dua. Jangan pakai port dari dialog kode berpasangan.",
+  "phonePreviewTitle": "Pratinjau latar langsung",
+  "phonePreviewDescription": "Frame hanya dibaca saat pratinjau terlihat dan tetap di perangkat ini. Pratinjau hanya untuk dilihat.",
+  "phonePreviewOpen": "Lihat layar latar belakang",
+  "phonePreviewTask": "Pratinjau tugas {taskId}",
+  "@phonePreviewTask": {
+    "placeholders": {
+      "taskId": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePreviewInUse": "Tugas lain sedang dipratinjau",
+  "phonePreviewOff": "Tugas berakhir atau pratinjau nonaktif",
+  "phonePreviewUnavailable": "Pratinjau tidak tersedia atau layar dilindungi",
+  "phonePreviewWaiting": "Menunggu frame latar belakang baru",
+  "phoneViewportTitle": "Viewport latar belakang",
+  "phoneViewportDescription": "Berlaku saat layar latar belakang berikutnya dibuat. Layar saat ini tidak berubah; membuatnya ulang setelah penyerahan memakai pengaturan baru. Ini tidak memaksa aplikasi berputar.",
+  "phoneViewportPortrait": "Potret",
+  "phoneViewportLandscape": "Lanskap",
+  "phoneResumeTask": "Izinkan kontrol ponsel lagi",
+  "phoneResumeTaskHint": "Izinkan aksi ponsel berikutnya dalam percakapan ini. Aksi yang sudah selesai tidak akan diputar ulang.",
+  "phoneResumeTaskFailed": "Gagal melanjutkan. Aksi sebelumnya mungkin masih selesai.",
+  "phoneStoppedTask": "Tugas ponsel {task} dihentikan",
+  "phoneTaskDrainingHint": "Menunggu aksi sebelumnya dan pembersihan layar latar belakang selesai.",
+  "phoneTaskCleanupFailedHint": "Pembersihan layar latar belakang tidak dapat dipastikan. Kontrol ponsel tetap diblokir.",
+  "@phoneStoppedTask": {
+    "placeholders": {
+      "task": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneFinishingTask": "Tugas ponsel {task} sedang selesai",
+  "@phoneFinishingTask": {
+    "placeholders": {
+      "task": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneCleanupRetry": "Coba pembersihan lagi",
+  "phoneCleanupRetryFailed": "Layar latar belakang sebelumnya masih belum terkonfirmasi. Akses layarnya tetap dicadangkan.",
+  "phoneSelfCheckTitle": "Periksa kontrol ponsel",
+  "phoneSelfCheckTechnicalDetails": "Detail teknis",
+  "phoneLocalOcrSummary": "Pengenalan di perangkat; hasil mungkin dikirim ke model Anda. SDK mengumpulkan statistik penggunaan.",
+  "phoneLocalOcrPrivacyDetails": "Detail privasi",
+  "phoneSelfCheckPartial": "Pemeriksaan sebagian — hanya item yang teramati yang punya hasil",
+  "phoneSelfCheckScope": "Memakai kanal tersambung yang dipilih dan display presentasi sementara. Peluncuran aplikasi, input teks, tangkapan layar, OCR, dan gangguan MAIN tidak diuji. Pembersihan saja tidak membuktikan display dibuat.",
+  "phoneSelfCheckStart": "Mulai pemeriksaan",
+  "phoneSelfCheckCancel": "Minta pembatalan",
+  "phoneSelfCheckRefresh": "Segarkan status",
+  "phoneSelfCheckSave": "Simpan laporan yang disanitasi",
+  "phoneSelfCheckSaving": "Menyimpan…",
+  "phoneSelfCheckSaved": "Laporan disimpan di Downloads/DSH-Go.",
+  "phoneSelfCheckSaveFailed": "Gagal menyimpan laporan.",
+  "phoneSelfCheckReportHint": "Simpan hanya jika Anda memilih. Laporan lokal berisi hasil tetap, tanpa tangkapan layar, teks yang dikenali, log, data akun, atau pengidentifikasi proses.",
+  "phoneSelfCheckRunState": "{state, select, idle{Belum dimulai} running{Menjalankan pemeriksaan sebagian} cleaning{Sedang membersihkan; pembatalan tidak membatalkan input yang terkirim} done{Pemeriksaan selesai; lihat Detail teknis untuk hasil} cancelled{Dibatalkan; aksi yang teramati tetap tercatat} other{Status tidak tersedia}}",
+  "@phoneSelfCheckRunState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckStepState": "{state, select, not_run{Tidak dijalankan / tanpa pengamatan} running{Sedang berjalan} pass{Teramati berhasil} fail{Gagal} skipped{Dilewati} unknown{Tidak terkonfirmasi} cancelled{Dibatalkan} other{Tidak terkonfirmasi}}",
+  "@phoneSelfCheckStepState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckStage": "{stage, select, device{Syarat perangkat} channel{Kanal yang dipilih} display{Display latar sementara} input_probe{Penerima sentuhan} launch{Peluncuran aplikasi} tree{Pohon aksesibilitas} tap{Ketuk tombol aplikasi} scroll{Pengguliran aplikasi} back{Aksi kembali aplikasi} text_ascii{Input ASCII tetap} text_zh{Input Mandarin tetap} capture{Pengambilan pola lokal} continuity{Penyegaran terkendali terbatas} main{Pengamatan MAIN terbatas} ocr{OCR lokal} cleanup{Pembersihan ketat} other{Item tidak diketahui}}",
+  "@phoneSelfCheckStage": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckReason": "{reason, select, busy{Ponsel atau kanal sedang sibuk.} unsupported{Perangkat atau rekan ini tidak mendukung pemeriksaan ini.} cancelled{Permintaan ini dibatalkan atau dihentikan.} disabled{Kontrol ponsel nonaktif.} locked{Perangkat terkunci.} identity{Proses atau kanal asli tidak cocok lagi.} invalid{Permintaan atau hasil tidak dapat diverifikasi.} display{Display sementara tidak dapat diverifikasi.} input{Penerimaan atau pengiriman input tidak terkonfirmasi. Input yang terkirim tidak dicoba ulang.} cleanup{Pembersihan sumber daya tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.} denied{Sistem menolak operasi.} timeout{Operasi waktu habis; pekerjaan yang terkirim mungkin tetap selesai.} unavailable{Status lokal atau kanal yang dipilih tidak tersedia.} target_unavailable{Target tetap tidak dapat diverifikasi. Selesaikan pembersihan sebelum mulai lagi.} target_changed{Target asli berubah. Lanjutkan hanya untuk pembersihan.} target_cleanup{Pembersihan target tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.} target_main{Target teramati di MAIN. Langkah berikutnya dihentikan; selesaikan pembersihan.} target_readback{Jumlah atau teks target tetap tidak cocok. Jangan ulangi aksi; selesaikan pembersihan.} tree_cleanup{Pembersihan sambungan pohon tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.} target_launch{Peluncuran target ditolak atau tidak terkonfirmasi. Periksa perangkat dan selesaikan pembersihan.} frame_unavailable{Tidak ada frame pola lokal yang dapat dipakai. Selesaikan pembersihan sebelum pemeriksaan baru.} frame_mismatch{Frame aktual tidak cocok dengan target dan tahap ini. Selesaikan pembersihan.} continuity{Sekuens penyegaran terkendali terbatas tidak terkonfirmasi. Ini bukan hasil frame rate.} main_changed{Sampel MAIN berubah; bisa jadi termasuk aksi pengguna. Selesaikan pembersihan. Ini tidak menetapkan penyebabnya.} main_unchanged{Tidak ada perubahan pada titik pengambilan sampel terbatas ini. Gangguan di antaranya tetap tidak diketahui.} main_incomplete{Sampel MAIN tidak lengkap. Sampel itu tidak dapat membuktikan tidak ada gangguan.} not_installed{Pemeriksaan mandiri ini tidak menyertakan OCR. OCR tidak diuji.} other{Hasil yang tidak dikenali diterima.}}",
+  "@phoneSelfCheckReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckTargetScope": "Memakai display sementara biasa dan target lokal tetap untuk peluncuran, pembacaan pohon, dan satu ketukan tombol. Teks, pengguliran, tangkapan layar, dan OCR tidak diuji. MAIN hanya dapat mencatat kegagalan yang teramati, bukan keberhasilan. Pembersihan saja tidak membuktikan display dibuat.",
+  "phoneSelfCheckProfileChoice": "Pilih pemeriksaan berikutnya (tidak mengubah laporan di bawah)",
+  "phoneSelfCheckProfile": "{profile, select, probe_b{Pemeriksaan penerima input (B)} target_c1{Pemeriksaan target tetap (C1)} target_c2{Input dan frame tetap (C2)} other{Profil tidak diketahui}}",
+  "@phoneSelfCheckProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckReportProfile": "{profile, select, probe_b{Profil laporan: penerima input (B)} target_c1{Profil laporan: target tetap (C1)} target_c2{Profil laporan: input dan frame tetap (C2)} other{Profil laporan: tidak terkonfirmasi}}",
+  "@phoneSelfCheckReportProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckTargetC2Scope": "Memakai target lokal tetap untuk peluncuran, pembacaan pohon, satu ketukan tombol, penggantian dan pembacaan ulang ACTION_SET_TEXT ASCII serta Mandarin, pengambilan pola lokal, serta penyegaran terkendali terbatas. Ini tidak mengukur FPS atau kelancaran. Sampel MAIN yang terbatas tidak dapat membuktikan tidak ada gangguan antarsampel. OCR, penerimaan sentuhan, pengguliran, dan tombol kembali tidak diuji. Pembersihan saja tidak membuktikan display dibuat.",
+  "phoneTaskWaiting": "Tugas {taskId} · Menunggu sumber daya",
+  "phoneTaskWaitingApp": "Menunggu aplikasi {packageName} · {seconds} detik berlalu.",
+  "phoneTaskWaitingUnknown": "Menunggu antarmuka (identitas aplikasi belum terkonfirmasi) · {seconds} detik berlalu.",
+  "phoneTaskWaitingScreen": "Menunggu {screen} · {seconds} detik berlalu.",
+  "phoneTaskMainResource": "layar utama",
+  "phoneTaskBackgroundResource": "layar latar belakang",
+  "@phoneTaskWaiting": {
+    "placeholders": {
+      "taskId": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingApp": {
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingUnknown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingScreen": {
+    "placeholders": {
+      "screen": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneInterruptionTitle": "Tugas ponsel sebelumnya tidak mengonfirmasi penyelesaian",
+  "phoneInterruptionLoading": "Membaca catatan tugas yang terputus…",
+  "phoneInterruptionStorageError": "Catatan penyelesaian tugas tidak dapat disimpan atau dibaca. Coba lagi; ini tidak berarti sumber daya latar belakang sudah dilepaskan.",
+  "phoneInterruptionHint": "{count} tugas terputus atau gagal menyimpan penyelesaian. Aksi mungkin sudah berlaku. Periksa dulu. Mengakui hanya menandakan Anda melihat pemberitahuan ini; tidak melanjutkan aksi atau membuktikan sumber daya latar belakang dilepaskan.",
+  "phoneInterruptionAcknowledge": "Saya sudah memeriksa pemberitahuan gangguan",
+  "phoneInterruptionRetry": "Coba simpan atau baca lagi",
+  "phoneInterruptionActionFailed": "Catatan tugas belum terkonfirmasi. Silakan coba lagi.",
+  "@phoneInterruptionHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneLocalOcrTitle": "Pengenalan teks",
+  "phoneLocalOcrUnknown": "Pengaturan ini tidak dapat dibaca. Segarkan dan coba lagi.",
+  "phoneLocalOcrDisclosure": "Pengenalan berjalan di perangkat ini. Tangkapan layar dan teks tidak dikirim ke Google; SDK Google mengumpulkan statistik penggunaan seperti model perangkat, versi aplikasi, dan waktu pemrosesan.",
+  "phoneLocalOcrDetails": "Aktif secara bawaan. Saat nonaktif, permintaan pengenalan teks tidak memicu pemuatan atau inisialisasi SDK. Pasangan jarak jauh menginisialisasi SDK bersama secara terpisah saat pemindainya dibuka; itu tidak mengaktifkan pengenalan teks. Tangkapan layar dan teks yang dikenali dapat dikirim ke model yang Anda atur. Menonaktifkan ini mencegah pengenalan lokal baru; pekerjaan yang sudah dimulai mungkin tetap selesai. Ini tidak menghapus instalan SDK atau menjanjikan penghapusan dan penghentian pengiriman statistik SDK yang terkumpul sebelumnya.",
+  "phoneBackgroundParallelTitle": "Batas tugas latar belakang",
+  "phoneBackgroundParallelStatus": "Dikonfigurasi: {configured} · Batas tersedia: {effective} · Dipakai: {held}",
+  "phoneBackgroundParallelDescription": "Batas lebih rendah mempertahankan tugas yang sudah ada. Tugas baru tetap menunggu aplikasi dan layar utama tersedia.",
+  "phoneBackgroundParallelChoice": "{limit} slot tugas latar belakang",
+  "phoneBackgroundParallelOff": "Kanal latar belakang nonaktif. Menyimpan preferensi ini tidak mengaktifkannya.",
+  "phoneBackgroundParallelUnsupported": "Operasi latar belakang tidak tersedia di perangkat ini.",
+  "phoneBackgroundParallelConnection": "Koneksi diperlukan sebelum tugas latar belakang baru dapat dimulai.",
+  "phoneBackgroundParallelBusy": "Kanal latar belakang sedang disiapkan atau dipelihara. Tugas baru belum dapat dimulai.",
+  "phoneGateRetest": "Periksa kanal ini lagi",
+  "phoneBackgroundParallelSerial": "Koneksi ini mendukung satu slot latar belakang. Preferensi Anda tetap tersimpan.",
+  "@phoneBackgroundParallelStatus": {
+    "placeholders": {
+      "configured": {
+        "type": "int"
+      },
+      "effective": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneBackgroundParallelChoice": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillBundlePublishedUnverified": "File telah dipublikasikan, tetapi verifikasi penuh belum berhasil. Jangan simpan lagi.",
+  "phoneSkillBundleUnknown": "Hasil penyimpanan tidak terkonfirmasi. File mungkin sudah ditulis. Jangan simpan lagi.",
+  "phoneSkillBundleRevision": "Revisi rute: {revision}",
+  "@phoneSkillBundleRevision": {
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillReplayReview": "Tinjau rute ponsel",
+  "phoneSkillReplaySourceChanged": "Sesi lokal atau koneksi berubah. Pilih rute lagi dari percakapan lokal saat ini.",
+  "phoneSkillReplayUnavailable": "Rute ini tidak tersedia untuk eksekusi terkendali di ponsel ini. Templat skill biasa tetap tersedia.",
+  "phoneSkillReplayConfirm": "Saya telah meninjau rute ini dan aplikasi yang dipilih untuk penggunaan ini.",
+  "phoneSkillReplayToComposer": "Sisipkan ke percakapan ini",
+  "phoneSkillReplayStartText": "Sebuah rute ponsel telah dipilih dan ditinjau secara lokal. Panggil hanya mcp__phone__replay dengan {request}. Jika tidak tersedia atau ditolak, serahkan kembali ke pengguna/model; jangan memutarnya kembali sebagai aksi biasa.",
+  "@phoneSkillReplayStartText": {
+    "placeholders": {
+      "request": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillReplayQueue": "Kirim rute (antrean)",
+  "phoneSkillReplayQueued": "Pesan rute diterima atau masuk antrean. Ini tidak berarti rute berhasil dijalankan.",
+  "phoneSkillReplaySendUncertain": "Pengiriman pesan rute tidak terkonfirmasi. Pesan itu tidak disiapkan atau diputar ulang lagi. Periksa percakapan asli.",
+  "phoneIosServiceTitle": "Layanan otomatisasi iOS",
+  "phoneIosServiceHint": "Mulai sesuai permintaan setelah persetujuan dan berhenti saat tugas selesai, menutup indikator “Otomatisasi Berjalan” sistem.",
+  "phoneIosSetupHint": "Biarkan LocalDevVPN tetap tersambung. Pada penggunaan pertama, izinkan kontrol selama 30 menit.",
+  "phoneIosReturnHint": "Kembali ke percakapan ini saat tugas selesai, lalu hentikan layanan kontrol ponsel.",
+  "phoneIosNeedsSetup": "Runner belum siap. Periksa engine lokal dan penyiapan pengembang."
+}

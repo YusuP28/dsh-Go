@@ -1,0 +1,793 @@
+{
+  "stateDiagnosticsSubject": "Paket diagnostik DSH Go",
+  "stateStoragePermission": "Tidak ada izin penyimpanan untuk menyimpan ke Unduhan",
+  "stateDiagnosticsStorageFull": "Penyimpanan tidak cukup untuk membuat paket diagnostik",
+  "stateDiagnosticsExportFailed": "Gagal mengekspor paket diagnostik",
+  "stateForumUnreachable": "Tidak bisa terhubung ke forum",
+  "stateSignInExpired": "Sesi masuk kedaluwarsa. Masuk lagi.",
+  "stateForbidden": "Izin ditolak",
+  "stateForumContentMissing": "Konten tidak ditemukan atau sudah dihapus",
+  "stateTooManyActions": "Terlalu banyak tindakan. Coba lagi nanti.",
+  "stateForumSendFailed": "Gagal mengirim",
+  "stateForumServerError": "Forum sedang bermasalah",
+  "stateBrowserOpenFailed": "Gagal membuka browser",
+  "stateSignInStartFailed": "Gagal memulai proses masuk",
+  "stateSignInIncompleteRetry": "Proses masuk belum selesai. Coba lagi.",
+  "statePluginLabel": "Plugin",
+  "stateConfigLabel": "Konfigurasi",
+  "stateConfigShare": "Konfigurasi bersama",
+  "stateShareCode": "Kode berbagi",
+  "stateCopyShareCodeFirst": "Salin kode berbagi dari Bagikan dulu",
+  "stateFileOpenFailed": "Tidak bisa membuka file ini",
+  "stateLinkOpenFailed": "Tidak bisa membuka tautan ini",
+  "stateAlertPublicDone": "Satu putaran selesai",
+  "stateAlertPublicFailed": "Satu putaran gagal",
+  "stateAlertPublicStopped": "Satu putaran dihentikan",
+  "stateAlertPublicApproval": "Satu langkah memerlukan persetujuan Anda",
+  "stateAlertPublicQuestion": "Ada pertanyaan yang menunggu jawaban Anda",
+  "stateAlertTurnDone": "Putaran ini selesai",
+  "stateAlertOutputLimit": "Berakhir · Batas output tercapai",
+  "stateAlertTurnBlocked": "Putaran ini diblokir",
+  "stateAlertEngineRestarted": "Terinterupsi · Engine dimulai ulang",
+  "stateAlertMissingKey": "Kesalahan · Kunci API belum diatur",
+  "stateAlertTurnFailed": "Putaran ini gagal",
+  "stateRunCommand": "Jalankan perintah",
+  "stateWriteFile": "Tulis file",
+  "stateEditFile": "Ubah file",
+  "stateOpenPage": "Buka halaman web",
+  "stateWebSearch": "Pencarian web",
+  "stateAlertQuestion": "Ada pertanyaan untuk Anda",
+  "stateSizeSmall": "Kecil",
+  "stateSizeStandard": "Standar",
+  "stateSizeLarge": "Besar",
+  "stateSizeCustom": "Kustom",
+  "statePetDone": "Selesai",
+  "statePetFailed": "Ada yang salah",
+  "statePhoneNotReady": "Kontrol ponsel belum siap",
+  "stateBackgroundRestricted": "Akses jaringan di latar belakang dibatasi",
+  "stateBackgroundFinish": "Biarkan obrolan selesai di latar belakang",
+  "stateDeepSeekAccount": "Akun DeepSeek",
+  "stateAccountUnreachable": "Tidak bisa terhubung ke DeepSeek",
+  "stateAccountUnavailable": "Masuk DeepSeek tidak tersedia",
+  "stateSignInIncomplete": "Proses masuk belum selesai",
+  "stateSignInTimeout": "Proses masuk waktu habis",
+  "stateSignInSaveFailed": "Gagal menyimpan data masuk",
+  "stateEngineNotReady": "Engine belum siap",
+  "stateSignInInterrupted": "Proses masuk terinterupsi",
+  "stateAccountUnsupported": "Engine ini tidak mendukung masuk dengan akun",
+  "stateCheckPhoneNetwork": "Periksa jaringan ponsel lalu coba lagi",
+  "stateServiceUnavailableRetry": "Layanan tidak tersedia. Coba lagi nanti.",
+  "stateAuthorizationFailed": "Otorisasi gagal. Masuk lagi.",
+  "stateAuthorizationExpired": "Halaman otorisasi kedaluwarsa. Masuk lagi.",
+  "stateRestartEngineRetry": "Mulai ulang dari Engine, lalu coba lagi",
+  "stateEngineStartingRetry": "Engine sedang dimulai. Coba lagi nanti.",
+  "stateEngineDisconnectedSignIn": "Engine terputus. Masuk lagi.",
+  "stateUpdateRuntimeOrKey": "Perbarui runtime atau gunakan kunci API",
+  "stateEngineDisconnected": "Engine terputus",
+  "stateAgentError": "Kesalahan",
+  "stateNotRunning": "Tidak berjalan",
+  "stateAgentOneShot": "Sekali jalan",
+  "stateAgentContinuable": "Dapat dilanjutkan",
+  "stateAgentExternal": "Tugas eksternal",
+  "stateSubagent": "Subagen",
+  "stateParentChat": "Obrolan induk",
+  "statePreparing": "Menyiapkan",
+  "stateIconMist": "Biru kabut",
+  "stateIconNight": "Malam",
+  "stateIconFrost": "Putih es",
+  "stateIconInk": "Tinta",
+  "stateAppDisclaimer": "Dibangun di atas DeepSeek Harness · Aplikasi DeepSeek tidak resmi",
+  "stateWallpaper": "Wallpaper",
+  "stateFileMissing": "File tidak ditemukan. Mungkin sudah dihapus atau dipindahkan.",
+  "stateFileNoApp": "Tidak ada aplikasi di ponsel ini yang bisa membuka jenis file ini",
+  "stateFileConnectionLimit": "File terlalu besar untuk koneksi ini",
+  "stateFileReadUnsupported": "Koneksi ini tidak bisa membaca file",
+  "stateArtifactImage": "Gambar",
+  "stateArtifactDocument": "Dokumen",
+  "stateArtifactSheet": "Spreadsheet",
+  "stateArtifactSlides": "Presentasi",
+  "stateArtifactArchive": "Arsip",
+  "stateArtifactAudio": "Audio",
+  "stateArtifactVideo": "Video",
+  "stateArtifactWeb": "Halaman web",
+  "stateArtifactText": "Teks",
+  "stateArtifactFile": "File",
+  "statePrivateKeyTooLarge": "File terlalu besar untuk menjadi kunci privat",
+  "stateBotTeamBusy": "DSH lain sedang memakai tim ini",
+  "stateBotOperationFailed": "Gagal menyelesaikan. Coba lagi.",
+  "stateBotMissing": "Host ini tidak memiliki DS Bot",
+  "stateHostAuthFailed": "Autentikasi host gagal",
+  "stateUnexpectedError": "Ada yang salah",
+  "stateGroupChat": "Obrolan grup",
+  "stateBotNewMessage": "Pesan bot baru",
+  "stateChatAgentBusy": "AI sedang sibuk. Coba lagi nanti.",
+  "stateChatWriterHeld": "Obrolan ini sedang dipakai di tempat lain",
+  "stateChatModelUnavailable": "Model ini tidak tersedia",
+  "stateChatAttachmentInvalid": "Lampiran ini tidak bisa dikirim",
+  "stateChatForkUnavailable": "Tidak bisa bercabang di sini",
+  "stateChatImagesTooLarge": "Gambar terlalu besar. Kirim lebih sedikit sekaligus.",
+  "stateChatSyncInterrupted": "Sinkronisasi obrolan terinterupsi",
+  "stateChatSynchronizing": "Menyinkronkan obrolan",
+  "stateChatSyncRetry": "Sinkronkan lagi",
+  "stateChatSyncRequired": "Obrolan belum tersinkron. Sinkronkan lagi lalu coba.",
+  "stateChatAutoApproveFailed": "Gagal mengizinkan secara otomatis",
+  "stateCommandMissing": "Perintah tidak ditemukan",
+  "stateCommandFailed": "Perintah tidak berjalan",
+  "stateChatStopSteered": "Gagal menghentikan putaran ini. Dikirim sebagai sisipan.",
+  "stateChatTextOnlyModel": "Dikirim sebagai file: model ini tidak mencantumkan masukan gambar. Ganti model atau atur Input menjadi Teks + gambar.",
+  "stateAttachmentUploadFailed": "Gagal mengunggah lampiran",
+  "stateChatImageModelRequired": "Model ini tidak mencantumkan masukan gambar. Ganti model atau atur Input menjadi Teks + gambar lalu kirim ulang.",
+  "stateSendFailed": "Gagal mengirim",
+  "stateChatStopFailed": "Gagal menghentikan. Coba lagi.",
+  "stateChatTurnEnded": "Putaran ini telah berakhir. Pesan Anda akan memulai putaran baru.",
+  "stateChatSteerFailed": "Gagal menyisipkan",
+  "stateChatUndoTooLate": "Terlambat. AI sudah membaca pesan ini.",
+  "stateChatUndoFailed": "Gagal membatalkan",
+  "stateChatApprovalFailed": "Gagal mengirim persetujuan",
+  "stateChatAnswerFailed": "Gagal mengirim jawaban",
+  "stateChatModelSwitchFailed": "Gagal mengganti model",
+  "stateChatHistoryFailed": "Gagal memuat riwayat",
+  "stateChatBranchLastReply": "Bercabang dari balasan terakhir putaran yang sudah selesai",
+  "stateChatBranchFailed": "Gagal bercabang",
+  "stateChatEarlierHistoryFailed": "Gagal memuat riwayat sebelumnya",
+  "stateChatNoEarlierHistory": "Tidak ada riwayat sebelum pesan ini. Mulai obrolan baru.",
+  "stateCommandNewDescription": "Mulai obrolan baru",
+  "stateModelLabel": "Model",
+  "stateCommandModelDescription": "Ganti model dan kedalaman berpikir",
+  "stateCommandExportLabel": "Ekspor log",
+  "stateCommandExportDescription": "Ekspor seluruh riwayat obrolan ini sebagai ZIP untuk dibagikan atau disimpan ke Unduhan",
+  "stateAllFeatures": "Semua fitur",
+  "stateCommandFeaturesDescription": "Akses semua fitur di DSH Web",
+  "stateCompactLabel": "Pemadatkan",
+  "stateCommandCompactDescription": "Padatkan obrolan di atas untuk mengosongkan konteks",
+  "statePermissionLabel": "Izin",
+  "stateCommandPermissionDescription": "Ganti preset izin (mode sandbox + kebijakan persetujuan)",
+  "stateCommandPermissionHint": "<nama preset>",
+  "statePlanLabel": "Rencana",
+  "stateCommandPlanDescription": "Masuk atau keluar dari Mode rencana",
+  "stateGoalLabel": "Tujuan",
+  "stateCommandGoalDescription": "Atur atau lihat tujuan tugas jangka panjang",
+  "stateFeedbackLabel": "Masukan",
+  "stateCommandFeedbackDescription": "Kirim masukan tentang obrolan ini",
+  "stateCommandFeedbackHint": "<pesan>",
+  "stateShareFileTooLarge": "Ada file yang terlalu besar dan tidak ditambahkan",
+  "stateShareFileUnreadable": "Gagal membaca file",
+  "stateShareImagesOnly": "Host ini hanya bisa mengirim gambar",
+  "stateComposerInserted": "Ditambahkan ke kolom input",
+  "stateCordisPending": "Menunggu",
+  "stateCordisStarting": "Memulai",
+  "stateCordisRunFailed": "Jalankan gagal",
+  "stateCordisNoApproval": "Izin menjalankan tidak diberikan",
+  "stateCordisBackendFailed": "Gagal memulai komponen latar belakang",
+  "stateCordisClientLoadFailed": "Gagal memuat antarmuka",
+  "stateCordisRenderFailed": "Gagal menampilkan antarmuka",
+  "stateCordisFailed": "Gagal dijalankan",
+  "stateDrawerAll": "Semua",
+  "stateDrawerUnread": "Belum dibaca",
+  "stateDrawerToday": "Hari ini",
+  "stateDrawerThisWeek": "Pekan ini",
+  "stateDrawerEarlier": "Lebih awal",
+  "stateEngineAuthFailed": "Autentikasi engine gagal",
+  "stateChatMissing": "Obrolan ini sudah tidak ada",
+  "stateChatFormatUnsupported": "Engine ini tidak bisa membaca format log obrolan ini. Ekspor diagnostik untuk diselidiki.",
+  "stateEngineUnsupported": "Tidak didukung versi engine ini",
+  "stateEngineServiceUnavailable": "Layanan engine yang dibutuhkan belum siap. Periksa log engine atau ekspor diagnostik.",
+  "stateEngineOperationUnavailable": "Engine tidak bisa menjalankan operasi ini saat ini. Periksa log engine.",
+  "stateSettingsRefreshed": "Diubah di tempat lain. Sudah disegarkan.",
+  "stateCredentialFromEnvironment": "Kunci ini berasal dari lingkungan engine dan tidak bisa diubah di sini",
+  "stateSettingsFromFile": "Ditetapkan oleh file konfigurasi",
+  "stateSettingsInteger": "Masukkan bilangan bulat",
+  "stateSettingsInvalidFormat": "Format tidak valid",
+  "stateSettingsReadOnly": "Pengaturan engine bersifat baca-saja",
+  "statePluginDisabled": "Plugin dinonaktifkan",
+  "stateSettingsRestartRequired": "Mulai ulang engine untuk mengubah ini",
+  "stateSettingsInvalidValue": "Nilai tidak valid",
+  "stateSettingsRejected": "Engine tidak menerima nilai ini",
+  "stateInventoryEnabled": "Aktif",
+  "stateInventoryDisabled": "Nonaktif",
+  "stateLoading": "Memuat",
+  "stateInventoryWaiting": "Menunggu dependensi",
+  "stateInventoryConditional": "Bersyarat",
+  "stateBundleBuiltIn": "Bawaan DSH",
+  "stateBundleHeadless": "Tanpa antarmuka",
+  "stateConfigFile": "File konfigurasi",
+  "stateGoalEmpty": "Tujuan tidak boleh kosong",
+  "stateGoalPauseFailed": "Gagal menjeda",
+  "stateGoalResumeFailed": "Gagal melanjutkan",
+  "stateGoalClearOffline": "Gagal menghapus: Tidak bisa terhubung ke engine",
+  "stateGoalClearFailed": "Gagal menghapus",
+  "stateGoalStale": "Tujuan berubah. Coba lagi.",
+  "stateGoalMissing": "Tujuan sudah tidak ada",
+  "stateGoalChatNotReady": "Obrolan belum siap. Coba lagi nanti.",
+  "stateGoalTurnsExhausted": "Putaran habis",
+  "stateGoalStateChanged": "Status tujuan berubah",
+  "stateSshHost": "Host SSH",
+  "stateHostBrowserFailed": "Gagal membuka browser. Salin tautan masuk dan buka di browser.",
+  "stateSignInFailed": "Gagal masuk",
+  "stateMarketTooLarge": "Katalog plugin terlalu besar. Pengunduhan dihentikan.",
+  "stateMarketUnreachable": "Tidak bisa terhubung ke katalog plugin",
+  "stateMarketInsecure": "Gagal terhubung dengan aman ke katalog plugin",
+  "stateMarketTimeout": "Katalog plugin waktu habis",
+  "stateMarketInterrupted": "Pengunduhan katalog plugin terinterupsi",
+  "stateRegistryDefault": "Registry default",
+  "stateRegistryNpm": "Registry npm resmi",
+  "stateRegistryMirror": "Mirror npmmirror",
+  "statePluginIncompatible": "Plugin ini tidak mendukung versi DSH saat ini.",
+  "statePluginInstallCancelled": "Instalasi dibatalkan",
+  "statePluginNoChanges": "Tidak ada yang diubah",
+  "statePluginIncompatibleTitle": "Tidak kompatibel dengan DSH ini",
+  "statePluginNetworkFailed": "Tidak bisa terhubung",
+  "statePluginSourceUnreachable": "Tidak bisa terhubung ke situs sumber plugin",
+  "statePluginDownloadTimeout": "Unduhan waktu habis",
+  "statePluginRegistryUnavailable": "Registry tidak merespons",
+  "statePluginPnpmMissing": "pnpm tidak ada",
+  "statePluginPhonePnpmMissing": "pnpm tidak ada di ponsel ini",
+  "statePluginHostPnpmMissing": "pnpm tidak ada di host ini",
+  "statePluginNotFound": "Plugin tidak ditemukan",
+  "statePluginPackageMissing": "Paket tidak ditemukan di registry",
+  "statePluginTooNew": "Versi terlalu baru",
+  "statePluginWaitForRelease": "Bisa dipasang 24 jam setelah rilis",
+  "statePluginVersionMissing": "Versi tidak ditemukan",
+  "statePluginRegistryVersionMissing": "Versi ini belum ada di registry",
+  "stateDeviceStorageFull": "Penyimpanan perangkat tidak cukup",
+  "statePluginNoWritePermission": "Tidak ada izin menulis",
+  "statePluginConfigReadOnly": "Direktori konfigurasi engine tidak bisa ditulis",
+  "statePluginIntegrityFailed": "Verifikasi file gagal",
+  "statePluginDownloadIncomplete": "File yang diunduh tidak lengkap",
+  "statePluginBuildScripts": "Skrip build diperlukan",
+  "statePluginBuildApproval": "Skrip build memerlukan persetujuan",
+  "statePluginAlreadyInstalled": "Sudah dipasang",
+  "statePluginUninstallFirst": "Hapus instalan dulu sebelum mengganti versi",
+  "statePluginInvalid": "Bukan plugin DSH",
+  "statePluginNoEntry": "Paket ini tidak memiliki entri plugin. Instalasi dibatalkan.",
+  "statePluginInUse": "Plugin sedang digunakan",
+  "statePluginHasDependents": "Plugin lain bergantung padanya",
+  "statePluginManagedElsewhere": "Tidak bisa diubah di sini",
+  "statePluginEngineManaged": "Plugin ini dikelola oleh engine",
+  "statePluginAuthorizationExpired": "Otorisasi kedaluwarsa",
+  "statePluginBuildChanged": "Skrip build berubah. Pasang ulang plugin.",
+  "statePluginInvalidAddress": "URL instalasi tidak valid",
+  "statePluginCatalogInvalidAddress": "URL instalasi katalog tidak valid",
+  "statePluginOperationIncomplete": "Operasi belum selesai",
+  "statePluginRemoteForbidden": "Host ini tidak mengizinkan instalasi jarak jauh",
+  "statePluginRelayToggleOnly": "Koneksi relay hanya bisa mengaktifkan atau menonaktifkan plugin",
+  "statePluginManagementUnsupported": "Host tidak mendukung pengelolaan plugin",
+  "statePluginEngineUnsupported": "Engine ini tidak mendukung pengelolaan plugin",
+  "statePluginResultMissing": "Gagal mendapatkan hasil instalasi",
+  "statePluginResultPending": "Hasil instalasi masih menunggu",
+  "statePluginDisconnected": "Terputus",
+  "statePluginQueued": "Dalam antrean",
+  "statePluginRemoving": "Menghapus instalan versi lama",
+  "statePluginInstalling": "Mengunduh dan memasang",
+  "statePluginApplying": "Mengaktifkan",
+  "statePluginCancelling": "Membatalkan",
+  "statePluginInstalledRestart": "Terpasang. Mulai ulang untuk menerapkan.",
+  "statePluginInstallFailed": "Gagal memasang",
+  "statePluginConnectFirst": "Hubungkan untuk memasang plugin",
+  "stateProviderOpenAi": "Kompatibel dengan OpenAI",
+  "stateProviderAnthropic": "Kompatibel dengan Anthropic",
+  "stateProviderUrlRequired": "Masukkan Base URL",
+  "stateProviderUrlInvalid": "Masukkan URL lengkap yang diawali http:// atau https://",
+  "stateProviderUrlSuffix": "Hapus bagian setelah ? atau #",
+  "stateProviderKeyRequired": "Masukkan kunci API",
+  "stateProviderKeyOnly": "Tempel hanya kuncinya, tanpa nama variabel",
+  "stateProviderKeyQuotes": "Hapus tanda kutip di kedua sisi",
+  "stateProviderKeyInvalid": "Kunci mengandung karakter tidak valid",
+  "stateProviderModelRequired": "Masukkan ID model",
+  "stateProviderModelSpaces": "ID model tidak boleh mengandung spasi",
+  "stateProviderAlreadyAdded": "Sudah ditambahkan",
+  "stateProviderConflict": "Penyedia berubah. Kembali lalu coba lagi.",
+  "stateProviderUnsupported": "Versi engine ini tidak mendukung tindakan ini",
+  "stateProviderKeyRejected": "Kunci API tidak valid atau tidak memiliki izin",
+  "stateProviderModelsMissing": "Daftar model tidak ditemukan. Periksa Base URL; beberapa layanan tidak mencantumkan model, jadi model bisa ditambahkan manual.",
+  "stateProviderRateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+  "stateProviderResponseTooLarge": "Respons terlalu besar",
+  "stateProviderUnreachable": "Tidak bisa terhubung ke alamat ini. Periksa Base URL dan jaringan.",
+  "stateProviderModelsUnreadable": "Gagal membaca daftar model. Periksa Base URL.",
+  "stateProviderManualModels": "Protokol ini tidak bisa mencantumkan model. Tambahkan manual.",
+  "stateProviderConfigRejected": "Engine menolak konfigurasi ini. Periksa protokol dan model.",
+  "stateProviderOffline": "Tidak bisa terhubung ke engine",
+  "stateSafeStartupFailed": "Gagal memulai",
+  "stateSafeCrashedEarly": "Mogok tak lama setelah dimulai",
+  "stateSafeCrashedLate": "Mogok saat berjalan",
+  "stateSafeKilled": "Dihentikan oleh sistem",
+  "stateSafeManualEntry": "Saya masuk ke mode aman secara manual",
+  "stateScheduleNotCreated": "Obrolan berakhir tanpa membuat otomatisasi",
+  "stateScheduleChatFailed": "Obrolan gagal",
+  "stateScheduleResultPending": "Masih menunggu hasil",
+  "statePlanPending": "Rencana menunggu tinjauan",
+  "stateQuestionPending": "Menunggu jawaban",
+  "stateExportRelayUnsupported": "Ekspor belum tersedia melalui Relay",
+  "stateExportChatMissing": "Obrolan tidak ditemukan",
+  "stateExportFailed": "Gagal mengekspor",
+  "stateSizeExtraLarge": "Sangat besar",
+  "stateSubscriptionUnsupported": "Engine ini tidak mendukung masuk dengan langganan",
+  "stateSubscriptionUnreachable": "Tidak bisa terhubung ke layanan masuk. Periksa jaringan lalu coba lagi.",
+  "stateSubscriptionSignInFailed": "Gagal menyelesaikan proses masuk. Coba lagi.",
+  "stateSubscriptionTimeout": "Permintaan waktu habis. Periksa jaringan lalu coba lagi.",
+  "stateSubscriptionDisconnected": "Engine terputus. Coba lagi nanti.",
+  "stateTerminalLimit": "Batas terminal tercapai",
+  "stateTerminalStartFailed": "Gagal memulai terminal",
+  "stateTerminalDisabledOnHost": "Komputer ini mematikan terminal jarak jauh. Aktifkan “Terminal” di pengaturan Remote pada komputer, lalu coba lagi.",
+  "stateTileDuotone": "Duotone",
+  "stateTileGeometric": "Geometris",
+  "stateTileGlassy": "Kaca",
+  "stateUiNative": "Native",
+  "stateDefaultWorkspace": "Ruang kerja default",
+  "stateDiagnosticsSaved": "Disimpan ke {where}",
+  "@stateDiagnosticsSaved": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "stateDownloadsPrefix": "Unduhan/",
+  "stateSharePluginCount": "{count, plural, =1{1 plugin} other{{count} plugin}}",
+  "@stateSharePluginCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateShareSkillCount": "{count, plural, =1{1 keterampilan} other{{count} keterampilan}}",
+  "@stateShareSkillCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateShareSettingCount": "{count, plural, =1{1 grup pengaturan} other{{count} grup pengaturan}}",
+  "@stateShareSettingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateAlertCompletedReply": "Selesai · {reply}",
+  "@stateAlertCompletedReply": {
+    "placeholders": {
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertErrorDetail": "Kesalahan · {detail}",
+  "@stateAlertErrorDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertUseTool": "Gunakan alat {name}",
+  "@stateAlertUseTool": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertApprovalAction": "Butuh persetujuan: {action}",
+  "@stateAlertApprovalAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertApprovalReason": "Butuh persetujuan: {action} · {reason}",
+  "@stateAlertApprovalReason": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertQuestions": "{count, plural, =1{Pertanyaan untuk Anda: {question} (total 1)} other{Pertanyaan untuk Anda: {question} (total {count})}}",
+  "@stateAlertQuestions": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateAlertQuestionText": "Pertanyaan untuk Anda: {question}",
+  "@stateAlertQuestionText": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "statePetChatsDone": "{count, plural, =1{1 obrolan selesai} other{{count} obrolan selesai}}",
+  "@statePetChatsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statePetChatsFailed": "{count, plural, =1{1 obrolan gagal} other{{count} obrolan gagal}}",
+  "@statePetChatsFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statePetChatsApproval": "{count, plural, =1{1 obrolan butuh persetujuan} other{{count} obrolan butuh persetujuan}}",
+  "@statePetChatsApproval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statePetChatsQuestion": "{count, plural, =1{1 obrolan butuh jawaban Anda} other{{count} obrolan butuh jawaban Anda}}",
+  "@statePetChatsQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateAttachmentEmpty": "“{name}” kosong",
+  "@stateAttachmentEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAttachmentImageLimit": "Gambar “{name}” melebihi 20 MB",
+  "@stateAttachmentImageLimit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAttachmentFileLimit": "File “{name}” melebihi 200 MB",
+  "@stateAttachmentFileLimit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAttachmentTotalLimit": "Total lampiran melebihi 400 MB",
+  "stateBotFinished": "{name} selesai bekerja",
+  "@stateBotFinished": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateBotQuestion": "{name} bertanya: {text}",
+  "@stateBotQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "stateBotApproval": "{name} butuh persetujuan: {text}",
+  "@stateBotApproval": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "stateCommandPlanHint": "[off | request]",
+  "stateCommandGoalHint": "[goal | clear | pause | resume]",
+  "stateShareReadFailed": "Gagal membaca “{name}”",
+  "@stateShareReadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateShareAttachmentLimit": "{count, plural, =1{Maksimal 1 lampiran per pesan} other{Maksimal {count} lampiran per pesan}}",
+  "@stateShareAttachmentLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateShareNamedFileTooLarge": "“{name}” terlalu besar dan tidak ditambahkan",
+  "@stateShareNamedFileTooLarge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateShareTextTruncated": "{count, plural, =1{Teks terlalu panjang. Karakter pertama disimpan.} other{Teks terlalu panjang. {count} karakter pertama disimpan.}}",
+  "@stateShareTextTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateSettingsMinimum": "Harus minimal {bound}",
+  "@stateSettingsMinimum": {
+    "placeholders": {
+      "bound": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSettingsMaximum": "Harus maksimal {bound}",
+  "@stateSettingsMaximum": {
+    "placeholders": {
+      "bound": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSettingsMultiple": "Harus kelipatan {bound}",
+  "@stateSettingsMultiple": {
+    "placeholders": {
+      "bound": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSettingsMinLength": "{count, plural, =1{Minimal 1 karakter} other{Minimal {count} karakter}}",
+  "@stateSettingsMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateSettingsMaxLength": "{count, plural, =1{Maksimal 1 karakter} other{Maksimal {count} karakter}}",
+  "@stateSettingsMaxLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stateEngineHttpRejected": "Engine menolak permintaan ({status})",
+  "@stateEngineHttpRejected": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "stateGoalActionOffline": "{action}: Tidak bisa terhubung ke engine",
+  "@stateGoalActionOffline": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "stateHostRemoteLabel": "{name} · Jarak jauh",
+  "@stateHostRemoteLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stateMarketHttpError": "Tidak bisa membuka katalog plugin (HTTP {status})",
+  "@stateMarketHttpError": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "statePluginRuntimeIncompatible": "Plugin ini tidak mendukung versi DSH saat ini ({version}).",
+  "@statePluginRuntimeIncompatible": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "statePluginRequiredVersion": "Plugin ini memerlukan DSH {wanted}. Versi saat ini: {current}.",
+  "@statePluginRequiredVersion": {
+    "placeholders": {
+      "wanted": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "statePluginRegistryUnreachable": "Tidak bisa terhubung ke registry",
+  "statePluginNamedRegistryUnreachable": "Tidak bisa terhubung ke registry ({registry})",
+  "@statePluginNamedRegistryUnreachable": {
+    "placeholders": {
+      "registry": {
+        "type": "String"
+      }
+    }
+  },
+  "statePluginBuildsPending": "Butuh persetujuan: {builds}",
+  "@statePluginBuildsPending": {
+    "placeholders": {
+      "builds": {
+        "type": "String"
+      }
+    }
+  },
+  "statePluginRegistryProgress": "Mengunduh dari {registry} (registry {attempt}/{attempts})",
+  "@statePluginRegistryProgress": {
+    "placeholders": {
+      "registry": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      },
+      "attempts": {
+        "type": "int"
+      }
+    }
+  },
+  "stateProviderServiceUnavailable": "Layanan tidak tersedia ({status})",
+  "@stateProviderServiceUnavailable": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "stateProviderServiceStatus": "Layanan mengembalikan {status}",
+  "@stateProviderServiceStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "stateProviderKeySaveFailed": "Penyedia tersimpan, tetapi kuncinya tidak: {reason}",
+  "@stateProviderKeySaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSafeSuspectPlugins": "{what}, plugin yang dicurigai: {plugins}",
+  "@stateSafeSuspectPlugins": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "plugins": {
+        "type": "String"
+      }
+    }
+  },
+  "stateSafePreflightFailed": "{what}, pemeriksaan awal gagal: {checks}",
+  "@stateSafePreflightFailed": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "checks": {
+        "type": "String"
+      }
+    }
+  },
+  "stateListSeparator": ", ",
+  "stateSafeRepairPrompt": "DSH saya bermasalah dalam mode normal ({what}). Ikuti petunjuk mode aman untuk menemukan penyebabnya. Perbaiki konfigurasi web dengan perubahan yang bisa dibatalkan, verifikasi startup dengan dsh-app-plugins trial, lalu beri tahu saya apa yang berubah.",
+  "@stateSafeRepairPrompt": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "stateScheduleCreatePrompt": "Buat otomatisasi “{title}”: {rule}.\nPanggil schedule_create tepat sekali, dengan argumen ini apa adanya. Jangan jalankan tugasnya sekarang.\n\n```json\n{args}\n```",
+  "@stateScheduleCreatePrompt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "rule": {
+        "type": "String"
+      },
+      "args": {
+        "type": "String"
+      }
+    }
+  },
+  "stateActionReason": "{action}: {reason}",
+  "@stateActionReason": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertPreviewRun": "Jalankan: {value}",
+  "@stateAlertPreviewRun": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertPreviewWrite": "Tulis: {value}",
+  "@stateAlertPreviewWrite": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertPreviewEdit": "Ubah: {value}",
+  "@stateAlertPreviewEdit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertPreviewOpen": "Buka: {value}",
+  "@stateAlertPreviewOpen": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "stateAlertPreviewUse": "Gunakan alat: {value}",
+  "@stateAlertPreviewUse": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "stateUiWeb": "Web",
+  "statePluginRegistryProgressUnknown": "Mengunduh dari {registry} (registry {attempt}/null)",
+  "@statePluginRegistryProgressUnknown": {
+    "placeholders": {
+      "registry": {
+        "type": "String"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "stateProviderTokenCountInvalid": "Masukkan angka, misalnya 128K",
+  "appSlogan": "Kapan saja, di mana saja. Just Go!",
+  "statePasteEmpty": "Clipboard tidak memiliki teks untuk ditempel.",
+  "statePasteDenied": "Penempelan tidak diizinkan. Ketuk tombol Tempel lagi.",
+  "statePasteBusy": "Jendela tempel masih aktif atau sedang ditutup. Selesaikan atau batalkan, lalu coba lagi.",
+  "statePasteFailed": "Tidak bisa membaca clipboard. Coba lagi atau masukkan teks manual."
+}

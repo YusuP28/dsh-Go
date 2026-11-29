@@ -1,0 +1,50 @@
+{
+  "webTitle": "DSH Web",
+  "webSshAppOnly": "Tautan tunnel SSH hanya terbuka di aplikasi",
+  "webRelayUnavailable": "DSH Web tidak tersedia melalui DSH Remote. Buka di komputer tersebut.",
+  "webSshHost": "Host SSH",
+  "webLocalAppOnly": "Tautan ponsel ini berisi token peluncuran dan hanya terbuka di aplikasi",
+  "webEngineStatus": "Status engine",
+  "webEngineStarting": "Menjalankan engine",
+  "webEngineStartFailed": "Gagal menjalankan engine",
+  "webEngineNotRunning": "Engine tidak berjalan",
+  "webEngineProblem": "Engine mengalami masalah",
+  "webStartingSoon": "DSH Web akan segera siap",
+  "webStartToOpen": "Jalankan engine ponsel ini untuk membuka DSH Web",
+  "webRestart": "Mulai ulang",
+  "webStartEngine": "Jalankan engine",
+  "webSwitchToWeb": "Beralih ke Web",
+  "webNativeFeatures": "Fitur native",
+  "webSwitchToNative": "Beralih ke native",
+  "webAppSettings": "Pengaturan aplikasi",
+  "webSwitchHost": "Ganti host",
+  "webAttachmentTooLarge": "Lampiran terlalu besar untuk DSH Web",
+  "webTextCopied": "Teks disalin. Tempel di kolom input.",
+  "webAttachmentFailed": "Gagal menambahkan lampiran ke DSH Web",
+  "webHostUnavailable": "DSH Web tidak tersedia di host ini",
+  "webChatGone": "Obrolan ini sudah tidak ada",
+  "webPageClosed": "Halaman ditutup",
+  "webChatsWorkspaces": "Obrolan dan ruang kerja",
+  "webRefresh": "Muat ulang",
+  "webOpenInBrowser": "Buka di browser",
+  "webBrowserUnavailable": "Tidak dapat membuka di browser",
+  "webReopen": "Buka kembali",
+  "webPageNotOpened": "Gagal membuka halaman",
+  "webCheckConnection": "Periksa jaringan atau status engine lalu coba lagi",
+  "webTargetSessionMissing": "Obrolan ini tidak ditemukan di DSH Web. Sekarang berada di halaman beranda.",
+  "webTargetNotLoaded": "DSH Web belum selesai dimuat",
+  "webTargetSettingsMissing": "Pengaturan ini tidak ditemukan. Mungkin perlu masuk atau mengaktifkan plugin.",
+  "webTargetPluginMissing": "Plugin ini tidak ditemukan. Mungkin tidak ada di profil ini.",
+  "webTargetSidebarFailed": "Gagal membuka bilah samping. Buka obrolan ini di DSH Web lalu coba lagi.",
+  "webTargetCordisMissing": "Panel Cordis tidak ditemukan. Plugin mungkin sudah dihapus.",
+  "webTargetNewChatFailed": "Gagal memulai obrolan. Sekarang berada di halaman beranda DSH Web.",
+  "webTargetPageFailed": "Gagal membuka halaman ini. Sekarang berada di halaman beranda DSH Web.",
+  "webConnectHostFirst": "Hubungkan ke “{name}” untuk membuka DSH Web",
+  "@webConnectHostFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

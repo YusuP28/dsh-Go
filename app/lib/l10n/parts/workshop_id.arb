@@ -1,0 +1,178 @@
+{
+  "workshopTitle": "Workshop",
+  "workshopSubtitle": "Tema, peliharaan, dan teman buatan orang lain. Pasang yang Anda suka",
+  "workshopEntrySubtitle": "Temukan peliharaan dan teman buatan orang lain",
+  "workshopTabBrowse": "Jelajahi",
+  "workshopTabMine": "Unggahan saya",
+  "workshopKindAll": "Semua",
+  "workshopKindPet": "Peliharaan piksel",
+  "workshopKindCompanion": "Teman",
+  "workshopSearchHint": "Cari berdasarkan nama atau pembuat",
+  "workshopGet": "Dapatkan",
+  "workshopRefresh": "Muat ulang",
+  "workshopByAuthor": "Oleh {author}",
+  "@workshopByAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopEmptyTitle": "Belum ada apa pun di sini",
+  "workshopEmptyMessage": "Belum ada yang mengunggah. Jika Anda membuat peliharaan atau teman, milik Anda bisa jadi yang pertama.",
+  "workshopNoMatchTitle": "Tidak ada hasil",
+  "workshopNoMatchMessage": "Coba nama atau pembuat lain.",
+  "workshopUnavailableTitle": "Workshop belum bisa dibuka sekarang",
+  "workshopNotOpenTitle": "Workshop belum dibuka",
+  "workshopNotOpenMessage": "Versi ini belum terhubung ke layanan Workshop.",
+  "workshopShowingOlder": "Gagal memuat ulang. Menampilkan data yang diambil {when}.",
+  "@workshopShowingOlder": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopLocalUnknown": "Gagal membaca apa yang terpasang di ponsel ini, jadi tanda Terpasang mungkin salah.",
+  "workshopStatVersion": "Versi",
+  "workshopStatSize": "Ukuran",
+  "workshopStatLicense": "Lisensi",
+  "workshopAbout": "Tentang",
+  "workshopNoDescription": "Pembuat tidak menulis deskripsi.",
+  "workshopSource": "Sumber",
+  "workshopMinApp": "Memerlukan DSH Go {version} atau lebih baru.",
+  "@workshopMinApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledVersion": "Terpasang {version}",
+  "@workshopInstalledVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopUpdateTo": "Perbarui ke {version}",
+  "@workshopUpdateTo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledWithdrawn": "Versi yang Anda pasang sudah ditarik. Versi itu tetap berfungsi; perbarui jika ada versi lebih baru, atau pertimbangkan menghapusnya.",
+  "workshopPhasePreparing": "Menyiapkan…",
+  "workshopPhaseDownloading": "Mengunduh",
+  "workshopPhaseVerifying": "Memverifikasi…",
+  "workshopPhaseCancelling": "Membatalkan…",
+  "workshopProgressBytes": "{received} / {total}",
+  "@workshopProgressBytes": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstallDone": "Terpasang",
+  "workshopInstallDonePet": "Terpasang. Pilih di halaman Peliharaan.",
+  "workshopInstallDoneCompanion": "Terpasang. Teman itu ada di Ruang Teman.",
+  "workshopInstallDoneRefreshIssue": "Terpasang, tetapi daftar gagal dimuat ulang. Buka halaman ini lagi untuk melihatnya.",
+  "workshopInstallCancelled": "Dibatalkan. Tidak ada yang berubah di ponsel ini.",
+  "workshopInstallBusy": "Pemasangan atau penghapusan lain masih berjalan. Coba lagi setelah selesai.",
+  "workshopReplaceTitle": "Ganti yang ada di ponsel ini?",
+  "workshopReplaceMessage": "Ponsel ini sudah memiliki sesuatu dengan nama yang sama yang bukan dari entri Workshop ini. Melanjutkan akan menggantinya dengan \"{title}\", dan yang lama tidak bisa dikembalikan.",
+  "@workshopReplaceMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReplaceConfirm": "Ganti",
+  "workshopReport": "Laporkan",
+  "workshopErrorNetwork": "Tidak ada koneksi. Coba lagi nanti.",
+  "workshopErrorTimeout": "Tidak ada respons tepat waktu. Coba lagi nanti.",
+  "workshopErrorServer": "Layanan Workshop sedang bermasalah. Coba lagi nanti.",
+  "workshopErrorRateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+  "workshopErrorBadData": "Workshop mengirim sesuatu yang tidak terduga, jadi tidak dipakai. Coba lagi nanti.",
+  "workshopErrorCatalogChanged": "Item ini baru saja berubah. Muat ulang lalu lihat lagi.",
+  "workshopErrorNotFound": "Item ini tidak ditemukan. Mungkin sudah dihapus.",
+  "workshopErrorWithdrawn": "Versi ini sudah ditarik dan tidak bisa dipasang.",
+  "workshopErrorMinApp": "Aplikasi ini terlalu lama. Perbarui untuk memasangnya.",
+  "workshopErrorUnsupported": "Versi aplikasi ini tidak mengenali jenis item ini.",
+  "workshopErrorCompanionOff": "Item teman untuk sementara dimatikan.",
+  "workshopErrorUploadOff": "Workshop belum menerima unggahan sekarang.",
+  "workshopErrorNoSpace": "Penyimpanan ponsel tidak cukup. Bebaskan ruang lalu coba lagi.",
+  "workshopErrorStorage": "Gagal membaca atau menulis file di ponsel ini.",
+  "workshopErrorIntegrity": "Hasil unduhan tidak cocok dengan data yang terdaftar, jadi dibuang. Coba lagi.",
+  "workshopErrorDowngrade": "Versi di ponsel ini lebih baru dan tidak akan diganti dengan versi lebih lama.",
+  "workshopErrorRuntimeMissing": "Undang satu karakter di Ruang Teman terlebih dahulu. Setelah itu teman lain bisa dipasang.",
+  "workshopErrorReadersBusy": "Teman sedang dipakai. Keluar dari Ruang Teman atau tutup jendela mengambang, lalu coba lagi.",
+  "workshopErrorInstallRecord": "Catatan pemasangan di ponsel ini tidak cocok, jadi tidak ada yang diubah.",
+  "workshopErrorOtherOrigin": "Ini dipasang dari Workshop lain.",
+  "workshopErrorSignIn": "Masuk dengan GitHub terlebih dahulu.",
+  "workshopErrorConsent": "Setujui agar Workshop memeriksa proses masuk Anda terlebih dahulu.",
+  "workshopErrorAccountMismatch": "Akun yang Anda pakai bukan jenis yang dipakai Workshop ini. Masuk lagi.",
+  "workshopErrorAccountDown": "GitHub belum bisa mengonfirmasi identitas Anda sekarang. Coba lagi nanti.",
+  "workshopErrorPreferences": "Gagal menyimpan catatan di ponsel ini, jadi langkah ini tidak dilanjutkan.",
+  "workshopErrorBusy": "Langkah sebelumnya masih berjalan. Tunggu sebentar.",
+  "workshopErrorCancelled": "Dibatalkan.",
+  "workshopErrorUnknownResult": "Tidak jelas apakah tindakan itu berhasil. Muat ulang dan periksa sebelum mencoba lagi.",
+  "workshopErrorGeneric": "Tindakan itu gagal. Coba lagi nanti.",
+  "workshopErrorWithCode": "Tindakan itu gagal. Coba lagi nanti. ({code})",
+  "@workshopErrorWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopErrorPackage": "Satu file dalam paket ini tidak memenuhi syarat, jadi tidak bisa diunggah ({code}).",
+  "@workshopErrorPackage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopDisclosureTitle": "Izinkan Workshop mengonfirmasi identitas GitHub Anda",
+  "workshopDisclosureLead": "Untuk mengirim, mengelola kiriman, atau melaporkan sesuatu, Workshop perlu tahu siapa Anda. Untuk itu, kredensial masuk GitHub Anda dikirim ke layanan Workshop di bawah, yang bertanya ke GitHub akun mana pemiliknya.",
+  "workshopDisclosureWorker": "Workshop yang menerima kredensial",
+  "workshopDisclosureAccount": "Layanan akun yang mengonfirmasi identitas Anda",
+  "workshopDisclosureUse": "Kredensial dikirim saat Anda mengirim, melihat, atau menarik kiriman, atau melaporkan sesuatu. Workshop hanya memakainya untuk mengonfirmasi identitas Anda dengan GitHub dan tidak menyimpannya.",
+  "workshopDisclosureKept": "Kredensial tetap di ponsel ini, yang juga mengingat bahwa Anda menyetujui dua alamat ini. Jika salah satu berubah, Anda akan diminta lagi.",
+  "workshopDisclosureStale": "Alamat baru saja berubah. Konfirmasi alamat yang tampil sekarang.",
+  "workshopDisclosureAccept": "Setuju dan lanjutkan",
+  "workshopDisclosureDecline": "Nanti saja",
+  "workshopDisclosureUnsaved": "Persetujuan Anda berlaku untuk sekarang, tetapi gagal disimpan di ponsel ini. Anda mungkin diminta lagi.",
+  "workshopSignInTitle": "Masuk dengan GitHub",
+  "workshopSignInLead": "Workshop mengenali pembuat dari akun GitHub. Proses masuk ini hanya dapat membaca profil publik Anda (nama pengguna dan nomor akun), bukan repositori.",
+  "workshopSignInPreparing": "Mendapatkan kode dari GitHub…",
+  "workshopSignInSteps": "Masukkan kode ini di halaman verifikasi GitHub dan berikan izin, lalu kembali ke sini.",
+  "workshopSignInOpen": "Salin dan buka GitHub",
+  "workshopSignInCopied": "Kode disalin",
+  "workshopSignInWaiting": "Menunggu Anda memberikan izin di GitHub…",
+  "workshopSignInExpired": "Kode sudah kedaluwarsa.",
+  "workshopSignInDenied": "Anda membatalkan izin di GitHub.",
+  "workshopSignInNetwork": "GitHub tidak dapat dijangkau. Periksa koneksi lalu coba lagi.",
+  "workshopSignInUnconfigured": "Workshop ini belum menyiapkan masuk dengan GitHub.",
+  "workshopSignInAgain": "Dapatkan kode baru",
+  "workshopAccountLine": "Akun GitHub {login}",
+  "workshopAccountSignOut": "Keluar",
+  "workshopAccountSignedOut": "Sudah keluar. Untuk mencabut izin sepenuhnya, cabut di bagian Applications di pengaturan GitHub Anda.",
+  "workshopAccountSignOutFailed": "Gagal keluar. Coba lagi nanti.",
+  "@workshopAccountLine": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  }
+}

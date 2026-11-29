@@ -1,0 +1,1387 @@
+{
+  "viewArtifactSaved": "Disimpan ke {value}",
+  "@viewArtifactSaved": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewDownloadFolder": "Unduhan/",
+  "viewArtifactNoPreview": "Tidak dapat dipratinjau",
+  "viewArtifactNotText": "Bukan file teks",
+  "viewArtifactLarge": "File besar",
+  "viewArtifactMissing": "File ini tidak lagi tersedia",
+  "viewArtifactNotFile": "Ini bukan file",
+  "viewArtifactOpenFailed": "Gagal membuka",
+  "viewArtifactMore": "Tindakan lainnya",
+  "viewWorkspace": "Ruang kerja",
+  "viewArtifactEmpty": "File kosong",
+  "viewArtifactLines": "File besar. Menampilkan {count, plural, =1{1 baris} other{{count} baris}} pertama",
+  "@viewArtifactLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewArtifactRows": "Menampilkan {count, plural, =1{1 baris} other{{count} baris}} pertama",
+  "@viewArtifactRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewArtifactColumns": "Menampilkan 200 kolom pertama",
+  "viewArtifactWorksheet": "Lembar {value}",
+  "@viewArtifactWorksheet": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewArtifactEmptySheet": "Lembar kosong",
+  "viewArtifactEmptyTable": "Tabel kosong",
+  "viewArtifactConvertFailed": "Gagal mengonversi",
+  "viewArtifactConverting": "Mengonversi ke PDF…",
+  "viewArtifactImageFailed": "Gambar ini tidak dapat ditampilkan",
+  "viewArtifactPhoneOpen": "Buka di aplikasi di ponsel ini",
+  "viewArtifactPdfFailed": "PDF ini tidak dapat dibuka. Coba aplikasi lain.",
+  "viewArtifactPages": "{count, plural, =1{1 halaman} other{{count} halaman}}",
+  "@viewArtifactPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewArtifactPage": "Halaman {value}",
+  "@viewArtifactPage": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewBalanceInvalidKey": "Kunci tidak valid. Saldo tidak dapat diperiksa.",
+  "viewBalancePrefix": "Saldo ",
+  "viewBalanceLowSuffix": " · Saldo rendah",
+  "viewBalanceUnavailableSuffix": " · Panggilan tidak tersedia",
+  "viewBalanceTopUp": "Isi saldo",
+  "viewBalanceTitle": "Saldo DeepSeek",
+  "viewBalanceKeyRequired": "Masukkan kunci API untuk memeriksa saldo",
+  "viewBalanceKeyInvalid": "Kunci API tidak valid. Saldo tidak dapat diperiksa.",
+  "viewBalancePaid": "Dibayar {value}",
+  "@viewBalancePaid": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewBalanceGranted": "Bonus {value}",
+  "@viewBalanceGranted": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewBalanceLow": "Saldo rendah",
+  "viewBalanceUnavailable": "Panggilan tidak tersedia",
+  "viewBalanceChecking": "Memeriksa saldo…",
+  "viewBalanceCheckFailed": "Saldo tidak dapat diperiksa sekarang",
+  "viewBalanceNoAlert": "Nonaktif",
+  "viewBalanceBannerHidden": "Pemberitahuan saldo disembunyikan sampai DSH Go dimulai ulang",
+  "viewBalanceTurnOff": "Matikan",
+  "viewBalanceBelow": "Di bawah {value}",
+  "@viewBalanceBelow": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewBalanceAlert": "Pemberitahuan saldo rendah",
+  "viewBalanceThreshold": "Ambang pemberitahuan",
+  "viewBalanceGoTopUp": "Isi saldo",
+  "viewBalanceRemaining": "Sisa {value}",
+  "@viewBalanceRemaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewBalanceModelDisabled": "Saldo tidak cukup. Model dinonaktifkan.",
+  "viewBalanceRestore": "Isi saldo untuk melanjutkan",
+  "viewUiIncomplete": "Tampilan masih dibuat",
+  "viewUiInvalid": "Tampilan ini memiliki kesalahan format",
+  "viewUiResend": "Minta kirim ulang",
+  "viewChartUnit": "Satuan: {value}",
+  "@viewChartUnit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewChartSeries": "Seri {value}",
+  "@viewChartSeries": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewChartTotal": "Total",
+  "viewChartBar": "Diagram batang",
+  "viewChartHorizontalBar": "Diagram batang horizontal",
+  "viewChartLine": "Diagram garis",
+  "viewChartDonut": "Diagram donat",
+  "viewUiResendMessage": "Tampilan dsh-ui sebelumnya tidak dapat ditampilkan: {value}. Perbaiki lalu kirim ulang.",
+  "@viewUiResendMessage": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "viewUiBytesLimit": "Tampilan berukuran {first, plural, =1{byte kedua} other{{first} byte}}, melebihi batas {second, plural, =1{byte kedua} other{{second} byte}}",
+  "@viewUiBytesLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiEmptyCode": "Blok kode kosong",
+  "viewUiInvalidJson": "JSON tidak valid ({message})",
+  "@viewUiInvalidJson": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiJsonRepaired": "Komentar atau koma di akhir diabaikan",
+  "viewUiExpectedObject": "Diharapkan objek komponen",
+  "viewUiDepthLimit": "Kedalaman {first} melebihi batas {second}",
+  "@viewUiDepthLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiMissingType": "Jenis tidak ditemukan",
+  "viewUiUnknownComponent": "Komponen tidak dikenal {value}",
+  "@viewUiUnknownComponent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiAvailableTypes": "{first}; tersedia: {second}",
+  "@viewUiAvailableTypes": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiExpectedChildren": "Diharapkan larik berisi 1 sampai {limit} komponen",
+  "@viewUiExpectedChildren": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiHiddenItems": "Dipotong: {count, plural, =1{1 item lagi disembunyikan} other{{count} item lagi disembunyikan}}",
+  "@viewUiHiddenItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiNodeLimit": "Melebihi {first, plural, =1{komponen kedua} other{{first} komponen}}; {second, plural, =1{item kedua dipotong} other{{second} item dipotong}} terakhir",
+  "@viewUiNodeLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiChildLimit": "Melebihi {first, plural, =1{item kedua} other{{first} item}}; {second, plural, =1{item kedua dipotong} other{{second} item dipotong}} terakhir",
+  "@viewUiChildLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiExpectedString": "Diharapkan string",
+  "viewUiTextLimit": "{first, plural, =1{karakter kedua} other{{first} karakter}}, melebihi batas {second}",
+  "@viewUiTextLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiTextTruncated": "Dipotong: teks terlalu panjang",
+  "viewUiExpectedFinite": "Diharapkan angka hingga",
+  "viewUiYes": "Ya",
+  "viewUiNo": "Tidak",
+  "viewUiExpectedStringNumber": "Diharapkan string atau angka",
+  "viewUiUnknownTone": "Nada tidak dikenal {value}, diabaikan; tersedia: good, warn, bad",
+  "@viewUiUnknownTone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiUnknownChart": "Diagram tidak dikenal {value}, digambar sebagai batang; tersedia: bar, hbar, line, donut",
+  "@viewUiUnknownChart": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiExpectedCategories": "Diharapkan larik label yang tidak kosong",
+  "viewUiCategoryLimit": "{first, plural, =1{kategori kedua} other{{first} kategori}}, melebihi batas {second}",
+  "@viewUiCategoryLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstPoints": "Hanya menampilkan {limit, plural, =1{1 titik} other{{limit} titik}} pertama",
+  "@viewUiFirstPoints": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiExpectedSeries": "Diharapkan larik objek {shape} yang tidak kosong",
+  "viewUiSkippedSeries": "Diharapkan larik angka; seri dilewati",
+  "viewUiValuesCategories": "{first, plural, =1{nilai kedua} other{{first} nilai}} untuk {second, plural, =1{kategori kedua} other{{second} kategori}}; nilai lebih dibuang, nilai kurang dibiarkan kosong",
+  "@viewUiValuesCategories": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiNonFiniteValues": "{count, plural, =1{1 nilai tak terbatas} other{{count} nilai tak terbatas}} dibiarkan kosong",
+  "@viewUiNonFiniteValues": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiNoSeries": "Tidak ada seri untuk digambar",
+  "viewUiDonutSeries": "Diagram donat memakai satu seri; {count, plural, =1{1 seri lain diabaikan} other{{count} seri lain diabaikan}}",
+  "@viewUiDonutSeries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstSeries": "Hanya seri pertama yang digambar",
+  "viewUiSeriesLimit": "{first, plural, =1{seri kedua} other{{first} seri}}, melebihi batas {second}",
+  "@viewUiSeriesLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstSeriesCount": "Hanya menampilkan {limit, plural, =1{1 seri} other{{limit} seri}} pertama",
+  "@viewUiFirstSeriesCount": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiNoFiniteValues": "Tidak ada nilai berupa angka",
+  "viewUiTruncated": "Dipotong: {value}",
+  "@viewUiTruncated": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiExpectedCompare": "Diharapkan larik 2 sampai {limit} objek {shape}",
+  "@viewUiExpectedCompare": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiItemLimit": "{first, plural, =1{item kedua} other{{first} item}}, melebihi batas {second}",
+  "@viewUiItemLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstItems": "Hanya menampilkan {limit, plural, =1{1 item} other{{limit} item}} pertama",
+  "@viewUiFirstItems": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiSkippedCompare": "Diharapkan {shape}; item dilewati",
+  "viewUiSkippedItemLabel": "Diharapkan string tidak kosong; item dilewati",
+  "viewUiRowLimit": "{first, plural, =1{baris kedua} other{{first} baris}}, melebihi batas {second}",
+  "@viewUiRowLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiSkippedRow": "Diharapkan [name, value]; baris dilewati",
+  "viewUiNoItems": "Tidak ada item untuk digambar",
+  "viewUiFirstRows": "Hanya menampilkan {limit, plural, =1{1 baris} other{{limit} baris}} pertama per item",
+  "@viewUiFirstRows": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiExpectedSteps": "Diharapkan larik objek {shape} yang tidak kosong",
+  "viewUiStepLimit": "{first, plural, =1{langkah kedua} other{{first} langkah}}, melebihi batas {second}",
+  "@viewUiStepLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstSteps": "Dipotong: hanya menampilkan {limit, plural, =1{1 langkah} other{{limit} langkah}} pertama",
+  "@viewUiFirstSteps": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiSkippedStep": "Diharapkan {shape}; langkah dilewati",
+  "viewUiUnknownStatus": "Status tidak dikenal {value}, digambar sebagai todo; tersedia: done, current, todo, failed",
+  "@viewUiUnknownStatus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiNoSteps": "Tidak ada langkah untuk digambar",
+  "viewUiUnknownCalloutTone": "Nada tidak dikenal {value}, digambar sebagai info; tersedia: info, good, warn, bad",
+  "@viewUiUnknownCalloutTone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiExpectedOptions": "Diharapkan larik 1 sampai {limit} opsi {shape}",
+  "@viewUiExpectedOptions": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiOptionLimit": "{first, plural, =1{opsi kedua} other{{first} opsi}}, melebihi batas {second}",
+  "@viewUiOptionLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiFirstOptions": "Dipotong: hanya menampilkan {limit, plural, =1{1 opsi} other{{limit} opsi}} pertama",
+  "@viewUiFirstOptions": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiDuplicateLabel": "Label ganda {value}; dilewati",
+  "@viewUiDuplicateLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiNoOptions": "Tidak ada opsi yang bisa dipakai",
+  "viewUiSummaryBody": "[Tampilan] {value}",
+  "@viewUiSummaryBody": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryTitleBody": "[Tampilan] {first}: {second}",
+  "@viewUiSummaryTitleBody": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryInvalid": "[Tampilan] (kesalahan format, tidak dapat ditampilkan)",
+  "viewUiSummaryText": "Teks: {value}",
+  "@viewUiSummaryText": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryChart": "Diagram: {summary}",
+  "@viewUiSummaryChart": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryCompare": "Bandingkan: {value}",
+  "@viewUiSummaryCompare": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummarySteps": "Langkah: {value}",
+  "@viewUiSummarySteps": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryCallout": "Catatan: {value}",
+  "@viewUiSummaryCallout": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryOptions": "Opsi: {value}",
+  "@viewUiSummaryOptions": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSummaryConfirm": "Konfirmasi: {first}/{second}",
+  "@viewUiSummaryConfirm": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiReplyChoice": "Pilih: {value}",
+  "@viewUiReplyChoice": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiReplyConfirm": "Konfirmasi: {value}",
+  "@viewUiReplyConfirm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiReplyCancel": "Batal: {value}",
+  "@viewUiReplyCancel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiReplyOther": "Lainnya: {value}",
+  "@viewUiReplyOther": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiFreeTextHint": "Lainnya (ketik sendiri)",
+  "viewUiChosenOther": "Menulis: {value}",
+  "@viewUiChosenOther": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiChosen": "Terpilih: {value}",
+  "@viewUiChosen": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiConfirmed": "Dikonfirmasi",
+  "viewUiConfirmedValue": "Dikonfirmasi: {value}",
+  "@viewUiConfirmedValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiCancelledValue": "Dibatalkan: {value}",
+  "@viewUiCancelledValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiReplied": "Dibalas",
+  "viewUiGenerating": "Membuat tampilan",
+  "viewUiReplyAfterEnd": "Pilih setelah balasan selesai",
+  "viewUiExpired": "Kedaluwarsa",
+  "viewUiNotStarted": "Belum dimulai",
+  "viewUiMultiple": "Pilih beberapa",
+  "viewSuggestWorkspace": "Jelajahi ruang kerja",
+  "viewSuggestWorkspacePrompt": "Periksa file dan proyek apa saja yang ada di ruang kerja, lalu beri saya ringkasan singkat.",
+  "viewSuggestWordCount": "Tulis skrip",
+  "viewSuggestWordCountPrompt": "Tulis skrip Python yang mencari 20 kata paling sering dalam file teks, lalu jalankan dan tunjukkan hasilnya.",
+  "viewSuggestNode": "Proyek baru",
+  "viewSuggestNodePrompt": "Buat proyek Node.js di ruang kerja dengan TypeScript dan unit test minimal.",
+  "viewSuggestGit": "Jelaskan Git",
+  "viewSuggestGitPrompt": "Pakai contoh konkret untuk menjelaskan perbedaan git rebase dan git merge, serta kapan memakai masing-masing.",
+  "viewSuggestWorkspaceHint": "Daftar file dan proyek",
+  "viewSuggestWordCountHint": "Hitung kata, lalu jalankan",
+  "viewSuggestNodeHint": "Node.js dengan tes",
+  "viewSuggestGitHint": "Rebase atau merge?",
+  "viewTipNext": "Tips berikutnya",
+  "viewTipLabel": "Tips: {value}",
+  "@viewTipLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewTipSteer": "Saat bekerja, tahan Send untuk mengarahkan, mengantre, atau menyela",
+  "viewTipMidRun": "Anda bisa mengirim pesan saat proses berjalan — dibaca pada langkah berikutnya",
+  "viewTipSlash": "Ketik / untuk perintah: ringkas konteks, ganti model, dan lain-lain",
+  "viewTipMention": "Ketik @ untuk merujuk file ruang kerja atau obrolan lain",
+  "viewTipReplyMenu": "Tahan balasan untuk menyalin, mengutip, atau membuat ulang",
+  "viewTipEditResend": "Tahan pesan Anda sendiri untuk mengubah dan mengirim ulang — yang asli tetap ada",
+  "viewTipQuote": "Pilih bagian balasan lalu ketuk Kutip untuk bertanya hanya tentang bagian itu",
+  "viewTipTitleDetails": "Ketuk judul obrolan untuk melihat perubahan, file, dan terminal",
+  "viewTipContextRing": "Lingkaran di dekat Send menunjukkan pemakaian konteks — ketuk untuk detail",
+  "viewTipDrawerMenu": "Tahan obrolan di bilah samping untuk menyematkan, mengubah nama, atau mengarsipkan",
+  "viewTipSearch": "Di host yang mendukung, pencarian obrolan mencocokkan isi pesan, bukan hanya judul",
+  "viewTipSettingsSearch": "Tahan Pengaturan di bilah samping untuk mencari pengaturan",
+  "viewTipQuickPanel": "Geser obrolan ke kiri untuk membuka panel cepat",
+  "viewTipFolderNewChat": "Tahan folder di bilah samping untuk memulai obrolan di dalamnya",
+  "viewTipSwitchHost": "Ketuk nama host di bawah bilah samping untuk beralih ke DSH di komputer Anda",
+  "viewTipPasteImage": "Tangkap layar dan stiker dari keyboard bisa langsung masuk ke kolom input",
+  "viewTipLauncher": "Tahan ikon aplikasi untuk bertanya lewat suara atau memulai obrolan baru",
+  "viewTipPetBubble": "Saat peliharaan mengeluarkan gelembung, ketuk untuk lompat ke obrolan yang menunggu",
+  "viewTipPetPlay": "Ketuk peliharaan tiga kali untuk menggelitiknya; tahan untuk menggantinya",
+  "viewTipActivityStrip": "Saat bekerja, ketuk strip status untuk melihat jejak lengkap putaran ini",
+  "viewTipImageZoom": "Di penampil gambar, ketuk dua kali atau cubit untuk memperbesar; tahan untuk menyimpan",
+  "viewTipQueuedRecall": "Pesan yang antre bisa ditarik kembali ke kolom input untuk diubah",
+  "viewTipKeyboard": "Dengan keyboard: Ctrl+Enter mengirim, Esc dua kali menghentikan",
+  "viewTipShareIn": "Bagikan teks atau gambar ke DSH Go dari aplikasi lain untuk memulai obrolan baru",
+  "viewTipShareSelect": "Saat membagikan obrolan, tahan dan geser untuk memilih beberapa pesan sekaligus",
+  "viewTipChartDrag": "Tarik melintasi diagram dalam balasan untuk membaca tiap titik",
+  "viewTipCopyPath": "Tahan file di kartu perubahan untuk menyalin jalannya",
+  "viewTipCompanion": "Ruang Teman ada di lembar Ganti Host",
+  "viewTipAnswerInline": "Saat AI bertanya, ketik saja jawabannya di kolom input",
+  "viewTipWallpaper": "Wallpaper bisa ditarik, diperbesar, diburamkan, dan diredupkan",
+  "viewTipModelHere": "Pilih model, preset, dan izin di sini — hanya untuk obrolan ini",
+  "viewNewChatFolder": "Folder",
+  "viewNewChatPresetTitle": "Preset untuk obrolan ini",
+  "viewNewChatPermissionTitle": "Izin untuk obrolan ini",
+  "viewNewChatDefault": "Bawaan",
+  "viewNewChatUnavailable": "Tidak tersedia",
+  "viewNewChatChange": "Ubah",
+  "viewNewChatModesFailed": "Gagal menetapkan preset atau izin. Pesan tidak terkirim.",
+  "viewGreetingMorning": "Selamat pagi",
+  "viewGreetingNoon": "Selamat siang",
+  "viewGreetingAfternoon": "Selamat sore",
+  "viewGreetingEvening": "Selamat malam",
+  "viewGreetingNight": "Sudah larut",
+  "viewEmptySubtitle": "Apa yang ingin Anda lakukan hari ini?",
+  "viewEmptyStarting": "Menjalankan engine…",
+  "viewEmptyConnecting": "Menghubungkan ke engine…",
+  "viewEmptyDisconnected": "Engine tidak terhubung",
+  "viewEmptyReconnect": "Sambungkan ulang",
+  "viewEmptyWorkspace": "Di “{value}”",
+  "@viewEmptyWorkspace": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewEmptySwitchWorkspace": "Ganti ruang kerja",
+  "viewEmptyHostDefaultDirectory": "Folder bawaan host",
+  "viewScheduleTitle": "Otomatisasi",
+  "viewScheduleRefreshFailed": "Gagal memuat ulang",
+  "viewScheduleNone": "Tidak ada otomatisasi aktif",
+  "viewScheduleNext": "Berikutnya {value}",
+  "@viewScheduleNext": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleUntitled": "Otomatisasi tanpa judul",
+  "viewScheduleSendFailed": "Gagal mengirim",
+  "viewScheduleEnded": "Selesai",
+  "viewScheduleUpcoming": "Akan datang",
+  "viewScheduleSending": "Mengirim…",
+  "viewScheduleRunNow": "Jalankan sekarang",
+  "viewScheduleManage": "Kelola",
+  "viewScheduleToday": "Hari ini {value}",
+  "@viewScheduleToday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleTomorrow": "Besok {value}",
+  "@viewScheduleTomorrow": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleYesterday": "Kemarin {value}",
+  "@viewScheduleYesterday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleWeekday": "{first} {second}",
+  "@viewScheduleWeekday": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleDue": "Jatuh tempo sekarang",
+  "viewScheduleDaysAhead": "Dalam {count, plural, =1{1 hari} other{{count} hari}}",
+  "@viewScheduleDaysAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleDaysOverdue": "{count, plural, =1{1 hari} other{{count} hari}} terlambat",
+  "@viewScheduleDaysOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleSingleLabel": "Otomatisasi: {title}",
+  "@viewScheduleSingleLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleCountLabel": "{count, plural, =1{1 otomatisasi} other{{count} otomatisasi}}",
+  "@viewScheduleCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewModelSelect": "Pilih model",
+  "viewModelThinkingOff": "Nonaktif",
+  "viewModelThinkingMinimal": "Minimal",
+  "viewModelThinkingLow": "Rendah",
+  "viewModelThinkingMedium": "Sedang",
+  "viewModelThinkingHigh": "Tinggi",
+  "viewModelThinkingMax": "Maksimal",
+  "viewModelLabel": "Model: {value}",
+  "@viewModelLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewModelEffortLabel": "Upaya berpikir {value}",
+  "@viewModelEffortLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewModelLoadFailed": "Gagal memuat model",
+  "viewModelDisconnected": "Engine tidak terhubung",
+  "viewModelConnectHint": "Hubungkan untuk memilih model",
+  "viewModelEffort": "Upaya berpikir",
+  "viewModelKeyRequired": "Kunci API diperlukan",
+  "viewModelProvidersHint": "Mendukung DeepSeek dan penyedia model lain",
+  "viewModelEnterKey": "Masukkan kunci API",
+  "viewModelAddProvider": "Tambah penyedia",
+  "viewModelNone": "Tidak ada model tersedia",
+  "viewModelKeyHint": "Kunci mungkin tidak aktif atau sudah kedaluwarsa",
+  "viewModelManageProviders": "Kelola penyedia",
+  "viewContinuePrompt": "Lanjutkan obrolan yang dilampirkan di sini:",
+  "viewContinueRange": "Putaran {first}–{second} dari {third, plural, =1{1 putaran} other{{third} putaran}}",
+  "@viewContinueRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      },
+      "third": {
+        "type": "int"
+      }
+    }
+  },
+  "viewContinueHeader": "> Obrolan DSH Go yang dibagikan · {value}\n",
+  "@viewContinueHeader": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewContinueUser": "\n## Pengguna\n\n",
+  "viewImageCount": "{count, plural, =1{1 gambar} other{{count} gambar}}",
+  "@viewImageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewContinueAttachments": "\n(Lampiran: {value})\n",
+  "@viewContinueAttachments": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewContinueAssistant": "\n## Asisten\n\n",
+  "viewContinueInterrupted": "\n(Balasan terhenti)\n",
+  "viewContinueFailed": "(Gagal)",
+  "viewContinueDeclined": "(Ditolak)",
+  "viewContinueCancelled": "(Dibatalkan)",
+  "viewLinkWeek": "7 hari",
+  "viewLinkMonth": "30 hari",
+  "viewLinkForever": "Selamanya",
+  "viewShareChat": "Obrolan",
+  "viewShareNoPermission": "Tidak ada izin penyimpanan. Gagal menyimpan.",
+  "viewShareOpenFailed": "Gagal membuka panel berbagi",
+  "viewShareLinkFailed": "Gagal membuat tautan. Coba lagi nanti.",
+  "viewShareLinkText": "“{first}” · Obrolan DSH Go\n{second}",
+  "@viewShareLinkText": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "viewShareEmpty": "Obrolan ini belum memiliki isi",
+  "viewShareMessageCount": "{count, plural, =1{1 pesan} other{{count} pesan}}",
+  "@viewShareMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareToolCount": "{count, plural, =1{1 panggilan alat} other{{count} panggilan alat}}",
+  "@viewShareToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareFileHint": "Putar ulang dan lanjutkan di DSH Go",
+  "viewShareWebHint": "Terbuka di browser mana pun, bahkan luring",
+  "viewShareMarkdownHint": "Teks biasa, bisa dibaca di mana saja",
+  "viewShareLinkHint": "Terenkripsi ujung ke ujung. Server tidak dapat melihat isi Anda.",
+  "viewSharePreview": "Pratinjau",
+  "viewShareWhole": "Seluruh obrolan",
+  "viewShareScopeReply": "Balasan ini",
+  "viewShareScopePicked": "Terpilih",
+  "viewShareThinking": "Proses berpikir",
+  "viewShareIncludeTools": "Panggilan alat",
+  "viewShareChatFile": "File obrolan",
+  "viewShareWebPage": "Halaman web",
+  "viewShareLink": "Tautan",
+  "viewShareAsImage": "Gambar",
+  "viewShareAsFile": "File",
+  "viewShareAsText": "Teks",
+  "viewShareRedacted": "Rahasia disembunyikan",
+  "viewShareAdjust": "Ubah",
+  "viewShareTooLarge": "Lebih dari {value} MB. Pilih lebih sedikit pesan.",
+  "@viewShareTooLarge": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareCreateLink": "Buat tautan",
+  "viewShareStop": "Hentikan berbagi",
+  "viewShareStopTitle": "Hentikan berbagi?",
+  "viewShareStopped": "Berbagi dihentikan",
+  "viewQrCode": "Kode QR",
+  "viewShareTurn": "Putaran {value}",
+  "@viewShareTurn": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplayContinue": "Lanjutkan obrolan",
+  "viewReplayTurns": "Putaran {first}–{second}",
+  "@viewReplayTurns": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplaySeconds": "{count, plural, =1{1 dtk} other{{count} dtk}}",
+  "@viewReplaySeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplayMinutes": "{count, plural, =1{1 mnt} other{{count} mnt}}",
+  "@viewReplayMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplayFull": "Obrolan lengkap",
+  "viewReplayPause": "Jeda",
+  "viewReplayRestart": "Putar ulang",
+  "viewReplayPlay": "Putar",
+  "viewReplaySpeed": "Kecepatan {value}×",
+  "@viewReplaySpeed": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "viewTemplatePaper": "Kertas",
+  "viewTemplateGlass": "Kaca",
+  "viewTemplateCard": "Kartu",
+  "viewShareProjectQr": "Kode QR proyek",
+  "viewShareBrandLine": "DSH di ponsel · Pindai untuk mengunduh",
+  "viewShareBrandLineNoQr": "DSH di ponsel",
+  "viewShareSteps": "{count, plural, =1{1 langkah} other{{count} langkah}}",
+  "@viewShareSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareWebSearch": "Penelusuran web",
+  "viewShareOpenPage": "Buka halaman web",
+  "viewShareRunCommand": "Jalankan perintah",
+  "viewShareReadFile": "Lihat file",
+  "viewShareEditFile": "Ubah file",
+  "viewShareSubagent": "Subagen",
+  "viewShareSkill": "Pakai keterampilan",
+  "viewSharePresentFiles": "Tampilkan file",
+  "viewShareWorkflow": "Alur kerja",
+  "viewSharePlugin": "Panggil plugin",
+  "viewShareStars": "Bintang",
+  "viewSharePluginTitle": "Plugin DSH “{value}”",
+  "@viewSharePluginTitle": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewShareInstallCommand": "Pasang: dsh plugin add {value}",
+  "@viewShareInstallCommand": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewSharePhoneInstall": "Pasang di ponsel: {value}",
+  "@viewSharePhoneInstall": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewShareImages": "Gambar",
+  "viewSharePickMessages": "Pilih pesan",
+  "viewShareDoneCount": "Selesai ({count})",
+  "@viewShareDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareImageMarker": "[Gambar]",
+  "viewShareImagesMarker": "[{count, plural, =1{1 gambar} other{{count} gambar}}]",
+  "@viewShareImagesMarker": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewShareYou": "Anda",
+  "viewShareImageFailed": "Gagal membuat gambar. Coba lagi.",
+  "viewShareQuestion": "Pertanyaan",
+  "viewShareModelSteps": "Model dan langkah",
+  "viewShareImagePreview": "Pratinjau gambar berbagi",
+  "viewShareSaveImage": "Simpan gambar",
+  "viewScheduleHoursAhead": "Dalam {count, plural, =1{1 h} other{{count} h}}",
+  "@viewScheduleHoursAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleHoursOverdue": "{count, plural, =1{1 h} other{{count} h}} terlambat",
+  "@viewScheduleHoursOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleMinutesAhead": "Dalam {count, plural, =1{1 mnt} other{{count} mnt}}",
+  "@viewScheduleMinutesAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleMinutesOverdue": "{count, plural, =1{1 mnt} other{{count} mnt}} terlambat",
+  "@viewScheduleMinutesOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleSecondsAhead": "Dalam {count, plural, =1{1 dtk} other{{count} dtk}}",
+  "@viewScheduleSecondsAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleSecondsOverdue": "{count, plural, =1{1 dtk} other{{count} dtk}} terlambat",
+  "@viewScheduleSecondsOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewScheduleDate": "{date} {clock}",
+  "@viewScheduleDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleYearDate": "{date}, {year} {clock}",
+  "@viewScheduleYearDate": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleWeekdayName": "{day, select, 1{Sen} 2{Sel} 3{Rab} 4{Kam} 5{Jum} 6{Sab} other{Min}}",
+  "@viewScheduleWeekdayName": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "viewReplayDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}",
+  "@viewReplayDate": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplayHours": "{count, plural, =1{1 h} other{{count} h}}",
+  "@viewReplayHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReplayHoursMinutes": "{hours, plural, =1{1 h} other{{hours} h}} {minutes, plural, =1{1 mnt} other{{minutes} mnt}}",
+  "@viewReplayHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiHundredMillion": "{value}B",
+  "@viewUiHundredMillion": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiTenThousand": "{value}K",
+  "@viewUiTenThousand": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiMillion": "{value}M",
+  "@viewUiMillion": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewListSeparator": ", ",
+  "viewAttachmentSeparator": ", ",
+  "@viewUiSkippedCompare": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "@viewUiExpectedSteps": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "@viewUiSkippedStep": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "@viewUiExpectedSeries": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiInvalidJsonOffset": "JSON tidak valid ({message}, dekat karakter {offset})",
+  "@viewUiInvalidJsonOffset": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "int"
+      }
+    }
+  },
+  "viewUiUnavailableChart": "Diagram tidak dapat ditampilkan",
+  "viewUiUnavailableMetric": "Metrik tidak dapat ditampilkan",
+  "viewUiUnavailableCompare": "Perbandingan tidak dapat ditampilkan",
+  "viewUiUnavailableSteps": "Langkah tidak dapat ditampilkan",
+  "viewUiUnavailableCallout": "Catatan tidak dapat ditampilkan",
+  "viewUiUnavailableOptions": "Opsi tidak dapat ditampilkan",
+  "viewUiUnavailableConfirm": "Konfirmasi tidak dapat ditampilkan",
+  "viewUiUnavailableText": "Teks tidak dapat ditampilkan",
+  "viewUiUnavailableGroup": "Grup ini tidak dapat ditampilkan",
+  "viewUiUnavailablePart": "Bagian ini tidak dapat ditampilkan",
+  "viewScheduleSingleNextLabel": "Otomatisasi: {title}, berikutnya {when}",
+  "@viewScheduleSingleNextLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleCountNextLabel": "{count, plural, =1{1 otomatisasi} other{{count} otomatisasi}}, berikutnya {when}",
+  "@viewScheduleCountNextLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiSkippedStepLabel": "Diharapkan string; langkah dilewati",
+  "viewLabeledValue": "{label}: {value}",
+  "@viewLabeledValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewDescribedValue": "{label}, {description}",
+  "@viewDescribedValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "viewSemicolonSeparator": "; ",
+  "viewChartSemantics": "{kind}. {data}",
+  "@viewChartSemantics": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMetricSemantics": "{label} {value}",
+  "@viewMetricSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMetricCaptionSemantics": "{label} {value}, {caption}",
+  "@viewMetricCaptionSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "viewScheduleZone": "{rule} ({city} · {offset})",
+  "@viewScheduleZone": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "viewContinueNotice": "\n({text})\n",
+  "@viewContinueNotice": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "viewShareAltMarker": "[{alt}]",
+  "@viewShareAltMarker": {
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "viewModelThinkingXhigh": "Sangat tinggi",
+  "viewUiDialectWebOnly": "{kind} · Lihat di DSH Web",
+  "@viewUiDialectWebOnly": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "viewUiDialectKindInteractive": "Bagian interaktif",
+  "viewUiDialectKindChart": "Diagram",
+  "viewUiDialectKindDiagram": "Diagram",
+  "viewUiDialectKindImage": "Gambar",
+  "viewUiDialectKindAudio": "Audio",
+  "viewUiDialectKindVideo": "Video",
+  "viewUiDialectKindScene": "Adegan 3D",
+  "viewUiDialectKindFiles": "Pohon file",
+  "viewUiDialectKindMap": "Peta",
+  "viewUiDialectKindOther": "Bagian ini",
+  "viewUiDialectInvalid": "Blok ini tampil di DSH Web",
+  "viewUiDialectNote": "Ditampilkan di DSH Web"
+}

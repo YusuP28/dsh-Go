@@ -1,0 +1,59 @@
+{
+  "workshopInstalledEmptyTitle": "Belum ada apa pun dari Workshop",
+  "workshopInstalledEmptyMessage": "Peliharaan dan pendamping yang didapat di Jelajahi muncul di sini.",
+  "workshopInstalledEmptyAction": "Jelajahi",
+  "workshopInstalledLoadFailedTitle": "Tidak dapat membaca yang terpasang",
+  "workshopInstalledLoadStale": "Tidak dapat membaca ponsel ini lagi. Menampilkan hasil terakhir.",
+  "workshopInstalledCatalogStale": "Info pembaruan dan penarikan mungkin sudah usang.",
+  "workshopInstalledCatalogUnknown": "Info pembaruan dan penarikan tidak tersedia sekarang.",
+  "workshopInstalledStatusUpdate": "Pembaruan tersedia",
+  "workshopInstalledStatusWithdrawn": "Versi ini ditarik",
+  "workshopInstalledStatusOtherOrigin": "Dari Workshop lain",
+  "workshopInstalledStatusNotListed": "Tidak ada di Workshop saat ini",
+  "workshopInstalledStatusCompanionOff": "Item pendamping dinonaktifkan untuk sementara",
+  "workshopInstalledStatusRewritten": "Berbeda dari versi yang sama di Workshop",
+  "workshopInstalledStatusRemoving": "Menghapus instalan…",
+  "workshopInstalledStatusRemoveFailed": "Tidak dapat menghapus instalan",
+  "workshopInstalledStatusRemoved": "Instalan dihapus",
+  "workshopInstalledIssueBroken": "Paket ini rusak",
+  "workshopInstalledIssueUnreadable": "Paket ini tidak dapat dibaca",
+  "workshopInstalledIssueRecord": "Catatan instalasi tidak cocok",
+  "workshopInstalledIssueOther": "Ada masalah dengan item ini",
+  "workshopInstalledNoteBroken": "Paket ini rusak dan mungkin tidak berfungsi.",
+  "workshopInstalledNoteUnreadable": "Tidak dapat membaca file paket ini.",
+  "workshopInstalledNoteRecord": "Catatan instalasinya tidak cocok.",
+  "workshopInstalledNoteOther": "Ada masalah dengan item ini, dan tidak ada info lebih lanjut yang dapat dibaca.",
+  "workshopInstalledNoteUntrusted": "Catatan instalasinya tidak dapat dipercaya, jadi tidak dapat dihapus instalasinya dari sini.",
+  "workshopInstalledNoteOtherOrigin": "Ini berasal dari Workshop lain, jadi pembaruannya tidak dapat diperiksa di sini.",
+  "workshopInstalledNoteNotListed": "Workshop tidak mencantumkannya saat ini. Salinan di ponsel ini tidak terpengaruh.",
+  "workshopInstalledNoteRewritten": "Versi yang sama di Workshop memiliki isi yang berbeda. Salinan di ponsel ini tidak diubah.",
+  "workshopInstalledNoteMinApp": "Versi yang ada di Workshop sekarang memerlukan aplikasi yang lebih baru.",
+  "workshopInstalledNoteUnavailable": "Versi yang ada di Workshop sekarang tidak dapat dipasang saat ini.",
+  "workshopInstalledNoteGone": "Item ini sudah tidak ada di ponsel ini.",
+  "workshopInstalledNoteUnread": "Catatan instalasi di ponsel ini tidak dapat dibaca sekarang. Ini adalah status yang terlihat tadi.",
+  "workshopInstalledRemoveFailed": "Tidak dapat menghapus instalan. {reason}",
+  "@workshopInstalledRemoveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledFactKind": "Jenis",
+  "workshopInstalledFactId": "ID item",
+  "workshopInstalledFactOrigin": "Dari",
+  "workshopInstalledFactLocalId": "ID lokal",
+  "workshopInstalledRemoveTitle": "Hapus instalan \"{title}\"?",
+  "@workshopInstalledRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopInstalledRemoveMessage": "Ini menghapus salinan di ponsel ini. Untuk menggunakannya lagi, dapatkan lagi dari Workshop.",
+  "workshopInstalledRemoveNoReinstall": "Workshop tidak mencantumkannya saat ini, jadi Anda mungkin tidak dapat mendapatkannya kembali.",
+  "workshopInstalledRemovedRefreshIssue": "Instalan dihapus, tetapi daftar tidak dapat disegarkan. Tarik ke bawah untuk menyegarkan.",
+  "workshopInstalledRemovedLocalIssue": "Instalan dihapus, tetapi beberapa tempat belum diperbarui. Buka ulang aplikasi untuk memperbaruinya.",
+  "workshopInstalledDismissFailure": "Mengerti"
+}

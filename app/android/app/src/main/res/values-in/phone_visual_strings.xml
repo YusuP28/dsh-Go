@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_log_coordinate">Gestur koordinat %1$s · %2$s</string>
+    <string name="phone_confirm_coordinate_long">Tekan lama (%2$s, %3$s) pada tangkapan layar di “%1$s”</string>
+    <string name="phone_confirm_coordinate_swipe">Usap dari (%2$d,%3$d) ke (%4$d,%5$d) di “%1$s”, selama %6$d md</string>
+    <string name="phone_status_coordinate">Lakukan gestur pada tangkapan layar</string>
+</resources>

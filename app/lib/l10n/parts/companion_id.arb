@@ -1,0 +1,1314 @@
+{
+  "companionPhoneConnectionReplaced": "Koneksi ponsel yang lebih baru telah mengambil alih sesi ini. Kembali ke sesi pendamping saat ini dan coba lagi.",
+  "companionPhoneSessionUnavailable": "Host tidak menemukan sesi pendamping ini, atau preset-nya telah berubah. Buka kembali ruang pendamping.",
+  "companionPhoneToolsConflict": "Host tidak dapat menghubungkan alat ponsel untuk putaran ini. Buka kembali sesi pendamping saat ini dan coba lagi.",
+  "companionHostSelectionChanged": "Pilihan sesi di host berubah. Periksa sesi saat ini sebelum mengirim lagi.",
+  "companionLocalDisconnected": "Engine di perangkat tidak terhubung. Periksa apakah engine berjalan.",
+  "companionLocalUnavailable": "Engine di perangkat tidak dapat membuka sesi pendamping. Periksa engine dan preset pendampingnya.",
+  "companionLocalModelUnavailable": "Engine di perangkat tidak dapat menggunakan model yang sebelumnya dipilih pendamping ini. Periksa pengaturan modelnya.",
+  "companionContinuedOnPhone": "Host belum menerima pesan ini. Putaran ini akan memakai mode ringan.",
+  "companionLogOnDevice": "Riwayat di perangkat",
+  "companionSessionUsingTool": "Menggunakan {tool}",
+  "@companionSessionUsingTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "companionTitle": "Ruang pendamping",
+  "companionEntrySubtitle": "Sempatkan waktu bersamanya",
+  "companionDefaultName": "dia",
+  "companionInputHint": "Katakan sesuatu pada {name}",
+  "@companionInputHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMenu": "Lainnya",
+  "companionVoice": "Suara",
+  "companionSystemAssistant": "Asisten digital sistem",
+  "companionAssistantChoose": "Pilih asisten default",
+  "companionAssistantChooseHint": "Pilih DSH Go Companion di Pengaturan Android, lalu gunakan gerakan atau tombol asisten ponsel Anda.",
+  "companionAssistantSelected": "Companion adalah asisten default. Buka Pengaturan Android di sini untuk mengganti asisten.",
+  "companionAssistantSettingsMissing": "Pemilih asisten tidak tersedia. Cari asisten digital default di Pengaturan Android.",
+  "companionAssistantSharePage": "Sertakan teks halaman saat dibangunkan",
+  "companionAssistantSharePageHint": "Kirim teks yang disediakan Android ke model pendamping bersama putaran ini. Anda dapat menghapusnya sebelum mengirim.",
+  "companionAssistantPageAttached": "Teks halaman dilampirkan",
+  "companionAssistantCalendarAccess": "Izinkan akses kalender",
+  "companionAssistantCalendarHint": "Biarkan pendamping dan alat ponsel membaca acara yang terlihat. Hasilnya dikirim ke model aktif.",
+  "companionAssistantCalendarAllowed": "Akses kalender aktif. Ketuk untuk mengaturnya di izin aplikasi Android.",
+  "companionAssistantAppPermissions": "Buka izin aplikasi Android",
+  "companionStop": "Minta dia berhenti",
+  "companionSend": "Kirim",
+  "companionNotConnected": "Saya tidak bisa menjangkau engine saat ini. Katakan lagi sebentar lagi?",
+  "companionSendFailed": "Pesan itu tidak sampai. Ulangi lagi?",
+  "companionAgentRetryClosed": "Mungkin saya sudah mulai mengerjakannya, dan saya tidak mau melakukannya dua kali. Cek di Tugas, lalu beri tahu saya apakah harus dilanjutkan?",
+  "companionPhoneRunStopped": "Pekerjaan di ponsel berhenti di tengah, jadi saya jeda daripada mengulang satu langkah. Periksa keadaan ponsel sekarang, dan beri tahu saya jika harus dilanjutkan.",
+  "companionLogTitle": "Catatan",
+  "companionContextUnsupported": "Host ini belum bisa menerima konteksnya: nama, kepribadian, peristiwa terbaru, dan memori di ponsel tidak akan sampai padanya, hanya apa yang Anda katakan. Perbarui host atau beralih ke mode ringan.",
+  "companionLogEmpty": "Belum ada yang dikatakan.",
+  "companionLogYou": "Anda",
+  "companionLogOpenChat": "Buka di obrolan",
+  "companionLogOlder": "Muat pesan sebelumnya",
+  "companionLogSteps": "{count, plural, =1{1 langkah} other{{count} langkah}}",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "Semua",
+  "companionLogFilterMedia": "Gambar & file",
+  "companionLogFilterScreen": "Tentang layar Anda",
+  "companionLogSearch": "Cari pesan",
+  "companionLogNoMatch": "Tidak ada yang cocok.",
+  "companionLogScreenTag": "Di layar",
+  "companionLogExpand": "Buka catatan",
+  "companionLogCollapse": "Kembali ke ruang",
+  "companionMenuHistory": "Lihat riwayat obrolan",
+  "companionMenuRestart": "Mulai lagi",
+  "companionMenuRestartHint": "Mulai percakapan baru",
+  "companionMenuRestartConfirm": "Dia akan lupa percakapan ini. Catatan lama tetap ada di host dan tidak dihapus.",
+  "companionMenuRemovePack": "Hapus aset",
+  "companionMenuRemoveConfirm": "Aset karakter di ponsel ini akan dihapus. Obrolan tidak terpengaruh. Anda perlu mengimpornya lagi lain kali.",
+  "companionCreditAuthor": "Oleh {name}",
+  "@companionCreditAuthor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionSetupTitle": "Ajak dia pulang",
+  "companionSetupBody": "Aset karakter bukan bagian dari aplikasi dan hanya masuk ke ponsel jika Anda menginginkannya. Impor pak aset (zip) untuk bertemu dengannya.",
+  "companionSetupImport": "Impor pak aset",
+  "companionFailedTitle": "Dia tidak bisa keluar",
+  "companionFailedBody": "Pemuatan gagal di ponsel ini ({reason}). Anda dapat mengimpor pak aset lagi dan mencoba kembali.",
+  "@companionFailedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFailedBodyPlain": "Pendamping Anda tidak berhasil dimuat tadi. Coba lagi dulu; jika masih gagal, impor ulang pak asetnya.",
+  "companionPackBroken": "File ini tidak dapat dibuka. Mungkin bukan pak aset, atau sudah rusak.",
+  "companionPackRuntimeMismatch": "Runtime dalam pak ini tidak cocok dengan versi aplikasi ini.",
+  "companionPackNoRuntime": "Pak ini hanya berisi karakter dan belum ada runtime di ponsel. Impor pak aset lengkap terlebih dahulu.",
+  "companionPackNoModel": "Tidak ada model Live2D (.model3.json) dalam pak. Zip seluruh folder model lalu coba lagi.",
+  "companionPackUnsafe": "Pak ini berisi file atau jalur yang tidak diizinkan, jadi tidak diimpor.",
+  "companionPackTooLarge": "Pak aset ini terlalu besar.",
+  "companionPackStorage": "Gagal menulis file. Periksa ruang kosong di ponsel Anda.",
+  "companionGreetFirst": "Hai, saya {name}. Sekarang saya tinggal di sini, senang bertemu Anda.",
+  "@companionGreetFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionGreetMorning": "Pagi! Jangan lewatkan sarapan hari ini.",
+  "companionGreetNoon": "Sudah siang. Sudah makan?",
+  "companionGreetAfternoon": "Selamat sore. Tadi saya sedang melamun.",
+  "companionGreetEvening": "Selamat malam. Bagaimana hari Anda?",
+  "companionGreetLate": "Masih begadang segini?",
+  "companionGreetLong": "Sudah lama sekali! Saya kira Anda lupa pada saya.",
+  "companionGreetBack": "Hm? Kembali lagi.",
+  "companionWake": "Mm... saya tidak sedang tidur. Cuma memejamkan mata.",
+  "companionPat1": "Hehe... boleh sedikit lagi.",
+  "companionPat2": "Mmm, enak.",
+  "companionPat3": "Rambut saya jadi berantakan.",
+  "companionTapHead1": "Ada apa?",
+  "companionTapHead2": "Hm?",
+  "companionTapFace1": "Jangan tusuk wajah saya.",
+  "companionTapFace2": "Wah, tangan Anda dingin.",
+  "companionTapFace3": "Ada apa di wajah saya?",
+  "companionTapBody1": "Oh! Anda mengejutkan saya.",
+  "companionTapBody2": "Ada apa?",
+  "companionTapBody3": "Saya baru mencuci celemek ini!",
+  "companionTapTail1": "Ekor bukan untuk disentuh!",
+  "companionTapTail2": "Ih, geli.",
+  "companionTapTail3": "Ini ekor yang sangat penting.",
+  "companionTapLegs1": "Ada sesuatu di lantai?",
+  "companionTapLegs2": "Anda sedang melihat apa?",
+  "companionTease1": "Berhenti, saya jadi pusing.",
+  "companionTease2": "Satu tusukan lagi dan saya akan mengabaikan Anda!",
+  "companionTease3": "Tidak ada hal lain yang lebih penting untuk dilakukan?",
+  "companionShake1": "Wah, berhenti menggoyang!",
+  "companionShake2": "Saya pusing… airnya tumpah ke mana-mana.",
+  "companionShake3": "Teruskan dan saya akan mulai membuat gelembung!",
+  "companionShakeDizzy": "Kepala saya berputar…",
+  "companionStatusIdle": "Sedang melamun",
+  "companionStatusListening": "Mendengarkan",
+  "companionStatusThinking": "Berpikir",
+  "companionStatusSpeaking": "Berbicara",
+  "companionStatusSleeping": "Tertidur",
+  "companionStatusAway": "Pergi sebentar",
+  "companionListening": "Mendengarkan…",
+  "companionTouchHint": "Coba tepuk kepalanya",
+  "companionArriving": "Dia sedang berenang ke sini…",
+  "companionPrivacyLine": "Aset tetap di ponsel ini. Obrolan melewati host saat ini.",
+  "companionMemoryTitle": "Yang dia ingat",
+  "companionMemoryCard": "Kartu",
+  "companionMemoryPerson": "Orang",
+  "companionMemoryDiary": "Buku harian",
+  "companionMemoryImpression": "Kesannya tentang Anda",
+  "companionMemorySearchTitle": "Cari memori",
+  "companionMemorySearchDescription": "Unduh model sekitar 24 MB untuk mencari memori terkait di ponsel ini.",
+  "companionMemorySearchDownload": "Unduh model",
+  "companionMemorySearchReady": "Model lokal sudah siap",
+  "companionMemorySearchDownloading": "Mengunduh…",
+  "companionMemorySearchFailed": "Gagal menyiapkan model lokal. Coba unduh lagi.",
+  "companionMemorySearchUnavailable": "Pencarian memori lokal tidak tersedia di perangkat ini.",
+  "companionMemoryScope": "Disimpan di {host}, dipakai bersama kedua mode. Anda dapat mengubah atau melupakannya kapan saja.",
+  "@companionMemoryScope": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMemoryAdd": "Tambah",
+  "companionMemoryEdit": "Perbarui detail saat ini",
+  "companionMemorySave": "Simpan",
+  "companionMemoryHint": "Misalnya: saya suka teh tanpa gula dan tidak minum kopi",
+  "companionMemoryForget": "Lupakan",
+  "companionMemoryForgetTitle": "Biarkan dia melupakannya?",
+  "companionMemoryEmpty": "Belum ada yang disimpan",
+  "companionMemoryEmptyHint": "Dia menangkap sendiri hal yang Anda bicarakan. Jika ada yang ingin Anda ingat-ingatkan, tulis di sini.",
+  "companionMemoryUnsupported": "Host ini belum bisa menyimpan memoriya",
+  "companionMemoryUnsupportedHint": "Tidak tersedia lewat relay DSH Remote, atau bridge dsh-go host ini lebih lama.",
+  "companionMemoryLoadFailed": "Gagal memuat",
+  "companionMemoryRetry": "Coba lagi",
+  "companionMemoryConflict": "Baru saja diubah di tempat lain, jadi sudah dimuat ulang",
+  "companionMemoryFull": "Daftar sudah penuh. Hapus beberapa dulu",
+  "companionMemorySaveFailed": "Gagal menyimpan. Coba lagi?",
+  "companionStatusSnacking": "Sedang ngemil",
+  "companionStatusPlaying": "Bermain dengan gelembung",
+  "companionStatusResting": "Beristirahat di bantal",
+  "companionSnack1": "Nom! Enak sekali!",
+  "companionSnack2": "Rasa rumput laut. Terima kasih.",
+  "companionSnack3": "Mm... boleh saya ambil lagi?",
+  "companionPlay1": "Wah, dapat!",
+  "companionPlay2": "Gelembungnya kenyal. Seru!",
+  "companionPlay3": "Mengapung lagi.",
+  "companionRest1": "Saya akan bersandar di sini sebentar.",
+  "companionRest2": "Silakan, saya mendengarkan.",
+  "companionTouchHintHome": "Ketuk cangkang, gelembung, dan bantal, atau tarik camilan ke mulutnya",
+  "companionMenuMode": "Cara dia bicara",
+  "companionModeLight": "Ringan",
+  "companionModeLightHint": "Hanya obrolan. Ponsel yang berbicara dengan model; tanpa engine",
+  "companionModeFull": "Penuh",
+  "companionModeFullHint": "DSH di host, dengan alat dan kontrol ponsel",
+  "companionLightNoKey": "Mode ringan memerlukan kunci API DeepSeek. Tambahkan satu di Pengaturan agar kita bisa berbicara.",
+  "companionLightBadKey": "Kunci API tampaknya salah, atau sudah tidak berlaku.",
+  "companionLightBusy": "Di sana sedang sibuk. Katakan lagi sebentar?",
+  "companionNotConnectedTryLight": "Saya tidak bisa menjangkau komputer Anda saat ini. Periksa koneksinya, atau beralih ke Ringan di Cara dia bicara.",
+  "companionHostModelUnavailable": "Belum ada model yang siap di komputer Anda. Pilih satu agar kita bisa berbicara, atau beralih ke Ringan di Cara dia bicara.",
+  "companionHostUnavailable": "Saya belum bisa memulai obrolan ini lewat komputer Anda. Periksa koneksi dan pembaruan, atau beralih ke Ringan di Cara dia bicara.",
+  "companionMenuRestartLightHint": "Mulai percakapan baru dan simpan catatan lama",
+  "companionMenuRestartLightConfirm": "Mulai percakapan baru. Memori dan catatan obrolan lama tetap disimpan.",
+  "companionInviteRest": "Beristirahat di bantal bersamaku sebentar?",
+  "companionInviteAccept": "Tentu",
+  "companionInviteDecline": "Nanti saja",
+  "companionInviteYes1": "Hehe, sebentar saja.",
+  "companionInviteYes2": "Saya akan nyaman di sini. Anda juga santai.",
+  "companionMenuPace": "Seberapa sering dia menyapa",
+  "companionPaceHint": "Dia hanya menyapa saat Anda duduk tenang bersamanya: mengajak beristirahat bersama, atau menyebut percakapan lain. Tidak pernah larut malam, dan paling banyak satu undangan per kunjungan.",
+  "companionPaceQuiet": "Tenang",
+  "companionPaceQuietHint": "Tidak pernah tanpa diajak; dia berbicara saat Anda berbicara padanya",
+  "companionPaceRare": "Sesekali",
+  "companionPaceRareHint": "Maksimal 2 kali sehari, jarak minimal 6 jam",
+  "companionPaceOften": "Sering",
+  "companionPaceOftenHint": "Maksimal 6 kali sehari, jarak minimal 2 jam",
+  "companionPaceChatty": "Banyak bicara",
+  "companionPaceChattyHint": "Maksimal 12 kali sehari, jarak minimal setengah jam",
+  "companionSetupBundled": "Ajak dia pulang",
+  "companionSetupBodyBundled": "Dia sudah ikut dalam aplikasi: satu ketukan dan dia hadir, dibuka hanya di ponsel ini. Anda juga bisa mengimpor pak aset lain, atau zip folder model Live2D lalu mengimpornya.",
+  "companionSetupImportOther": "Impor pak lain",
+  "companionMenuRemoveConfirmBundled": "Aset karakter yang dibuka di ponsel ini akan dihapus. Obrolan tidak terpengaruh. Anda bisa mengajaknya kembali kapan saja.",
+  "companionHug1": "Mm... pelukan.",
+  "companionHug2": "Saya merasa aman seperti ini.",
+  "companionHug3": "Sedikit lagi, cuma sedikit.",
+  "companionBondTitle": "Kalian berdua",
+  "companionBond0": "Baru kenal",
+  "companionBond1": "Mulai akrab",
+  "companionBond2": "Teman",
+  "companionBond3": "Dekat",
+  "companionBond4": "Sangat dekat",
+  "companionBond5": "Tak terpisahkan",
+  "companionCloser1": "Saya rasa... saya tidak terlalu gugup lagi.",
+  "companionCloser2": "Bersama Anda terasa makin mudah.",
+  "companionCloser3": "Teruslah datang, okay? Saya akan merindukan Anda.",
+  "companionCloser4": "Duduk diam pun terasa menyenangkan dengan Anda di sini.",
+  "companionCloser5": "Suatu saat, kehadiran Anda jadi bagian dari hari saya.",
+  "companionPatClose": "Saya suka saat Anda tepuk kepala saya.",
+  "companionHugClose": "Anda bisa memeluk saya lebih erat, tahu.",
+  "companionTaskDoneUntitled": "Tugas Anda di sana sudah selesai.",
+  "companionTaskFailedUntitled": "Tugas Anda di sana tampaknya mengalami kesalahan. Cek dulu?",
+  "companionTaskOpen": "Lihat",
+  "companionMenuSignals": "Yang dia angkat",
+  "companionAlwaysOn": "Tinggal bersamaku",
+  "companionAlwaysOnHint": "Dia tetap ada saat Anda meninggalkan ruang, dalam notifikasi yang bisa dibalas",
+  "companionAlwaysOnRunning": "Dia ada bersama Anda di notifikasi",
+  "companionAlwaysOnNoNotify": "Notifikasi nonaktif; aktifkan untuk membalasnya di sana",
+  "companionAlwaysOnFailed": "Dia tidak bisa tinggal kali ini; coba aktifkan lagi",
+  "companionSignalsHint": "Ini hanya dikatakan kepada Anda, di ruangnya; tidak ada yang dikirim ke model. Frekuensinya mengikuti Seberapa sering dia menyapa, berbagi dengan undangan, dan tidak pernah larut malam. Pada Tenang, dia tidak berkata apa pun.",
+  "companionSignalState": "Pantau percakapan lain",
+  "companionSignalStateHint": "Dia menyadari saat percakapan lain di host ini selesai atau gagal",
+  "companionSignalSpeech": "Sebutkan saja",
+  "companionSignalSpeechHint": "Dia mengucapkan satu kalimat pendek saat Anda sedang diam",
+  "companionSignalVoice": "Ucapkan dengan suara",
+  "companionSignalVoiceHint": "Membacakan kalimat itu keras-keras saat suaranya aktif",
+  "companionSignalNight": "Pengingat istirahat larut malam",
+  "companionSignalNightHint": "Setelah beberapa saat di ruangnya larut malam, dia mengingatkan sekali dengan lembut",
+  "companionSignalLateUse": "Sudah sangat larut dan Anda masih bersamaku... mungkin istirahat sebentar?",
+  "companionRecallTitle": "Ingat semuanya dalam mode penuh",
+  "companionRecallHint": "Mengaktifkannya memulai percakapan baru; mengubah apa yang dia ingat akan mematihannya",
+  "companionRecallConfirm": "Setelah aktif, memori yang sudah dikonfirmasi (maksimal 12) dikirim ke model bersama setiap balasannya dalam mode penuh. Percakapan baru dimulai; yang sekarang tetap ada di daftar obrolan utama. Mengubah memoriya mematikan ini, dan Anda bisa mengaktifkannya lagi.",
+  "companionRecallTurnOn": "Aktifkan",
+  "companionRecallOn": "Mulai percakapan baru ini, saya akan mengingat apa yang Anda minta untuk diingat.",
+  "companionRecallBusy": "Percakapan lain sudah memakai pengingat otomatis. Matikan di sana dulu.",
+  "companionRecallUnsupported": "Host ini belum bisa mengaktifkan pengingat otomatis",
+  "companionRecallFailed": "Pengingat otomatis tidak berhasil diaktifkan. Coba lagi.",
+  "companionRecallOff": "Pengingat otomatis nonaktif. Pesan Anda berikutnya memulai percakapan baru.",
+  "companionRecallOffFailed": "Pengingat otomatis tidak berhasil dimatikan. Coba lagi.",
+  "companionRecallStopped": "Pengingat otomatis berhenti (yang dia ingat berubah), jadi percakapan baru dimulai. Anda bisa mengaktifkannya lagi dari menu.",
+  "companionMenuVoice": "Suaranya",
+  "companionMenuVoiceHint": "Membacakan kata-katanya dengan suara ponsel sendiri",
+  "companionVoiceHello": "Hai, ini suaraku. Biarkan aktif kalau Anda suka.",
+  "companionVoiceUnavailable": "Ponsel ini tidak punya suara Mandarin yang bisa dipakai. Anda bisa menambahkannya di Teks-ke-suara pada pengaturan sistem.",
+  "companionWidgetWaiting": "Menunggu Anda di ruang",
+  "companionVoiceOn": "Biarkan dia bicara",
+  "companionVoiceOffHint": "Saat diaktifkan, dia menyapa dulu memakai suara yang dipilih.",
+  "companionVoiceOff": "Nonaktif",
+  "companionVoiceSource": "Suara",
+  "companionVoiceSystem": "Bawaan ponsel",
+  "companionVoiceSystemHint": "Teks-ke-suara sistem, bekerja luring",
+  "companionVoiceOpenai": "API kompatibel OpenAI",
+  "companionVoiceOpenaiHint": "OpenAI, SiliconFlow, dan sebagian besar server GPT-SoVITS, CosyVoice, atau edge-tts yang di-host sendiri",
+  "companionVoiceCustom": "HTTP kustom",
+  "companionVoiceCustomHint": "Lainnya: jelaskan permintaan dan jawabannya",
+  "companionVoiceApi": "API",
+  "companionVoiceBase": "Alamat",
+  "companionVoiceBaseHelper": "Sampai /v1; aplikasi menambahkan /audio/speech",
+  "companionVoiceKeyHelper": "Disimpan di penyimpanan aman ponsel ini",
+  "companionVoiceModel": "Model",
+  "companionVoiceVoice": "Suara",
+  "companionVoiceVoiceHelper": "Nama suara layanan, seperti alloy, atau pembicara di server Anda sendiri",
+  "companionVoiceRequest": "Permintaan",
+  "companionVoiceUrl": "URL permintaan",
+  "companionVoiceUrlHelper": "{text} juga berlaku di URL",
+  "companionVoiceMethod": "Metode",
+  "companionVoiceHeaders": "Header",
+  "companionVoiceHeadersHelper": "Satu per baris; disimpan di penyimpanan aman",
+  "companionVoiceBody": "Isi",
+  "companionVoiceBodyHelper": "{text} menjadi apa yang dia katakan",
+  "companionVoiceField": "Bidang audio",
+  "companionVoiceFieldHelper": "Jika jawabannya JSON: letak audio (base64 atau tautan), misalnya data.audio. Biarkan kosong jika jawabannya berupa audio",
+  "companionVoicePrivacy": "Apa yang dia katakan dikirim ke layanan yang Anda masukkan.",
+  "companionVoicePreview": "Pratinjau",
+  "companionVoicePreviewing": "Meminta…",
+  "companionVoicePreviewOk": "Berhasil. Apakah Anda mendengarnya?",
+  "companionVoicePreviewFailed": "Gagal: {reason}",
+  "@companionVoicePreviewFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionVoiceNotSetUp": "Isi alamat di atas dulu.",
+  "companionVoiceFallback": "Layanan suaranya tidak dapat dijangkau, jadi suara ponsel yang menggantikan",
+  "companionGreetFirstNameless": "Hai, sekarang saya tinggal di sini. Senang bertemu Anda.",
+  "companionRenamed": "\"{name}\"... oke, mulai sekarang itu nama saya.",
+  "@companionRenamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionVoicePreset": "Layanan populer",
+  "companionVoicePresetHint": "Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: cukup tambahkan kunci",
+  "companionVoiceService": "Layanan",
+  "companionVoiceKeyWhere": "Dapatkan di {site}; disimpan di penyimpanan aman ponsel ini",
+  "@companionVoiceKeyWhere": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "companionVoiceVoiceCustomHelper": "Pilih salah satu, atau ketik ID suara yang diberikan layanan",
+  "companionVoiceStyle": "Gaya bicara",
+  "companionVoiceStyleHelper": "Jelaskan nada bicaranya dan layanan akan membacakan dengan nada itu; biarkan kosong untuk suara gadis lembut bawaan",
+  "companionVoiceFemale": "perempuan",
+  "companionVoiceMale": "laki-laki",
+  "companionClonePreset": "Suara bawaan",
+  "companionCloneMine": "Kloning suara",
+  "companionVoicePresetVoice": "Suara bawaan",
+  "companionCloneRecording": "Rekaman",
+  "companionCloneHelper": "5–30 detik satu orang berbicara tanpa suara latar, mp3 atau wav, maksimal 7 MB. Gunakan hanya suara Anda sendiri, atau suara yang pemiliknya setuju. Setiap kalimat yang dia ucapkan mengirim rekaman ini ke Xiaomi.",
+  "companionCloneNone": "Belum ada rekaman",
+  "companionCloneReady": "Terunggah · {detail}",
+  "@companionCloneReady": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCloneSeconds": "{n} d",
+  "@companionCloneSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "companionClonePick": "Pilih rekaman",
+  "companionCloneReplace": "Ganti",
+  "companionCloneTooLarge": "Rekamannya terlalu besar (maksimal 7 MB). Potong lalu coba lagi.",
+  "companionCloneNotAudio": "Hanya rekaman mp3 atau wav yang bisa dipakai.",
+  "companionCloneFailed": "Rekaman itu tidak dapat dibaca.",
+  "companionMenuPersona": "Tentang dia",
+  "companionPersonaName": "Nama",
+  "companionPersonaNameHelper": "Biarkan kosong untuk memakai nama dari pak",
+  "companionPersonaCallMe": "Panggilan untuk Anda",
+  "companionPersonaCallMeHint": "mis. Sam",
+  "companionPersonaCallMeHelper": "Biarkan kosong jika tidak ingin panggilan khusus",
+  "companionPersonaText": "Kepribadian",
+  "companionPersonaTextLabel": "Siapa dia dan cara dia bicara",
+  "companionPersonaTextHelper": "Kepribadian, siapa dia, cara bicara, apa yang tidak akan dia katakan: semuanya bisa Anda tulis atau hapus. Aplikasi hanya menambahkan format penanda ekspresinya.",
+  "companionPersonaReset": "Atur ulang",
+  "companionPersonaFooter": "Mode ringan memakainya mulai balasan berikutnya; mode penuh memberi tahu dia lewat pesan Anda berikutnya.",
+  "companionMenuMoves": "Gerakan dan ekspresi",
+  "companionMovesHint": "Ini semua berasal dari model. Yang diaktifkan ditawarkan ke AI (maksimal 24 ekspresi dan 24 gerakan, sesuai urutan daftar) dan dia pakai dalam balasannya; ketuk nama untuk memberi nama yang lebih jelas, ketuk ▶ untuk mencobanya padanya.",
+  "companionMovesNone": "Model ini tidak membawa ekspresi atau gerakan sendiri; dia memakai bawaan.",
+  "companionMovesRename": "Ganti nama",
+  "companionMovesTry": "Coba",
+  "companionPackLegacyModel": "Ini model Cubism 2 lama (.moc dan model.json); runtime di ponsel hanya membaca .moc3 dari Cubism 3 ke atas. Buka di Cubism Editor, ekspor sebagai moc3 lalu impor hasilnya.",
+  "companionFailedMocVersion": "Model ini diekspor oleh Cubism yang lebih baru (versi moc {version}); runtime di ponsel membaca sampai {latest}. Ekspor untuk versi lebih lama di Cubism Editor lalu impor hasilnya.",
+  "@companionFailedMocVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMenuAdapt": "Sesuaikan model ini",
+  "companionAdaptHint": "Model Anda sendiri (kunci Anda, ditagih per permintaan) membaca karakter ini dan mencocokkan kepala, mata, ekspresi, serta titik yang bisa disentuh. Yang dikirim: nama model, daftar parameternya, nama ekspresi, gerakan, dan bagian, apa yang Anda tulis di bawah, serta penyesuaian saat ini. Tidak pernah file model atau teksturnya.",
+  "companionAdaptOffer": "Model ini perlu disesuaikan: model Anda sendiri membaca daftar parameter serta nama ekspresi dan gerakannya (tanpa file model), memakai kunci Anda sekali. Model baru setelah ini disesuaikan sendiri; Anda bisa mematikannya di menu.",
+  "companionAdaptOfferYes": "Sesuaikan",
+  "companionAdaptOfferNo": "Nanti saja",
+  "companionAdaptNote": "Ada yang salah? (opsional)",
+  "companionAdaptNoteHint": "Misalnya: tepuk kepala tidak bereaksi, wajahnya jadi gelap saat senang",
+  "companionAdaptRun": "Biarkan AI yang menyesuaikan",
+  "companionAdaptUndo": "Batalkan penyesuaian",
+  "companionAdaptAuto": "Sesuaikan model baru saat diimpor",
+  "companionAdaptStart": "Biar saya biasa dengan tubuh ini…",
+  "companionAdaptDone": "Nah, saya sudah paham tubuh ini.",
+  "companionAdaptDoneNote": "Nah, saya sudah paham tubuh ini. {note}",
+  "@companionAdaptDoneNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAdaptUndone": "Oke, kembali seperti semula.",
+  "companionAdaptNoKey": "Untuk menyesuaikan saya memakai model Anda, tambahkan kunci API di Pengaturan dulu.",
+  "companionAdaptFailed": "Itu tidak berhasil ({reason}). Anda bisa coba lagi dari Sesuaikan model ini di menu.",
+  "@companionAdaptFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionAdaptUnreadable": "jawaban model tidak masuk akal",
+  "companionAdaptEmpty": "model tidak menemukan yang cocok",
+  "companionAdaptNetwork": "tidak ada koneksi",
+  "companionMemoryMigrationPending": "Sebagian memori lama belum dipindahkan. Yang asli tetap disimpan. Anda bisa coba lagi nanti.",
+  "companionMemoryWaiting": "Ekstraksi memori sedang menunggu. Kata-kata asli Anda tersimpan di ponsel ini.",
+  "companionMemoryWidgetPending": "Baris lama di widget akan segera hilang.",
+  "companionMemoryConfiguration": "Kanal ini belum siap menyimpan memori baru otomatis. Kata-kata Anda tetap disimpan; Anda masih bisa mengedit memori.",
+  "companionMemoryWording": "Ubah kata saja",
+  "companionMemoryPin": "Sematkan",
+  "companionMemoryUnpin": "Lepaskan sematan",
+  "companionMemoryConfirmReality": "Ini benar dalam kehidupan saya",
+  "companionMemorySources": "Kata-kata asli saya",
+  "companionMemoryEditSource": "Ubah kata-kata ini",
+  "companionMemoryDeleteSource": "Hapus salinan di ponsel",
+  "companionMemoryDeleteSourceHint": "Hapus kata-kata ini dari ponsel dan memori yang hanya didukungnya. Percakapan host lama dan salinan terpisah tetap ada.",
+  "companionMemoryNoSource": "Ini ditulis manual, atau sumber aslinya sudah tidak tersedia.",
+  "companionMemoryCleanupUnknown": "Saya tidak dapat memastikan semua pesan asli yang harus dihapus. Tidak ada yang dihapus.",
+  "companionMemoryTooLong": "Terlalu panjang untuk diekstraksi otomatis pada versi ini",
+  "companionMemoryNotExtracted": "Kumpulan ini tidak disimpan sebagai memori",
+  "companionMemoryPending": "Belum diproses",
+  "companionMemorySourceKept": "Kata-kata asli disimpan",
+  "companionMemoryDisplayOnly": "Catatan lama, disimpan untuk dilihat",
+  "companionMemoryCancelled": "Rencana dibatalkan",
+  "companionMemoryLess": "Sebutkan lebih jarang",
+  "companionMemoryNever": "Jangan sebutkan lagi",
+  "companionMemoryNormal": "Boleh disebut lagi",
+  "companionMemoryCancelPlan": "Batalkan rencana ini",
+  "companionMemoryActions": "Opsi untuk memori ini",
+  "companionMemoryWhich": "Mana yang Anda maksud?",
+  "companionMemoryForgotten": "Oke, sudah saya lupakan.",
+  "companionMemoryNeverDone": "Oke, saya tidak akan menyebutnya lagi.",
+  "companionMemoryLessDone": "Oke, saya akan lebih jarang menyebutnya.",
+  "companionMemoryNormalDone": "Tentu, kita bisa membicarakannya kapan pun Anda mau.",
+  "companionMemoryCancelledDone": "Oke, saya tidak akan menunggu untuk bertanya lagi.",
+  "companionMemoryCorrected": "Oh, saya sempat salah paham.",
+  "companionMemoryHostSourceRemaining": "Salinan di ponsel sudah dihapus. Percakapan lama di host tetap ada; Anda bisa menghapus percakapan itu dari daftar obrolan.",
+  "companionMemoryHostRestarted": "Host sudah dimulai ulang. Pesan Anda tersimpan; ketuk Kirim lagi untuk melanjutkan.",
+  "companionMemoryUsage": "Penggunaan model",
+  "companionMemoryUsageHint": "Catatan permintaan terbaru. Tidak tahu tidak berarti gratis; biaya hanya perkiraan memakai tarif terverifikasi, bukan tagihan penyedia. Catatan host hanya mencakup panggilan obrolan pendamping yang tercatat.",
+  "companionMemoryUsageUnknown": "Tidak diketahui",
+  "companionMemoryUsageExtract": "Ekstraksi memori",
+  "companionMemoryUsageOrganize": "Penggabungan memori",
+  "companionMemoryUsageChat": "Obrolan",
+  "companionMemoryUsageWaiting": "Menunggu catatan penggunaan",
+  "companionMemoryUsageIncomplete": "Catatan penggunaan tidak lengkap; yang diketahui tetap disimpan",
+  "companionMemoryUsageInput": "Input tanpa cache",
+  "companionMemoryUsageCacheRead": "Baca cache",
+  "companionMemoryUsageCacheWrite": "Tulis cache",
+  "companionMemoryUsageOutput": "Output",
+  "companionMemoryUsageCost": "Perkiraan biaya",
+  "companionMemoryUsageNotSent": "Tidak dikirim secara lokal",
+  "companionMemoryUsageEmpty": "Belum ada penggunaan yang tercatat",
+  "companionMemoryHostUnsupported": "Host ini agak ketinggalan, jadi di sini dia belum bisa mengingat apa yang Anda bicarakan. Perbarui host untuk memperbaikinya.",
+  "companionMemoryPostponedDone": "Oke, kita lanjutkan saat Anda punya waktu baru.",
+  "companionTasksTitle": "Tugas",
+  "companionTasksEmpty": "Anda belum meminta saya melakukan apa pun.",
+  "companionTasksEarlier": "Tugas sebelumnya",
+  "companionTaskMissing": "Saya tidak menemukan yang ini lagi.",
+  "companionTaskChanged": "Ini diubah belakangan. Saya memakai yang terbaru.",
+  "companionReminderEdit": "Ubah pengingat",
+  "companionReminderCancel": "Jangan ingatkan saya",
+  "companionReminderText": "Ingatkan Anda tentang",
+  "companionReminderWhen": "Tanggal dan waktu",
+  "companionReminderWhenHint": "Misalnya 2026-11-21 08:00",
+  "companionReminderZone": "Zona waktu",
+  "companionReminderZoneHint": "Misalnya Asia/Shanghai atau +08:00",
+  "companionReminderQueued": "Oke, permintaan pengingatnya sudah saya simpan. Saya belum memastikan sudah terpasang.",
+  "companionReminderDone": "Selesai. Saya akan mengingatkan tepat waktu.",
+  "companionReminderUnknown": "Saya kurang yakin yang ini berhasil dipasang. Boleh cek alarm sistem Anda?",
+  "companionReminderFailed": "Maaf, saya gagal memasang yang ini.",
+  "companionReminderCancelled": "Oke, saya tidak akan mengingatkan Anda tentang ini.",
+  "companionReminderTextMissing": "Apa yang harus saya ingatkan?",
+  "companionReminderDateMissing": "Tanggal mana yang harus saya ingatkan?",
+  "companionReminderTimeMissing": "Jam berapa pada hari itu?",
+  "companionReminderZoneMissing": "Zona waktu mana yang harus dipakai?",
+  "companionReminderGap": "Waktu itu terlewati pada hari tersebut (daylight saving). Pilih waktu lain?",
+  "companionReminderOverlap": "Waktu itu terjadi dua kali pada hari tersebut. Mana yang dimaksud?",
+  "companionReminderFirst": "Yang pertama",
+  "companionReminderSecond": "Yang kedua",
+  "companionReminderNotificationsMissing": "Sudah terpasang, tetapi notifikasi nonaktif, jadi saya tidak bisa menghubungi Anda saat waktunya. Aktifkan di pengaturan sistem.",
+  "companionReminderChannelMissing": "Sudah terpasang, tetapi notifikasi pengingat nonaktif, jadi saya tidak bisa menghubungi Anda saat waktunya. Aktifkan di pengaturan sistem.",
+  "companionReminderGroupMissing": "Sudah terpasang, tetapi grup notifikasi pengingat nonaktif, jadi saya tidak bisa menghubungi Anda saat waktunya. Aktifkan di pengaturan sistem.",
+  "companionReminderTimePassed": "Waktu itu sudah lewat, jadi saya tidak mengingatkan terlambat.",
+  "companionReminderInvalidTime": "Waktunya kurang jelas. Sebutkan lagi tanggal, jam, dan zona waktunya?",
+  "companionReminderCancelUnknown": "Permintaan pembatalan tersimpan. Saya belum memastikan pengingat ini sudah dihapus.",
+  "companionReminderWhich": "Mana yang Anda maksud? Ketuk di Tugas.",
+  "companionReminderSyntax": "Sebutkan hari dan jam, misalnya “Ingatkan saya besok 08:00 untuk membawa KTP”.",
+  "companionReminderSaveFailed": "Gagal menyimpan. Apa yang Anda tulis masih ada di sini. Coba lagi?",
+  "companionReminderSettings": "Buka pengaturan sistem",
+  "companionReminderCheck": "Muat ulang",
+  "companionReminderUnknownNotification": "Pengingat ini mungkin sudah berbunyi. Saya tidak yakin.",
+  "companionReminderUnhandled": "Saya belum bisa membantu bagian ini: {text}",
+  "companionReminderCancelSource": "Batalkan pengingat untuk {text}",
+  "@companionReminderUnhandled": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@companionReminderCancelSource": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReminderNotHere": "Yang ini tidak dipasang di ponsel ini, jadi saya tidak bisa mengubah atau membatalkannya di sini.",
+  "companionReminderPlatformUnavailable": "Saya tidak bisa melihat pengingat ponsel Anda saat ini. Cek lagi sebentar?",
+  "companionReminderPastRegistration": "Ini sudah dipasang sebelumnya.",
+  "companionLookupAccepted": "Oke, saya akan mencarinya dan meletakkan hasilnya di Tugas.",
+  "companionLookupSyntax": "Museum atau perpustakaan mana, dan hari kapan? Sebutkan nama lengkap dan tanggalnya.",
+  "companionLookupDateMissing": "Tanggal mana yang harus saya cek? Berikan tanggal yang spesifik.",
+  "companionLookupZoneMissing": "Di zona waktu apa? Sebutkan tanggal dan zona waktu bersamaan.",
+  "companionLookupWhich": "Pencarian mana yang harus saya hapus? Ketuk di Tugas.",
+  "companionLookupQueued": "Saya sedang mencarinya. Tunggu sebentar.",
+  "companionLookupDone": "Ketemu. Sumber bacaannya ada di bawah.",
+  "companionLookupPartial": "Sebagian ketemu, tapi saya masih belum bisa memastikan untuk hari itu.",
+  "companionLookupFailed": "Kali ini saya tidak menemukan apa pun yang meyakinkan, jadi belum bisa menyimpulkan.",
+  "companionLookupUnknown": "Jawabannya kurang jelas kali ini. Untuk sementara saya tidak akan mencarinya lagi.",
+  "companionLookupCancelled": "Oke, saya tidak akan mencarinya.",
+  "companionLookupCancelUnknown": "Permintaan berhenti tersimpan. Saya belum memastikan pencarian awalnya sudah berhenti.",
+  "companionLookupUnavailable": "Saya tidak bisa menjangkau sumber mana pun untuk mencari ini sekarang, jadi belum ada jawaban.",
+  "companionLookupDeadline": "Waktu yang kita sepakati sudah lewat, jadi saya berhenti di sini.",
+  "companionLookupInputLimit": "Terlalu banyak yang harus dibaca sekaligus. Ini sumber yang saya baca.",
+  "companionLookupQueryLong": "Nama itu agak panjang. Ada nama lebih singkat yang tidak akan tertukar?",
+  "companionLookupAnswerIncomplete": "Halamannya ketemu, tapi belum saya rangkum. Ini sumber yang saya baca.",
+  "companionLookupNotHere": "Ini tidak dicari di ponsel ini, jadi saya hanya bisa menunjukkan apa yang saya temukan.",
+  "companionLookupSources": "Sumber bacaan",
+  "companionLookupSearchOnly": "Hanya melihat cuplikan hasil pencarian; halaman tidak dibuka",
+  "companionLookupNoTitle": "Tanpa judul",
+  "companionLookupCancel": "Jangan cari",
+  "companionLookupSaveFailed": "Gagal terkirim. Coba lagi sebentar?",
+  "companionLookupCancelSource": "Batalkan pencarian untuk {name}",
+  "@companionLookupCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupObservedAt": "Dibaca pada {time}",
+  "@companionLookupObservedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupViewSources": "Lihat sumber bacaan · {name}",
+  "@companionLookupViewSources": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesTitle": "Ubah catatan jadi daftar tugas",
+  "companionNotesView": "Lihat",
+  "companionNotesSyntax": "Catatan hari mana yang harus saya rapikan, dan apakah komputer boleh terus berjalan setelah Anda pergi? Setelah itu Anda bisa memilih foldernya.",
+  "companionNotesDateMissing": "Tanggal, zona waktu, atau batas waktunya belum jelas. Sebutkan lagi?",
+  "companionNotesConnect": "Hubungkan dulu komputer yang berisi catatan Anda, lalu pilih foldernya.",
+  "companionNotesOriginalHost": "Ini ada di komputer yang sebelumnya Anda pakai. Hubungkan ke sana dan saya akan melanjutkannya.",
+  "companionNotesUnavailable": "Komputer ini belum bisa mengerjakan ini sekarang.",
+  "companionNotesNoDirectory": "Belum ada folder yang dipilih, jadi saya belum memulai.",
+  "companionNotesChooseDirectory": "Pilih folder catatan",
+  "companionNotesChooseOutput": "Pilih tempat menyimpan",
+  "companionNotesKeepDirectory": "Folder catatan yang sama",
+  "companionNotesKeepOutput": "Folder penyimpanan yang sama",
+  "companionNotesWhich": "Mana yang harus saya hapus? Ketuk di Tugas.",
+  "companionNotesQueued": "Baik. Menunggu komputer mengambilnya.",
+  "companionNotesRunning": "Komputer sudah menerima tugas ini. Hasilnya belum siap.",
+  "companionNotesDone": "Selesai. Daftar tugas disimpan sebagai file baru. Ketuk untuk membacanya.",
+  "companionNotesPartial": "Berhenti di tengah. Anda bisa melihat apa yang sudah ada sejauh ini.",
+  "companionNotesFailed": "Yang ini tidak berhasil.",
+  "companionNotesWaiting": "Ini belum bisa dilanjutkan. Permintaannya masih ada di sini.",
+  "companionNotesUnknown": "Saya kurang yakin apa yang terjadi di komputer sekarang.",
+  "companionNotesCancelUnknown": "Permintaan berhenti tersimpan, tetapi saya belum memastikan komputer sudah berhenti. File yang sudah ditulis tetap ada.",
+  "companionNotesCancelled": "Oke, saya sudah berhenti. File yang sudah ditulis tetap ada.",
+  "companionNotesPauseUnavailable": "Anda minta berhenti saat Anda pergi, tapi saya tidak bisa memastikan sekarang apakah Anda sudah pergi, jadi saya belum mulai. Lebih baik tetap lanjut setelah Anda pergi?",
+  "companionNotesOpportunityLost": "Saya terlewat menyerahkannya ke komputer, dan Anda bilang jangan menunggu sampai daring. Beri tahu saya jika masih ingin dikerjakan.",
+  "companionNotesDeadline": "Batas waktu yang disepakati sudah lewat, jadi saya tidak akan melanjutkan.",
+  "companionNotesOriginalPending": "Komputer menerima perubahan Anda. Beri waktu sebentar.",
+  "companionNotesSaveFailed": "Gagal terkirim. Masih ada di sini. Coba lagi sebentar?",
+  "companionNotesModifiedDay": "Saya akan mengubah catatan di folder ini yang diubah hari itu (Markdown dan teks biasa) jadi daftar tugas. File Anda tetap apa adanya.",
+  "companionNotesNoInputs": "Tidak ada catatan di folder ini yang diubah hari itu, jadi tidak ada daftar tugas.",
+  "companionNotesOutputExists": "Sudah ada file dengan nama itu, jadi saya membiarkannya. Pilih nama baru.",
+  "companionNotesFileCountLimit": "Lebih dari 20 catatan cocok. Itu banyak. Coba folder yang lebih kecil, atau dibagi?",
+  "companionNotesFileSizeLimit": "Satu catatan lebih dari 64 KiB, terlalu panjang bagi saya. Persempit; saya lebih baik tidak membaca setengahnya saja.",
+  "companionNotesTotalSizeLimit": "Catatan-catatan ini total lebih dari 256 KiB. Persempit, atau dibagi?",
+  "companionNotesModelLimit": "Itu lebih banyak daripada yang bisa saya baca sekaligus. Persempit; saya lebih baik tidak membaca setengahnya saja.",
+  "companionNotesPause": "Berhenti saat saya pergi",
+  "companionNotesForegroundStart": "Lanjutkan di sini",
+  "companionNotesForegroundReady": "Saya akan minta komputer melanjutkan selama Anda tetap di sini. Saat Anda pergi, saya akan memintanya jeda; kita cek progresnya saat Anda kembali.",
+  "companionNotesForegroundUnknown": "Progres komputer belum saya konfirmasi. Muat ulang untuk memeriksa.",
+  "companionNotesContinue": "Lanjut setelah saya pergi",
+  "companionNotesAllowQueue": "Jika komputer luring, tunggu",
+  "companionNotesNoQueue": "Jika komputer luring, jangan tunggu",
+  "companionNotesApproval": "Komputer memerlukan persetujuan Anda untuk melanjutkan.",
+  "companionNotesOpenFile": "Baca daftar tugas",
+  "companionNotesFileMissing": "Saya tidak menemukan file ini lagi, dan saya tidak membuat ulang.",
+  "companionNotesFileChanged": "File ini diubah belakangan; sudah bukan yang saya tulis.",
+  "companionNotesFileUnknown": "Saya tidak bisa membuka file ini sekarang.",
+  "companionNotesCancel": "Jangan lakukan",
+  "companionNotesEdit": "Ubah",
+  "companionNotesDate": "Catatan hari apa",
+  "companionNotesFilename": "Nama file baru (.md atau .txt)",
+  "companionNotesDeadlineField": "Batas waktu baru (biarkan kosong untuk mempertahankan)",
+  "companionNotesClearDeadline": "Tanpa batas waktu",
+  "companionNotesKeepDeadline": "Batas waktu yang sama",
+  "companionNotesSourceDirectory": "Catatan di: {path}",
+  "@companionNotesSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesOutputDirectory": "Disimpan ke: {path}",
+  "@companionNotesOutputDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesDue": "Selesai sebelum {time}",
+  "@companionNotesDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesCancelSource": "Batalkan tugas catatan untuk “{name}”",
+  "@companionNotesCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesAmendSource": "Ubah tugas catatan: catatan dari {date}, simpan sebagai “{name}”, batas waktu: {deadline}; {afterExit}; {queue}; {source}; {output}.",
+  "@companionNotesAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesRetry": "Biarkan komputer melanjutkan",
+  "companionNotesSubmitSaved": "Serahkan ke komputer sekarang",
+  "companionNotesResendOriginal": "Serahkan ke komputer lagi",
+  "companionNotesResendCancel": "Beritahu komputer untuk berhenti lagi",
+  "companionNotesResendAmend": "Kirim perubahan ke komputer lagi",
+  "companionMapChoose": "Aplikasi peta mana yang ingin Anda pakai?",
+  "companionMapSystemChoice": "Biarkan saya memilih di sistem",
+  "companionMapDone": "Alamat sudah diserahkan ke aplikasi peta.",
+  "companionMapUnknown": "Saya belum bisa memastikan apakah peta sudah terbuka. Saya tidak akan membukanya lagi otomatis.",
+  "companionMapCancelled": "Pembukaan ini dibatalkan. Jika peta sudah terbuka, biarkan tetap terbuka.",
+  "companionMapUnavailable": "Peta tidak tersedia saat ini. Anda tetap bisa menyalin alamatnya.",
+  "companionMapNotHere": "Catatan ini dari sebelumnya. Anda bisa menyalin alamatnya atau membukanya lagi jika diperlukan sekarang.",
+  "companionMapFailed": "Peta tidak terbuka. Alamatnya ada di sini untuk disalin.",
+  "companionMapChoiceWaiting": "Layar pemilih aplikasi terbuka. Saya belum bisa memastikan peta mana yang menerima alamat itu.",
+  "companionMapWaiting": "Peta belum terbuka kali ini. Alamatnya tersimpan.",
+  "companionMapQueued": "Alamat tersimpan. Peta belum terbuka.",
+  "companionMapSyntax": "Berikan satu alamat lengkap, misalnya: 在地图打开“文华路 18 号东门”. Pilih salah satu jika ada beberapa.",
+  "companionMapWhich": "Alamat mana yang ingin Anda ubah atau buka lagi? Anda bisa memilihnya di tugas.",
+  "companionMapNoTarget": "Tidak ada peta yang dipilih, jadi tidak ada yang terbuka.",
+  "companionMapSaveFailed": "Saya tidak bisa memastikan apakah peta terbuka. Saya tidak akan mencoba lagi otomatis.",
+  "companionMapTarget": "Peta terpilih: {label}",
+  "@companionMapTarget": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMapCopy": "Salin alamat asli",
+  "companionMapView": "Lihat alamat",
+  "companionMapReopen": "Buka lagi",
+  "companionMapCancel": "Batalkan pembukaan ini",
+  "companionMapReopenSource": "Buka alamat ini di peta lagi",
+  "companionMapCancelSource": "Batalkan pembukaan alamat ini di peta",
+  "companionFindTitle": "Cari draf",
+  "companionFindSyntax": "Katakan folder mana yang dicari di level ini, kapan draf diubah, dan apakah boleh lanjut setelah Anda pergi. Sertakan batas waktu jika ada.",
+  "companionFindWhich": "Pencarian mana yang ingin Anda hentikan? Anda bisa memilihnya di tugas.",
+  "companionFindConnect": "Belum ada folder yang dipilih di komputer ini. Hubungkan dan pilih dulu.",
+  "companionFindSavedDirectory": "Pilih folder yang pernah dipakai",
+  "companionFindSeven": "Maksud Anda jam tujuh pagi atau malam?",
+  "companionFindMorningSeven": "07:00 pagi",
+  "companionFindEveningSeven": "19:00 malam",
+  "companionFindDeadlineMissing": "Batas waktunya belum pasti, jadi pencarian ini belum dimulai.",
+  "companionFindChooseDirectory": "Pilih folder “{name}”",
+  "@companionFindChooseDirectory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindChooseAgain": "Pilih folder lain",
+  "companionFindKeepDirectory": "Pakai folder yang sama",
+  "companionFindUnavailable": "Komputer ini belum bisa mencari dan membuka draf Anda.",
+  "companionFindNoDirectory": "Belum ada folder yang dipilih, jadi pencarian ini belum dimulai.",
+  "companionFindDone": "Pencarian selesai. Hasilnya di bawah.",
+  "companionFindPartial": "Saya tidak bisa menyelesaikan seluruh pencarian. Draf yang ketemu dan bagian yang belum selesai tercantum di bawah.",
+  "companionFindFailed": "Pencarian ini tidak bisa diselesaikan. Catatan sebelumnya tetap ada.",
+  "companionFindWaiting": "Pencarian belum bisa dilanjutkan. Anda bisa cek lagi nanti.",
+  "companionFindCancelled": "Pencarian sudah dihentikan. Hasil sebelumnya tetap ada.",
+  "companionFindCancelUnknown": "Permintaan berhenti tersimpan, tapi saya belum memastikan komputer sudah berhenti. Hasil sebelumnya tetap ada.",
+  "companionFindCancel": "Hentikan pencarian",
+  "companionFindCancelSource": "Batalkan pencarian draf ini",
+  "companionFindAmendSource": "Ubah pencarian ini: hanya file {formats} yang diubah pada {date} di level ini. Batas waktu: {deadline}; {afterExit}; {queue}; {source}.",
+  "@companionFindAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "formats": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindDate": "Tanggal perubahan draf",
+  "companionFindScope": "Hanya file {formats} yang diubah hari ini di level ini. File asli tidak diubah.",
+  "@companionFindScope": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindSourceDirectory": "Folder pencarian: {path}",
+  "@companionFindSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindReport": "Draf yang ditemukan kali ini",
+  "companionFindPreviousReport": "Hasil pencarian sebelumnya",
+  "companionFindCoverage": "Memeriksa {entries} entri, termasuk {supported} dalam format yang dipilih, dan menemukan {matches} draf yang cocok dengan tanggal itu.",
+  "@companionFindCoverage": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "supported": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindEnumerationComplete": "Nama file di level ini sudah diperiksa. Lihat di bawah file mana yang bisa dibuka. File yang ditambahkan saat pencarian berjalan mungkin tidak ikut tercakup.",
+  "companionFindEnumerationPartial": "Beberapa bagian belum dicari tuntas.",
+  "companionFindEntryLimit": "Pencarian ini memeriksa maksimal 200 entri. Entri sisanya belum diperiksa.",
+  "companionFindCandidateLimit": "Lebih dari 20 draf cocok dengan tanggal itu. 20 pertama tercantum di sini.",
+  "companionFindEmpty": "Tidak ada draf dalam format dan tanggal yang dipilih di area yang dicari.",
+  "companionFindGap": "Bagian ini masih perlu diperiksa: {name}",
+  "@companionFindGap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindModified": "Diubah: {time}",
+  "@companionFindModified": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindWasOpenable": "Draf ini bisa dibuka saat itu. Membukanya sekarang akan memeriksa apakah sudah berubah.",
+  "companionFindWasUnreadable": "Draf ini tidak bisa dibaca saat itu.",
+  "companionFindOpenSource": "Buka yang asli ini",
+  "companionFindSourceOffline": "Daftarnya masih ada. Hubungkan ke komputer asli untuk membuka draf.",
+  "companionFindSourceMissing": "Draf ini tidak ditemukan lagi. Daftar hasil pencarian sebelumnya tetap ada.",
+  "companionFindSourceChanged": "Draf ini sudah diganti atau diubah. Saya tidak bisa memastikan masih draf yang sama.",
+  "companionFindSourceUnreadable": "Draf ini tidak bisa dibuka sepenuhnya. Tidak diganti dengan file lain.",
+  "companionFindSourceUnknown": "Draf ini tidak bisa dibuka sekarang. Hubungkan ke komputer asli lalu coba lagi.",
+  "companionFindDeadline": "Batas waktu yang disepakati sudah lewat. Pencarian baru tidak akan dimulai. Hasil yang ada tetap di sini.",
+  "companionFindOriginalPending": "Komputer menerima perubahan dan masih perlu mengonfirmasi pencarian awal.",
+  "companionFindUnknown": "Saya belum memastikan apakah komputer menerima pencarian ini dan sampai mana progresnya.",
+  "companionCompareTitle": "Bandingkan dua draf",
+  "companionCompareA": "A · draf lebih awal",
+  "companionCompareB": "B · draf lebih baru",
+  "companionCompareSyntax": "Pilih A sebagai draf lebih awal dan B sebagai draf lebih baru, lalu katakan apakah harus menunggu komputer dan lanjut setelah Anda pergi. Sertakan batas waktu jika ada.",
+  "companionCompareWhich": "Perbandingan mana yang harus dihentikan? Buka tugas itu lalu pilih Berhenti.",
+  "companionCompareDeadlineMissing": "Batas waktunya belum jelas. Sebutkan tanggal, jam, dan zona waktu.",
+  "companionCompareUnavailable": "Komputer ini belum bisa membandingkan dua draf.",
+  "companionCompareConnect": "Hubungkan komputer asli dulu untuk memilih A dan B. Draf yang pernah dipilih belum tersedia luring.",
+  "companionCompareAmbiguousFile": "Lebih dari satu draf terpilih punya nama ini. Hubungkan ke komputer asli untuk memilih ulang.",
+  "companionCompareNoInputs": "Kedua draf asli belum dipilih, jadi perbandingan ini belum dimulai.",
+  "companionCompareOriginalHost": "Kesepakatan dan hasil yang ada tetap disimpan. Hubungkan komputer asli untuk memeriksa lagi.",
+  "companionCompareSaveFailed": "Perbandingan belum bisa dikonfirmasi. Cek lagi tugas ini nanti.",
+  "companionCompareSaved": "Pilih {side} yang pernah dipilih",
+  "@companionCompareSaved": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseDirectory": "Pilih folder yang berisi {side}",
+  "@companionCompareChooseDirectory": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFilename": "Masukkan nama file untuk {side}",
+  "@companionCompareFilename": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFileLimit": "Masukkan nama persis di dalam folder yang dipilih. File Markdown dan txt sampai 64 KiB setiapnya didukung. File asli tidak akan diubah.",
+  "companionCompareFilenameMissing": "Masukkan nama file.",
+  "companionCompareQueued": "Kedua draf tersimpan, menunggu komputer.",
+  "companionCompareRunning": "Komputer sudah menerima tugas ini. Hasil perbandingan belum siap.",
+  "companionCompareDone": "Perbandingan kedua draf sudah siap.",
+  "companionComparePartial": "Perbandingan ini baru sebagian selesai. Perubahan terverifikasi dan bagian yang tersisa ditampilkan di bawah.",
+  "companionCompareCancelled": "Perbandingan lanjutan dihentikan. Hasil perbandingan sebelumnya tetap ada.",
+  "companionCompareCancelUnknown": "Permintaan berhenti tersimpan, tapi komputer belum mengonfirmasi. Hasil yang ada tetap ada.",
+  "companionCompareWaiting": "Perbandingan ini belum bisa dilanjutkan. Pilihan dan kesepakatan asli tetap ada.",
+  "companionCompareUnknown": "Progres komputer belum jelas. Perbandingan tidak akan dimulai ulang otomatis.",
+  "companionCompareFailed": "Perbandingan tidak bisa diselesaikan. Tugas ini tidak mengubah file asli.",
+  "companionCompareDeadline": "Batas waktu asli sudah lewat. Perbandingan ini tidak akan dijadwalkan ulang.",
+  "companionCompareOriginalPending": "Perubahan tersimpan, tetapi kesepakatan perbandingan asli masih perlu disampaikan.",
+  "companionCompareReport": "Perbandingan ini",
+  "companionCompareUnfinishedReport": "Perbandingan yang belum selesai",
+  "companionComparePreviousReport": "Perbandingan sebelumnya",
+  "companionCompareUnread": "Draf ini belum dibaca sepenuhnya.",
+  "companionCompareChanged": "Draf ini dibaca, tetapi versi aslinya tidak bisa dipastikan saat hasil disiapkan.",
+  "companionCompareIncomplete": "Beberapa bagian belum selesai. Perubahan teks yang terverifikasi tetap disimpan.",
+  "companionCompareIdentical": "Kedua draf yang dibaca untuk perbandingan ini tidak memiliki perubahan teks.",
+  "companionCompareCoverage": "Perbandingan ini menemukan {total} kelompok perubahan teks dan menampilkan {shown} di antaranya.",
+  "@companionCompareCoverage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSourceOrder": "Perubahan terverifikasi di bawah mengikuti urutannya dalam teks. Prioritas latihan belum diurutkan.",
+  "companionCompareDifference": "Perubahan teks {number}",
+  "@companionCompareDifference": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareNoExcerpt": "Tidak ada cuplikan sumber singkat yang bisa ditampilkan di sisi ini.",
+  "companionCompareSuggestions": "Saran latihan",
+  "companionComparePractice": "Perubahan {number}: {practice}",
+  "@companionComparePractice": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSuggestionsUnknown": "Saran latihan belum dikonfirmasi. Perubahan teks terverifikasi tetap disimpan.",
+  "companionCompareSuggestionsMissing": "Saran latihan belum siap. Perubahan teks terverifikasi tetap disimpan.",
+  "companionCompareParagraph": "Paragraf {range}",
+  "@companionCompareParagraph": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBetween": "Antara paragraf {before} dan {after}",
+  "@companionCompareBetween": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareAfter": "Setelah paragraf {number}",
+  "@companionCompareAfter": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBefore": "Sebelum paragraf {number}",
+  "@companionCompareBefore": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareLines": "Di dekat baris {range}",
+  "@companionCompareLines": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareCancel": "Hentikan perbandingan",
+  "companionCompareCancelSource": "Batalkan perbandingan ini dan simpan hasil yang sudah kembali.",
+  "companionCompareAmendSource": "Ubah perbandingan ini: {deadline}; {exit}; {queue}; {inputs}. Biarkan kedua file asli tidak berubah.",
+  "@companionCompareAmendSource": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      },
+      "exit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseAgain": "Pilih A dan B lagi",
+  "companionCompareKeepInputs": "Pakai A dan B yang semula dipilih",
+  "companionCompareNewDeadline": "Batas waktu baru memakai zona waktu lokal dari perubahan ini. Biarkan kosong untuk mempertahankan batas waktu asli.",
+  "companionReceiptTitle": "Tabel struk",
+  "companionReceiptSyntax": "Sebutkan empat struk, nama buku kerja baru, dan apakah boleh lanjut setelah Anda pergi. Saya bisa membuat file baru, bukan menimpa yang lama.",
+  "companionReceiptUnavailable": "Komputer ini belum bisa menyiapkan tabel struk ini.",
+  "companionReceiptConnect": "Hubungkan komputer asli untuk memilih keempat struk dan folder keluaran. Saya tidak bisa menebak file asli yang belum pernah dipilih.",
+  "companionReceiptWhich": "Tabel mana yang harus dihentikan? Buka tugas itu lalu batalkan di sana.",
+  "companionReceiptSaveFailed": "Permintaan ini belum berhasil diserahkan. Kata-kata Anda disimpan untuk dicoba lagi.",
+  "companionReceiptOriginalHost": "Hubungkan lagi komputer asli untuk melanjutkan atau memeriksa hasilnya.",
+  "companionReceiptNoInputs": "Keempat struk dan folder keluaran belum semuanya dipilih. Belum ada yang diserahkan.",
+  "companionReceiptInput": "Struk {index}",
+  "@companionReceiptInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedInput": "Pilih struk yang pernah dipilih untuk posisi {index}",
+  "@companionReceiptSavedInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptChooseDirectory": "Folder mana yang berisi struk {index}?",
+  "@companionReceiptChooseDirectory": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFilename": "Nama file struk {index}",
+  "@companionReceiptFilename": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFormats": "Komputer ini bisa membaca {formats}, maksimal 4 MiB setiapnya. Masukkan nama file di dalam folder yang dipilih.",
+  "@companionReceiptFormats": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedOutput": "Folder yang pernah dipilih mana yang harus menampung buku kerja baru?",
+  "companionReceiptQueued": "Tersimpan di ponsel; belum diserahkan ke komputer.",
+  "companionReceiptRunning": "Komputer menerima permintaan; buku kerja belum siap.",
+  "companionReceiptDone": "Buku kerja baru siap dan kolom yang diminta sudah diverifikasi.",
+  "companionReceiptPartial": "Buku kerja baru siap, dengan kolom yang belum diverifikasi dicatat di dalamnya.",
+  "companionReceiptCancelled": "Tidak ada pekerjaan lanjutan. Buku kerja yang sudah ditulis tetap ada.",
+  "companionReceiptFailed": "Buku kerja baru tidak bisa diserahkan. Hasil pengamatan yang sudah ada tetap tercantum di bawah.",
+  "companionReceiptWaiting": "Tugas ini menunggu apa yang dibutuhkan; buku kerja belum siap.",
+  "companionReceiptUnknown": "Belum jelas apakah buku kerja sudah ditulis. Cek tugas asli sebelum membuat yang baru.",
+  "companionReceiptCancelUnknown": "Permintaan berhenti tersimpan. Komputer asli masih perlu mengonfirmasi apakah buku kerja sudah ditulis.",
+  "companionReceiptNoFields": "Keempat struk ini saat ini tidak punya kolom terverifikasi untuk buku kerja, jadi buku kerja kosong tidak dibuat.",
+  "companionReceiptOutputExists": "Sudah ada file dengan nama itu. File itu tidak ditimpa; Anda bisa memilih nama baru.",
+  "companionReceiptDeadline": "Batas waktu yang disepakati sudah lewat. Pekerjaan baru tidak dimulai, tetapi hasil sebelumnya masih bisa dicek.",
+  "companionReceiptOriginalPending": "Komputer belum menerima permintaan asli lengkap dan belum akan memulai buku kerja.",
+  "companionReceiptReport": "Kolom struk yang teramati",
+  "companionReceiptPreviousReport": "Pengamatan struk sebelumnya",
+  "companionReceiptCoverage": "Dalam hasil ini, {count} dari empat struk memiliki kolom terverifikasi.",
+  "@companionReceiptCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptImageScope": "Hanya lapisan teks PDF yang dibaca. Tanggal atau kolom lain dalam gambar tetap belum diverifikasi.",
+  "companionReceiptUnread": "File asli ini belum dibaca sepenuhnya.",
+  "companionReceiptParseFailed": "Teks tidak bisa diekstraksi sepenuhnya dari file asli ini.",
+  "companionReceiptChanged": "Versi asli tidak bisa dipastikan sebelum diterbitkan. Baris ini tidak bisa dianggap terverifikasi.",
+  "companionReceiptDate": "Tanggal",
+  "companionReceiptItem": "Item",
+  "companionReceiptAmount": "Jumlah",
+  "companionReceiptUnverified": "Belum diverifikasi: {reason}",
+  "@companionReceiptUnverified": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFieldUnknown": "teks asli tidak menetapkan kolom ini",
+  "companionReceiptSourcePosition": "Baris {from}–{to}",
+  "@companionReceiptSourcePosition": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptPdfPosition": "Halaman {page}, baris teks hasil ekstraksi {from}–{to}",
+  "@companionReceiptPdfPosition": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenWorkbook": "Buka {name}",
+  "@companionReceiptOpenWorkbook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenFailed": "Buku kerja asli tidak bisa dibuka sekarang. Catatan penyelesaian sebelumnya tetap ada; tidak akan dibuat ulang otomatis.",
+  "companionReceiptChooseAgain": "Pilih keempat struk lagi",
+  "companionReceiptKeepInputs": "Pakai keempat struk yang sama",
+  "companionReceiptOutputName": "Nama file buku kerja baru (.xlsx)",
+  "companionReceiptCancelSource": "Batalkan tugas struk ini; hentikan pekerjaan yang belum selesai dan simpan buku kerja yang sudah ditulis.",
+  "companionReceiptAmendSource": "Ubah tugas struk ini untuk membuat {name}; batas waktu: {deadline}; setelah keluar: {afterExit}; tunggu komputer: {queue}; file asli: {inputs}; folder keluaran: {output}.",
+  "@companionReceiptAmendSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptNoText": "Tidak ada lapisan teks yang bisa dipakai. Kolom dalam gambar tetap belum diverifikasi.",
+  "companionReceiptPassword": "File asli memerlukan kata sandi dan tidak bisa dibaca.",
+  "companionReceiptPdfUnavailable": "Komputer ini belum bisa mengekstrak teks PDF.",
+  "companionReceiptLimit": "File melebihi batas ukuran, halaman, atau teks untuk tugas ini.",
+  "companionReceiptDateUnknown": "Tanggal lengkap tidak bisa diverifikasi, atau tanggalnya ambigu.",
+  "companionReceiptItemUnknown": "Keterangan item yang jelas tidak bisa diverifikasi.",
+  "companionReceiptAmountUnknown": "Jumlah atau mata uang tidak bisa dipastikan.",
+  "companionReceiptKeepOutput": "Pakai folder keluaran asli",
+  "companionReceiptPriorResult": "Buku kerja dari kesepakatan sebelumnya ditemukan; kesepakatan baru belum selesai.",
+  "companionLegacyConversation": "Percakapan lama (karakter tidak tercatat)",
+  "companionScreen": "Tonton layar bersamaku",
+  "companionScreenHint": "Dia menonton layar bersama Anda dan menyapa saat ada yang menarik perhatiannya; layarnya sendiri tidak disimpan, hanya beberapa komentar terakhirnya",
+  "companionScreenNeedsAccess": "Aktifkan dulu layanan aksesibilitas kontrol ponsel, atau biarkan dia merekam layar",
+  "companionScreenAllowProjection": "Izinkan perekaman layar",
+  "companionScreenVision": "Izinkan gambar layar",
+  "companionScreenVisionHint": "Gambar diperiksa untuk privasi dengan pengenalan teks di perangkat (OCR) lebih dulu, jadi harus aktif. Maksimal 512 piksel pada sisi terpanjang, tidak pernah disimpan",
+  "companionScreenVisionTextOnly": "Cara tangkap ini hanya membaca teks; gambar memerlukan tangkapan aksesibilitas dengan pengenalan teks di perangkat aktif",
+  "companionScreenVisionModel": "Model untuk gambar layar",
+  "companionScreenVisionChoose": "Pilih model yang menerima gambar",
+  "companionScreenVisionAvailable": "Model terpilih bisa melihat gambar; gambar hanya dikirim saat pengenalan teks di perangkat aktif, dan tidak pernah disimpan",
+  "companionScreenVisionChecking": "Memeriksa model terpilih; untuk sementara teks saja",
+  "companionScreenVisionUnavailable": "Koneksi atau model ini tidak bisa menerima gambar, jadi penonton layar memakai teks",
+  "companionScreenFrequency": "Seberapa sering dia bicara",
+  "companionScreenQuiet": "Tenang",
+  "companionScreenQuietHint": "Jarang, hanya saat penting",
+  "companionScreenNormal": "Normal",
+  "companionScreenNormalHint": "Satu kata saat ada yang menarik perhatiannya",
+  "companionScreenChatty": "Banyak bicara",
+  "companionScreenChattyHint": "Lebih sering berbicara dengan Anda",
+  "companionScreenLive": "Langsung",
+  "companionScreenLiveHint": "Terus menonton dan bisa menyapa beberapa kali per menit",
+  "companionScreenPerHour": "Maksimal kalimat per jam",
+  "companionScreenPerHourNone": "Tanpa batas",
+  "companionScreenUsageAccess": "Beritahu dia aplikasi apa yang Anda pakai",
+  "companionScreenCost": "Sekitar ¥{amount} hari ini",
+  "@companionScreenCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotices": "Dia mengawasi notifikasi Anda",
+  "companionNoticesHint": "Saat aplikasi yang Anda pilih mendapat notifikasi, dia melihatnya dan hanya bicara jika penting",
+  "companionNoticesNeedsAccess": "Satu langkah lagi: biarkan DSH Go membaca notifikasi",
+  "companionNoticesAllow": "Izinkan",
+  "companionNoticesApps": "Aplikasi yang dia lihat",
+  "companionNoticesAppsEmpty": "Setelah ini aktif, aplikasi yang mengirim notifikasi akan muncul di sini",
+  "companionNoticesAppCount": "{count, plural, =1{1 aplikasi dalam 7 hari terakhir} other{{count} aplikasi dalam 7 hari terakhir}}",
+  "@companionNoticesAppCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesQuiet": "Belum ada notifikasi akhir-akhir ini",
+  "companionNoticesToday": "{received} notifikasi masuk hari ini · dia menyapa {said, plural, =1{satu kali} other{{said} kali}}",
+  "@companionNoticesToday": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "said": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesFooter": "Notifikasi dikirim ke model yang Anda siapkan untuknya (saat ini DeepSeek), dan hanya dari aplikasi yang Anda pilih. Teksnya sendiri tidak disimpan, hanya beberapa catatan yang dibuatnya, yang bisa Anda lihat dan hapus di halaman memori; ponsel ini juga menyimpan jumlah, penggunaan, dan penanda yang mencegah pengulangan. Dia tidak melihat saat ponsel terkunci.",
+  "companionNoticesFailed": "Gagal terkirim; coba lagi",
+  "companionNoticeLevelOff": "Nonaktif",
+  "companionNoticeLevelOffHint": "Dia tidak membaca notifikasi aplikasi ini",
+  "companionNoticeLevelGlance": "Sekilas",
+  "companionNoticeLevelGlanceHint": "Hanya untuk memutuskan apakah perlu memberi tahu Anda; langsung dilupakan setelahnya",
+  "companionNoticeLevelRemember": "Ingat",
+  "companionNoticeLevelRememberHint": "Berita yang layak disimpan, ia catat",
+  "companionMemoryAll": "Semua",
+  "companionMemoryFromNotices": "Dari notifikasi",
+  "companionMemoryNoticesClear": "Hapus semua",
+  "companionMemoryNoticesClearTitle": "Lupakan apa yang dia lihat di notifikasi?",
+  "companionMemoryNoticesClearBody": "Semua catatan yang dibuatnya dari notifikasi dihapus, dan hal yang sama tidak akan dicatat lagi.",
+  "companionPanelCompany": "Menemani",
+  "companionPanelHer": "Dia",
+  "companionPanelTalk": "Percakapan",
+  "companionPanelMore": "Lainnya",
+  "companionDrawerHere": "Selalu di sini",
+  "companionDrawerRoom": "Ruang pendamping",
+  "companionTabRoom": "Ruang",
+  "companionTabMemory": "Memori",
+  "companionTabTasks": "Tugas",
+  "companionTabHer": "Dia",
+  "companionDrawerReminderToday": "Pengingat pukul {time}",
+  "@companionDrawerReminderToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderTomorrow": "Besok {time}",
+  "@companionDrawerReminderTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderLater": "Pengingat {date}",
+  "@companionDrawerReminderLater": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAsk": "Hapus juga kata-kata aslinya — “{quote}”? Tidak bisa dibatalkan.",
+  "@companionRawEraseAsk": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAskMany": "Hapus juga kata-kata aslinya — “{quote}” dan {count} baris semuanya? Tidak bisa dibatalkan.",
+  "@companionRawEraseAskMany": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionRawEraseYes": "Hapus",
+  "companionRawEraseNo": "Simpan",
+  "companionRawErased": "Selesai, kata-kata aslinya juga hilang.",
+  "companionRawKept": "Oke, kata-kata aslinya tetap ada.",
+  "companionRawEraseGone": "Sudah terlambat kali ini; kata-kata aslinya masih ada.",
+  "companionSetupWorkshop": "Cari di Workshop",
+  "companionRosterTitle": "Para pendamping",
+  "companionRosterHere": "Di ruang",
+  "companionRosterAdd": "Tambah pendamping",
+  "companionRosterBring": "Ajak dia ke ruang",
+  "companionRosterRemove": "Hapus dari ponsel ini",
+  "companionRosterRemoveConfirm": "Hapus “{name}” dari ponsel ini? File-nya dihapus; memori dan pengingat tetap ada.",
+  "@companionRosterRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "setupAppearanceTitle": "Pilih tampilan",
+  "setupAppearanceMessage": "Bisa diubah kapan saja di Pengaturan",
+  "setupLightMode": "Mode ringan",
+  "setupCapsulePreparing": "Menyiapkan runtime",
+  "setupCapsuleProgress": "Runtime {percent}%",
+  "@setupCapsuleProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setupCapsuleProgressSemantics": "Menyiapkan runtime, {percent}% selesai",
+  "@setupCapsuleProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setupCapsuleReady": "Runtime siap",
+  "setupCapsuleFailed": "Instalasi gagal",
+  "setupWaitingBody": "Lanjut otomatis setelah siap",
+  "setupNotifyWhenDone": "Kami akan memberi notifikasi saat selesai",
+  "setupAwaitSignIn": "Masuk DeepSeek dibuka setelah siap"
+}

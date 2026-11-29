@@ -1,0 +1,8 @@
+{
+  "mediaVideoLoading": "Memuat video…",
+  "mediaVideoCannotPlay": "Video ini tidak dapat diputar di sini. Coba lagi atau buka di app lain.",
+  "mediaVideoUnsupported": "Pemutaran video di dalam app tidak tersedia pada build ini. Simpan video atau buka di app lain.",
+  "mediaVideoPlay": "Putar",
+  "mediaVideoPause": "Jeda",
+  "mediaVideoSaveFailed": "Video gagal disimpan. Coba lagi."
+}

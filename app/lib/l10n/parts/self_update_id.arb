@@ -1,0 +1,54 @@
+{
+  "selfUpdateTransport": "Rute instalasi",
+  "selfUpdateSystem": "Instalasi normal (default)",
+  "selfUpdateShizuku": "Shizuku",
+  "selfUpdateAdb": "ADB lokal",
+  "selfUpdateSecurityNote": "Setiap rute tetap tunduk pada tanda tangan APK serta kebijakan keamanan Android/vendor. Tidak ada jaminan pemindaian dilewati. Root tidak didukung; rute tidak pernah berganti otomatis setelah kegagalan.",
+  "selfUpdateNativeConfirm": "Hanya pembaruan terverifikasi untuk aplikasi ini yang dipasang, dengan konfirmasi native tetap diperlukan. Memberi izin Shizuku bukan berarti menyetujui instalasi. Kontrol ponsel dan AI Shell boleh tetap nonaktif.",
+  "selfUpdateAuthorize": "Minta izin Shizuku untuk pembaruan",
+  "selfUpdateRefresh": "Segarkan status kanal",
+  "selfUpdateShizukuStatus": "Shizuku: {status}",
+  "selfUpdateReady": "Diizinkan",
+  "selfUpdatePermissionRequired": "Pasang, jalankan, dan izinkan Shizuku terlebih dahulu",
+  "selfUpdateUnsupportedIdentity": "Hanya UID shell 2000 yang didukung; root dan identitas lain tidak didukung",
+  "selfUpdateAdbHint": "Gunakan identitas wireless debugging ponsel ini yang sudah dipasangkan; koneksi dimulai hanya saat Anda menekan Pasang. Jika belum dipasangkan, buka halaman pemasangan Android Shell yang sudah ada tanpa mengaktifkan Kontrol ponsel atau AI Shell. Kode pemasangan dan port tidak disimpan atau dicatat.",
+  "selfUpdatePairing": "Buka panduan pemasangan Android Shell",
+  "selfUpdateAdbPaired": "ADB lokal dipasangkan",
+  "selfUpdateAdbNotPaired": "ADB lokal belum dipasangkan",
+  "selfUpdatePendingTitle": "Memverifikasi hasil instalasi",
+  "selfUpdatePendingMessage": "Instalasi mungkin masih berjalan. Tidak ada retry otomatis atau pergantian rute. Periksa prompt sistem, lalu baca status instalasi sebenarnya.",
+  "selfUpdateUnknownTitle": "Hasil instalasi tidak diketahui",
+  "selfUpdateUnknownMessage": "Waktu habis, koneksi terputus, atau proses keluar tidak membuktikan kegagalan. Tidak ada retry otomatis atau pergantian rute. Baca status instalasi sebenarnya terlebih dahulu.",
+  "selfUpdateReadResult": "Baca status instalasi sebenarnya",
+  "selfUpdateVerifiedTitle": "Versi terpasang terverifikasi",
+  "selfUpdateVerifiedVersion": "Versi saat ini {version} (build {code}), diverifikasi oleh lapisan native.",
+  "selfUpdateFailedTitle": "Instalasi tidak selesai",
+  "selfUpdateFailedMessage": "Lapisan native melaporkan instalasi ini gagal. Periksa prompt sistem dan kode kesalahan, lalu pilih rute instalasi secara eksplisit.",
+  "selfUpdateErrorCode": "Kode kesalahan: {code}",
+  "@selfUpdateShizukuStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@selfUpdateVerifiedVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "@selfUpdateErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "selfUpdateEndWaiting": "Akhiri penantian ini",
+  "selfUpdateEndWaitingNote": "Akhiri penantian ini hanya setelah memastikan sistem tidak lagi melakukan instalasi. Menghapus catatan tidak membatalkan instalasi sistem atau retry/pergantian rute. Konfirmasi native diperlukan lagi."
+}

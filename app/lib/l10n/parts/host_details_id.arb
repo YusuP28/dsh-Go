@@ -1,0 +1,4 @@
+{
+  "hostDetailsConnectionType": "Jenis koneksi",
+  "hostDetailsSshNetworkHint": "Menggunakan terowongan SSH. Pemeriksaan rute LAN / P2P dan pengukuran latensi tidak tersedia untuk koneksi ini."
+}

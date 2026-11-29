@@ -1,0 +1,9 @@
+{
+  "stateWorkspaceFilesHint": "File yang diunggah ke ruang kerja saat ini:",
+  "stateRemoteUploadNameInvalid": "Host menolak nama file. Persingkat atau hapus karakter khusus, lalu coba lagi.",
+  "stateRemoteUploadWorkspaceUnavailable": "Obrolan ini tidak memiliki direktori kerja yang dapat ditulis",
+  "stateRemoteUploadWorkspaceChanged": "Direktori kerja berubah. Periksa lagi sebelum mengunggah.",
+  "stateRemoteUploadLimit": "Host menolak unggahan. Periksa ukuran file atau coba lagi nanti.",
+  "stateRemoteUploadUnsupported": "Host ini tidak mendukung unggahan file. Perbarui plugin Remote-nya lalu sambungkan ulang.",
+  "stateRemoteUploadTooLarge": "File melebihi batas ukuran protokol unggah jarak jauh"
+}

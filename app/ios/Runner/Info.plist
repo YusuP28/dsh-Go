@@ -23,6 +23,7 @@
 	<array>
 		<string>en</string>
 		<string>zh-Hans</string>
+		<string>id</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>DSH Go</string>

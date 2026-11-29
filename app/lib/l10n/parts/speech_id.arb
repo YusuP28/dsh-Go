@@ -1,0 +1,138 @@
+{
+  "speechReadAloud": "Bacakan",
+  "speechReadAloudStop": "Hentikan bacaan",
+  "speechReadSection": "Bacakan",
+  "speechReadFooter": "Dipakai tombol bacakan di bawah balasan, ruang pendamping, dan panggilan suara.",
+  "speechVoiceTitle": "Suara pembaca",
+  "speechVoiceHello": "Halo, ini suara pembaca.",
+  "speechVoiceDeepseek": "DeepSeek",
+  "speechVoiceDeepseekHint": "Dibayar oleh akun DeepSeek yang sedang masuk; kunci API di Pengaturan dipakai saat belum masuk atau saat akun tidak bisa membayar layanan suara. Tidak perlu pengaturan tambahan",
+  "speechVoiceDeepseekFooter": "Ditagih per jumlah karakter yang dibacakan; lihat platform DeepSeek untuk harga. Blok kode, tabel, dan alamat tautan tidak dibacakan.",
+  "speechVoiceStella": "Stella (perempuan)",
+  "speechVoiceTide": "Tide (laki-laki)",
+  "speechVoiceStellaShort": "Stella",
+  "speechVoiceTideShort": "Tide",
+  "speechVoiceFollow": "Sama seperti bacakan",
+  "speechVoiceFollowHint": "Suara pembaca di Pengaturan › Suara",
+  "speechNotSetUp": "Suara pembaca belum diatur. Lihat Pengaturan › Suara",
+  "speechNoCredential": "Masuk ke DeepSeek atau tambahkan kunci API di Pengaturan dulu",
+  "speechAccountUnusable": "Akun yang sedang masuk tidak bisa membayar suara DeepSeek di sini: DSH yang terhubung lebih lama (pembaruan mengatasinya), atau koneksi melewati DSH Remote. Tambahkan kunci API DeepSeek di Pengaturan untuk menggunakannya",
+  "speechSignIn": "Akun DeepSeek tidak bisa membayar layanan suara (masa masuk habis, atau suara hanya menerima kunci API). Masuk lagi, atau tambahkan kunci API di Pengaturan",
+  "speechUnauthorized": "Kunci API DeepSeek ditolak. Periksa di Pengaturan",
+  "speechBalance": "Saldo DeepSeek tidak cukup",
+  "speechRateLimited": "Terlalu banyak permintaan. Coba lagi sebentar",
+  "speechNothingToRead": "Balasan ini tidak ada teks untuk dibacakan",
+  "speechNotHeard": "Tidak terdengar jelas. Ulangi, ya",
+  "speechTooLong": "Rekaman terlalu panjang. Coba bagi menjadi bagian yang lebih pendek",
+  "speechBusy": "Layanan suara sedang sibuk. Coba lagi sebentar",
+  "speechNetwork": "Tidak dapat menjangkau layanan suara. Periksa jaringan",
+  "speechReadFailed": "Gagal membacakan",
+  "speechListenFailed": "Gagal mengenali",
+  "speechCloudNotice": "Suara Anda dikirim ke DeepSeek untuk dikenali. Agar pengenalan dilakukan di ponsel, ganti ke model suara.",
+  "speechCloudNotSetUp": "Layanan pengenalan cloud belum diatur",
+  "speechCallTile": "Panggilan suara",
+  "speechCallSection": "Panggilan suara",
+  "speechCallFooter": "Saat panggilan, berhenti sejenak setelah bicara lalu ucapan dikirim; balasan dibacakan selagi ditulis.",
+  "speechCallBargeIn": "Potong dengan suara",
+  "speechCallBargeInHint": "Saat Anda bicara bersamaan dengan AI, suaranya mengecil; “iya” membuatnya lanjut, ucapan lain menghentikannya",
+  "speechCallSpoken": "Balasan percakapan",
+  "speechCallSpokenHint": "Pesan pertama dalam panggilan meminta balasan yang singkat dan percakapan",
+  "speechCallSpeaker": "Speaker aktif secara bawaan",
+  "speechCallSpeakerHint": "Headphone selalu dipakai saat tersambung",
+  "speechCallHint": "(Ini panggilan suara; ucapanku dikenali lewat pengenalan suara. Tolong jawab singkat dan natural, tanpa Markdown, daftar, tabel, atau blok kode.)",
+  "speechCallCutNote": "(Aku memotongmu saat kamu mengatakan “{heard}”; sisanya tidak kudengar.)",
+  "@speechCallCutNote": {
+    "placeholders": {
+      "heard": {
+        "type": "String"
+      }
+    }
+  },
+  "speechCallCutEarly": "(Aku memotongmu sebelum kamu mengatakan apa pun; balasan itu tidak kudengar.)",
+  "speechCallCue": "Suara tanda berpikir",
+  "speechCallCueHint": "Dering halus saat balasan agak lama mulai",
+  "speechLiveSection": "Subtitle langsung",
+  "speechLiveName": "Pengenal streaming",
+  "speechLiveSystemName": "Pengenal sistem (Mandarin)",
+  "speechLiveSystemReadyNote": "Disediakan HarmonyOS, tidak perlu mengunduh model; panggilan otomatis memakainya",
+  "speechLiveSystemBusy": "Sedang digunakan",
+  "speechLiveSystemBusyNote": "Input suara atau pengenalan lain sedang memakainya; ketuk Coba lagi setelah selesai",
+  "speechLiveSystemFailedNote": "Pengenalan sistem tidak tersedia di ponsel ini saat ini: {reason}",
+  "@speechLiveSystemFailedNote": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveSystemFooter": "Subtitle dan deteksi potongan ucapan berjalan di ponsel lewat pengenal HarmonyOS; teks yang dikirim ke AI tetap berasal dari pengenalan yang dipilih di atas, dan pilihan cloud mengunggah rekaman.",
+  "speechLiveAbsentNote": "Unduh agar panggilan menampilkan kata-kata Anda selagi bicara dan berhenti lebih cepat saat Anda menyela. Sekitar {mb}; berjalan di ponsel",
+  "@speechLiveAbsentNote": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveReadyNote": "Memakai {mb}. Panggilan otomatis menggunakannya",
+  "@speechLiveReadyNote": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "speechLiveBlocked": "Nonaktif",
+  "speechLiveBlockedNote": "Pernah bermasalah di ponsel ini, jadi subtitle langsung dinonaktifkan; panggilan tetap berjalan seperti biasa. Hapus lalu unduh lagi untuk mencoba sekali lagi.",
+  "speechLiveFooter": "Subtitle dan penyelaan berjalan di ponsel; teks yang dikirim ke AI tetap berasal dari pengenalan yang dipilih di atas, dan pengenalan cloud mengunggah rekaman.",
+  "speechLiveDeleteTitle": "Hapus pengenal streaming?",
+  "speechLiveDeleteBody": "Panggilan tidak lagi menampilkan subtitle langsung. Anda dapat mengunduhnya lagi kapan saja.",
+  "speechCallStarting": "Menghubungkan",
+  "speechCallListening": "Mendengarkan",
+  "speechCallHearing": "Anda sedang bicara",
+  "speechCallThinking": "Berpikir",
+  "speechCallSpeaking": "Sedang bicara. Ketuk cahaya untuk melewati",
+  "speechCallMuted": "Dibisukan",
+  "speechCallEnded": "Panggilan berakhir",
+  "speechCallEndPermission": "Tidak ada izin mikrofon",
+  "speechCallEndMicrophone": "Mikrofon sedang digunakan atau tidak dapat dibuka",
+  "speechCallEndNoRecognizerSignedIn": "Panggilan memerlukan cara mengenali ucapan. Akun yang sedang masuk tidak bisa membayar suara DeepSeek di sini (DSH yang terhubung lebih lama, atau melewati DSH Remote): tambahkan kunci API DeepSeek di Pengaturan, atau unduh model suara di Pengaturan › Suara",
+  "speechCallEndNoRecognizer": "Panggilan memerlukan pengenal yang menerima rekaman: masuk ke DeepSeek, tambahkan kunci API, atau unduh model suara",
+  "speechCallEndBackground": "Panggilan berakhir saat aplikasi ke latar belakang",
+  "speechCallEndFailed": "Rekaman gagal; panggilan telah berakhir",
+  "speechCallSendFailed": "Itu tidak terkirim. Ulangi, ya",
+  "speechCallSkipHint": "Lewati balasan ini",
+  "speechCallTranscript": "Subtitle",
+  "speechCallTranscriptHint": "Semua yang dikatakan dalam panggilan ini",
+  "speechCallTranscriptEmpty": "Belum ada yang dikatakan. Semua yang Anda berdua ucapkan ditulis di sini, baris demi baris.",
+  "speechCallTranscriptCut": "Anda menyela di sini",
+  "speechCallMute": "Bisukan",
+  "speechCallUnmute": "Nyalakan suara",
+  "speechCallHangUp": "Tutup panggilan",
+  "speechCallSpeakerOn": "Speaker",
+  "speechCallEarpiece": "Earphone",
+  "speechBackdropTitle": "Latar panggilan",
+  "speechCallSettings": "Pengaturan panggilan",
+  "speechCallPause": "Jeda sebelum dia menjawab",
+  "speechCallPauseQuick": "Singkat",
+  "speechCallPauseNormal": "Sedang",
+  "speechCallPausePatient": "Lama",
+  "speechCallPauseHint": "Pilih Lama kalau dia menyela saat Anda berjeda; Singkat kalau dia terasa lambat menjawab.",
+  "speechCallSpeechSection": "Suara dan pengenalan",
+  "speechCallVoice": "Suara dia",
+  "speechCallSpeechHint": "Perubahan berlaku mulai kalimat berikutnya.",
+  "speechBackdropSea": "Laut dalam",
+  "speechBackdropImage": "Gambar saya",
+  "speechBackdropImagePick": "Pilih gambar",
+  "speechBackdropCompanion": "Pendamping",
+  "speechBackdropHint": "Gambar dilembutkan dan digelapkan agar subtitle tetap terbaca. Bersama pendamping, dia ikut berbicara mengikuti suara.",
+  "speechBackdropHintChange": "Ketuk Gambar saya lagi untuk menggantinya. Bersama pendamping, dia ikut berbicara mengikuti suara.",
+  "speechBackdropNoCompanion": "Atur dia dulu di ruang pendamping agar bisa ikut ke dalam panggilan.",
+  "speechBackdropReplace": "Ganti gambar",
+  "speechBackdropPickFailed": "Gambar ini tidak bisa dipakai. Coba yang lain",
+  "speechCallVisual": "Cahaya",
+  "speechCallVisualRing": "Lingkaran",
+  "speechCallVisualMono": "Garis",
+  "speechCallVisualGlass": "Bola",
+  "speechInsecure": "Alamat layanan itu bukan https; kunci tidak bisa dikirim begitu"
+}

@@ -1,0 +1,13 @@
+{
+  "phoneStartupFailureStopping": "Gagal memulai; menghentikan",
+  "phoneStartupFailureStoppingDetail": "Gagal memulai; menghentikan. {reason}",
+  "@phoneStartupFailureStoppingDetail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneStartupTokenTimeout": "Waktu mulai habis: tidak ada token awal yang diterima dalam 180 detik. Periksa log.",
+  "phoneStartupPortNotReady": "Token awal sudah diterima, tetapi port layanan lokal belum siap. Periksa log."
+}

@@ -4,6 +4,8 @@
 
 This document describes the build preparation provided by `app/tool/l10n_merge.py --locale`. The default still generates only Chinese and English. Adding Russian, Japanese, Korean, or Spanish draft files does not automatically add application support. Language preferences, system locale resolution, native/plugin boundaries, and actual rendering need separate implementation and verification.
 
+This fork wires `id` as a third complete locale: 79 `<area>_id.arb` fragments match the zh/en templates key by key, and `AppLocale`, the language picker, Android/iOS/HarmonyOS native strings, the share pages, and every CI generator call include `id`. `gen/app_localizations_id.dart` still comes from `flutter gen-l10n`.
+
 ## Source files and explicit selection
 
 Keep source fragments in `app/lib/l10n/parts/<area>_<locale>.arb`. The `zh` template and `en` are always required. Select additional locales explicitly with repeated `--locale` options. Canonical ARB forms such as `ru`, `ja`, `ko`, `es`, `es_MX`, and `zh_Hant` are accepted. Paths and hyphenated forms such as `ru-RU` are rejected. A region/script locale requires its base locale too, for example `--locale es --locale es_MX`; `zh` is already included for `zh_Hant`.

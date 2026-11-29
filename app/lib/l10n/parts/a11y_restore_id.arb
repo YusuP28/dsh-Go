@@ -1,0 +1,18 @@
+{
+  "a11yRestoreTitle": "Pulihkan aksesibilitas secara otomatis",
+  "searchKwA11yRestore": "aksesibilitas,pulihkan,sambung ulang,pemulihan otomatis,izin,ADB,Shizuku,Sui,root",
+  "a11yRestoreNeedsGrant": "Perlu otorisasi",
+  "a11yRestoreNotice": "Setelah diotorisasi, aksesibilitas akan diaktifkan kembali jika dinonaktifkan di pengaturan sistem. Untuk menghentikan kontrol ponsel, nonaktifkan di DSH Go.",
+  "a11yRestoreForceStop": "Setelah dihentikan paksa, buka kembali DSH Go untuk memulihkan layanan.",
+  "a11yRestoreGrant": "Otorisasi dan aktifkan",
+  "a11yRestoreGrantShizuku": "Beri izin dengan Shizuku",
+  "a11yRestoreGrantShizukuPermission": "Otorisasi Shizuku, lalu beri izin",
+  "a11yRestoreGrantAdb": "Beri izin dengan ADB langsung",
+  "a11yRestoreRootNote": "Menggunakan koneksi root yang telah diotorisasi hanya untuk izin ini.",
+  "a11yRestoreSetup": "Siapkan Shizuku atau debugging nirkabel",
+  "a11yRestoreWaiting": "Izinkan permintaan di Shizuku",
+  "a11yRestoreWaitingSui": "Izinkan permintaan di Sui",
+  "a11yRestoreComputer": "Atau hubungkan ke komputer dan jalankan sekali:",
+  "a11yRestoreCopy": "Salin perintah",
+  "a11yRestoreCopied": "Perintah disalin"
+}

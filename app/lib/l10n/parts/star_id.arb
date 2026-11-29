@@ -1,0 +1,37 @@
+{
+  "starPromptTitle": "{hours, plural, =0{Aku sudah menemani kamu di DSH Go selama setengah jam⁠~} =1{Aku sudah menemani kamu di DSH Go selama satu jam⁠~} other{Aku sudah menemani kamu di DSH Go selama {hours} jam⁠~}}",
+  "@starPromptTitle": {
+    "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "starPromptBody": "DSH Go gratis dan sumber terbuka. Kalau aplikasi ini membuat ponselmu sedikit lebih nyaman dipakai, beri Star, ya — ikan kecil ini sangat berterima kasih!",
+  "starPromptPlea": "Tolong, ya~ Ini benar-benar berarti!!",
+  "starPromptBody2": "Kayaknya kamu suka di sini! Cuma butuh beberapa detik untuk memberi Star, dan itu membantu lebih banyak orang menemukan DSH Go serta membuat ikan kecil ini makin semangat!",
+  "@starPromptBody2": {
+    "description": "The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody."
+  },
+  "starPromptPlea2": "Cuma kurang satu bintang darimu~",
+  "starPromptBody3": "DSH Go gratis dan tanpa iklan — Star adalah cara agar lebih banyak orang melihatnya. Kalau aplikasi ini membantumu, mau beri ikan kecil ini satu bintang?",
+  "@starPromptBody3": {
+    "description": "The third ask (5 hours)."
+  },
+  "starPromptPlea3": "Ikan kecil ini menunggu dengan mata berbinar~",
+  "starPromptBody4": "Aku sudah di sini sejak awal. Kalau DSH Go sekarang jadi aplikasi yang kamu buka setiap hari, Star adalah ucapan terima kasih terbaik bagi penulisnya.",
+  "@starPromptBody4": {
+    "description": "The fourth ask (10 hours)."
+  },
+  "starPromptPlea4": "Tolong, cuma satu ketukan~",
+  "starPromptBody5": "Ini terakhir kalinya aku bertanya. Mau kasih Star atau tidak, aku tetap akan menemani kamu. Tapi kalau kamu mau, satu Star akan membuat ikan kecil ini sangat senang!",
+  "@starPromptBody5": {
+    "description": "The fifth and last ask (20 hours): it says so."
+  },
+  "starPromptPlea5": "Terakhir, tolong, ya!",
+  "starPromptStar": "Beri Star di GitHub",
+  "starPromptDone": "Sudah diberi Star",
+  "starPromptLater": "Nanti saja",
+  "starSettingsTitle": "Beri Star DSH Go di GitHub"
+}

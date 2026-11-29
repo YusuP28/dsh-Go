@@ -1,0 +1,614 @@
+{
+  "shellApiKeyPrefixWarning": "Kunci DeepSeek biasanya diawali sk-. Periksa apakah kunci yang disalin sudah benar.",
+  "shellApiKeyIncompleteWarning": "Kunci ini tampaknya tidak lengkap. Periksa apakah semuanya tersalin.",
+  "shellBrowserUrlCopied": "Gagal membuka browser. URL disalin.",
+  "shellSaveTryAgain": "Gagal menyimpan. Coba lagi.",
+  "shellApiKeyUpdated": "Kunci API diperbarui",
+  "shellReplaceApiKey": "Ganti kunci API",
+  "shellEnterApiKey": "Masukkan kunci API",
+  "shellApiKeyBilling": "Ditagih oleh platform DeepSeek berdasarkan penggunaan",
+  "shellSaving": "Menyimpan",
+  "shellSaveContinue": "Simpan dan lanjutkan",
+  "shellSetUpLater": "Siapkan nanti",
+  "shellClearField": "Kosongkan",
+  "shellShow": "Tampilkan",
+  "shellApiKeyEncrypted": "Terenkripsi di ponsel ini",
+  "shellGetApiKey": "Dapatkan kunci API",
+  "shellConnectDeepSeek": "Hubungkan DeepSeek",
+  "shellConnectDeepSeekMessage": "Masuk ke DeepSeek untuk mulai. Kunci API tidak diperlukan.",
+  "shellAccountSignInUnsupported": "Engine ini tidak mendukung masuk dengan akun",
+  "shellSignInDeepSeek": "Masuk dengan DeepSeek",
+  "shellUseApiKey": "Pakai kunci API",
+  "shellOtherProviders": "Penyedia lain",
+  "shellOnboardingStep": "Langkah {step} dari {steps}",
+  "@shellOnboardingStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "shellRuntimeUpdating": "Memperbarui runtime",
+  "shellRuntimePreparing": "Menyiapkan runtime",
+  "shellRuntimeReady": "Siap",
+  "shellRuntimeIncomplete": "Pemasangan belum selesai",
+  "shellRuntimeFilesKept": "Obrolan dan file Anda tetap ada",
+  "shellRuntimeFirstSetup": "Pemasangan pertama memakan satu atau dua menit",
+  "shellRuntimeContinuing": "Segera dilanjutkan",
+  "shellRuntimeRestoreFailed": "Gagal memulihkan konten tersimpan",
+  "shellRuntimeExtractFailed": "Gagal mengekstrak file",
+  "shellInstallLogs": "Log pemasangan",
+  "shellRuntimeLocalOnly": "Semua berjalan di ponsel ini",
+  "shellRuntimeContinueWithoutKept": "Lanjutkan tanpa memulihkan",
+  "shellRuntimeAlmostDone": "Hampir selesai",
+  "shellRuntimeSecondsRemaining": "{count, plural, =1{Sekitar 1 detik} other{Sekitar {count} detik}}",
+  "@shellRuntimeSecondsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellRuntimeMinutesRemaining": "{count, plural, =1{Sekitar 1 menit} other{Sekitar {count} menit}}",
+  "@shellRuntimeMinutesRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellEngineLogs": "Log engine",
+  "shellWelcomeMessage": "Agen DeepSeek,\ndi saku Anda",
+  "shellGetStarted": "Mulai",
+  "shellUsagePrivacyNotice": "Pemberitahuan penggunaan dan privasi",
+  "shellUsageTermsTitle": "Lisensi sumber terbuka dan penggunaan",
+  "shellUsageTermsBody": "DSH Go adalah aplikasi tidak resmi yang dibangun di atas DeepSeek Harness. Kode sumbernya dirilis dengan lisensi AGPL-3.0. Model, host jarak jauh, dan plugin yang Anda pilih tunduk pada ketentuan masing-masing.",
+  "shellUsageDisclaimerTitle": "Risiko dan penafian",
+  "shellUsageDisclaimerBody": "Jawaban dan tindakan AI bisa salah. Periksa tindakan penting sebelum menjalankan perintah, mengubah file, atau mengontrol ponsel, dan berikan hanya izin yang diperlukan. Perangkat lunak disediakan apa adanya sejauh diizinkan oleh hukum, tanpa membatasi hak hukum Anda.",
+  "shellUsagePrivacyTitle": "Pemberitahuan privasi",
+  "shellUsagePrivacyBody": "Menjalankan engine di ponsel ini tidak berarti model berjalan luring. Model cloud, host jarak jauh, dan plugin pihak ketiga dapat memproses data melalui layanan yang Anda pilih. Jika Anda mengaktifkan fitur seperti pembacaan layar, konten terkait juga dapat dikirim ke model yang Anda pakai.",
+  "shellUsagePrivacyStats": "Statistik penggunaan anonim DSH Go aktif secara bawaan dan tidak berisi obrolan, file, atau informasi akun. Sakelarnya bisa diubah di Pengaturan › Privasi & Berbagi.",
+  "shellUsagePrivacyAndroid": "Android tetap melaporkan aktivitas harian dasar meski statistik penggunaan anonim dimatikan. Pengenalan teks dan pairing QR memakai Google ML Kit, yang SDK-nya dapat mengirim metrik penggunaan sendiri ke Google, terlepas dari sakelar statistik DSH Go.",
+  "shellSearchChats": "Cari obrolan",
+  "shellCollapseChatList": "Ciutkan daftar obrolan",
+  "shellExpandChatList": "Luaskan daftar obrolan",
+  "shellChatList": "Obrolan",
+  "shellChatDetails": "Detail obrolan",
+  "shellCollapseDetails": "Ciutkan detail",
+  "shellExpand": "Luaskan",
+  "shellUndo": "Batalkan",
+  "shellFolderDeleted": "“{name}” dihapus",
+  "@shellFolderDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellMovedToFolder": "Dipindahkan ke “{name}”",
+  "@shellMovedToFolder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellMovedOutOfFolder": "Dipindahkan keluar dari folder",
+  "shellUnpinFailed": "Gagal melepas pin. Coba lagi nanti.",
+  "shellPinFailed": "Gagal menyematkan. Coba lagi nanti.",
+  "shellChatsUnpinned": "{count, plural, =1{1 obrolan dilepas pinnya} other{{count} obrolan dilepas pinnya}}",
+  "@shellChatsUnpinned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellChatsPinned": "{count, plural, =1{1 obrolan disematkan} other{{count} obrolan disematkan}}",
+  "@shellChatsPinned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellArchiveFailed": "Gagal mengarsipkan. Coba lagi nanti.",
+  "shellChatsStoppedArchived": "{count, plural, =1{1 obrolan dihentikan dan diarsipkan} other{{count} obrolan dihentikan dan diarsipkan}}",
+  "@shellChatsStoppedArchived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellChatsArchived": "{count, plural, =1{1 obrolan diarsipkan} other{{count} obrolan diarsipkan}}",
+  "@shellChatsArchived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellFilterLabel": "Filter: {label}",
+  "@shellFilterLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "shellFolders": "Folder",
+  "shellNoRunningChats": "Tidak ada obrolan yang berjalan",
+  "shellNoPendingChats": "Tidak ada obrolan yang menunggu persetujuan",
+  "shellNoUnreadChats": "Tidak ada obrolan belum dibaca",
+  "shellNoChatsYet": "Belum ada obrolan",
+  "shellFolderLabel": "Folder “{name}”",
+  "@shellFolderLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellFolderChatCount": "{count, plural, =1{Folder “{name}”, 1 obrolan} other{Folder “{name}”, {count} obrolan}}",
+  "@shellFolderChatCount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellSort": "Urutkan",
+  "shellRecentActivity": "Aktivitas terbaru",
+  "shellCreatedTime": "Tanggal dibuat",
+  "shellNewFolder": "Folder baru",
+  "shellManageFolders": "Kelola folder",
+  "shellMultiSelect": "Pilih",
+  "shellFolderNameExists": "Folder dengan nama ini sudah ada",
+  "shellEditFolder": "Ubah folder",
+  "shellFolderMark": "Tandai",
+  "shellFolderColor": "Warna {number}",
+  "@shellFolderColor": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shellMoveToFolder": "Pindahkan ke folder",
+  "shellMoveOutOfFolder": "Pindahkan keluar dari folder",
+  "shellDeleteFolder": "Hapus folder",
+  "shellDragToReorder": "Tarik untuk mengurutkan ulang",
+  "shellSelectChats": "Pilih obrolan",
+  "shellSelectedCount": "{count, plural, =1{1 dipilih} other{{count} dipilih}}",
+  "@shellSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDeselectAll": "Batalkan semua pilihan",
+  "shellSelectAll": "Pilih semua",
+  "shellUnpin": "Lepas pin",
+  "shellArchive": "Arsipkan",
+  "shellCurrentlyRunning": "Berjalan",
+  "shellUnread": "Belum dibaca",
+  "shellPinned": "Disematkan",
+  "shellEngineNotRunning": "Engine tidak berjalan",
+  "shellHostNotConnected": "Belum terhubung ke “{name}”",
+  "@shellHostNotConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSearchAfterConnecting": "Hubungkan untuk mencari",
+  "shellChatsLoadFailed": "Gagal memuat obrolan",
+  "shellSearchHostChats": "Cari obrolan di “{name}”",
+  "@shellSearchHostChats": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSearchTitlesHint": "Cari judul, termasuk obrolan terarsip",
+  "shellSearchContentHint": "Cari judul dan isi, termasuk obrolan terarsip",
+  "shellLoadingChatsEllipsis": "Memuat obrolan…",
+  "shellNoMatchingChats": "Tidak ada obrolan yang cocok",
+  "shellSearchDifferentKeywords": "Coba kata kunci lain, atau pisahkan kata dengan spasi",
+  "shellArchived": "Terarsip",
+  "shellRestoreBeforeOpening": "Pulihkan obrolan terarsip ini untuk membukanya",
+  "shellRestoreAndOpen": "Pulihkan dan buka",
+  "shellRestoreFailed": "Gagal memulihkan. Coba lagi nanti.",
+  "shellSearchingMessages": "Mencari isi pesan…",
+  "shellHostTitleSearchOnly": "Host ini hanya mendukung pencarian judul",
+  "shellContentSearchFailed": "Gagal mencari isi. Hanya menampilkan hasil pencarian judul.",
+  "shellContentSearchLimit": "Pencarian isi menampilkan 20 obrolan paling relevan",
+  "shellMoveToOtherFolder": "Pindahkan ke folder lain",
+  "shellArchiveStopsTurn": "Putaran saat ini akan dihentikan",
+  "shellRenameFailed": "Gagal mengubah nama. Coba lagi nanti.",
+  "shellChatStoppedArchived": "“{title}” dihentikan dan diarsipkan",
+  "@shellChatStoppedArchived": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shellChatArchived": "“{title}” diarsipkan",
+  "@shellChatArchived": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shellRenameChat": "Ubah nama obrolan",
+  "shellChatTitle": "Judul obrolan",
+  "shellUnreadCount": "{count, plural, =1{1 belum dibaca} other{{count} belum dibaca}}",
+  "@shellUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellLoadingChats": "Memuat obrolan",
+  "shellWorkspaceNoChats": "Belum ada obrolan di sini",
+  "shellWorkspaceNewChatsHint": "Obrolan baru dibuat di ruang kerja ini. Obrolan lama tidak dipindahkan otomatis; cari di Semua obrolan.",
+  "shellNewChatsHint": "Obrolan baru tampil di sini",
+  "shellEngineStarting": "Engine sedang dimulai",
+  "shellChatsAfterStarting": "Obrolan tampil setelah engine berjalan",
+  "shellStartEngine": "Jalankan engine",
+  "shellEngineStatusHint": "Lihat status di “Engine”",
+  "shellHostUnreachable": "“{name}” tidak dapat dijangkau",
+  "@shellHostUnreachable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellHostReconnecting": "Menyambung ulang ke “{name}”…",
+  "@shellHostReconnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellRetryNow": "Coba lagi sekarang",
+  "shellHostConnecting": "Menghubungkan ke “{name}”…",
+  "@shellHostConnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shellHostChatsAfterConnecting": "Obrolan host ini tampil setelah terhubung",
+  "shellCurrentHostLabel": "Host saat ini: {name}, {view}. Ganti host",
+  "@shellCurrentHostLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "shellChatGone": "Obrolan ini sudah tidak ada",
+  "shellAccentMist": "Kabut",
+  "shellAccentDaiqing": "Hijau biru",
+  "shellAccentDusk": "Senja",
+  "shellAccentTurquoise": "Akuamar",
+  "shellAccentAmber": "Ambar",
+  "shellAccentGraphite": "Batu tulis",
+  "shellHideTurnFooter": "Bagian bawah putaran",
+  "shellHideTokenCount": "Jumlah token",
+  "shellHideReasoning": "Proses berpikir",
+  "shellHideActivityStrip": "Strip aktivitas",
+  "shellHideWhaleTail": "Ekor paus",
+  "shellHideTodoPill": "Bilah daftar tugas",
+  "shellHideGoalBar": "Bilah tujuan",
+  "shellToday": "Hari ini",
+  "shellThisWeek": "Minggu ini",
+  "shellEarlier": "Sebelumnya",
+  "shellSeatNative": "Native",
+  "shellSeatIsland": "Web tersemat",
+  "shellSeatWeb": "Buka di DSH Web",
+  "shellPlugins": "Plugin",
+  "shellHeaderActions": "Tombol header",
+  "shellAllHidden": "Semua disembunyikan",
+  "shellSettingCount": "{count, plural, =1{1 item} other{{count} item}}",
+  "@shellSettingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellQuickActions": "Tindakan cepat",
+  "shellSuggestionCards": "Kartu saran",
+  "shellSuggestionCardCount": "{count, plural, =1{1 kartu} other{{count} kartu}}",
+  "@shellSuggestionCardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellDrawerGroups": "Grup laci",
+  "shellDrawerSort": "Urutan grup laci",
+  "shellDrawerFilter": "Filter laci",
+  "shellPending": "Menunggu",
+  "shellAll": "Semua",
+  "shellDensity": "Kepadatan",
+  "shellCompact": "Ringkas",
+  "shellSpacious": "Longgar",
+  "shellThemeMode": "Mode tampilan",
+  "shellAccentColor": "Warna aksen",
+  "shellPet": "Peliharaan",
+  "shellConfigured": "Ditetapkan",
+  "shellShortcuts": "Pintasan keyboard",
+  "shellConfigFileTooLarge": "File melebihi 64 KiB",
+  "shellConfigRootNotObject": "Level teratas harus berupa objek",
+  "shellConfigVersionMissing": "Versi tidak ditemukan",
+  "shellConfigVersionNotInt": "version harus berupa bilangan bulat",
+  "shellConfigVersionTooLow": "version mulai dari 1",
+  "shellConfigVersionTooHigh": "Perbarui aplikasi untuk memakai versi {version}",
+  "@shellConfigVersionTooHigh": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "shellConfigNotObject": "Diharapkan objek",
+  "shellConfigNotArray": "Diharapkan larik",
+  "shellConfigNotString": "Diharapkan string",
+  "shellConfigNotBool": "Diharapkan true atau false",
+  "shellConfigEmpty": "Tidak boleh kosong",
+  "shellConfigUnknownKey": "Kunci tidak dikenal, diabaikan",
+  "shellConfigDuplicateKey": "Kunci ganda, hanya yang terakhir yang dipakai",
+  "shellConfigDuplicateItem": "Duplikat, diabaikan",
+  "shellConfigMissing": "Kurang {key}",
+  "@shellConfigMissing": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "shellConfigTruncated": "{count, plural, =1{Melebihi 1 karakter, dipotong} other{Melebihi {count} karakter, dipotong}}",
+  "@shellConfigTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellConfigTooLong": "{count, plural, =1{Melebihi 1 karakter} other{Melebihi {count} karakter}}",
+  "@shellConfigTooLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellConfigTooMany": "{count, plural, =1{Maksimal 1 item, sisanya diabaikan} other{Maksimal {count} item, sisanya diabaikan}}",
+  "@shellConfigTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellConfigValueNoun": "nilai",
+  "shellConfigUnsupportedValue": "{noun} “{value}” tidak didukung",
+  "@shellConfigUnsupportedValue": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shellConfigHeaderItem": "Diharapkan ID tombol atau objek",
+  "shellConfigHeaderId": "ID boleh memakai huruf, angka, dan -, diawali huruf kecil",
+  "shellConfigIdTaken": "ID ganda",
+  "shellConfigCommandSlash": "Nama perintah tidak mengandung /, dihapus",
+  "shellConfigCommandName": "Nama perintah hanya boleh memakai huruf, angka, dan : . _ -",
+  "shellConfigNoNewline": "Baris baru tidak diizinkan",
+  "shellConfigHttpsOnly": "Hanya tautan HTTPS yang didukung",
+  "shellConfigBadUrl": "Format tautan tidak valid",
+  "shellConfigAccentFormat": "Pakai #RRGGBB untuk warna",
+  "shellConfigAccentBoth": "Pilih salah satu dari ini atau accentPreset; accentPreset yang dipakai",
+  "shellConfigPetId": "ID hanya boleh memakai huruf kecil, angka, dan -",
+  "shellConfigKeysFormat": "Format tidak valid, misalnya ctrl+k",
+  "shellConfigSystemKey": "Tombol sistem tidak diizinkan",
+  "shellConfigNeedModifier": "Sertakan ctrl atau alt",
+  "shellConfigReservedKey": "Dipakai oleh sistem atau keyboard",
+  "shellConfigDuplicateShortcut": "Ganda dengan {pointer}",
+  "@shellConfigDuplicateShortcut": {
+    "placeholders": {
+      "pointer": {
+        "type": "String"
+      }
+    }
+  },
+  "shellConfigSlotName": "Format nama slot tidak valid",
+  "shellConfigUnknownSlot": "Slot ini belum ada di DSH, disimpan untuk nanti",
+  "shellConfigUnseatableSlot": "Plugin tidak didukung di sini",
+  "shellConfigPackageName": "Format nama paket tidak valid",
+  "shellConfigActionNoun": "tindakan",
+  "shellConfigPageNoun": "halaman",
+  "shellConfigButtonNoun": "tombol",
+  "shellConfigIconNoun": "ikon",
+  "shellConfigNotTextFile": "Bukan file teks",
+  "shellJsonPosition": "Baris {line}, kolom {column}: {reason}",
+  "@shellJsonPosition": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shellJsonEmptyFile": "File kosong",
+  "shellJsonExtraContent": "Ada konten tambahan di akhir",
+  "shellJsonIncompleteFile": "File belum lengkap",
+  "shellJsonCommentsUnsupported": "Komentar tidak didukung",
+  "shellJsonDoubleQuotes": "String memerlukan tanda kutip ganda",
+  "shellJsonMissingValue": "Nilai tidak ditemukan di sini",
+  "shellJsonUnknownContent": "Konten tidak dikenal “{value}”",
+  "@shellJsonUnknownContent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shellJsonTooDeep": "Sarang terlalu dalam",
+  "shellJsonExtraComma": "Koma tambahan",
+  "shellJsonQuotedKey": "Kunci memerlukan tanda kutip ganda",
+  "shellJsonExpectedKey": "Diharapkan kunci di sini",
+  "shellJsonMissingColon": "Kurang titik dua setelah kunci",
+  "shellJsonMissingComma": "Kurang koma di sini",
+  "shellJsonUnexpectedContent": "“{value}” tidak terduga di sini",
+  "@shellJsonUnexpectedContent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shellJsonUnterminatedString": "String tidak ditutup",
+  "shellJsonBadEscape": "Escape string tidak valid",
+  "shellJsonStringNewline": "String tidak boleh memuat baris baru langsung",
+  "shellJsonControlCharacter": "String memuat karakter kontrol",
+  "shellJsonBadNumber": "Format angka tidak valid",
+  "shellSkillInstallPrompt": "Pasang keterampilan antarmuka DSH Go {skill} di host ini:",
+  "@shellSkillInstallPrompt": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSkillInstallDirectory": "1. Buat folder tujuan `$DSH_HOME/skills/{skill}/` jika perlu (atau `~/.dsh/skills/{skill}/` jika DSH_HOME tidak disetel).",
+  "@shellSkillInstallDirectory": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSkillInstallFiles": "2. Tulis setiap file di bawah pada jalur relatif yang ditentukan, dengan isi persis seperti diberikan.",
+  "shellSkillInstallConfirm": "4. Beri tahu saya setelah terpasang.",
+  "shellSkillInstallFile": "File `{path}`:",
+  "@shellSkillInstallFile": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shellFromUiJson": "Dari ui.json",
+  "shellViewSource": "Lihat sumber",
+  "shellSourcePosition": "Lokasi",
+  "shellRestoreDefaults": "Kembalikan ke bawaan",
+  "shellConfigNotApplied": "Tidak diterapkan",
+  "shellConfigDroppedCount": "{count, plural, =1{1 masalah tidak diterapkan} other{{count} masalah tidak diterapkan}}",
+  "@shellConfigDroppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellConfigAppliedCount": "{count, plural, =1{1 item diterapkan} other{{count} item diterapkan}}",
+  "@shellConfigAppliedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellInterfaceConfig": "Konfigurasi UI",
+  "shellSkillNotInstalled": "Keterampilan belum terpasang",
+  "shellInstallInterfaceSkill": "Pasang keterampilan antarmuka",
+  "shellInstallInterfaceSkillMessage": "Setelah terpasang, AI dapat mengatur antarmuka aplikasi sesuai permintaan Anda",
+  "shellNoUiJson": "Tidak ada ui.json",
+  "shellConfigUsingPrevious": "Tidak diterapkan, konfigurasi sebelumnya tetap dipakai",
+  "shellConfigDroppedHeading": "Tidak diterapkan",
+  "shellConfigNotesHeading": "Peringatan",
+  "shellConfigAppliedHeading": "Diterapkan",
+  "shellConfigValueOptions": "{noun} “{value}” tidak didukung, opsi: {options}",
+  "@shellConfigValueOptions": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "options": {
+        "type": "String"
+      }
+    }
+  },
+  "shellListSeparator": ", ",
+  "shellSkillInstallCheck": "3. Jalankan {command} setelah menulis file. Jika berhasil, pemasangan selesai (pesan bahwa ui.json belum ada adalah hal wajar).",
+  "@shellSkillInstallCheck": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "shellSemanticsSeparator": ", ",
+  "shellChatsArchivedPartial": "{count, plural, =1{1 obrolan diarsipkan} other{{count} obrolan diarsipkan}}; {failed, plural, =1{gagal mengarsipkan 1 obrolan} other{gagal mengarsipkan {failed} obrolan}}",
+  "@shellChatsArchivedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "shellPanelOverview": "Info",
+  "shellPanelWorkspace": "Ruang kerja",
+  "shellPanelModel": "Model",
+  "shellPanelHost": "Host",
+  "shellPanelOpenFull": "Buka halaman penuh",
+  "shellPanelNoPlugins": "Belum ada panel plugin untuk obrolan ini",
+  "shellQuickPanel": "Pintasan",
+  "shellQuickPanelHint": "Ubah ini di {path}",
+  "@shellQuickPanelHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
+}

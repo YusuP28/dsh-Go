@@ -92,4 +92,20 @@ void main() {
     await pump(tester);
     expect(find.text('ctx Cancel'), findsOneWidget);
   });
+
+  testWidgets('Indonesian takes over the screen and is stored', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await pump(tester);
+    expect(find.text('ctx 取消'), findsOneWidget);
+
+    await tester.tap(find.text('Bahasa Indonesia'));
+    await tester.pumpAndSettle();
+    expect(find.text('ctx Batal'), findsOneWidget);
+    expect(find.text('plain Batal'), findsOneWidget);
+    expect(find.text('Bahasa'), findsOneWidget);
+    expect(AppLocale.current, AppLocale.id);
+    expect(Localizations.localeOf(tester.element(find.byType(_Page))), AppLocale.id);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(AppLanguageController.prefsKey), 'id');
+  });
 }

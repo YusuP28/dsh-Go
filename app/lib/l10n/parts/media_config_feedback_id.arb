@@ -1,0 +1,39 @@
+{
+  "mediaConfigKeySaved": "Tersimpan · belum diverifikasi",
+  "mediaConfigKeyUnknown": "Status tidak tersedia",
+  "mediaConfigKeyNote": "Keberadaan kunci dilaporkan oleh host. Menyimpan kunci tidak memverifikasi autentikasi atau akses model.",
+  "mediaConfigConsumers": "Layanan media yang menggunakan kunci ini: {services}. Mengubah atau menghapusnya berdampak pada semuanya; integrasi host lain juga mungkin menggunakannya.",
+  "mediaConfigCheck": "Periksa konfigurasi tersimpan",
+  "mediaConfigCheckNote": "Hanya cuplikan lokal; tidak ada permintaan ke penyedia atau biaya generasi. Tidak memverifikasi kunci, konektivitas, saldo, akses model, atau wilayah. Penentuan pengaturan yang diterima tetap ada pada host.",
+  "mediaConfigCheckReady": "Tidak ditemukan masalah konfigurasi lokal",
+  "mediaConfigCheckMissingKey": "Host belum melaporkan kunci tersimpan.",
+  "mediaConfigCheckModels": "Tidak ada model yang dipilih, atau sebagian model yang dipilih tidak ada atau menggunakan protokol lain.",
+  "mediaConfigCheckDisabled": "Layanan ini dinonaktifkan.",
+  "mediaConfigUrlInvalid": "Masukkan akar API HTTPS dengan hostname, tanpa kredensial, kueri, fragmen, atau spasi.",
+  "mediaConfigUrlEndpoint": "Ini tampaknya endpoint permintaan. Masukkan akar API; host akan menambahkan jalur permintaan.",
+  "mediaConfigUrlRoot": "Protokol ini hanya memerlukan origin (https://host), tanpa jalur API.",
+  "mediaConfigUrlHint": "Masukkan akar API, bukan endpoint generasi. Akar yang kompatibel dengan OpenAI mempertahankan awalannya (misalnya /v1).",
+  "mediaConfigPreview": "Buat pratinjau permintaan",
+  "mediaConfigPreviewNote": "Hanya permintaan generasi/pembuatan; permintaan pengeditan dan status mungkin memakai jalur berbeda. Pratinjau bukan bukti konektivitas atau penerimaan oleh host.",
+  "mediaConfigPreviewUnavailable": "Jalur permintaan tidak tersedia dalam katalog host ini.",
+  "mediaConfigTargetTitle": "Gunakan kunci pada target lain?",
+  "mediaConfigTargetBody": "Target berubah dari {before} menjadi {after}. Permintaan berikutnya dapat mengirim kunci yang dimaksud ke target baru. Lanjutkan hanya jika Anda mempercayainya. Host tetap memvalidasi perubahan ini.",
+  "mediaConfigTargetConfirm": "Percayai target dan lanjutkan",
+  "@mediaConfigConsumers": {
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "@mediaConfigTargetBody": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  }
+}

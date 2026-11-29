@@ -1,0 +1,90 @@
+{
+  "remotePairEntry": "Pasangkan komputer dengan memindai",
+  "remotePairEntryHint": "Pindai kode yang ditampilkan plugin Remote di komputer. Tidak perlu akun Remote; masuk ke DeepSeek terlebih dahulu.",
+  "remotePairAddComputer": "Tambah komputer dengan memindai",
+  "remotePairTitle": "Pasangkan komputer",
+  "remotePairSubtitle": "Tidak perlu akun Remote. Kata sandi DeepSeek dan token masuk tidak pernah dikirim.",
+  "remotePairNeedsDeepSeek": "Masuk ke DeepSeek terlebih dahulu",
+  "remotePairNeedsDeepSeekBody": "Pemasangan memerlukan akun DeepSeek yang masuk di DSH Go. Hanya ID akun yang disertakan untuk menandai ponsel ini; tanpa kata sandi, cookie, atau token.",
+  "remotePairScanHint": "Arahkan kamera ke kode pemasangan yang ditampilkan plugin Remote di komputer",
+  "remotePairPasteLink": "Tempel tautan pemasangan",
+  "remotePairPasteEmpty": "Tidak ada tautan pemasangan di papan klip",
+  "remotePairScannerFailed": "Pembaca QR tidak tersedia. Tempel tautan pemasangan untuk melanjutkan.",
+  "remotePairFromImage": "Dari foto",
+  "remotePairImageNoCode": "Tidak ada kode QR ditemukan di gambar itu",
+  "remotePairCameraDenied": "Tidak ada akses kamera. Aktifkan di pengaturan sistem, atau gunakan Dari foto atau Tempel tautan pemasangan.",
+  "remotePairCameraFailed": "Kamera tidak dapat dibuka. Gunakan Dari foto atau Tempel tautan pemasangan.",
+  "remotePairSystemScan": "Pindai",
+  "remotePairSystemScanHint": "Membuka pemindai sistem; juga bisa membaca tangkapan layar dari foto",
+  "remotePairReading": "Membaca kode pemasangan…",
+  "remotePairConfirmTitle": "Hubungkan ke komputer ini?",
+  "remotePairComputer": "Komputer",
+  "remotePairServer": "Server",
+  "remotePairFingerprint": "Sidik jari komputer",
+  "remotePairFingerprintHint": "Pastikan cocok dengan sidik jari di plugin Remote pada komputer sebelum melanjutkan.",
+  "remotePairConfirm": "Ini komputer yang benar, pasangkan",
+  "remotePairNotThis": "Bukan ini, pindai lagi",
+  "remotePairClaiming": "Mendapatkan kode verifikasi…",
+  "remotePairCodeTitle": "Masukkan kode 8 digit ini di komputer",
+  "remotePairCodeSemantics": "Kode verifikasi {digits}",
+  "@remotePairCodeSemantics": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePairCodeHint": "Ketik di plugin Remote pada komputer, lalu klik Konfirmasi pengikatan. Tidak ada lagi yang perlu dilakukan di ponsel.",
+  "remotePairOneAttempt": "Hanya satu kesempatan: kode yang salah mengakhiri pemasangan ini, dan Anda perlu kode baru di komputer.",
+  "remotePairWaiting": "Menunggu komputer · sisa {countdown}",
+  "@remotePairWaiting": {
+    "placeholders": {
+      "countdown": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePairApproved": "Komputer mengonfirmasi. Menyelesaikan…",
+  "remotePairCodeExpired": "Kode kedaluwarsa. Tampilkan kode pemasangan baru di komputer.",
+  "remotePairConnecting": "Terpasang. Menghubungkan ke {name}…",
+  "@remotePairConnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePairFailedTitle": "Tidak dapat memasangkan",
+  "remotePairOtherServerBody": "Kode ini berasal dari {server}, bukan server Remote yang digunakan DSH Go sekarang. Pindah ke sana dan lanjutkan? Setiap server menyimpan masuknya sendiri.",
+  "@remotePairOtherServerBody": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePairSwitchServer": "Pindah server dan lanjutkan",
+  "remotePairScanAgain": "Pindai lagi",
+  "remotePairErrInvalidCode": "Ini bukan kode pemasangan DSH Go",
+  "remotePairErrOtherServer": "Kode ini berasal dari server Remote lain",
+  "remotePairErrUnsupported": "Server Remote ini belum mendukung pemasangan dengan memindai",
+  "remotePairErrExpired": "Kode kedaluwarsa atau sudah digunakan. Tampilkan kode pemasangan baru di komputer.",
+  "remotePairErrCodeRejected": "Komputer memasukkan kode yang salah, jadi pemasangan ini berakhir. Tampilkan kode pemasangan baru di komputer dan pindai lagi.",
+  "remotePairErrCancelled": "Pemasangan dibatalkan",
+  "remotePairErrAccountConflict": "Ponsel ini masuk ke akun Remote yang berbeda dari komputer. Masuk itu tetap dipertahankan; untuk beralih, keluar dari Remote terlebih dahulu.",
+  "remotePairErrIdentity": "Informasi pemasangan tidak lagi cocok dengan komputer atau ponsel ini, jadi dihentikan. Tampilkan kode pemasangan baru di komputer.",
+  "remotePairErrHostLimit": "Akun ini sudah memiliki jumlah komputer maksimum",
+  "remotePairErrNetwork": "Tidak dapat menjangkau server Remote. Periksa jaringan dan coba lagi.",
+  "remotePairErrFailed": "Pemasangan tidak selesai. Pindai lagi.",
+  "remotePairSwitchFailedTitle": "Terpasang dengan {name}",
+  "remotePairSwitchFailedBody": "Tetapi beralih ke sana tidak berhasil. Coba lagi, atau pilih di bawah Host jarak jauh.",
+  "remotePairDone": "Selesai",
+  "@remotePairSwitchFailedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePairErrPinSave": "Sudah terpasang, tetapi ponsel ini tidak dapat menyimpan sidik jari komputer. Tampilkan kode pemasangan baru di komputer dan pindai lagi."
+}

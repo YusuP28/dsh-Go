@@ -1,0 +1,66 @@
+{
+  "pluginConfigUnsaved": "Belum disimpan",
+  "pluginConfigSecretSet": "Sudah diatur",
+  "pluginConfigAdvanced": "Lanjutan",
+  "pluginConfigSearchHint": "Cari pengaturan",
+  "pluginConfigNoMatch": "Tidak ada pengaturan yang cocok",
+  "pluginConfigOpenWeb": "Atur di web",
+  "pluginConfigOpenWebHint": "Halaman bawaan plugin",
+  "pluginConfigResetAll": "Kembalikan semua ke pengaturan bawaan",
+  "pluginConfigResetAllTitle": "Kembalikan semua ke pengaturan bawaan?",
+  "pluginConfigReset": "Kembalikan",
+  "pluginConfigChanges": "{count, plural, =1{1 perubahan} other{{count} perubahan}}",
+  "@pluginConfigChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginConfigAppliesOnReload": "Menyimpan akan memuat ulang plugin",
+  "pluginConfigSaving": "Menyimpan…",
+  "pluginConfigReloading": "Memuat ulang…",
+  "pluginConfigApplied": "Diterapkan",
+  "pluginConfigFailed": "Gagal diterapkan",
+  "pluginConfigRestored": "Pengaturan sebelumnya dipulihkan",
+  "pluginConfigStopped": "Gagal diterapkan, dan pengaturan sebelumnya tidak dapat dipulihkan",
+  "pluginConfigRestore": "Pulihkan pengaturan sebelumnya",
+  "pluginConfigDiscard": "Buang",
+  "pluginConfigNotStarted": "Plugin gagal dimulai",
+  "pluginConfigNone": "Tidak ada yang bisa diatur",
+  "pluginConfigInvalidOperation": "Perubahan ini tidak dapat diterapkan",
+  "pluginConfigGone": "Plugin sudah tidak berjalan. Sudah disegarkan.",
+  "pluginConfigUnknown": "Koneksi terputus. Pengaturan dimuat ulang.",
+  "pluginConfigUnsupported": "Belum bisa diatur di sini",
+  "pluginConfigSecretUnbound": "Perlu dukungan plugin",
+  "pluginConfigListFailed": "Gagal membaca daftar plugin. Coba lagi nanti.",
+  "pluginConfigListUpdating": "Daftar plugin sedang diperbarui. Coba lagi sebentar.",
+  "pluginConfigFixed": "Ditetapkan oleh file konfigurasi",
+  "pluginConfigFixedNote": "Ditetapkan oleh file konfigurasi. Hanya bisa dilihat di sini.",
+  "pluginConfigReadOnly": "Hanya baca",
+  "pluginConfigEntryTitle": "{bundle} · {entry}",
+  "@pluginConfigEntryTitle": {
+    "placeholders": {
+      "bundle": {
+        "type": "String"
+      },
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginConfigNameSpeechToText": "Pengenalan ucapan",
+  "pluginConfigNameSenseVoice": "Pengenalan SenseVoice",
+  "pluginConfigNameSpeechApi": "API transkripsi",
+  "pluginConfigNameTranslator": "Layanan terjemahan",
+  "pluginConfigNameSessionIndex": "Indeks sesi",
+  "pluginConfigNameSessionSearchTool": "Alat pencarian sesi",
+  "pluginConfigNameTerminalService": "Layanan terminal",
+  "pluginConfigNameTerminalBash": "Terminal Bash",
+  "pluginConfigNameTerminalPwsh": "Terminal PowerShell",
+  "pluginConfigNameTerminalTools": "Alat terminal",
+  "pluginConfigNameWorktree": "Pengelola worktree",
+  "pluginConfigNameWorktreeTools": "Alat worktree",
+  "pluginConfigNameRalphWorkflow": "Engine alur kerja",
+  "pluginConfigNameRalphTools": "Alat Ralph"
+}

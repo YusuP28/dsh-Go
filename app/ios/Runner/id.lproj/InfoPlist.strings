@@ -1,0 +1,15 @@
+/* Info.plist dalam bahasa Indonesia; versi bahasa Inggris ada di Info.plist itu sendiri. */
+"NSLocalNetworkUsageDescription" = "Menghubungkan ke host DSH pilihan Anda. Saat kontrol ponsel di perangkat diaktifkan, juga dipakai untuk menghubungkan layanan pengembang di iPhone ini.";
+"NSRemindersFullAccessUsageDescription" = "Membaca atau mengubah pengingat saat Anda menyetujui permintaan engine lokal.";
+"NSRemindersUsageDescription" = "Membaca atau mengubah pengingat saat Anda menyetujui permintaan engine lokal.";
+"NSContactsUsageDescription" = "Mencari atau membuat kontak saat Anda menyetujui permintaan engine lokal.";
+"NSLocationWhenInUseUsageDescription" = "Membaca permintaan lokasi yang Anda setujui. Setelah perlindungan lokasi latar belakang diaktifkan secara manual, pembaruan lokasi juga dipakai untuk tugas lokal yang berjalan di latar belakang. Perlindungan ini tidak menyimpan atau mengirim koordinat.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Hanya setelah perlindungan lokasi latar belakang diaktifkan secara manual, pembaruan lokasi dipakai saat tugas lokal berjalan di latar belakang. Perlindungan ini tidak menyimpan atau mengirim koordinat dan dapat menambah konsumsi baterai.";
+"NSCameraUsageDescription" = "Memotret lalu mengirim fotonya ke DSH sebagai lampiran.";
+"NSCalendarsUsageDescription" = "Membuka editor kalender saat Anda menyetujui penambahan jadwal.";
+"NSMicrophoneUsageDescription" = "Menggunakan mikrofon saat input suara.";
+"NSSpeechRecognitionUsageDescription" = "Mengubah input suara menjadi teks. Jika ponsel tidak dapat mengenali ucapan secara lokal, audio dikirim ke layanan ucapan Apple.";
+"NSPhotoLibraryUsageDescription" = "Memilih gambar sebagai lampiran untuk DSH.";
+"NSPhotoLibraryAddUsageDescription" = "Menyimpan gambar yang dihasilkan ke galeri foto.";
+"New chat" = "Obrolan baru";
+"Voice input" = "Input suara";

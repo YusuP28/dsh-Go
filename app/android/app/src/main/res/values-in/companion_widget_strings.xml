@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget layar utama untuk ruang pendamping (companion/CompanionWidget.kt). Aplikasi mengirim
+     apa yang dia lakukan dan katakan dalam bahasanya sendiri; ini untuk sebelum ada, dan untuk pemilih. -->
+<resources>
+    <string name="companion_widget_label">Ruang pendamping</string>
+    <string name="companion_widget_description">Dia ada di layar utama. Ketuk untuk berkunjung.</string>
+    <string name="companion_widget_name">Gadis paus</string>
+    <string name="companion_widget_waiting">Menunggumu di ruangan</string>
+    <string name="companion_widget_asleep">Tertidur</string>
+</resources>

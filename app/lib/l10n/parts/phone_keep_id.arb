@@ -1,0 +1,21 @@
+{
+  "@@locale": "id",
+  "phoneKeepTitle": "{mode, select, shizuku{Pertahankan kanal Shizuku} sui{Pertahankan kanal Sui} root{Pertahankan kanal root} adb{Pertahankan kanal Direct ADB} other{Pertahankan kanal ini}}",
+  "@phoneKeepTitle": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneKeepRootDescription": "Setelah koneksi putus, aplikasi dimulai ulang, atau perangkat reboot, DSH Go akan meminta pengelola root Anda lagi secara otomatis. Pengelola tetap yang memutuskan.",
+  "phoneKeepSharedDescription": "Setelah koneksi putus, aplikasi dimulai ulang, atau perangkat reboot, DSH Go menyambung ulang dengan izin yang sudah ada. DSH Go tidak pernah meminta izin lagi.",
+  "phoneKeepAdbDescription": "Setelah koneksi putus, aplikasi dimulai ulang, atau perangkat reboot, DSH Go menyambung ulang melalui Wi‑Fi dengan pasangan yang sudah ada. Dengan izin dari “Pulihkan aksesibilitas otomatis”, DSH Go juga mencoba mengaktifkan debugging nirkabel sekali.",
+  "phoneKeepRestoring": "Menyambung ulang",
+  "phoneKeepWaiting": "Menunggu kanal",
+  "phoneKeepWaitingService": "Menunggu layanan berjalan",
+  "phoneKeepWaitingPermission": "Tidak diizinkan. Akan menyambung ulang setelah izin diberikan.",
+  "phoneKeepWaitingNetwork": "Menunggu Wi‑Fi",
+  "phoneKeepNotPaired": "Belum dipasangkan. Pasangkan debugging nirkabel terlebih dahulu.",
+  "phoneKeepFailed": "Gagal menyambung ulang. Akan coba lagi saat aplikasi dibuka atau tugas dimulai."
+}

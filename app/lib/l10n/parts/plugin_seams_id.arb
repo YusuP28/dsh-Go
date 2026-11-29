@@ -1,0 +1,8 @@
+{
+  "seamsTitle": "Antarmuka dalam aplikasi",
+  "seamsOverlay": "Lapisan obrolan",
+  "seamsOverlayNote": "Tetap di atas obrolan dan mengalah saat memori ketat",
+  "seamsSidebarPage": "Entri bilah samping",
+  "seamsSettingsPage": "Halaman pengaturan plugin",
+  "seamsDetailPage": "Ekstensi detail plugin"
+}

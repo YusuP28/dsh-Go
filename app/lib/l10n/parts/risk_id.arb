@@ -1,0 +1,42 @@
+{
+  "riskDontShowAgain": "Jangan tampilkan lagi",
+  "riskAskAi": "Tidak yakin? Tanya AI",
+  "riskConfirmAlwaysAction": "Lewati konfirmasi",
+  "riskFullAccessAction": "Aktifkan akses penuh",
+  "riskAutoReviewAction": "Aktifkan tinjauan otomatis",
+  "riskAllowForChatTitle": "Izinkan semua dalam obrolan ini?",
+  "riskAllowForChatBody": "Perintah dan perubahan dalam obrolan ini dijalankan tanpa bertanya. Nonaktifkan kapan saja di atas kolom pesan.",
+  "riskAllowForChatAction": "Izinkan semua",
+  "riskPetOverlayTitle": "Tampilkan di atas aplikasi lain?",
+  "riskPetOverlayBody": "Aktifkan “Tampilkan di atas aplikasi lain” untuk DSH Go di pengaturan sistem agar peliharaan Anda bisa muncul di luar aplikasi.",
+  "riskPetOverlayAction": "Buka pengaturan",
+  "askAiTooltip": "Tanya AI",
+  "askAiHelpTitle": "Bantuan",
+  "askAiHelpSubtitle": "Tanyakan AI tentang apa saja di sini",
+  "askAiAboutApp": "Tentang aplikasi DSH Go: {question}",
+  "@askAiAboutApp": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "askAiWithGuide": "Tentang aplikasi DSH Go: {question}\nJawablah berdasarkan panduan yang terlampir.",
+  "@askAiWithGuide": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "askAiNoGuide": "Host ini tidak memiliki panduan DSH Go, jadi jawabannya mungkin tidak tepat",
+  "askAiQuestionOverview": "Apa yang bisa dilakukan DSH Go, dan dari mana saya harus mulai?",
+  "askAiQuestionPhoneControl": "Bagaimana cara kerja kontrol ponsel, dan apa risikonya?",
+  "askAiQuestionPhoneAlways": "Apa yang berubah dengan “Selalu lewati konfirmasi” pada kontrol ponsel, dan mengapa lebih berisiko daripada bertanya setiap kali?",
+  "askAiQuestionAppRules": "Untuk apa daftar aplikasi dalam kontrol ponsel, dan apa risikonya jika mengizinkan aplikasi bank dan pembayaran?",
+  "askAiQuestionFullAccess": "Apa yang terjadi saat akses penuh aktif, dan apa risikonya?",
+  "askAiQuestionPhoneFiles": "Dengan “Akses file ponsel” aktif, file mana saja yang bisa dibaca dan diubah AI, dan bagaimana cara mematihannya?",
+  "askAiQuestionAllowForChat": "Apa saja yang diizinkan oleh “Izinkan untuk obrolan”, dan bagaimana cara mematihannya?",
+  "askAiQuestionPlugins": "Apa yang bisa dilakukan plugin, dan apa yang perlu diperhatikan pada plugin pihak ketiga?",
+  "askAiQuestionRemote": "Bagaimana cara menghubungkan komputer atau server saya sendiri, dan apa bedanya dengan ponsel ini?"
+}

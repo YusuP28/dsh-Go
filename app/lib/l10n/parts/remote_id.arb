@@ -1,0 +1,1078 @@
+{
+  "remoteDshMode": "Manajemen instansi",
+  "remoteManaged": "Dikelola",
+  "remoteAttachOnly": "Hanya tersambung",
+  "remoteManagedHelp": "Mulai atau pakai ulang DSH yang dikelola aplikasi. Instansi yang masih hidup tetapi tidak bisa dipakai ulang tidak akan diganti otomatis.",
+  "remoteAttachOnlyHelp": "Hanya teruskan ke port tetap 127.0.0.1 di host jarak jauh. Tidak pernah memulai, menghentikan, atau memulai ulang DSH.",
+  "remoteDshPort": "Port DSH jarak jauh",
+  "remoteDshToken": "Token peluncuran DSH",
+  "remoteDshTokenHelp": "Masukkan token dari URL peluncuran instansi yang sudah ada. Token disimpan di penyimpanan aman ponsel ini.",
+  "remoteAttachWorkingDirectoryHelp": "Instansi yang sudah ada tidak diperiksa direktori rumahnya. Gunakan path absolut di host, atau kosongkan untuk memakai bawaan DSH.",
+  "remoteSshCompression": "Kompresi SSH",
+  "remoteSshCompressionHelp": "Aktif secara bawaan. Kompresi dinegosiasi setelah autentikasi; gunakan transmisi tanpa kompresi jika tidak didukung.",
+  "remoteRestartManaged": "Mulai ulang DSH yang dikelola",
+  "remoteRestartManagedWarning": "Ini menghentikan DSH jarak jauh yang tercatat di aplikasi lalu memulainya lagi. Klien lain dan obrolan yang sedang berjalan bisa terputus. Lanjutkan hanya setelah memastikan tidak ada yang menggunakannya. Uji koneksi biasa tidak melakukan ini.",
+  "remoteErrSharedInstance": "DSH jarak jauh yang dikelola masih berjalan, tetapi perintah mulai atau log peluncurannya berbeda. Untuk melindungi pemakaian bersama, instansi tidak dimulai ulang. Periksa pengaturan, gunakan Hanya tersambung, atau pilih Mulai ulang DSH yang dikelola di Edit host.",
+  "remoteErrAttachSettings": "Masukkan port DSH jarak jauh dan token peluncuran yang valid",
+  "remoteDshAttached": "Terhubung ke DSH yang sudah ada",
+  "remoteConnectionSettings": "Pengaturan koneksi",
+  "remoteAutoConnectOnStartup": "Hubungkan ke host terakhir",
+  "remoteAutoConnectOnStartupHint": "Saat nonaktif, mulai dari ponsel ini",
+  "remoteStepConnect": "Hubungkan ke server",
+  "remoteStepVerifyHostKey": "Verifikasi sidik jari host",
+  "remoteStepStartDsh": "Mulai DSH",
+  "remoteStepTunnel": "Buat terowongan",
+  "remoteConnecting": "Menghubungkan",
+  "remoteConnected": "Terhubung",
+  "remoteReconnecting": "Menghubungkan kembali",
+  "remoteReconnectAttempt": "Menghubungkan kembali · Percobaan {count}",
+  "@remoteReconnectAttempt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteErrInvalidServer": "Alamat server tidak valid",
+  "remoteErrEmailPassword": "Email atau kata sandi salah",
+  "remoteErrHostNotInAccount": "Host ini tidak ada di akunmu",
+  "remoteHostFallback": "Host ini",
+  "remoteErrHostOffline": "Host sedang luring",
+  "remoteErrHostRemoved": "{name} sudah tidak ada di akun DSH Remote-mu",
+  "@remoteErrHostRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRelaySignInExpired": "Masa masuk DSH Remote habis",
+  "remoteErrIdentityKeyChanged": "Kunci identitas host berubah",
+  "remoteErrIdentityUnconfirmed": "Sidik jari identitas host belum dikonfirmasi",
+  "remoteErrConnectionReplaced": "Koneksi jarak jauh digantikan",
+  "remoteErrHostRejected": "Host menolak koneksi",
+  "remoteErrHostNotOwned": "Host tidak ada di akun DSH Remote-mu",
+  "remoteErrUpdateNeeded": "Versi tidak cocok. Perbarui DSH Go dan plugin remote di host",
+  "remoteErrVersionIncompatible": "Perbarui DSH atau plugin remote di host",
+  "remoteErrSignInTimeout": "Waktu masuk habis",
+  "remoteSignInCancelled": "Masuk dibatalkan",
+  "remoteErrBrowserSignInUnsupported": "Server tidak mendukung masuk lewat browser",
+  "remoteErrTooManyRequests": "Terlalu banyak permintaan",
+  "remoteErrHostUnreachable": "Tidak dapat menjangkau host jarak jauh",
+  "remoteErrRemoteConnection": "Gagal terhubung jarak jauh",
+  "remoteOnline": "Daring",
+  "remoteOffline": "Luring",
+  "remoteUnavailable": "Tidak tersedia",
+  "remoteErrHostNotFound": "Host tidak ditemukan",
+  "remoteConnectionStopped": "Koneksi jarak jauh dihentikan",
+  "remoteBootstrapReusePort": "Memakai DSH yang sudah berjalan (port {port})",
+  "@remoteBootstrapReusePort": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteBootstrapStarting": "Memulai DSH jarak jauh…",
+  "remoteErrCommandNotFound": "“{command}” tidak ditemukan di host",
+  "@remoteErrCommandNotFound": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrDshMissing": "dsh tidak terpasang di host. Pasang lalu coba lagi, atau masukkan path lengkapnya sebagai perintah mulai.",
+  "remoteStartCommandExample": "Contoh perintah mulai: ~/.nvm/versions/node/v22.0.0/bin/dsh web",
+  "remoteErrDshStartTimeout": "DSH jarak jauh terlalu lama mulai",
+  "remoteErrDshExited": "DSH jarak jauh keluar tepat setelah dimulai",
+  "remoteErrDshStart": "Gagal memulai DSH jarak jauh",
+  "remoteExitCode": "Kode keluar {code}",
+  "@remoteExitCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteErrNoShell": "Host tidak punya sh. Hanya Linux dan macOS yang didukung.",
+  "remoteErrFingerprintChanged": "Sidik jari host berubah. Koneksi diputus.",
+  "remoteErrFingerprintUnconfirmed": "Sidik jari host belum dikonfirmasi",
+  "remoteHostTrustCancelled": "Kepercayaan host dibatalkan",
+  "remoteCheckingDsh": "Memeriksa DSH jarak jauh…",
+  "remoteErrDshPort": "Port DSH jarak jauh tidak dapat dijangkau",
+  "remoteDshReused": "Memakai DSH yang sudah berjalan di host",
+  "remoteDshStarted": "DSH telah dimulai di host",
+  "remoteErrDshTokenRejected": "DSH jarak jauh menolak token; instansi tidak dimulai ulang. Periksa token, atau mulai ulang instansi yang dikelola lewat Edit host.",
+  "remoteErrDshSignIn": "Gagal masuk ke DSH jarak jauh",
+  "remoteErrDshTunnel": "Gagal terhubung ke DSH lewat terowongan",
+  "remoteErrDshSignInExpired": "Masa masuk DSH jarak jauh habis",
+  "remoteErrDshStopped": "DSH jarak jauh berhenti berjalan",
+  "remoteErrSshDisconnected": "SSH terputus",
+  "remoteErrSshUnresponsive": "SSH tidak merespons",
+  "remoteRetryCount": "{count, plural, =1{Sudah mencoba ulang sekali} other{Sudah mencoba ulang {count} kali}}",
+  "@remoteRetryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteErrSshNetworkChanged": "SSH terputus setelah jaringan berubah",
+  "remoteErrReadFingerprint": "Gagal membaca sidik jari host",
+  "remoteErrNoFingerprint": "Server tidak memberikan sidik jari host",
+  "remoteErrPasswordMissing": "Masukkan kata sandi",
+  "remoteErrAddressUnresponsive": "{host}:{port} tidak merespons",
+  "@remoteErrAddressUnresponsive": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteErrPrivateKeyMissing": "Masukkan kunci privat",
+  "remoteErrKeyNeedsPassword": "Kunci privat ini memerlukan frasa sandi",
+  "remoteErrKeyPassword": "Frasa sandi kunci privat salah",
+  "remoteErrKeyUnreadable": "Kunci privat tidak dapat dibaca",
+  "remotePrivateKeyFormats": "Mendukung kunci privat Ed25519, RSA, dan ECDSA dalam format OpenSSH dan PEM.\n{error}",
+  "@remotePrivateKeyFormats": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrAddressRejected": "{address} menolak koneksi",
+  "@remoteErrAddressRejected": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrSshHostNotFound": "Host {host} tidak ditemukan",
+  "@remoteErrSshHostNotFound": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrSshAddressUnresponsive": "{address} tidak merespons",
+  "@remoteErrSshAddressUnresponsive": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrUsernamePassword": "Nama pengguna atau kata sandi salah",
+  "remoteErrPrivateKeyRejected": "Server tidak menerima kunci privat ini",
+  "remoteAuthorizedKeysHelp": "Pastikan kunci publik ada di ~/.ssh/authorized_keys milik {username}.\n{error}",
+  "@remoteAuthorizedKeysHelp": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrFingerprintUntrusted": "Sidik jari host tidak dipercaya",
+  "remoteErrSshHandshakeTimeout": "Jabat tangan SSH waktu habis",
+  "remoteErrSshInterrupted": "Koneksi SSH terputus",
+  "remoteErrSshConnection": "Gagal terhubung lewat SSH",
+  "remoteErrCommandTimeout": "Perintah jarak jauh waktu habis",
+  "remoteHostedErrNetwork": "Tidak dapat menjangkau layanan berbagi. Periksa koneksi lalu coba lagi.",
+  "remoteHostedErrTooLarge": "Obrolan terlalu besar untuk membuat tautan",
+  "remoteHostedErrRateLimited": "Terlalu sering berbagi. Coba lagi nanti.",
+  "remoteHostedErrCreate": "Gagal membuat tautan",
+  "remoteHostedErrUnavailable": "Layanan berbagi tidak tersedia. Coba lagi nanti.",
+  "remoteHostedErrGone": "Tautan kedaluwarsa atau dihapus",
+  "remoteHostedErrForbidden": "Kamu tidak punya izin menghapus tautan ini",
+  "remoteHostedErrBroken": "Tautan tidak lengkap atau rusak",
+  "remoteChat": "Obrolan",
+  "remoteHostedTtlWeek": "7 hari",
+  "remoteHostedTtlMonth": "30 hari",
+  "remoteHostedTtlForever": "Selamanya",
+  "remoteForumSignIn": "Masuk ke Forum",
+  "remoteForumSignInBenefits": "Posting, balas, dan suka",
+  "remoteForumFinishSignIn": "Selesaikan masuk di browsermu",
+  "remoteReopenBrowser": "Buka lagi browser",
+  "remoteForumSettings": "Pengaturan Forum",
+  "remoteForumAccount": "Akun Forum",
+  "remoteForumTopic": "Topik",
+  "remoteForumLikesReceived": "Suka diterima",
+  "remoteForumDaysVisited": "Hari dikunjungi",
+  "remoteForumNotifications": "Notifikasi",
+  "remoteForumUnreadCount": "{count, plural, =1{1 belum dibaca} other{{count} belum dibaca}}",
+  "@remoteForumUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumErrAddress": "Alamat tidak valid",
+  "remoteForumAddress": "Alamat Forum",
+  "remoteForumDefaultAddress": "Bawaan: {host}",
+  "@remoteForumDefaultAddress": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRestoreDefault": "Pulihkan bawaan",
+  "remoteForumUploadingImage": "Mengunggah gambar…",
+  "remoteForumErrUploadImage": "Gagal mengunggah gambar",
+  "remoteForumTitleRequired": "Tulis judul dulu",
+  "remoteForumCategoryRequired": "Pilih kategori",
+  "remoteForumBodyRequired": "Tulis sesuatu sebelum mengirim",
+  "remoteForumReplyCaption": "Balas @{username} · {title}",
+  "@remoteForumReplyCaption": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNewTopic": "Topik baru",
+  "remoteForumTitle": "Judul",
+  "remoteForumComposerHint": "Tulis sesuatu. Markdown didukung.",
+  "remoteForumPublish": "Terbitkan",
+  "remoteForumImage": "Gambar",
+  "remoteForumAttachShareCode": "Lampirkan kode berbagi",
+  "remoteForumPendingApproval": "Terkirim. Terlihat setelah disetujui.",
+  "remoteForumLatest": "Terbaru",
+  "remoteForumTop": "Teratas",
+  "remoteForumErrOpen": "Gagal membuka Forum",
+  "remoteForumNoTopics": "Belum ada topik",
+  "remoteForumPost": "Posting",
+  "remoteForum": "Forum",
+  "remoteForumNotificationsUnread": "{count, plural, =1{Notifikasi, 1 belum dibaca} other{Notifikasi, {count} belum dibaca}}",
+  "@remoteForumNotificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumSearch": "Cari",
+  "remoteForumSearchHint": "Cari topik dan postingan",
+  "remoteForumSignedIn": "Sudah masuk ke Forum",
+  "remoteForumSignInForNotifications": "Masuk untuk melihat notifikasi",
+  "remoteForumErrNotifications": "Gagal memuat notifikasi",
+  "remoteForumNoNotifications": "Belum ada notifikasi",
+  "remoteForumMarkAllRead": "Tandai semua dibaca",
+  "remoteForumSomeone": "Seseorang",
+  "remoteForumNotificationMention": "{who} menyebutmu",
+  "@remoteForumNotificationMention": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationGroupMention": "{who} menyebut grupmu",
+  "@remoteForumNotificationGroupMention": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationReply": "{who} membalasmu",
+  "@remoteForumNotificationReply": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationQuote": "{who} mengutipmu",
+  "@remoteForumNotificationQuote": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationEdit": "{who} mengedit postinganmu",
+  "@remoteForumNotificationEdit": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLikes": "{count, plural, =1{{who} menyukai postinganmu} other{{who} dan {count} orang lainnya menyukai postinganmu}}",
+  "@remoteForumNotificationLikes": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNotificationLike": "{who} menyukai postinganmu",
+  "@remoteForumNotificationLike": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLikedPosts": "{count, plural, =1{{who} menyukai 1 postinganmu} other{{who} menyukai {count} postinganmu}}",
+  "@remoteForumNotificationLikedPosts": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNotificationReaction": "{who} bereaksi pada postinganmu",
+  "@remoteForumNotificationReaction": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMessage": "{who} mengirim pesan privat",
+  "@remoteForumNotificationMessage": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMessageInvite": "{who} mengundangmu ke pesan privat",
+  "@remoteForumNotificationMessageInvite": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationTopicInvite": "{who} mengundangmu ke topik",
+  "@remoteForumNotificationTopicInvite": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationNewReply": "{who} membalas dengan balasan baru",
+  "@remoteForumNotificationNewReply": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationNewTopic": "{who} membuat topik baru",
+  "@remoteForumNotificationNewTopic": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationLink": "{who} menautkan postinganmu",
+  "@remoteForumNotificationLink": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationBadge": "Mendapat lencana “{badge}”",
+  "@remoteForumNotificationBadge": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNotificationMoved": "{who} memindahkan postinganmu",
+  "@remoteForumNotificationMoved": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumBookmarkReminder": "Pengingat bookmark",
+  "remoteForumTopicReminder": "Pengingat topik",
+  "remoteForumPostApproved": "Postinganmu disetujui",
+  "remoteForumAdminProblems": "Forum punya masalah yang perlu diselesaikan",
+  "remoteForumNewNotification": "Notifikasi baru",
+  "remoteForumUnread": "Belum dibaca",
+  "remoteForumErrShareCode": "Gagal membuka kode berbagi",
+  "remoteForumPoll": "Jajak pendapat",
+  "remoteForumVideo": "Video",
+  "remoteForumEmbed": "Konten tersemat",
+  "remoteForumVoteOnWeb": "Pilih di Web",
+  "remoteForumErrSearch": "Gagal mencari",
+  "remoteForumNoSearchResults": "Tidak ada hasil untuk “{term}”",
+  "@remoteForumNoSearchResults": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumBookmarkRemoved": "Bookmark dihapus",
+  "remoteForumBookmarkAdded": "Ditandai bookmark",
+  "remoteLinkCopied": "Tautan tersalin",
+  "remoteForumErrTopic": "Gagal membuka topik ini",
+  "remoteForumTopicClosed": "Topik ditutup",
+  "remoteForumReplyHint": "Tulis balasan…",
+  "remoteForumSignInToReply": "Masuk untuk membalas",
+  "remoteForumReplyTo": "Balas @{username}",
+  "@remoteForumReplyTo": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumPostDeleted": "Postingan dihapus",
+  "remoteForumPostHidden": "Postingan disembunyikan",
+  "remoteForumUnlike": "Batalkan suka",
+  "remoteForumLike": "Suka",
+  "remoteForumRemoveBookmark": "Hapus bookmark",
+  "remoteForumBookmark": "Bookmark",
+  "remoteForumActionPinned": "Topik disematkan",
+  "remoteForumActionUnpinned": "Sematannya dilepas",
+  "remoteForumActionClosed": "Topik ditutup",
+  "remoteForumActionReopened": "Topik dibuka lagi",
+  "remoteForumActionAutoClosed": "Topik ditutup otomatis",
+  "remoteForumActionAutoOpened": "Topik dibuka otomatis",
+  "remoteForumActionArchived": "Topik diarsipkan",
+  "remoteForumActionUnarchived": "Arsipnya dilepas",
+  "remoteForumActionListed": "Topik dipublikasikan",
+  "remoteForumActionUnlisted": "Topik disembunyikan dari daftar",
+  "remoteForumActionSplit": "Topik dipecah",
+  "remoteForumActionBanner": "Topik dijadikan banner",
+  "remoteForumActionRemoveBanner": "Banner dilepas",
+  "remoteForumActionUpdated": "Topik diperbarui",
+  "remoteLoading": "Memuat",
+  "remoteForumJustNow": "Baru saja",
+  "remoteForumMinutesAgo": "{count, plural, =1{1 menit lalu} other{{count} menit lalu}}",
+  "@remoteForumMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumHoursAgo": "{count, plural, =1{1 jam lalu} other{{count} jam lalu}}",
+  "@remoteForumHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumDaysAgo": "{count, plural, =1{1 hari lalu} other{{count} hari lalu}}",
+  "@remoteForumDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumReplyCount": "{count, plural, =1{1 balasan} other{{count} balasan}}",
+  "@remoteForumReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNewReplyCount": "{count, plural, =1{1 balasan baru} other{{count} balasan baru}}",
+  "@remoteForumNewReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumNew": "Baru",
+  "remoteForumErrorRetry": "{error} · Coba lagi",
+  "@remoteForumErrorRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumNoMore": "Tidak ada lagi",
+  "remoteHostKeyTrustTitle": "Percayai host ini?",
+  "remoteHostKeyFirstConnection": "Koneksi pertama ke “{name}” ({address}). Periksa sidik jari untuk memastikan ini host-mu.",
+  "@remoteHostKeyFirstConnection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteHostKeyTrustConnect": "Percayai dan hubungkan",
+  "remoteHostKeyChangedTitle": "Sidik jari identitas berubah",
+  "remoteRelayKeyChangedBody": "Kunci identitas “{name}” berubah. Lanjutkan hanya jika kamu memasang ulang plugin remote di host ini; bisa jadi ada yang menyamar.",
+  "@remoteRelayKeyChangedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRelayKeyFirstBody": "Koneksi pertama ke “{name}”. Sebelum lanjut, periksa apakah sidik jari identitasnya sama dengan yang ditampilkan plugin remote di host.",
+  "@remoteRelayKeyFirstBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteHostKeyChangeWarning": "DSH akan menolak koneksi jika sidik jari berubah.",
+  "remoteHostKeyTrustAgain": "Percayai lagi",
+  "remoteHostKeyReading": "Membaca sidik jari host…",
+  "remoteHostSwitcherSemantics": "Host saat ini: {name}, {status}. Ganti host",
+  "@remoteHostSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteSwitchHost": "Ganti host",
+  "remoteThisPhoneDsh": "DSH di ponsel ini",
+  "remoteRemoteLabel": "Jarak jauh",
+  "remoteRemotePlatform": "Jarak jauh · {platform}",
+  "@remoteRemotePlatform": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRelaySwitchWarning": "DSH Remote hanya terhubung ke satu host pada satu waktu. Mengganti host memutus yang sebelumnya.",
+  "remoteConnectComputer": "Hubungkan komputer atau server",
+  "remoteManageHosts": "Kelola host jarak jauh",
+  "remoteConnectionMethods": "Lewat SSH atau DSH Remote",
+  "remoteRelayLoginRequired": "Masukkan alamat server, email, dan kata sandi",
+  "remoteErrSignIn": "Gagal masuk",
+  "remoteSelfHostedServer": "Server mandiri",
+  "remoteSelfHostedSignInHelp": "Masukkan alamat servermu. Masuk dengan email dan kata sandi, atau gunakan server ini untuk memilih metode masuk lain.",
+  "remoteUseServer": "Gunakan server ini",
+  "remoteServerAddress": "Alamat server",
+  "remoteEmail": "Email",
+  "remotePassword": "Kata sandi",
+  "remoteRestoreServer": "Pulihkan server bawaan dsh.r2049.cn",
+  "remoteConsole": "Konsol jarak jauh",
+  "remoteHostsIntro": "Terus pakai DSH dari komputer atau server di ponselmu",
+  "remoteSshHosts": "Host SSH",
+  "remoteSshRequirements": "Host perlu mengaktifkan SSH dan memasang DSH",
+  "remoteAddSshHost": "Tambah host SSH",
+  "remoteSshDirect": "Tanpa server pihak ketiga",
+  "remoteWebConsole": "Konsol jarak jauh web",
+  "remoteWebConsoleProvider": "dsh.r2049.cn · Halaman pihak ketiga",
+  "remoteActiveHost": "Sedang memakai “{name}”",
+  "@remoteActiveHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteSwitchToPhone": "Pakai ponsel ini",
+  "remoteSignInAgain": "Masuk lagi",
+  "remoteHostSettings": "Pengaturan host",
+  "remoteReconnect": "Hubungkan kembali",
+  "remoteReconnectingEllipsis": "Menghubungkan kembali…",
+  "remoteReconnectReason": "Menghubungkan kembali · {reason}",
+  "@remoteReconnectReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteConnectedEncrypted": "Terhubung · Terenkripsi ujung ke ujung",
+  "remoteConnectedVia": "Terhubung · {path} · Terenkripsi ujung ke ujung",
+  "@remoteConnectedVia": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePathDirect": "Langsung",
+  "remotePathTurn": "TURN",
+  "remotePathRelay": "Relay",
+  "remoteConnectedSsh": "Terhubung · SSH {address}",
+  "@remoteConnectedSsh": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrRefreshHosts": "Gagal menyegarkan daftar host",
+  "remoteSwitchWarning": "Hanya terhubung ke satu host pada satu waktu. Mengganti host memutus yang sebelumnya.",
+  "remoteHostOfflineHint": "“{name}” sedang luring. Buka DSH di komputer itu lalu coba lagi.",
+  "@remoteHostOfflineHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRefreshHosts": "Segarkan host",
+  "remoteSignOut": "Keluar",
+  "remoteErrHostsRetry": "Gagal memuat host · Ketuk untuk coba lagi",
+  "remoteNoHosts": "Belum ada host",
+  "remoteRelaySetupHelp": "Pasang plugin remote di DSH host lalu masuk",
+  "remoteRelaySignOutTitle": "Keluar dari DSH Remote?",
+  "remoteRelaySignOutBody": "Ponsel ini akan dihapus dari akunmu. DSH dan obrolan di host tetap ada. Kamu bisa masuk lagi kapan saja.",
+  "remoteRelaySignInTitle": "Masuk ke DSH Remote",
+  "remoteRelaySignInHelp": "Tanpa pengaturan jaringan. Koneksi terenkripsi ujung ke ujung.",
+  "remoteBrowserSignIn": "Masuk di browser",
+  "remoteSignInWithProvider": "Lanjutkan dengan {provider}",
+  "@remoteSignInWithProvider": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteComingSoon": "Segera hadir",
+  "remoteSelfHostedEmailSignIn": "Server mandiri · Masuk dengan email",
+  "remoteBrowserSignInPending": "Selesaikan masuk di browsermu…",
+  "remoteCopySignInLink": "Salin tautan masuk",
+  "remoteSshAddressRequired": "Masukkan alamat host (IP atau domain)",
+  "remoteSshUsernameRequired": "Masukkan nama pengguna",
+  "remoteSshPasswordRequired": "Masukkan kata sandi SSH, atau gunakan kunci privat",
+  "remoteSshKeyRequired": "Tempel seluruh kunci privat (diawali -----BEGIN)",
+  "remoteHostKeyResetTitle": "Reset sidik jari host?",
+  "remoteHostKeyResetBody": "Lakukan hanya jika host dipasang ulang atau diganti. Saat koneksi berikutnya, kamu akan diminta memeriksa sidik jarinya.",
+  "remoteReset": "Reset",
+  "remoteDeleteHostTitle": "Hapus “{name}”?",
+  "@remoteDeleteHostTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDeleteHostBody": "Pengaturan host serta kata sandi dan kunci privat yang disimpan di ponsel ini akan dihapus. DSH dan obrolan di host tetap ada.",
+  "remoteErrReadKey": "Gagal membaca: {error}",
+  "@remoteErrReadKey": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrPublicKeyFile": "Ini bukan kunci privat. Pilih file tanpa .pub (misalnya id_ed25519).",
+  "remotePrivateKeyImported": "Kunci privat diimpor. File aslinya bisa dihapus.",
+  "remoteEditHost": "Edit host",
+  "remoteSshHostIntro": "Hubungkan ke DSH di komputer atau servermu",
+  "remoteHostBasicInfo": "Informasi dasar",
+  "remoteHostNameHint": "Misalnya: komputer, Mac di rumah",
+  "remoteHost": "Host",
+  "remoteHostAddressHint": "192.168.1.20 atau example.com",
+  "remoteUsername": "Nama pengguna",
+  "remotePort": "Port",
+  "remoteAuthentication": "Metode masuk",
+  "remotePasswordStorageHelp": "Hanya disimpan di ponsel ini, dienkripsi Android Keystore",
+  "remoteKeyStorageHelp": "Hanya disimpan di ponsel ini, dienkripsi Android Keystore. Mendukung Ed25519, RSA, dan ECDSA.",
+  "remotePasswordStorageHelpIos": "Hanya disimpan di ponsel ini, dienkripsi keychain sistem",
+  "remoteKeyStorageHelpIos": "Hanya disimpan di ponsel ini, dienkripsi keychain sistem. Mendukung Ed25519, RSA, dan ECDSA.",
+  "remotePrivateKey": "Kunci privat",
+  "remoteShow": "Tampilkan",
+  "remoteImportKeyFile": "Impor dari file",
+  "remotePrivateKeyPassword": "Frasa sandi kunci privat (opsional)",
+  "remoteStartCommand": "Perintah mulai",
+  "remoteStartCommandHelp": "Jika dipasang dengan nvm, kamu bisa memasukkan path lengkapnya",
+  "remoteWorkingDirectory": "Direktori kerja (opsional)",
+  "remoteWorkingDirectoryHelp": "Folder bawaan untuk obrolan baru. Mendukung ~/.",
+  "remoteHostFingerprint": "Sidik jari host",
+  "remoteHostKeyNotConfirmed": "Belum dikonfirmasi",
+  "remoteHostKeyFirstCheck": "Saat koneksi pertama, kamu akan diminta memeriksa sidik jarinya",
+  "remoteDeleteHost": "Hapus host ini",
+  "remoteTesting": "Menguji",
+  "remoteTestConnection": "Uji",
+  "remoteHostedUpdateRequired": "Perbarui DSH untuk membuka tautan ini",
+  "remoteHostedCannotOpen": "Tautan ini tidak dapat dibuka",
+  "remoteOpening": "Membuka…",
+  "remoteHostedNeverExpires": "Tidak pernah kedaluwarsa",
+  "remoteHostedExpired": "Kedaluwarsa",
+  "remoteHostedExpiresToday": "Kedaluwarsa hari ini",
+  "remoteHostedExpiresTomorrow": "Kedaluwarsa besok",
+  "remoteHostedExpiresOn": "Kedaluwarsa {date}",
+  "@remoteHostedExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteHostedDeleteTitle": "Hapus tautan ini?",
+  "remoteHostedDeleteBody": "Tautan untuk “{title}” akan langsung berhenti berfungsi",
+  "@remoteHostedDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteHostedLinkDeleted": "Tautan dihapus",
+  "remoteUndo": "Batalkan",
+  "remoteHostedMyLinks": "Tautan bagiku",
+  "remoteHostedNoLinks": "Belum ada tautan bagikan",
+  "remoteHostedErrDeleteNetwork": "Gagal menghapus. Periksa koneksi lalu coba lagi.",
+  "remoteHostedErrDelete": "Gagal menghapus. Coba lagi nanti.",
+  "remoteDirectoryPickerTitle": "Pilih folder",
+  "remoteDirectoryChoose": "Pilih",
+  "remoteDirectoryDefault": "Direktori kerja bawaan",
+  "remoteDirectoryHome": "Rumah",
+  "remoteDirectoryPhoneStorage": "Penyimpanan ponsel",
+  "remoteDirectoryDownloads": "Unduhan",
+  "remoteDirectoryDownloadsPath": "Penyimpanan ponsel/Download",
+  "remoteDirectoryDocuments": "Dokumen",
+  "remoteDirectoryDocumentsPath": "Penyimpanan ponsel/Documents",
+  "remoteDirectoryLocations": "Lokasi",
+  "remoteDirectoryRecent": "Terbaru",
+  "remoteDirectoryEnterPath": "Masukkan path",
+  "remoteDirectoryGo": "Pergi",
+  "remoteDirectoryAbsolutePath": "Masukkan path lengkap, seperti /root/workspace atau C:/Users/me",
+  "remoteDirectoryNewFolder": "Folder baru",
+  "remoteDirectoryParentCaption": "Di “{name}”",
+  "@remoteDirectoryParentCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryFolderName": "Nama folder",
+  "remoteDirectoryRoot": "Akar",
+  "remoteDirectoryErrCreate": "Gagal membuat folder",
+  "remoteDirectoryNoSubfolders": "Tidak ada subfolder di sini",
+  "remoteDirectoryHideHidden": "Sembunyikan folder tersembunyi",
+  "remoteDirectoryShowHidden": "{count, plural, =1{Tampilkan 1 folder tersembunyi} other{Tampilkan {count} folder tersembunyi}}",
+  "@remoteDirectoryShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectoryTruncated": "Terlalu banyak folder. Hanya yang pertama yang ditampilkan.",
+  "remoteWorkspaceAdd": "Tambah ruang kerja",
+  "remoteWorkspaceAdded": "Menambahkan “{name}”",
+  "@remoteWorkspaceAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceErrAdd": "Gagal menambah ruang kerja",
+  "remoteWorkspaceNoChats": "Tidak ada obrolan",
+  "remoteWorkspaceChatCount": "{count, plural, =1{1 obrolan} other{{count} obrolan}}",
+  "@remoteWorkspaceChatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteWorkspaceErrRename": "Gagal mengganti nama",
+  "remoteWorkspaceRemoved": "Menghapus “{name}”",
+  "@remoteWorkspaceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceErrRemove": "Gagal menghapus ruang kerja",
+  "remoteWorkspaceRename": "Ganti nama ruang kerja",
+  "remoteWorkspaceName": "Nama ruang kerja",
+  "remoteWorkspaceNameRequired": "Beri nama",
+  "remoteWorkspaceRemoveTitle": "Hapus “{name}”?",
+  "@remoteWorkspaceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceRemoveBody": "Folder dan obrolan tetap ada",
+  "remoteWorkspaceRemove": "Hapus",
+  "remoteWorkspace": "Ruang kerja",
+  "remoteWorkspaceNewChatHere": "Obrolan baru di sini",
+  "remoteWorkspaceUnpin": "Lepas sematan",
+  "remoteWorkspaceGroup": "Grup",
+  "remoteWorkspaceUngrouped": "Tanpa grup",
+  "remoteWorkspaceRemoveAction": "Hapus ruang kerja",
+  "remoteWorkspaceNewGroup": "Grup baru",
+  "remoteWorkspaceGroupName": "Nama grup",
+  "remoteDirectoryPhonePath": "Penyimpanan ponsel/{path}",
+  "@remoteDirectoryPhonePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryInvalidName": "Nama tidak boleh mengandung “/”",
+  "remoteWorkspaceErrNameConflict": "Ruang kerja dengan nama ini sudah ada",
+  "remoteWorkspaceErrInvalidPath": "Folder ini tidak bisa dipakai sebagai ruang kerja",
+  "remoteWorkspaceErrNotFound": "Ruang kerja ini sudah tidak ada",
+  "remoteDirectoryErrUnreadable": "Folder ini tidak dapat dibuka",
+  "remoteDirectoryErrExists": "Folder dengan nama ini sudah ada",
+  "remoteDirectoryErrUnavailable": "Host ini tidak dapat menjelajah folder di sini",
+  "remoteWorkspaceErrUnsupported": "Host ini tidak mendukung tindakan ini",
+  "remoteWorkspaceAllChats": "Semua obrolan",
+  "remoteWorkspaceSwitcherSemantics": "Ruang kerja: {name}. Ganti ruang kerja",
+  "@remoteWorkspaceSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceManage": "Kelola ruang kerja",
+  "remoteWorkspaceErrLoad": "Gagal memuat ruang kerja",
+  "remoteWorkspaceEmpty": "Belum ada ruang kerja",
+  "remoteWorkspaceEmptyHint": "Tambahkan folder yang paling sering kamu pakai",
+  "remoteWorkspaceCount": "{count, plural, =1{1 ruang kerja} other{{count} ruang kerja}}",
+  "@remoteWorkspaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectoryConfirmFolder": "{action} “{name}”",
+  "@remoteDirectoryConfirmFolder": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteHostKeyMismatchDetail": "Jika host dipasang ulang atau diganti, reset sidik jarinya di pengaturan host.\nTersimpan: {saved}\nDiterima: {received} ({type})",
+  "@remoteHostKeyMismatchDetail": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumCompactReplies": "{count, plural, =1{{label} balasan} other{{label} balasan}}",
+  "@remoteForumCompactReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumCompactViews": "{count, plural, =1{{label} penayangan} other{{label} penayangan}}",
+  "@remoteForumCompactViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumYearDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}, {year}",
+  "@remoteForumYearDate": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteHostedMonthDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}",
+  "@remoteHostedMonthDate": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteHostedYearDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}, {year}",
+  "@remoteHostedYearDate": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteForumTenThousands": "{value} × 10.000",
+  "@remoteForumTenThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteForumSemanticsSeparator": ", ",
+  "remoteHostKeyVerifyCommand": "Jalankan {command} di host itu untuk melihat sidik jari yang sama. DSH akan menolak koneksi jika berubah.",
+  "@remoteHostKeyVerifyCommand": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteSshInstallCommand": "DSH belum terpasang? Jalankan {command} di host.",
+  "@remoteSshInstallCommand": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRelayProvider": "Layanan oleh {project}",
+  "@remoteRelayProvider": {
+    "description": "Under the DSH Remote card; project is the upstream GitHub project (liguobao/ds-harness-remote), drawn as a link.",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteRelayProviderServer": "Layanan oleh {project} · Server saat ini: {server}",
+  "@remoteRelayProviderServer": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteQuotedHostName": "“{name}”",
+  "@remoteQuotedHostName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteErrorDetail": "{message} ({detail})",
+  "@remoteErrorDetail": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "remotePathLan": "LAN",
+  "remotePathP2p": "P2P",
+  "remoteNetworkDetails": "Detail jaringan",
+  "remoteNetworkAutomatic": "Otomatis mencoba LAN → P2P → TURN → Relay, dengan enkripsi ujung ke ujung sepanjang koneksi.",
+  "remoteNetworkCurrentPath": "Jalur saat ini",
+  "remoteNetworkConnectDuration": "Lama koneksi",
+  "remoteNetworkRoundTripTime": "Waktu pergi balik (RTT)",
+  "remoteNetworkUnmeasured": "Belum diukur",
+  "remoteNetworkUnknownPath": "Belum dikonfirmasi",
+  "remoteNetworkMilliseconds": "{value} ms",
+  "remoteNetworkMeasure": "Segarkan jaringan / ukur latensi",
+  "remoteNetworkMeasuring": "Mengukur…",
+  "remoteNetworkMeasureFailed": "Gagal mengukur latensi. Coba lagi nanti.",
+  "remoteNetworkDisconnected": "Terputus. Hubungkan kembali untuk mengukur latensi.",
+  "remoteNetworkFallback": "Alasan jalur cadangan",
+  "remoteNetworkFallbackUnknown": "Koneksi langsung tidak tersedia; jalur yang tersedia dipilih otomatis.",
+  "remoteNetworkFallbackWebrtcUnavailable": "WebRTC tidak tersedia di perangkat ini; memakai Relay.",
+  "remoteNetworkFallbackDirectFailed": "LAN / P2P gagal terhubung; mencoba jalur tersedia berikutnya.",
+  "remoteNetworkFallbackDirectTimeout": "LAN / P2P waktu habis; mencoba jalur tersedia berikutnya.",
+  "remoteNetworkFallbackDirectRecentlyFailed": "Upaya langsung baru-baru ini gagal; koneksi ini memakai relay yang tersedia.",
+  "remoteNetworkFallbackTurnUnavailable": "TURN tidak tersedia; memakai Relay.",
+  "remoteNetworkFallbackTurnFailed": "TURN gagal terhubung; memakai Relay.",
+  "remoteNetworkFallbackTurnTimeout": "TURN waktu habis; memakai Relay.",
+  "remoteNetworkFallbackPathUnverified": "Jenis jalur WebRTC belum dikonfirmasi.",
+  "@remoteNetworkMilliseconds": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteNetworkSnapshotHint": "Menampilkan jalur dan latensi yang terakhir dikonfirmasi. Segarkan untuk memeriksa lagi.",
+  "remoteNetworkObservedAt": "Terakhir diperiksa",
+  "remoteHostedLoadFailed": "Gagal membaca tautan tersimpan. Coba lagi.",
+  "remoteHostedSaveFailed": "Perubahan pada tautan bagikan belum disimpan. Coba lagi.",
+  "remoteHostedDeleteSaveFailed": "Penghapusan tidak dijadwalkan. Tautan masih aktif. Coba lagi.",
+  "remoteHostedUndoUnsaved": "Penghapusan dibatalkan untuk sesi ini, tetapi pembatalannya belum disimpan. Penghapusan bisa berlanjut setelah restart. Coba simpan lagi di Tautan bagiku.",
+  "remoteHostedUndoFailed": "Gagal memulihkan berbagi. Penghapusan mungkin sudah dimulai. Periksa Tautan bagiku.",
+  "remoteHostedCreatedUnsaved": "Tautan siap disalin dan dipakai, tetapi belum disimpan di perangkat ini. Simpan salinannya dan coba simpan lagi di Tautan bagiku.",
+  "remoteHostedStopFailed": "Gagal menghentikan berbagi. Tautan masih aktif. Coba lagi.",
+  "remoteNetworkLocalIpVersion": "Versi IP ICE ponsel",
+  "remoteNetworkRemoteIpVersion": "Versi IP ICE host",
+  "remoteNetworkIceProtocol": "Protokol ICE",
+  "remoteCompactHistory": "Riwayat ringkas",
+  "remoteErrHistoryModeChanged": "Host tidak lagi mendukung riwayat ringkas. Ganti ke host lain lalu kembali, atau mulai ulang aplikasi, untuk memuat ulang riwayat.",
+  "remoteCompactHistoryHint": "Pada Host DSH Remote yang mendukung, detail alat lama dirangkum; balasan dan persetujuan langsung tetap sama. Ganti host atau mulai ulang aplikasi untuk menerapkan. Host lama tetap mengirim riwayat lengkap.",
+  "searchKwRemoteCompactHistory": "ringkas,padat,riwayat,alat,transfer,bandwidth,remote,compact,slim,lite"
+}

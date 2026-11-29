@@ -1,0 +1,7 @@
+{
+  "phoneRuntimeUpgradeBase": "Engine baru tidak dapat dipastikan kompatibel dengan lingkungan Linux Anda, jadi pembaruan dihentikan. Lingkungan dan alat yang terpasang tidak dihapus. Buat cadangan penuh lalu hubungi pemelihara untuk migrasi; jangan reset atau hapus instalan app.",
+  "phoneRuntimeUpgradeManifest": "Manifest pembaruan runtime tidak dapat diidentifikasi dengan aman. Pembaruan dihentikan dan lingkungan Anda tetap dipertahankan. Periksa APK lalu hubungi pemelihara; jangan reset lingkungan.",
+  "phoneRuntimeUpgradeInterrupted": "Pembaruan runtime belum selesai. Data dan kondisi pemulihan Anda tetap disimpan. Coba lagi pemasangan. Jika masih gagal, ekspor diagnostik dan hubungi pemelihara; jangan reset atau hapus direktori pemulihan.",
+  "phoneRuntimeUpgradeSymlink": "Sebuah jalur sistem telah diganti dengan tautan kustom, jadi lingkungan tidak dapat diperbarui dengan aman. Lingkungan Anda tetap dipertahankan. Buat cadangan lalu hubungi pemelihara.",
+  "phoneRuntimeUpgradeRunning": "Engine atau proses yang tertinggal belum dipastikan berhenti. Pembaruan belum dimulai. Hentikan engine lokal dan tunggu proses selesai dibersihkan sebelum mencoba lagi; jangan reset lingkungan."
+}

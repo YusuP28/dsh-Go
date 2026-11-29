@@ -1,0 +1,904 @@
+{
+  "featuresCordisSubtitle": "Plugin dinamis · Dihapus saat engine dimulai ulang",
+  "featuresCordisUnavailable": "Cordis tidak tersedia di sini",
+  "featuresCordisRemoteUnavailable": "Tidak tersedia melalui DSH Remote",
+  "featuresCordisReadFailed": "Gagal memuat plugin",
+  "featuresCordisEmpty": "Belum ada plugin dinamis",
+  "featuresCordisEmptyHint": "Plugin muncul di sini setelah dibuat",
+  "featuresCurrentChat": "Obrolan saat ini",
+  "featuresOtherChats": "Obrolan lain",
+  "featuresPresetDefaultSet": "Obrolan baru akan memakai “{name}”",
+  "@featuresPresetDefaultSet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPresetDefaultFailed": "Gagal menjadikan default",
+  "featuresPresetDeleteTitle": "Hapus “{name}”?",
+  "@featuresPresetDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPresetDeleteHint": "Preset ini tidak bisa dipakai untuk obrolan baru. Obrolan yang sudah berjalan tidak berubah.",
+  "featuresDeleted": "Dihapus",
+  "featuresDeleteFailed": "Gagal menghapus",
+  "featuresPresetAlreadyDefault": "Default untuk obrolan baru",
+  "featuresPresetSetDefault": "Pakai untuk obrolan baru",
+  "featuresPresetViewConfig": "Lihat konfigurasi",
+  "featuresPresetDuplicate": "Duplikat preset",
+  "featuresPresetDefaultDeleteHint": "Jadikan preset lain sebagai default untuk obrolan baru dulu",
+  "featuresAgentPresets": "Preset agen",
+  "featuresAgentPresetsSubtitle": "Alat dan perilaku untuk obrolan baru",
+  "featuresNew": "Baru",
+  "featuresPresetsReadFailed": "Gagal memuat preset agen",
+  "featuresLoadFailed": "Gagal memuat",
+  "featuresNewChatDefault": "Default untuk obrolan baru",
+  "featuresEmptyDocument": "(Kosong)",
+  "featuresReadFailed": "Gagal membaca",
+  "featuresTodayTime": "Hari ini {time}",
+  "@featuresTodayTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresTomorrowTime": "Besok {time}",
+  "@featuresTomorrowTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresYesterdayTime": "Kemarin {time}",
+  "@featuresYesterdayTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresScheduleSummaryNext": "{rule} · Berikutnya {time}",
+  "@featuresScheduleSummaryNext": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresEnded": "Berakhir",
+  "featuresScheduleSummaryEnded": "Berakhir · Berjalan {time}",
+  "@featuresScheduleSummaryEnded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresJobElapsed": "Berjalan selama {span}",
+  "@featuresJobElapsed": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresJobDuration": "Butuh {span}",
+  "@featuresJobDuration": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPermissionReadOnly": "Hanya baca",
+  "featuresPermissionWorkspaceWrite": "Tulis di ruang kerja",
+  "featuresPermissionFullAccess": "Akses penuh",
+  "featuresPermissionAutoReview": "Tinjau otomatis",
+  "featuresPermissionCustom": "Kustom",
+  "featuresPermissionReadOnlyHint": "Lihat file tanpa mengubahnya",
+  "featuresPermissionWorkspaceWriteHint": "Ubah file di ruang kerja; tanya dulu jika keluar dari ruang kerja",
+  "featuresPermissionFullAccessHint": "Jalankan tanpa bertanya",
+  "featuresPermissionAutoReviewHint": "Model meninjau setiap tindakan dan bertanya jika ragu",
+  "featuresPresetStandard": "Mode standar",
+  "featuresPresetPtc": "Mode PTC",
+  "featuresPresetMinimal": "Mode minimal",
+  "featuresPresetCreator": "Mode kreator",
+  "featuresPresetStandardDescription": "Kode, file, dan riset untuk sebagian besar tugas",
+  "featuresPresetPtcDescription": "Panggil alat secara batch, lalu saring, analisis, dan rangkum",
+  "featuresPresetMinimalDescription": "Hanya terminal dan penampil gambar, untuk pengujian dan perbandingan",
+  "featuresPresetCreatorDescription": "Minta agen menulis plugin untuk menyesuaikan DSH",
+  "featuresHostUnreachable": "Tidak bisa terhubung ke “{name}”",
+  "@featuresHostUnreachable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresHostConnecting": "Menghubungkan ke “{name}”…",
+  "@featuresHostConnecting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresJobs": "Tugas latar belakang",
+  "featuresJobsSubtitle": "Dihapus saat engine dimulai ulang",
+  "featuresJobsReadFailed": "Gagal memuat tugas latar belakang",
+  "featuresJobsEmpty": "Tidak ada tugas latar belakang",
+  "featuresJobsEmptyHint": "Perintah seperti server pengembangan muncul di sini",
+  "featuresJobsEndedCount": "{count, plural, =1{Berakhir · 1} other{Berakhir · {count}}}",
+  "@featuresJobsEndedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresJobStopTitle": "Hentikan tugas ini?",
+  "featuresJobAlreadyEnded": "Tugas ini sudah berakhir",
+  "featuresJobStopFailed": "Gagal menghentikan",
+  "featuresJobOutput": "Output tugas",
+  "featuresOutput": "Output",
+  "featuresJobRecentLines": "{count, plural, =1{1 baris terakhir} other{{count} baris terakhir}}",
+  "@featuresJobRecentLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresJobOutputSubject": "Output tugas DSH",
+  "featuresJobOutputReadFailed": "Gagal membaca output",
+  "featuresJobOutputWaiting": "Menunggu output…",
+  "featuresJobOutputEmpty": "Tidak ada output",
+  "featuresPermissionAutoTitle": "Aktifkan tinjauan otomatis?",
+  "featuresPermissionAutoWarning": "Model yang memutuskan apakah setiap tindakan diizinkan. Bisa salah.",
+  "featuresSwitchFailed": "Gagal beralih",
+  "featuresPermissions": "Izin",
+  "featuresPermissionsSubtitle": "Pilih kapan harus bertanya sebelum menjalankan perintah atau mengubah file",
+  "featuresPermissionsReadFailed": "Gagal memuat izin",
+  "featuresPermissionCustomHint": "Memilih preset menggantikan izin kustom Anda",
+  "featuresModuleInstructions": "Instruksi ruang kerja",
+  "featuresModuleTime": "Kesadaran waktu",
+  "featuresModuleBash": "Alat perintah Bash",
+  "featuresModulePersistentBash": "Alat Bash persisten",
+  "featuresModulePowerShell": "Alat perintah PowerShell",
+  "featuresModuleFiles": "Alat baca/tulis file",
+  "featuresModuleFileSearch": "Alat pencarian file",
+  "featuresModuleJobs": "Alat tugas latar belakang",
+  "featuresModuleSchedule": "Alat otomatisasi",
+  "featuresModuleLocalSkills": "Pemuatan keterampilan lokal",
+  "featuresModuleSkillTool": "Alat pemuatan keterampilan",
+  "featuresModuleGoalCommand": "Perintah manajemen tujuan",
+  "featuresModuleGoalTool": "Alat manajemen tujuan",
+  "featuresModulePlan": "Mode rencana",
+  "featuresModuleCompaction": "Pemadatan konteks",
+  "featuresModuleCompactCommand": "Perintah pemadatan konteks",
+  "featuresModuleAskUser": "Alat bertanya kepada pengguna",
+  "featuresModuleTodo": "Alat daftar tugas",
+  "featuresModuleWeb": "Alat pencarian dan pengambilan web",
+  "featuresModulePresent": "Alat penyerahan file",
+  "featuresModuleCordis": "Alat pencarian API plugin",
+  "featuresModuleSubagent": "Alat delegasi subagen",
+  "featuresModuleSubagentControl": "Alat kontrol subagen",
+  "featuresModuleWorkflow": "Alat alur kerja",
+  "featuresModulePluginManager": "Alat manajemen plugin",
+  "featuresModulePluginMarket": "Alat pasar plugin",
+  "featuresModuleToolCalls": "Gaya panggilan alat",
+  "featuresModuleTerminal": "Layanan terminal persisten",
+  "featuresModulePersona": "Persona agen",
+  "featuresGroupDelegation": "Delegasi subagen",
+  "featuresGroupTerminal": "Terminal persisten",
+  "featuresPresetIdRequired": "Masukkan ID",
+  "featuresPresetIdLength": "Maksimal 40 karakter",
+  "featuresPresetIdFormat": "Gunakan huruf kecil, angka, dan tanda hubung",
+  "featuresPresetIdTaken": "ID ini sudah dipakai",
+  "featuresPresetCopyName": "{name} salinan",
+  "@featuresPresetCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPresetBasedOn": "Berdasarkan",
+  "featuresNameRequired": "Masukkan nama",
+  "featuresCreatorOpenFailed": "Gagal membuka mode kreator",
+  "featuresPresetNameHint": "Misalnya: Tinjauan kode",
+  "featuresPresetId": "ID",
+  "featuresPresetIdHint": "Huruf kecil, angka, dan tanda hubung",
+  "featuresPresetDescription": "Deskripsi",
+  "featuresPresetDescriptionHint": "Jelaskan kegunaannya dalam satu kalimat",
+  "featuresPresetConfigReadFailed": "Gagal memuat konfigurasi preset",
+  "featuresPresetCreateTitle": "Preset agen baru",
+  "featuresPresetDuplicateTitle": "Duplikat preset agen",
+  "featuresPresetEditTitle": "Edit preset agen",
+  "featuresCreatorOpening": "Membuka mode kreator",
+  "featuresWaitingEngine": "Menunggu engine",
+  "featuresCreatorUnavailable": "Mode kreator tidak tersedia",
+  "featuresPresetStartUpdate": "Mulai memperbarui",
+  "featuresPresetStartCreate": "Mulai membuat",
+  "featuresPresetSystemPrompt": "Prompt sistem",
+  "featuresPresetSystemPromptHint": "Siapa Anda dan bagaimana Anda bekerja",
+  "featuresPresetReplaceSystemPrompt": "Ganti seluruh prompt sistem",
+  "featuresPresetTools": "Alat",
+  "featuresSkills": "Keterampilan",
+  "featuresPresetContextModes": "Konteks dan mode",
+  "featuresCronMinute": "Menit",
+  "featuresCronHour": "Jam",
+  "featuresDate": "Tanggal",
+  "featuresCronMonth": "Bulan",
+  "featuresCronWeekday": "Hari dalam minggu",
+  "featuresCronRequired": "Masukkan ekspresi Cron 5 bidang",
+  "featuresCronWhitespace": "Tidak boleh ada spasi di awal atau akhir",
+  "featuresCronFieldCount": "{count, plural, =1{Dibutuhkan 5 bidang, dapat 1} other{Dibutuhkan 5 bidang, dapat {count}}}",
+  "@featuresCronFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresCronInvalidField": "Bidang {index} ({name}) tidak valid",
+  "@featuresCronInvalidField": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresWeekdayMon": "Sen",
+  "featuresWeekdayTue": "Sel",
+  "featuresWeekdayWed": "Rab",
+  "featuresWeekdayThu": "Kam",
+  "featuresWeekdayFri": "Jum",
+  "featuresWeekdaySat": "Sab",
+  "featuresWeekdaySun": "Min",
+  "featuresMonthJan": "Januari",
+  "featuresMonthFeb": "Februari",
+  "featuresMonthMar": "Maret",
+  "featuresMonthApr": "April",
+  "featuresMonthMay": "Mei",
+  "featuresMonthJun": "Juni",
+  "featuresMonthJul": "Juli",
+  "featuresMonthAug": "Agustus",
+  "featuresMonthSep": "September",
+  "featuresMonthOct": "Oktober",
+  "featuresMonthNov": "November",
+  "featuresMonthDec": "Desember",
+  "featuresWeekdayName": "{day}",
+  "@featuresWeekdayName": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronWeekdayRange": "{first}–{last}",
+  "@featuresCronWeekdayRange": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronEveryDay": "Setiap hari{months}",
+  "@featuresCronEveryDay": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronMonthDays": "Setiap bulan pada {days}{months}",
+  "@featuresCronMonthDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronMonthDaysAndWeekdays": "Setiap bulan pada {days}, jika {weekdays}{months}",
+  "@featuresCronMonthDaysAndWeekdays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "weekdays": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronMonthDaysOrWeekdays": "Setiap bulan pada {days} atau {weekdays}{months}",
+  "@featuresCronMonthDaysOrWeekdays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "weekdays": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronHourRange": "{first} sampai {last}",
+  "@featuresCronHourRange": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresEveryMinute": "Setiap menit",
+  "featuresCronEveryMinutes": "{count, plural, =1{Setiap menit} other{Setiap {count} menit}}",
+  "@featuresCronEveryMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresEveryHour": "Setiap jam",
+  "featuresCronHourlyMinutes": "Pada menit {minutes} setiap jam",
+  "@featuresCronHourlyMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronHoursEveryMinute": "Setiap menit pada jam {hours}",
+  "@featuresCronHoursEveryMinute": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronHoursEveryMinutes": "{count, plural, =1{Setiap menit pada jam {hours}} other{Setiap {count} menit pada jam {hours}}}",
+  "@featuresCronHoursEveryMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresCronEveryHours": "{count, plural, =1{Setiap jam} other{Setiap {count} jam}}",
+  "@featuresCronEveryHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresCronHoursMinutes": "Pada menit {minutes} jam {hours}",
+  "@featuresCronHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRepeatDaily": "Harian",
+  "featuresRepeatWeekdays": "Hari kerja",
+  "featuresRepeatWeekly": "Mingguan",
+  "featuresRepeatMonthly": "Bulanan",
+  "featuresRepeatInterval": "Interval",
+  "featuresRepeatOnce": "Sekali",
+  "featuresRepeatAdvanced": "Lanjutan",
+  "featuresRepeatCustom": "Kustom",
+  "featuresIntervalSeconds": "Detik",
+  "featuresZoneUnavailable": "Zona waktu tidak tersedia",
+  "featuresChooseDay": "Pilih minimal satu hari",
+  "featuresIntervalMinimum": "Interval minimal 1",
+  "featuresMinimumMinute": "Minimal 1 menit",
+  "featuresTimeDoesNotExist": "Waktu ini tidak ada di zona waktu ini",
+  "featuresChooseFutureTime": "Pilih waktu yang akan datang",
+  "featuresCronNeverRuns": "Ekspresi ini tidak pernah berjalan",
+  "featuresRuleDaily": "Setiap hari pukul {time}",
+  "@featuresRuleDaily": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRuleWeekdays": "Hari kerja pukul {time}",
+  "@featuresRuleWeekdays": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRuleWeekends": "Akhir pekan pukul {time}",
+  "@featuresRuleWeekends": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRuleWeekly": "Setiap {days} pukul {time}",
+  "@featuresRuleWeekly": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRuleMonthly": "Setiap bulan pada {days} pukul {time}",
+  "@featuresRuleMonthly": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRepeat": "Ulangi",
+  "featuresChat": "Obrolan",
+  "featuresWorkspace": "Ruang kerja",
+  "featuresInstructionRequired": "Masukkan instruksi",
+  "featuresScheduleSaveError": "Gagal menyimpan: {reason}",
+  "@featuresScheduleSaveError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresScheduleCreateError": "Gagal membuat: {reason}",
+  "@featuresScheduleCreateError": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresScheduleNameHint": "Misalnya: Pengingat rapat harian",
+  "featuresScheduleInstruction": "Instruksi",
+  "featuresScheduleInstructionHint": "Misalnya: Rangkum commit kemarin untuk saya",
+  "featuresScheduleRunTime": "Waktu berjalan",
+  "featuresScheduleOpenChat": "Lihat obrolan",
+  "featuresScheduleEditTitle": "Edit otomatisasi",
+  "featuresScheduleCreateTitle": "Otomatisasi baru",
+  "featuresScheduleSaving": "Menyimpan",
+  "featuresScheduleCreating": "Membuat di obrolan",
+  "featuresTime": "Waktu",
+  "featuresNotSelected": "Belum dipilih",
+  "featuresMonthDaysLabel": "Hari {days}",
+  "@featuresMonthDaysLabel": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresTimeZone": "Zona waktu",
+  "featuresScheduleRunLocation": "Berjalan di",
+  "featuresJustCreatedChat": "Obrolan baru saja dibuat",
+  "featuresModel": "Model",
+  "featuresRequestRefused": "Engine tidak menerima permintaan ini",
+  "featuresScheduleNotFound": "Otomatisasi ini sudah tidak ada",
+  "featuresScheduleEndedError": "Otomatisasi ini telah berakhir dan tidak bisa diedit",
+  "featuresScheduleConflict": "Otomatisasi ini baru saja berubah. Kembali lalu coba lagi.",
+  "featuresScheduleInvalidPrompt": "Masukkan nama dan instruksi. Nama maksimal 120 karakter.",
+  "featuresScheduleInvalidTime": "Waktu berjalan tidak valid",
+  "featuresScheduleIntervalTooShort": "Interval minimal 1 menit",
+  "featuresScheduleTimeOutOfRange": "Waktu di luar rentang",
+  "featuresScheduleSubagentError": "Obrolan ini tidak bisa menerima otomatisasi",
+  "featuresEvery": "Setiap",
+  "featuresCronExpression": "Ekspresi Cron",
+  "featuresCronFieldGuide": "Menit  Jam  Hari  Bulan  Minggu",
+  "featuresZoneTimeSuffix": " (waktu {city})",
+  "@featuresZoneTimeSuffix": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresScheduleNextLocal": "Berikutnya (waktu ponsel ini)",
+  "featuresScheduleNext": "Berikutnya",
+  "featuresMonthDayChoice": "Hari {day}",
+  "@featuresMonthDayChoice": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresZonesCommon": "Umum",
+  "featuresZonesAll": "Semua",
+  "featuresZoneSearchHint": "Cari kota, zona waktu, atau offset UTC",
+  "featuresZonesNoMatch": "Tidak ada zona waktu yang cocok",
+  "featuresZoneUTC": "Waktu Universal Terkoordinasi",
+  "featuresZoneShanghai": "Shanghai",
+  "featuresZoneUrumqi": "Urumqi",
+  "featuresZoneHongKong": "Hong Kong",
+  "featuresZoneMacau": "Makau",
+  "featuresZoneTaipei": "Taipei",
+  "featuresZoneTokyo": "Tokyo",
+  "featuresZoneSeoul": "Seoul",
+  "featuresZoneSingapore": "Singapura",
+  "featuresZoneKualaLumpur": "Kuala Lumpur",
+  "featuresZoneBangkok": "Bangkok",
+  "featuresZoneHoChiMinh": "Kota Ho Chi Minh",
+  "featuresZoneJakarta": "Jakarta",
+  "featuresZoneManila": "Manila",
+  "featuresZoneKolkata": "Kolkata",
+  "featuresZoneDubai": "Dubai",
+  "featuresZoneJerusalem": "Yerusalem",
+  "featuresZoneLondon": "London",
+  "featuresZoneDublin": "Dublin",
+  "featuresZoneLisbon": "Lisbon",
+  "featuresZoneParis": "Paris",
+  "featuresZoneBerlin": "Berlin",
+  "featuresZoneMadrid": "Madrid",
+  "featuresZoneRome": "Roma",
+  "featuresZoneAmsterdam": "Amsterdam",
+  "featuresZoneZurich": "Zurich",
+  "featuresZoneStockholm": "Stockholm",
+  "featuresZoneWarsaw": "Warsawa",
+  "featuresZoneAthens": "Athena",
+  "featuresZoneIstanbul": "Istanbul",
+  "featuresZoneMoscow": "Moskwa",
+  "featuresZoneCairo": "Kairo",
+  "featuresZoneJohannesburg": "Johannesburg",
+  "featuresZoneLagos": "Lagos",
+  "featuresZoneNewYork": "New York",
+  "featuresZoneToronto": "Toronto",
+  "featuresZoneChicago": "Chicago",
+  "featuresZoneDenver": "Denver",
+  "featuresZonePhoenix": "Phoenix",
+  "featuresZoneLosAngeles": "Los Angeles",
+  "featuresZoneVancouver": "Vancouver",
+  "featuresZoneAnchorage": "Anchorage",
+  "featuresZoneMexicoCity": "Kota Meksiko",
+  "featuresZoneBogota": "Bogota",
+  "featuresZoneLima": "Lima",
+  "featuresZoneSantiago": "Santiago",
+  "featuresZoneSaoPaulo": "Sao Paulo",
+  "featuresZoneBuenosAires": "Buenos Aires",
+  "featuresZoneHonolulu": "Honolulu",
+  "featuresZoneAuckland": "Auckland",
+  "featuresZoneSydney": "Sydney",
+  "featuresZoneMelbourne": "Melbourne",
+  "featuresZoneBrisbane": "Brisbane",
+  "featuresZonePerth": "Perth",
+  "featuresScheduleCreated": "Dibuat",
+  "featuresSchedulesReadFailed": "Gagal memuat otomatisasi",
+  "featuresSchedulesEmpty": "Belum ada otomatisasi",
+  "featuresSchedulesEmptyHint": "Kirim ke obrolan dan jalankan otomatis pada waktu yang dijadwalkan",
+  "featuresScheduleNewTask": "Otomatisasi baru",
+  "featuresSchedulesNoMatch": "Tidak ada otomatisasi yang cocok",
+  "featuresSchedulesNoActive": "Tidak ada otomatisasi aktif",
+  "featuresSchedulesNoEnded": "Tidak ada otomatisasi yang berakhir",
+  "featuresSchedules": "Otomatisasi",
+  "featuresSchedulesSubtitle": "Dikirim ke obrolan asli pada waktu yang dijadwalkan",
+  "featuresSchedulesSearch": "Cari otomatisasi",
+  "featuresSchedulesAllCount": "{count, plural, =1{Semua 1} other{Semua {count}}}",
+  "@featuresSchedulesAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresScheduleUntitled": "Otomatisasi tanpa nama",
+  "featuresScheduleSent": "Dikirim ke obrolan",
+  "featuresView": "Lihat",
+  "featuresSendFailed": "Gagal mengirim",
+  "featuresScheduleDeleteTitle": "Hapus otomatisasi ini?",
+  "featuresScheduleDeleteHint": "Jadwal berikutnya berhenti dan riwayat berjalan dihapus. Obrolan asli tidak berubah.",
+  "featuresScheduleDeleted": "Otomatisasi dihapus",
+  "featuresScheduleActive": "Aktif",
+  "featuresScheduleRun": "Jalankan",
+  "featuresScheduleNextRun": "Berikutnya",
+  "featuresScheduleLastRun": "Terakhir",
+  "featuresScheduleRule": "Aturan",
+  "featuresScheduleLinkedChat": "Obrolan tertaut",
+  "featuresScheduleChatDeleted": "Obrolan dihapus",
+  "featuresScheduleEdit": "Edit otomatisasi",
+  "featuresScheduleRunNow": "Jalankan sekarang",
+  "featuresScheduleHistory": "Riwayat berjalan",
+  "featuresScheduleNeverRun": "Belum pernah berjalan",
+  "featuresScheduleHistoryUnavailable": "Riwayat tidak tersedia",
+  "featuresScheduleHistoryReadFailed": "Gagal memuat riwayat berjalan",
+  "featuresScheduleDelete": "Hapus otomatisasi",
+  "featuresExportSavedTo": "Disimpan ke {path}",
+  "@featuresExportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresExportTitle": "Ekspor log obrolan",
+  "featuresExportSubtitle": "ZIP untuk masukan atau cadangan",
+  "featuresExportUnavailable": "Tidak bisa mengekspor melalui koneksi ini",
+  "featuresExportRemoteHint": "Log tidak tersedia melalui DSH Remote. Ekspor dari DSH Web di komputer Anda.",
+  "featuresExportShareHint": "Lampirkan pada masukan atau kirim ke diri sendiri",
+  "featuresExportSaveDownloads": "Simpan ke Unduhan",
+  "featuresExportDownloadsHint": "Simpan di Downloads/DSH-Go",
+  "featuresExportContents": "Semua catatan dan lampiran dari obrolan ini dan subagennya",
+  "featuresSkillUseHere": "Pakai di obrolan",
+  "featuresSkillUseNew": "Obrolan baru",
+  "featuresSkillsCallHint": "Ketik /skill-name untuk memakai",
+  "featuresSkillsReadFailed": "Gagal memuat keterampilan",
+  "featuresSkillsEmpty": "Belum ada keterampilan di obrolan ini",
+  "featuresSkillsEmptyHint": "Keterampilan di .dsh/skills muncul di sini",
+  "featuresSkillsSourceHint": "Dari folder skills proyek dan ~/.dsh",
+  "featuresSkillUsage": "Untuk: {usage}",
+  "@featuresSkillUsage": {
+    "placeholders": {
+      "usage": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresSkillManual": "Hanya manual",
+  "featuresArtifactsSemantic": "{count, plural, =1{File hasil, 1 file, lihat semua} other{File hasil, {count} file, lihat semua}}",
+  "@featuresArtifactsSemantic": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsTitle": "File hasil",
+  "featuresArtifactsAllCount": "{count, plural, =1{Semua 1} other{Semua {count}}}",
+  "@featuresArtifactsAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "@featuresArtifactsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsNoFiles": "Belum ada file",
+  "featuresArtifactsTotal": "{count, plural, =1{1 file · Dikirim dan dihasilkan} other{{count} file · Dikirim dan dihasilkan}}",
+  "@featuresArtifactsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsEmpty": "Belum ada file hasil",
+  "featuresArtifactsEmptyHint": "File yang dikirim atau dihasilkan AI muncul di sini",
+  "featuresListSeparator": ", ",
+  "featuresErrorReason": "{title}: {reason}",
+  "@featuresErrorReason": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresYearDate": "{date}, {year}",
+  "@featuresYearDate": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresDateWeekdayTime": "{week}, {date} {time}",
+  "@featuresDateWeekdayTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "week": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresDateWeekday": "{day}, {date}",
+  "@featuresDateWeekday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresOnceDescription": "{rule} · {date} {time}",
+  "@featuresOnceDescription": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresCronMonthSuffix": " ({months})",
+  "@featuresCronMonthSuffix": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresRuleIntervalSeconds": "{count, plural, =1{Setiap detik} other{Setiap {count} detik}}",
+  "@featuresRuleIntervalSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresRuleIntervalMinutes": "{count, plural, =1{Setiap menit} other{Setiap {count} menit}}",
+  "@featuresRuleIntervalMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresRuleIntervalHours": "{count, plural, =1{Setiap jam} other{Setiap {count} jam}}",
+  "@featuresRuleIntervalHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresSchedulesActiveCount": "{count, plural, =1{Aktif 1} other{Aktif {count}}}",
+  "@featuresSchedulesActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresSchedulesEndedCount": "{count, plural, =1{Berakhir 1} other{Berakhir {count}}}",
+  "@featuresSchedulesEndedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresScheduleRetention": "{days, plural, =1{1 hari terakhir} other{{days} hari terakhir}}, {count, plural, =1{sampai 1 entri} other{sampai {count} entri}}",
+  "@featuresScheduleRetention": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresScheduleRetentionUnknown": "{days, plural, =1{1 hari terakhir} other{{days} hari terakhir}}, batas entri tidak tersedia",
+  "@featuresScheduleRetentionUnknown": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsDeliveredTurn": "Putaran {turn} · Dikirim",
+  "@featuresArtifactsDeliveredTurn": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresArtifactsGeneratedTurn": "Putaran {turn} · Dihasilkan",
+  "@featuresArtifactsGeneratedTurn": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresPresetCreateRequest": "Buat preset agen “{name}” ({id}): Tulis kedua file ini persis apa adanya di ruang kerja, lalu gunakan install_bundle dari plugin_manager untuk memasang direktori `{directory}`. Hanya lakukan ini.\n\n",
+  "@featuresPresetCreateRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      },
+      "directory": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPresetUpdateRequest": "Perbarui preset agen “{name}” ({id}): Tulis kedua file ini persis apa adanya di ruang kerja. Gunakan plugin_manager untuk menghapus bundle `{replacing}`, lalu gunakan install_bundle untuk memasang direktori `{directory}`. Hanya lakukan ini.\n\n",
+  "@featuresPresetUpdateRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      },
+      "replacing": {
+        "type": "String"
+      },
+      "directory": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresZoneThisPhone": "{city} · Ponsel ini",
+  "@featuresZoneThisPhone": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "featuresPermissionResetHint": "Default untuk obrolan baru sudah tidak berlaku",
+  "featuresPermissionResetDefault": "Pulihkan default"
+}

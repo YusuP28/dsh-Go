@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_prompt_approval_title">DSH Go · Persetujuan</string>
+    <string name="phone_prompt_review_title">DSH Go · Perlu ditinjau</string>
+    <string name="phone_prompt_native_title">DSH Go · Kontrol ponsel</string>
+    <string name="phone_prompt_handoff_title">DSH Go · Giliranmu</string>
+    <string name="phone_prompt_allow_once">Izinkan sekali</string>
+    <string name="phone_prompt_allow_app">Izinkan putaran ini</string>
+    <string name="phone_prompt_reject">Batal</string>
+    <string name="phone_prompt_open">Tinjau di aplikasi</string>
+    <string name="phone_prompt_later">Nanti</string>
+    <string name="phone_prompt_stop">Hentikan tugas</string>
+    <string name="phone_prompt_continue">Lanjutkan</string>
+    <string name="phone_prompt_remaining">%1$d dtk tersisa · tidak ada respons tidak akan mengizinkan tindakan</string>
+    <string name="phone_prompt_result_channel">Hasil kontrol ponsel</string>
+    <string name="phone_prompt_result_title">DSH Go · Tugas selesai</string>
+    <string name="phone_prompt_result_text">Lihat hasil</string>
+    <string name="phone_skill_draft_title">DSH mempelajari prosedur baru: %1$s</string>
+    <string name="phone_skill_draft_open">Ketuk untuk meninjau draf di obrolan ini.</string>
+</resources>

@@ -1,0 +1,239 @@
+{
+  "plugslotsSurfaceComposerTools": "Alat panel tambah",
+  "plugslotsSurfaceSessionActions": "Tindakan obrolan",
+  "plugslotsSurfaceTurnNote": "Catatan putaran",
+  "plugslotsSurfaceComposerActions": "Tombol penyusun",
+  "plugslotsSurfaceMessageActions": "Menu pesan",
+  "plugslotsSurfaceComposerStrip": "Baris status",
+  "plugslotsSurfacePanel": "Panel",
+  "plugslotsNativeUi": "UI asli",
+  "plugslotsIssueCount": "{count, plural, =1{1 masalah} other{{count} masalah}}",
+  "@plugslotsIssueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsAllGood": "Tidak ada masalah",
+  "plugslotsViewSize": "Lihat {size}",
+  "@plugslotsViewSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsInvokeMs": "{ms} ms",
+  "@plugslotsInvokeMs": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsLastView": "Tampilan terakhir",
+  "plugslotsLastInvoke": "Respons terakhir",
+  "plugslotsProblems": "Masalah",
+  "plugslotsNoProblems": "Tidak ada masalah",
+  "plugslotsWantsDraft": "{plugin} ingin membaca draf Anda",
+  "@plugslotsWantsDraft": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsClipboard": "{plugin} ingin membaca papan klip Anda",
+  "@plugslotsWantsClipboard": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsBoth": "{plugin} ingin membaca draf dan papan klip Anda",
+  "@plugslotsWantsBoth": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsWantsWhen": "Hanya saat Anda mengetuknya",
+  "plugslotsAllow": "Izinkan",
+  "plugslotsNoResponse": "{plugin} tidak merespons",
+  "@plugslotsNoResponse": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsFailed": "{plugin} mengalami masalah",
+  "@plugslotsFailed": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsNeedsChat": "Buka obrolan terlebih dahulu",
+  "plugslotsFromPlugin": "Dari {plugin}",
+  "@plugslotsFromPlugin": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsPanelOffline": "Tidak dapat menjangkau plugin",
+  "plugslotsIssueTooMany": "Maksimal {max}; sisanya disembunyikan",
+  "@plugslotsIssueTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsIssueTrimmed": "Lebih dari {max} karakter; dipotong",
+  "@plugslotsIssueTrimmed": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsIssueNeedsApp": "Memerlukan DSH Go {version} atau lebih baru",
+  "@plugslotsIssueNeedsApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueNewerProtocol": "Memerlukan aplikasi yang lebih baru",
+  "plugslotsIssueUnknownIcon": "Ikon tidak dikenal; menggunakan bawaan",
+  "plugslotsIssueUnknownEffect": "Efek tidak didukung \"{name}\"",
+  "@plugslotsIssueUnknownEffect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueLate": "Kembali lebih dari 3 dtk setelah ketukan; diabaikan",
+  "plugslotsIssueHttps": "Hanya tautan https",
+  "plugslotsIssueUnknownPage": "Tidak ada halaman bernama \"{page}\"",
+  "@plugslotsIssueUnknownPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueThrottled": "Notifikasi terlalu sering; dilewati",
+  "plugslotsIssueInvoke": "Panggilan gagal: {message}",
+  "@plugslotsIssueInvoke": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueStream": "Data gagal: {message}",
+  "@plugslotsIssueStream": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsIssueMissing": "Kolom wajib belum diisi",
+  "plugslotsIssueDuplicate": "ID duplikat; dilewati",
+  "plugslotsIssueNoPlacement": "Tidak ada tempat untuk menampilkannya",
+  "plugslotsWantsMessage": "{plugin} ingin membaca balasan ini",
+  "@plugslotsWantsMessage": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsCodeInvalidManifest": "Deklarasi tidak valid; bagian asli dinonaktifkan",
+  "plugslotsCodeInvalidField": "Format salah; dilewati",
+  "plugslotsCodeUnknownField": "Kolom tidak dikenal; diabaikan",
+  "plugslotsCodeUnknownSurface": "Belum didukung di sini; diabaikan",
+  "plugslotsCodeTooMany": "Terlalu banyak; yang berlebih disembunyikan",
+  "plugslotsCodeTooLong": "Terlalu panjang; dipotong",
+  "plugslotsCodeNoHandler": "Belum ditangani oleh plugin; disembunyikan",
+  "plugslotsCodeUndeclared": "Terdaftar tetapi tidak dideklarasikan; diabaikan",
+  "plugslotsCodeViewFile": "Tidak dapat membaca file tampilan",
+  "plugslotsCodeBadEffect": "Tindakan salah format; dilewati",
+  "plugslotsCodeViolation": "Gagal {count, plural, =1{sekali} other{{count} kali}}",
+  "@plugslotsCodeViolation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsCodeDegraded": "Terlalu banyak kesalahan; dinonaktifkan sampai mulai berikutnya",
+  "plugslotsCodeTimeout": "Plugin tidak menjawab tepat waktu",
+  "plugslotsCodeRateLimited": "Terlalu cepat mengetuk",
+  "plugslotsCodeNotFound": "Plugin dinonaktifkan atau tidak ditemukan",
+  "plugslotsCodePluginError": "Plugin mengalami kesalahan",
+  "plugslotsCodeInvalidView": "Tampilan tidak valid",
+  "plugslotsCodeLimit": "Terlalu banyak langganan",
+  "plugslotsCodeOther": "Masalah lain",
+  "plugslotsCodeUnknownEffect": "Tindakan tidak didukung; dilewati",
+  "plugslotsNotDone": "Belum selesai",
+  "plugslotsWorking": "Sedang berjalan",
+  "plugslotsTapToCancel": "Ketuk untuk membatalkan",
+  "plugslotsCodeTooManyPending": "Dua masih berjalan",
+  "plugslotsCodeNoStream": "Koneksi terputus",
+  "plugslotsVoiceAsk": "Izinkan {plugin} mendengar Anda berbicara?",
+  "@plugslotsVoiceAsk": {
+    "placeholders": {
+      "plugin": {
+        "type": "String"
+      }
+    }
+  },
+  "plugslotsVoiceWhen": "Pembacaan berhenti saat Anda mulai berbicara. Suara Anda diperiksa di ponsel ini, tidak pernah disimpan atau dikirim",
+  "plugslotsVoiceDeny": "Jangan izinkan",
+  "plugslotsVoiceSwitch": "Dengar Anda berbicara",
+  "plugslotsPickerUnavailable": "Pemilihan file tidak tersedia di perangkat ini",
+  "plugslotsPickerBusy": "Selesaikan pemilihan file saat ini terlebih dahulu",
+  "plugslotsPickerLimit": "Maksimal {count} file, masing-masing 8 MiB dan total 16 MiB",
+  "@plugslotsPickerLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plugslotsPickerFailed": "Tidak dapat membagikan file ke plugin ini. Coba lagi",
+  "plugslotsWebPlacesTitle": "Di DSH Web",
+  "plugslotsPlaceBesideComposer": "Di samping penyusun",
+  "plugslotsPlaceHeader": "Header percakapan",
+  "plugslotsPlaceMessages": "Di dalam pesan",
+  "plugslotsPlaceOverlay": "Lapisan mengambang",
+  "plugslotsPlaceSidebar": "Bilah samping",
+  "plugslotsPlaceRightbar": "Bilah samping kanan",
+  "plugslotsPlaceFiles": "Pratinjau file",
+  "plugslotsPlaceSettings": "Pengaturan",
+  "plugslotsPlacePlugins": "Halaman plugin",
+  "plugslotsPlaceNewChat": "Percakapan baru",
+  "plugslotsPlaceElsewhere": "Di tempat lain",
+  "plugslotsPlaceUnknown": "Antarmuka web-nya",
+  "plugslotsChatEntry": "Plugin",
+  "plugslotsChatWebFrom": "Plugin web · {names}",
+  "@plugslotsChatWebFrom": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,775 @@
+{
+  "chatBackgroundTaskNotice": "Notifikasi tugas latar belakang",
+  "chatBackgroundTaskMessage": "Pesan tugas latar belakang",
+  "chatDeclineQuestion": "Lewati",
+  "chatChats": "Obrolan",
+  "chatViewChatDetails": "Lihat detail obrolan",
+  "chatUnsent": "Tidak terkirim",
+  "chatFailedSubmission": "Gagal · teks tersimpan",
+  "chatEditFailedSubmission": "Edit lalu kirim ulang",
+  "chatErrReasoningEffortUnsupported": "Model ini tidak mendukung tingkat penalaran yang dipilih. Ubah tingkatnya atau ganti model.",
+  "chatSteerNextStep": "Sisipkan · berlaku langkah berikutnya",
+  "chatQueuedAfterTurn": "Dalam antrean · dikirim setelah putaran ini",
+  "chatSteering": "Menyisipkan pesan",
+  "chatQueued": "Dalam antrean",
+  "chatStoppingTurn": "Menghentikan putaran ini",
+  "chatSending": "Mengirim",
+  "chatSendNow": "Kirim sekarang",
+  "chatSwitchToSteer": "Ubah jadi sisipan",
+  "chatWithdraw": "Batalkan",
+  "chatContinuedInNewChat": "Dilanjutkan di obrolan baru",
+  "chatReadOriginalImageFailed": "Gagal membaca gambar asli. Coba lagi.",
+  "chatRegenerateFailed": "Gagal membuat ulang jawaban",
+  "chatRegeneratedInNewChat": "Jawaban dibuat ulang di obrolan baru",
+  "chatOpenedInNewChatReattach": "Dibuka di obrolan baru. Tambahkan lagi lampirannya.",
+  "chatOpenedInNewChat": "Dibuka di obrolan baru",
+  "chatForkQueuedLeft": "{left, plural, =1{{message} (1 pesan dalam antrean tertinggal)} other{{message} ({left} pesan dalam antrean tertinggal)}}",
+  "@chatForkQueuedLeft": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "chatReturnToOriginal": "Kembali ke obrolan asli",
+  "chatWaitingCount": "{count, plural, =1{1 item perlu persetujuan} other{{count} item perlu persetujuan}}",
+  "@chatWaitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatWaitingBackToBottom": "{count, plural, =1{1 item perlu persetujuan, kembali ke bawah} other{{count} item perlu persetujuan, kembali ke bawah}}",
+  "@chatWaitingBackToBottom": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatBackToBottom": "Kembali ke bawah",
+  "chatCreateFailed": "Gagal membuat obrolan",
+  "chatSendMode": "Cara pengiriman",
+  "chatSteer": "Sisipkan",
+  "chatSteerHint": "AI melihatnya pada langkah berikutnya tanpa menyela",
+  "chatInterruptAndSend": "Hentikan lalu kirim",
+  "chatInterruptHint": "Hentikan tugas saat ini dan tangani pesan ini dulu",
+  "chatQueue": "Antre",
+  "chatQueueHint": "Kirim setelah putaran ini selesai",
+  "chatWithdrawnEditable": "Dibatalkan. Edit lalu kirim lagi.",
+  "chatWithdrawn": "Dibatalkan",
+  "chatAttachmentLimit": "{count, plural, =1{Maksimal 1 lampiran per pesan} other{Maksimal {count} lampiran per pesan}}",
+  "@chatAttachmentLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatAttachmentPermission": "Izin ditolak. Aktifkan di pengaturan sistem.",
+  "chatOpenAttachmentFailed": "Gagal membuka lampiran",
+  "chatReadFailed": "Gagal membaca",
+  "chatReadImageFailed": "Gagal membaca gambar",
+  "chatOpenChatFirst": "Buka obrolan dulu",
+  "chatTurnCompleted": "Putaran ini selesai",
+  "chatTurnError": "Ada masalah pada putaran ini",
+  "chatAnswerHint": "Ketik jawabanmu…",
+  "chatAnswerMode": "Kirim teks sebagai jawaban",
+  "chatMessageMode": "Kirim pesan baru",
+  "chatQuestionAnswered": "Dijawab",
+  "chatStarting": "Memulai",
+  "chatConnecting": "Menghubungkan",
+  "chatDisconnected": "Terputus",
+  "chatReconnecting": "Menghubungkan kembali",
+  "chatGenerating": "Menghasilkan",
+  "chatGoToSettings": "Buka pengaturan",
+  "chatListeningEllipsis": "Mendengarkan…",
+  "chatTranscribingEllipsis": "Mengubah jadi teks…",
+  "chatConnectToSend": "Hubungkan ke engine untuk mengirim",
+  "chatGeneratingSteerHint": "Menghasilkan · ketik untuk menyisipkan",
+  "chatComposerHint": "Kirim pesan ke DSH…",
+  "chatStopGenerating": "Hentikan pembuatan",
+  "chatVoiceInput": "Input suara",
+  "chatStopVoiceInput": "Hentikan input suara",
+  "chatGoal": "Tujuan",
+  "chatGoalActions": "Tindakan tujuan",
+  "chatGoalBlocked": "Terhalang",
+  "chatGoalRoundLimit": "Putaran {rounds} / {max}",
+  "@chatGoalRoundLimit": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatGoalRound": "Putaran {rounds}",
+  "@chatGoalRound": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "chatEditGoal": "Edit tujuan",
+  "chatPauseGoal": "Jeda",
+  "chatPauseGoalHint": "Jeda kemajuan otomatis",
+  "chatResumeGoal": "Lanjutkan",
+  "chatResumeGoalHint": "Lanjutkan kemajuan otomatis",
+  "chatClearGoal": "Hapus tujuan",
+  "chatGoalHint": "Apa yang ingin kamu capai?",
+  "chatClearGoalTitle": "Hapus tujuan?",
+  "chatTodoCurrent": "Sedang mengerjakan: {content}",
+  "@chatTodoCurrent": {
+    "placeholders": {
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTodoNext": "Berikutnya: {content}",
+  "@chatTodoNext": {
+    "placeholders": {
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTodoAllDone": "Semua selesai",
+  "chatTodoSemantics": "Tugas {count}, {label}",
+  "@chatTodoSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCollapseTodos": "Tutup daftar",
+  "chatExpandTodos": "Buka daftar",
+  "chatDockFolded": "{count, plural, =1{1 bilah status ditumpuk} other{{count} bilah status ditumpuk}}",
+  "@chatDockFolded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDockSpread": "Buka",
+  "chatDockFold": "Tumpuk bilah status",
+  "chatDockNext": "Kartu berikutnya",
+  "chatDockPrevious": "Kartu sebelumnya",
+  "chatTodoNotStarted": "Belum dimulai",
+  "chatFile": "File",
+  "chatFolder": "Folder",
+  "chatChat": "Obrolan",
+  "chatSubagent": "Subagen",
+  "chatRecent": "Terbaru",
+  "chatMentionSearching": "Mencari…",
+  "chatMentionNoFiles": "Tidak ada file yang cocok",
+  "chatMentionNoMatches": "Tidak ada file atau obrolan yang cocok",
+  "chatQuote": "Kutip",
+  "chatOpenFolder": "Buka folder",
+  "chatJustNow": "Baru saja",
+  "chatMentionAgeMinutes": "{count, plural, =1{1 menit} other{{count} menit}}",
+  "@chatMentionAgeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMentionAgeHours": "{count, plural, =1{1 jam} other{{count} jam}}",
+  "@chatMentionAgeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMentionAgeDays": "{count, plural, =1{1 hari} other{{count} hari}}",
+  "@chatMentionAgeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMentionAgeMonths": "{count, plural, =1{1 bulan} other{{count} bulan}}",
+  "@chatMentionAgeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMentionAgeYears": "{count, plural, =1{1 tahun} other{{count} tahun}}",
+  "@chatMentionAgeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMermaidChart": "Diagram Mermaid",
+  "chatPreview": "Pratinjau",
+  "chatUnwrapLines": "Tanpa bungkus baris",
+  "chatWrapLines": "Bungkus baris",
+  "chatAlertNote": "Catatan",
+  "chatAlertTip": "Tips",
+  "chatAlertImportant": "Penting",
+  "chatAlertWarning": "Peringatan",
+  "chatAlertCaution": "Hati-hati",
+  "chatImage": "Gambar",
+  "chatImageNotFound": "Gambar tidak ditemukan",
+  "chatImageOffline": "Tidak terhubung ke DSH",
+  "chatImageTooLarge": "Gambar terlalu besar",
+  "chatImageReadFailed": "Tidak dapat membaca file",
+  "chatImageDisplayFailed": "Tidak dapat ditampilkan",
+  "chatImageTapToView": "Ketuk untuk melihat",
+  "chatImageTapToRetry": "Ketuk untuk coba lagi",
+  "chatImageUnsupportedAddress": "Alamat tidak didukung",
+  "chatMermaidNeedsNetwork": "Perlu internet",
+  "chatMermaidSyntaxError": "Sintaks diagram tidak valid",
+  "chatChartPreview": "Pratinjau diagram",
+  "chatCopyCode": "Salin kode",
+  "chatChartClosed": "Diagram ditutup",
+  "chatVoiceMicrophoneFailed": "Gagal membuka mikrofon",
+  "chatVoicePermissionOff": "Akses mikrofon nonaktif",
+  "chatVoicePermissionNeeded": "Input suara memerlukan akses mikrofon",
+  "chatVoiceUnavailable": "Pengenalan suara tidak tersedia di ponsel ini",
+  "chatVoiceNotHeard": "Tidak terdengar jelas. Coba lagi.",
+  "chatVoiceTranscriptionFailed": "Gagal mengubah rekaman ini jadi teks",
+  "chatVoiceNetworkFailed": "Gagal mengubah jadi teks. Periksa koneksi.",
+  "chatVoiceLanguageUnsupported": "Bahasa ini belum didukung",
+  "chatVoiceMicrophoneBusy": "Mikrofon sedang digunakan",
+  "chatVoiceBusy": "Pengenalan suara sedang sibuk. Coba lagi nanti.",
+  "chatVoiceRecognitionFailed": "Pengenalan suara gagal",
+  "chatListening": "Mendengarkan",
+  "chatTranscribing": "Mengubah jadi teks",
+  "chatCancelVoiceInput": "Batalkan input suara",
+  "chatViewTurnTrace": "Lihat jejak putaran",
+  "chatTokensPerSecond": "{count, plural, =1{Sekitar 1 token/s} other{Sekitar {count} token/s}}",
+  "@chatTokensPerSecond": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNoTokensStreaming": "Tidak ada teks yang muncul",
+  "chatCurrentStep": "Langkah ini {step}",
+  "@chatCurrentStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTodoProgress": "Progres tugas {done}/{total}",
+  "@chatTodoProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chatProgress": "Progres {done}/{total}",
+  "@chatProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chatApproveCommand": "Izinkan perintah ini?",
+  "chatApproveWrite": "Izinkan penulisan file ini?",
+  "chatApproveEdit": "Izinkan pengeditan file ini?",
+  "chatApproveWebpage": "Izinkan pembukaan halaman ini?",
+  "chatApproveSearch": "Izinkan pencarian di web?",
+  "chatApproveTool": "Izinkan “{name}”?",
+  "@chatApproveTool": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDecline": "Tolak",
+  "chatAllowOnce": "Izinkan sekali ini",
+  "chatAllowForChat": "Izinkan untuk obrolan ini",
+  "chatSaveToDownloads": "Simpan ke Unduhan",
+  "chatCopyPath": "Salin path",
+  "chatOpenInDefaultApp": "Buka dengan aplikasi bawaan",
+  "chatDownloadsFolderHint": "Folder Unduhan/DSH-Go",
+  "chatSavedToDownloadsPath": "Tersimpan di Unduhan/{path}",
+  "@chatSavedToDownloadsPath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSavedToPath": "Tersimpan di {path}",
+  "@chatSavedToPath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDeliveredFiles": "{count, plural, =1{Mengirim 1 file} other{Mengirim {count} file}}",
+  "@chatDeliveredFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatGeneratedFiles": "{count, plural, =1{Membuat 1 file} other{Membuat {count} file}}",
+  "@chatGeneratedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatAllFiles": "{count, plural, =1{1 file total} other{Semua {count} file}}",
+  "@chatAllFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatCollapseFileList": "Tutup daftar file",
+  "chatExpandAllFiles": "{count, plural, =1{Buka 1 file} other{Buka semua {count} file}}",
+  "@chatExpandAllFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatDownloading": "Mengunduh…",
+  "chatDownloadingPercent": "Mengunduh… {percent}%",
+  "@chatDownloadingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chatOpening": "Membuka…",
+  "chatSavingToDownloads": "Menyimpan ke Unduhan…",
+  "chatOpenInPhoneApp": "Buka dengan aplikasi di ponsel ini",
+  "chatMoreActions": "Tindakan lainnya",
+  "chatAlreadyInDownloads": "Sudah ada di Unduhan ponsel ini",
+  "chatArtifactCopyPathOnly": "Koneksi ini tidak dapat membaca file. Kamu hanya bisa menyalin path-nya.",
+  "chatReplying": "Membalas",
+  "chatInterrupted": "Terhenti",
+  "chatGallery": "Foto",
+  "chatTakePhoto": "Ambil foto",
+  "chatAddAttachment": "Tambah gambar atau file",
+  "chatRemoveAttachment": "Hapus “{name}”",
+  "@chatRemoveAttachment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatAutoApproveCommands": "Izinkan perintah otomatis",
+  "chatAutoApproving": "Mengizinkan otomatis",
+  "chatViewMoreChanges": "{count, plural, =1{Lihat perubahan, 1 file lagi} other{Lihat perubahan, {count} file lagi}}",
+  "@chatViewMoreChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatViewChanges": "Lihat perubahan",
+  "chatChangedFiles": "{count, plural, =1{Mengubah 1 file} other{Mengubah {count} file}}",
+  "@chatChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMoreFiles": "{count, plural, =1{1 file lagi} other{{count} file lagi}}",
+  "@chatMoreFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFileChangeSemantics": "{path}, {added, plural, =1{1 baris ditambahkan} other{{added} baris ditambahkan}}, {removed, plural, =1{1 baris dihapus} other{{removed} baris dihapus}}",
+  "@chatFileChangeSemantics": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNewFileSuffix": "  Baru",
+  "chatPathCopied": "Path tersalin",
+  "chatCommandCompacted": "{count, plural, =1{Memadatkan 1 riwayat (~{tokens} token)} other{Memadatkan {count} riwayat (~{tokens} token)}}",
+  "@chatCommandCompacted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCommandPermissionChanged": "Beralih ke {name}",
+  "@chatCommandPermissionChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCommandCurrentPermission": "Izin saat ini: {name}",
+  "@chatCommandCurrentPermission": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatCommandUnknownPermission": "Tidak ada preset izin seperti itu",
+  "chatCommandFeedbackRequired": "Tambahkan masukan sebelum mengirim",
+  "chatCommandFeedbackSubmitted": "Masukan terkirim",
+  "chatCommandNothingToCompact": "Belum ada yang bisa dipadatkan",
+  "chatCommandCompactionCancelled": "Pemadatan dibatalkan",
+  "chatCommandCompactionBusy": "Sedang sibuk. Coba padatkan lagi nanti.",
+  "chatCommandCompactedSaveFailed": "Sudah dipadatkan, tetapi gagal disimpan",
+  "chatCommandCompactUsage": "/compact tidak menerima argumen",
+  "chatCommandHistoryChanged": "Obrolan berubah. Coba lagi.",
+  "chatCommandCompactionFailed": "Gagal memadatkan. Coba lagi.",
+  "chatCommandCompactionIncomplete": "Pemadatan belum selesai. Periksa obrolannya.",
+  "chatCommandPlanEnabled": "Mode rencana aktif",
+  "chatCommandPlanEnabling": "Mode rencana mulai langkah berikutnya",
+  "chatCommandPlanDisabled": "Mode rencana nonaktif",
+  "chatCommandPlanDisabling": "Mode rencana berakhir langkah berikutnya",
+  "chatCommandPlanCancelled": "Masuk ke mode rencana dibatalkan",
+  "chatCommandPlanInactive": "Mode rencana sedang nonaktif",
+  "chatCommandPlanNoAttachments": "Tidak dapat melampirkan file saat keluar dari mode rencana",
+  "chatCommandNoGoal": "Belum ada tujuan",
+  "chatCommandGoalRequired": "Tambahkan tujuan baru sebelum mengirim",
+  "chatCommandGoalAttachments": "Kirim lampiran bersama tujuan",
+  "chatCommandGoalCleared": "Tujuan dihapus",
+  "chatCommandGoalInvalid": "Tidak dapat melakukan itu sekarang. Periksa tujuannya.",
+  "chatCommandGoalExists": "Tujuan sudah ada. Edit atau hapus dulu.",
+  "chatCommandGoalCreated": "Tujuan ditetapkan",
+  "chatCommandGoalUpdated": "Tujuan diperbarui",
+  "chatCommandGoalPaused": "Tujuan dijeda",
+  "chatCommandGoalResumed": "Tujuan dilanjutkan",
+  "chatCommandCurrentGoal": "Tujuan saat ini",
+  "chatCommandGoalBlocked": "Perlu perhatian",
+  "chatCommandGoalSummary": "{title}\n{objective}\n{status} · Putaran {rounds}/{max}",
+  "@chatCommandGoalSummary": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "objective": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatCommandFailed": "Perintah gagal",
+  "chatImageStorageDenied": "Gagal menyimpan. Akses penyimpanan nonaktif.",
+  "chatImageCannotSave": "Gambar ini tidak dapat disimpan",
+  "chatImageDownloadFailed": "Gagal mengunduh gambar. Coba lagi.",
+  "chatImageSaveFailed": "Gagal menyimpan. Coba lagi.",
+  "chatImageSavedToPhotos": "Tersimpan di Foto",
+  "chatShareFailed": "Gagal membuka berbagi",
+  "chatSubmit": "Kirim",
+  "chatSelectText": "Pilih teks",
+  "chatRegenerate": "Buat ulang",
+  "chatBranchFromHere": "Cabang dari sini",
+  "chatEditAndResend": "Edit lalu kirim ulang",
+  "chatRegenerateHint": "Buat ulang di obrolan baru. Obrolan asli tetap apa adanya.",
+  "chatBranchHint": "Lanjutkan di obrolan baru. Obrolan asli tetap apa adanya.",
+  "chatEditResendHint": "Tulis ulang di obrolan baru. Tambahkan lagi gambar dan file; obrolan asli tetap apa adanya.",
+  "chatSaveToPhotos": "Simpan ke Foto",
+  "chatCopyAll": "Salin semua",
+  "chatRequestRetrying": "Permintaan gagal, mencoba lagi",
+  "chatRequestRetryAttempt": "{count, plural, =1{Permintaan gagal, mencoba lagi (percobaan 1)} other{Permintaan gagal, mencoba lagi (percobaan {count})}}",
+  "@chatRequestRetryAttempt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatRequestRetryLimit": "Permintaan gagal, mencoba lagi ({count}/{max})",
+  "@chatRequestRetryLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSubscriptionExpired": "Masa masuk {name} habis",
+  "@chatSubscriptionExpired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProviderKeyMissing": "Belum ada kunci API untuk penyedia ini",
+  "chatDeepSeekKeyMissing": "Belum ada kunci API DeepSeek",
+  "chatOutputLimitReached": "Batas keluaran tercapai",
+  "chatTurnBlocked": "Putaran ini diblokir",
+  "chatTurnEngineRestarted": "Engine restarted dan menghentikan putaran ini",
+  "chatSignInAgain": "Masuk lagi",
+  "chatQuestionsTitle": "{count, plural, =1{1 pertanyaan untuk Anda} other{{count} pertanyaan untuk Anda}}",
+  "@chatQuestionsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatOneQuestion": "Ada pertanyaan untuk Anda",
+  "chatMultipleChoices": "Pilih mana saja",
+  "chatCustomAnswer": "Jawaban lain",
+  "chatCustomAnswerHint": "Ketik jawabanmu",
+  "chatQuoteSemantics": "Kutipan: {text}",
+  "@chatQuoteSemantics": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRemoveQuote": "Hapus kutipan",
+  "chatReadOnlySubagent": "Subagen sekali pakai · hanya lihat",
+  "chatThinkingActive": "Sedang berpikir",
+  "chatThinking": "Berpikir",
+  "chatTranslate": "Terjemahkan",
+  "chatTranslationUnavailable": "Terjemahan tidak tersedia",
+  "chatViewOriginal": "Lihat asli",
+  "chatViewTranslation": "Lihat terjemahan",
+  "chatTranslating": "Menerjemahkan",
+  "chatToolFailures": "{count, plural, =1{{label}, 1 gagal} other{{label}, {count} gagal}}",
+  "@chatToolFailures": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatToolNeedsApproval": "Perlu persetujuan untuk dijalankan",
+  "chatCommand": "Perintah",
+  "chatToolLineRange": "\u00a0·\u00a0Baris\u00a0{first}\u2060–\u2060{last}",
+  "@chatToolLineRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "chatParameters": "Parameter",
+  "chatOutput": "Keluaran",
+  "chatResult": "Hasil",
+  "chatError": "Kesalahan",
+  "chatChanges": "Perubahan",
+  "chatContent": "Isi",
+  "chatNoOutput": "Tidak ada keluaran",
+  "chatToolDeclined": "Panggilan alat ini ditolak",
+  "chatToolRunning": "Menjalankan…",
+  "chatNoDetails": "Belum ada detail",
+  "chatOutputHiddenLines": "{count, plural, =1{1 baris disembunyikan} other{{shown} baris disembunyikan}}",
+  "@chatOutputHiddenLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOutputHiddenChars": "{count} karakter disembunyikan",
+  "@chatOutputHiddenChars": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOutputSummary": "{count, plural, =1{1 baris} other{{lines} baris}} · {chars} karakter",
+  "@chatOutputSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "String"
+      },
+      "chars": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOutputViewAll": "Lihat semua",
+  "chatOutputCopyAll": "Salin semua",
+  "chatOutputCopied": "Seluruh teks tersalin",
+  "chatOutputToEnd": "Lompat ke akhir",
+  "chatOutputToStart": "Kembali ke awal",
+  "chatErrApiKey": "Kunci API tidak valid atau kedaluwarsa",
+  "chatErrForbidden": "Kredensial tidak tersedia atau izin ditolak",
+  "chatErrBalance": "Saldo tidak cukup",
+  "chatErrAccountQuota": "Kuota akun habis",
+  "chatErrRateLimit": "Terlalu banyak permintaan. Coba lagi nanti.",
+  "chatErrContextLength": "Obrolan terlalu panjang. Jika /compact gagal, coba obrolan atau model baru.",
+  "chatErrModelUnavailable": "Layanan model sementara tidak tersedia",
+  "chatErrModelTimeout": "Respons model waktu habis",
+  "chatErrModelConnection": "Tidak dapat menjangkau layanan model",
+  "chatErrModelEmpty": "Model tidak mengembalikan isi",
+  "chatErrEngineOutdated": "Model ini memerlukan engine yang lebih baru",
+  "chatErrModelUnsupported": "Model ini tidak tersedia",
+  "chatSwitchModel": "Ganti model",
+  "chatErrTurn": "Ada masalah pada putaran ini",
+  "chatTurnSteps": "{count, plural, =1{1 langkah} other{{count} langkah}}",
+  "@chatTurnSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTurnFootnoteSemantics": "Putaran ini: {summary}, lihat jejak putaran",
+  "@chatTurnFootnoteSemantics": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTurnToolCalls": "{count, plural, =1{1 panggilan alat} other{{count} panggilan alat}}",
+  "@chatTurnToolCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTurnMessages": "{count, plural, =1{1 pesan} other{{count} pesan}}",
+  "@chatTurnMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTurnThoughts": "{count, plural, =1{1 blok pemikiran} other{{count} blok pemikiran}}",
+  "@chatTurnThoughts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMe": "Saya",
+  "chatGoalSemantics": "Tujuan, {objective}",
+  "@chatGoalSemantics": {
+    "placeholders": {
+      "objective": {
+        "type": "String"
+      }
+    }
+  },
+  "chatGoalStateSemantics": "Tujuan, {objective}, {state}",
+  "@chatGoalStateSemantics": {
+    "placeholders": {
+      "objective": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTodoItemSemantics": "{content}, {state}",
+  "@chatTodoItemSemantics": {
+    "placeholders": {
+      "content": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMentionSemantics": "{kind}: {label}",
+  "@chatMentionSemantics": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "chatArtifactSemantics": "{name}, {description}",
+  "@chatArtifactSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "string": [
+    {
+      "name": "phone_reminder_close",
+      "value": "Tutup"
+    },
+    {
+      "name": "module_desc",
+      "value": "deskripsi modul"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "deskripsi"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "DSH Go"
+    },
+    {
+      "name": "mic_reason",
+      "value": "Untuk input suara dan perekaman yang Anda mulai sendiri."
+    },
+    {
+      "name": "shortcut_new_chat",
+      "value": "Obrolan baru"
+    },
+    {
+      "name": "shortcut_voice_input",
+      "value": "Input suara"
+    },
+    {
+      "name": "dsh_pasteboard_reason",
+      "value": "Membaca isi clipboard saat Anda memilih Tempel."
+    },
+    {
+      "name": "dsh_paste_prompt",
+      "value": "Ketuk tombol Tempel di sistem untuk mengizinkan pembacaan clipboard kali ini."
+    },
+    {
+      "name": "dsh_paste_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "dsh_voice_stop",
+      "value": "Plugin sedang mendengarkan, ketuk di sini untuk berhenti"
+    },
+    {
+      "name": "dsh_paste_denied",
+      "value": "Sistem tidak memberikan izin menempel. Ketuk tombol Tempel lagi."
+    },
+    {
+      "name": "dsh_paste_empty",
+      "value": "Tidak ada teks di clipboard untuk ditempel."
+    },
+    {
+      "name": "dsh_paste_failed",
+      "value": "Clipboard tidak dapat dibaca. Coba lagi atau ketik teksnya manual."
+    },
+    {
+      "name": "companion_widget_label",
+      "value": "Ruang teman"
+    },
+    {
+      "name": "companion_widget_description",
+      "value": "Dia ada di layar utama Anda, ketuk untuk menemuinya"
+    },
+    {
+      "name": "companion_widget_name",
+      "value": "Gadis Paus"
+    },
+    {
+      "name": "companion_widget_waiting",
+      "value": "Menunggu Anda di ruang teman"
+    },
+    {
+      "name": "companion_widget_asleep",
+      "value": "Sedang tidur"
+    }
+  ]
+}

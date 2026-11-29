@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_scope_busy">Sumber daya latar belakang sedang dipakai atau masih dibersihkan. Tunggu tugas asli selesai.</string>
+    <string name="phone_scope_history_full">Layanan ini telah menyimpan 256 catatan penyelesaian tugas. Bersihkan semua tugas, matikan saluran, lalu pilih secara eksplisit lagi. Ini tidak akan dimulai ulang secara otomatis.</string>
+    <string name="phone_scope_mode_mismatch">Layanan ini dalam mode kompatibilitas. Bersihkan dan matikan saluran sebelum menyambungkan kembali secara eksplisit.</string>
+</resources>

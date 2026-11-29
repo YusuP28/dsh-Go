@@ -1,0 +1,21 @@
+{
+  "schemaDocumentationTitle": "Deskripsi kolom",
+  "schemaDocumentationOverview": "Ringkasan",
+  "schemaDocumentationEach": "Setiap item",
+  "schemaDocumentationPosition": "Item {position}",
+  "@schemaDocumentationPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "schemaDocumentationOption": "Opsi {option}",
+  "@schemaDocumentationOption": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  }
+}

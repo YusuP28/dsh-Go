@@ -1,0 +1,25 @@
+{
+  "voiceScribeReadFailed": "Tidak dapat membaca pengaturan suara. Coba lagi.",
+  "voiceScribeSavedReadFailed": "Tersimpan. Muat ulang untuk melihat pengaturan terbaru.",
+  "voiceScribeSaveUnconfirmed": "Tidak dapat mengonfirmasi penyimpanan. Muat ulang atau coba lagi.",
+  "voiceScribeTitle": "Pengaturan suara",
+  "voiceScribePolishPrompt": "Prompt perapian",
+  "voiceScribeLanguage": "Bahasa pengenalan",
+  "voiceScribeRefresh": "Muat ulang",
+  "voiceScribeHostChanged": "Koneksi berubah. Buka kembali untuk melanjutkan.",
+  "voiceScribeUnsupported": "Pengaturan suara tidak tersedia pada koneksi ini.",
+  "voiceScribePluginDefault": "Bawaan",
+  "voiceScribeBuiltInPrompt": "Prompt bawaan",
+  "voiceScribeProviders": "Layanan pengenalan",
+  "voiceScribeKeySet": "Kunci telah diatur",
+  "voiceScribeNoKey": "Belum ada kunci",
+  "voiceScribeHotwords": "Kata kunci",
+  "voiceScribeHotwordRules": "{count, plural, =1{1 aturan} other{{count} aturan}}",
+  "@voiceScribeHotwordRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

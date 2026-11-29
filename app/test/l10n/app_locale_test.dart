@@ -14,6 +14,7 @@ void main() {
     test('a fixed choice wins over the system', () {
       expect(AppLocale.resolve(AppLocale.en, const [Locale('zh', 'CN')]), AppLocale.en);
       expect(AppLocale.resolve(AppLocale.zhCN, const [Locale('en', 'US')]), AppLocale.zhCN);
+      expect(AppLocale.resolve(AppLocale.id, const [Locale('zh', 'CN')]), AppLocale.id);
     });
 
     test('any Chinese system language is Chinese', () {
@@ -26,8 +27,15 @@ void main() {
       }
     });
 
-    test('the first Chinese or English system language decides; others are English', () {
+    test('an Indonesian system language is Indonesian', () {
+      for (final l in const [Locale('id'), Locale('id', 'ID')]) {
+        expect(AppLocale.resolve(null, [l]), AppLocale.id, reason: '$l');
+      }
+    });
+
+    test('the first Chinese, Indonesian, or English system language decides', () {
       expect(AppLocale.resolve(null, const [Locale('ja'), Locale('zh')]), AppLocale.zhCN);
+      expect(AppLocale.resolve(null, const [Locale('fr'), Locale('id'), Locale('en')]), AppLocale.id);
       expect(AppLocale.resolve(null, const [Locale('fr'), Locale('en')]), AppLocale.en);
       expect(AppLocale.resolve(null, const [Locale('ja')]), AppLocale.en);
       expect(AppLocale.resolve(null, const []), AppLocale.zhCN);
@@ -41,6 +49,10 @@ void main() {
     expect(appL10n.commonItemCount(1), '1 item');
     expect(appL10n.commonItemCount(3), '3 items');
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), 'Mar 5');
+    AppLocale.use(AppLocale.id);
+    expect(AppLocale.current, AppLocale.id);
+    expect(appL10n.commonCancel, 'Batal');
+    expect(appL10n.monthDay(DateTime(2026, 3, 5)), '5 Mar');
     AppLocale.use(const Locale('zh'));
     expect(AppLocale.current, AppLocale.zhCN);
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), '3月5日');

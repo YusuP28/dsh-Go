@@ -1,0 +1,12 @@
+{
+  "usageStatsTitle": "Kirim statistik penggunaan anonim",
+  "usageStatsSection": "Tingkatkan DSH Go",
+  "usageStatsFooter": "Sakelar ini hanya mengontrol statistik milik dsh-go: jumlah penggunaan fitur (termasuk pesan tavern, kunjungan ruang pendamping, dan panggilan suara), jumlah token yang dilaporkan balasan model, versi, merek dan model ponsel, serta versi sistem. Tidak mencakup obrolan, kartu karakter, file, atau akun, dan tidak mengontrol statistik Google ML Kit SDK.",
+  "usageNoticeBody": "Tanpa obrolan atau info pribadi.\nMatikan kapan saja.",
+  "usageUpgradeNotice": "Baru: statistik penggunaan anonim, untuk membantu meningkatkan DSH Go.\nTanpa obrolan atau info pribadi.",
+  "usageV4Welcome": "Penggunaan harian dan jumlah token. Tanpa obrolan. Matikan kapan saja.",
+  "usageV4Notice": "Statistik anonim merangkum hasil fitur, penggunaan model, dan keluar tidak normal. Tanpa obrolan.",
+  "usageUpgradeLearn": "Pelajari selengkapnya",
+  "usageUpgradeOff": "Matikan",
+  "usageStatsAndroidFooter": "Statistik anonim melaporkan cara beberapa fitur digunakan (tanpa obrolan, file, atau info akun). Saat dimatikan, Android hanya mengumpulkan data aktivitas harian."
+}

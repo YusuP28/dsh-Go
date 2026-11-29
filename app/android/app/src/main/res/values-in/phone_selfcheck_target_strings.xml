@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_selfcheck_target_title">Pemeriksaan mandiri ponsel lokal</string>
+    <string name="phone_selfcheck_target_tap">Tambah penghitung uji</string>
+    <string name="phone_selfcheck_target_input">Uji penggantian teks tetap</string>
+    <string name="phone_selfcheck_target_pattern">Pola piksel uji lokal</string>
+</resources>
