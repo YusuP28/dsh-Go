@@ -1,6 +1,6 @@
 # Contributing
 
-[中文](CONTRIBUTING.md) · [Project overview](README.en.md)
+[中文](CONTRIBUTING.md) · [Bahasa Indonesia](CONTRIBUTING.id.md) · [Project overview](README.en.md)
 
 ## No external pull requests for now
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">简体中文</a> · <b>English</b>
+  <a href="README.md">简体中文</a> · <b>English</b> · <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
 <p align="center">
