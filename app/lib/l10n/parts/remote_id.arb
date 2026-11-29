@@ -925,7 +925,7 @@
       }
     }
   },
-  "remoteForumYearDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}, {year}",
+  "remoteForumYearDate": "{day} {month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}}, {year}",
   "@remoteForumYearDate": {
     "placeholders": {
       "year": {
@@ -939,7 +939,7 @@
       }
     }
   },
-  "remoteHostedMonthDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}",
+  "remoteHostedMonthDate": "{day} {month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}}",
   "@remoteHostedMonthDate": {
     "placeholders": {
       "month": {
@@ -950,7 +950,7 @@
       }
     }
   },
-  "remoteHostedYearDate": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {day}, {year}",
+  "remoteHostedYearDate": "{day} {month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}}, {year}",
   "@remoteHostedYearDate": {
     "placeholders": {
       "year": {
