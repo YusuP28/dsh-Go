@@ -1,0 +1,16 @@
+{
+  "remoteWebTitle": "DSH Web",
+  "remoteWebOpening": "Membuka DSH Web…",
+  "remoteWebFailed": "Gagal membuka DSH Web",
+  "remoteWebRefresh": "Muat ulang beranda",
+  "remoteWebBusy": "Terlalu banyak orang yang menggunakannya saat ini. Coba lagi nanti.",
+  "remoteWebPairingRequired": "Otorisasi koneksi kedaluwarsa. Hubungkan kembali atau pasangkan Host lagi.",
+  "remoteWebHostNotReady": "Halaman web Host belum siap. Mulai DSH Web dan perbarui plugin Remote ke 0.6.6 atau lebih baru.",
+  "remoteWebReconnect": "Koneksi terputus. Hubungkan kembali ke Host sebelum membuka ulang.",
+  "remoteWebUnsafeUrl": "Alamat web tidak dapat diverifikasi. Pembukaan dihentikan. Periksa konfigurasi Host.",
+  "remoteWebExchangeRejected": "Verifikasi akses gagal. Coba lagi.",
+  "remoteWebSessionExpired": "Koneksi web kedaluwarsa. Coba lagi.",
+  "remoteWebPlatformUnavailable": "Platform ini belum mendukung masuk ke web ini. Gunakan antarmuka remote native.",
+  "remoteWebTryAgain": "Halaman tidak dapat dibuka sementara ini. Periksa koneksi Host lalu coba lagi.",
+  "remoteWebUnavailable": "Tidak dapat dibuka sementara ini. Coba lagi nanti."
+}

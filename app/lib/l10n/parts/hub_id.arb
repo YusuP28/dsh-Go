@@ -1,0 +1,341 @@
+{
+  "hubSessionDetails": "Detail obrolan",
+  "hubTerminal": "Terminal",
+  "hubSessionNoTurns": "Belum ada putaran yang selesai",
+  "hubSessionElapsed": "Waktu",
+  "hubSessionSteps": "Langkah",
+  "hubSessionChangedFiles": "File yang diubah",
+  "hubSessionTrajectoryHint": "Langkah dan waktu untuk tiap putaran tampil di sini",
+  "hubSessionLoadEarlier": "Muat putaran sebelumnya",
+  "hubSessionError": "Kesalahan",
+  "hubSessionInterrupted": "Terputus",
+  "hubSessionOutputLimit": "Batas keluaran tercapai",
+  "hubSessionNoChanges": "Belum ada file yang diubah",
+  "hubSessionShellChangesHint": "File yang diubah dengan perintah shell tidak ditampilkan di sini",
+  "hubSessionChanges": "Perubahan obrolan",
+  "hubSessionChangesNote": "Hanya perubahan yang dibuat dengan alat write dan edit dalam riwayat yang dimuat yang disertakan",
+  "hubSessionNoGoal": "Belum ada tujuan atau to-do",
+  "hubSessionGoalHint": "AI mencantumkan to-do untuk tugas kompleks. Ikuti progresnya di sini",
+  "hubSessionGoal": "Tujuan",
+  "hubSessionPlanMode": "Mode rencana",
+  "hubSessionPlanSwitching": "Mengubah mode rencana",
+  "hubSessionPlanHint": "AI menyusun rencana dulu, tanpa mengubah file",
+  "hubSessionTodos": "To-do",
+  "hubSessionNotStarted": "Belum dimulai",
+  "hubSessionTokenSpeed": "token/detik",
+  "hubSessionTurnUsage": "Penggunaan per putaran",
+  "hubSessionNoSubagents": "Tidak ada subagen yang dikirim",
+  "hubSessionDelegations": "Riwayat delegasi",
+  "hubTabTrajectory": "Lintasan",
+  "hubTabChanges": "Perubahan",
+  "hubTabFiles": "File",
+  "hubTabProgress": "Progres",
+  "hubTabContext": "Konteks",
+  "hubTabSubagents": "Subagen",
+  "hubPlugins": "Plugin",
+  "hubSettingsFullAccessTitle": "Aktifkan akses penuh?",
+  "hubSettingsFullAccessBody": "AI tidak akan bertanya sebelum menjalankan perintah atau mengubah file.",
+  "hubSettingsStorageTitle": "Izinkan AI mengakses file ponsel?",
+  "hubSettingsStorageAllow": "Izinkan akses",
+  "hubSettingsStorageDenied": "Akses penyimpanan tidak diberikan. Izinkan “Akses semua file” untuk DSH Go di pengaturan sistem, lalu coba lagi.",
+  "hubSettingsRestartRequired": "Berlaku setelah engine dimulai ulang",
+  "hubSettingsRestartNow": "Mulai ulang sekarang",
+  "hubSettingsInterface": "Antarmuka",
+  "hubSettingsChat": "Obrolan",
+  "hubSettingsAutoCommands": "Jalankan perintah otomatis",
+  "hubSettingsPhoneFiles": "Akses file ponsel",
+  "hubSettingsPhoneFilesHint": "AI dapat membaca dan menulis penyimpanan ponsel",
+  "hubSettingsVisualReplies": "Balasan visual",
+  "hubSettingsVisualRepliesHint": "Grafik, perbandingan dan opsi yang bisa diketuk",
+  "hubSettingsPhoneControl": "Kontrol ponsel",
+  "hubSettingsPhoneControlHint": "Melihat layar Anda dan mengetuk untuk Anda",
+  "hubSettingsPreferences": "Preferensi pribadi",
+  "hubSettingsAppearance": "Tampilan",
+  "hubSettingsChatTextSize": "Ukuran teks obrolan",
+  "hubSettingsCollapseSteps": "Ciutkan langkah yang selesai",
+  "hubSettingsCollapseStepsHint": "Lipat proses berpikir dan panggilan alat menjadi satu baris",
+  "hubSettingsWebPhoneLayout": "Tata letak ponsel untuk Web",
+  "hubSettingsWebPhoneLayoutHint": "Sesuaikan DSH Web dengan layar ponsel",
+  "hubSettingsEngineExtensions": "Engine dan ekstensi",
+  "hubSettingsEngine": "Engine lokal",
+  "hubSettingsProviders": "Model",
+  "hubSettingsEngineSettings": "Parameter engine",
+  "hubSettingsShareConfig": "Bagikan konfigurasi",
+  "hubSettingsAllFeatures": "Semua fitur",
+  "hubSettingsAbout": "Tentang",
+  "hubSettingsCommunity": "Komunitas",
+  "hubSettingsLicenses": "Lisensi open-source",
+  "hubSettingsAccount": "Akun DeepSeek",
+  "hubSettingsSigningIn": "Sedang masuk…",
+  "hubSettingsInvalidKey": "Kunci API tidak valid. Saldo tidak dapat diperiksa",
+  "hubSettingsNoApiKey": "Belum ada kunci API",
+  "hubSettingsApiKeyHint": "Tambahkan kunci API untuk mulai berobrol",
+  "hubSettingsSignInAccount": "Masuk ke DeepSeek",
+  "hubSettingsOrApiKey": "Atau tambahkan kunci API",
+  "hubPluginShare": "Bagikan plugin",
+  "hubPluginDetails": "Detail plugin",
+  "hubPluginFeatured": "Unggulan di dshfind",
+  "hubPluginWebOnly": "Hanya Web",
+  "hubPluginStars": "Bintang",
+  "hubPluginSource": "Sumber",
+  "hubPluginInstalledVersion": "Versi terpasang",
+  "hubPluginRequiresDsh": "Memerlukan DSH",
+  "hubPluginPackageName": "Nama paket",
+  "hubPluginHomepage": "Beranda",
+  "hubPluginRepository": "Repositori",
+  "hubPluginManageTitle": "Kelola plugin",
+  "hubPluginManage": "Kelola",
+  "hubPluginSafeModeInstall": "Tidak dapat memasang dalam mode Aman",
+  "hubPluginInstallCommand": "Dapatkan perintah pemasangan",
+  "hubPluginInstallComputer": "Pasang di komputer",
+  "hubPluginInstalling": "Memasang…",
+  "hubPluginAllowBuilds": "Izinkan skrip dan coba lagi",
+  "hubPluginRetryInstall": "Coba pasang lagi",
+  "hubPluginOfficial": "DSH resmi",
+  "hubPluginNotLoaded": "Gagal dimuat",
+  "hubPluginComponents": "Komponen",
+  "hubPluginSafeModeRemove": "Tidak dapat menghapus instalan dalam mode Aman",
+  "hubPluginRemoveCommand": "Dapatkan perintah penghapusan",
+  "hubPluginRemoveComputer": "Hapus instalan di komputer",
+  "hubPluginUninstall": "Hapus instalan",
+  "hubSessionTurns": "{count, plural, =1{1 putaran} other{{count} putaran}}",
+  "@hubSessionTurns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionTurnsRunning": "{count, plural, =1{1 putaran · Sedang berjalan} other{{count} putaran · Sedang berjalan}}",
+  "@hubSessionTurnsRunning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionStepCount": "{count, plural, =1{1 langkah} other{{count} langkah}}",
+  "@hubSessionStepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionWaitTime": "Menunggu Anda {duration}",
+  "@hubSessionWaitTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSessionTurn": "Putaran {turn}",
+  "@hubSessionTurn": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionFileCount": "{count, plural, =1{Mengubah 1 file} other{Mengubah {count} file}}",
+  "@hubSessionFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionEditCount": "{count, plural, =1{Diubah sekali} other{Diubah {count} kali}}",
+  "@hubSessionEditCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionTurnOf": "Putaran {turn} / {total}",
+  "@hubSessionTurnOf": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSessionCacheHit": "{percent} dari cache",
+  "@hubSessionCacheHit": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSessionBlocked": "Diblokir",
+  "hubSessionBlockedReason": "Diblokir: {reason}",
+  "@hubSessionBlockedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSessionTodoSemantics": "{content}, {status}",
+  "@hubSessionTodoSemantics": {
+    "placeholders": {
+      "content": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSettingsStorageBody": "AI dapat membaca dan mengubah foto, unduhan dan dokumen Anda. Engine akan dimulai ulang sekali.",
+  "hubSettingsBalance": "Saldo {amount}",
+  "@hubSettingsBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSettingsBalanceLow": "Saldo {amount} · Saldo rendah",
+  "@hubSettingsBalanceLow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSettingsAccountSemantics": "Akun: {title}, {subtitle}",
+  "@hubSettingsAccountSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSettingsHostSemantics": "Host jarak jauh: {name}, {status}",
+  "@hubSettingsHostSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSettingsApiKey": "Kunci API DeepSeek",
+  "hubPluginBrowserFailed": "Browser gagal dibuka. Kunjungi {address} secara manual",
+  "@hubPluginBrowserFailed": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPluginYearMonth": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {year}",
+  "@hubPluginYearMonth": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPluginUpdateTo": "Perbarui ke {version}",
+  "@hubPluginUpdateTo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPluginInstallOn": "Pasang di {host}",
+  "@hubPluginInstallOn": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPluginComponentCount": "{count, plural, =1{1 komponen} other{{count} komponen}}",
+  "@hubPluginComponentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubPluginComponentSeparator": ", ",
+  "hubGroupAi": "AI",
+  "hubGroupCapabilities": "Kemampuan",
+  "hubGroupGeneral": "Umum",
+  "hubGroupHosts": "Host",
+  "hubGroupHelp": "Bantuan dan tentang",
+  "hubPersonalization": "Personalisasi",
+  "hubPersonalizationAboutYou": "Tentang Anda",
+  "hubPersonalizationReplies": "Balasan",
+  "hubPersonalizationWorkStyle": "Gaya kerja",
+  "hubPrivacy": "Privasi dan berbagi",
+  "hubPrivacySharing": "Berbagi",
+  "hubInterfaceHome": "Beranda",
+  "hubInterfaceWebHint": "App web milik DSH",
+  "hubInterfaceOpenWeb": "Buka app web",
+  "hubInterfacePhoneLayout": "Tata letak ponsel",
+  "hubTableTint": "Warna tabel",
+  "hubTableTintFollow": "Tema",
+  "hubTableTintFill": "Berwarna",
+  "hubTableTintNone": "Polos",
+  "hubTableTintFillHint": "Baris bergantian, lebih mudah membaca tabel panjang",
+  "hubTableTintFollowHint": "Hanya header yang berwarna, isi mengikuti balasan",
+  "hubTableTintNoneHint": "Hanya garis kota, paling ringan",
+  "hubAbout": "Tentang DSH Go",
+  "hubAboutAuthor": "Penulis asli DSH Go",
+  "hubAboutBilibili": "Profil Bilibili",
+  "hubAboutX": "Profil X",
+  "hubAboutGithub": "Profil GitHub",
+  "hubAboutNewVersion": "Pembaruan tersedia",
+  "hubValueSet": "Diatur",
+  "hubValueOff": "Mati",
+  "hubValueOneStep": "Satu langkah lagi",
+  "hubValueAllowed": "Diizinkan",
+  "hubValueNeedsSetup": "Siapkan",
+  "hubValueHosts": "{count, plural, =1{1 host} other{{count} host}}",
+  "@hubValueHosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubValueNoHosts": "Tidak ada",
+  "hubValuePlugins": "{count, plural, =1{1 plugin} other{{count} plugin}}",
+  "@hubValuePlugins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubEngineStartup": "Startup",
+  "hubThemeLightDark": "Terang dan gelap",
+  "hubPermissionPhone": "Ponsel",
+  "hubPermissionPhoneConfirm": "Konfirmasi kontrol ponsel",
+  "hubHardwareEnterSends": "Kirim dengan Enter hardware",
+  "hubHardwareEnterSendsHint": "Saat aktif, Shift+Enter menyisipkan baris baru. Keyboard di layar tetap mempertahankan baris baru; Ctrl/⌘+Enter selalu mengirim.",
+  "hubQuickPanel": "Pintasan geser ke kiri",
+  "hubQuickPanelSwipe": "Buka dengan geseran ke kiri",
+  "hubQuickPanelSwipeHint": "Geser dari kanan ke kiri di atas obrolan. Blok kode, tabel dan konten lain yang bergulir ke samping tidak terpengaruh.",
+  "hubQuickPanelItems": "Apa yang dicantumkan",
+  "hubQuickPanelItemsNone": "Tidak ada yang dipilih: geseran ke kiri tidak membukanya"
+}

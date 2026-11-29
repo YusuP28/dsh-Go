@@ -1,0 +1,85 @@
+{
+  "androidShellTitle": "Android Shell",
+  "androidShellEntryHint": "Kanal perintah sistem terpisah, nonaktif secara bawaan",
+  "androidShellSubtitle": "Jalankan perintah sistem Android di ponsel ini lewat Shizuku atau self-ADB, bukan bash di dalam Ubuntu.",
+  "androidShellEnable": "Izinkan Android Shell",
+  "androidShellEnableHint": "Sakelar terpisah, tidak bergantung pada mode tanpa gangguan dan konfirmasi layar. Sakelar ini hanya menambah kanal perintah Android; alat Ubuntu seperti bash dan run_code tetap berfungsi, dan keduanya bisa dipakai bersama.",
+  "androidShellConfirmationNote": "Setiap perintah memerlukan konfirmasi dan dapat mengubah pengaturan serta file sistem.",
+  "androidShellMasterOff": "Aktifkan kontrol ponsel di halaman sebelumnya terlebih dahulu.",
+  "androidShellRiskTitle": "Izinkan perintah sistem Android?",
+  "androidShellRiskBody": "Perintah menggunakan UID asli dari kanal yang dipilih dan dapat mengubah aplikasi, pengaturan sistem, serta file bersama. Aturan aplikasi layar tidak sepenuhnya melindungi dari perintah ini. Setiap perintah tetap memerlukan konfirmasi native tersendiri. Izinkan hanya perintah yang Anda pahami dan percayai.",
+  "androidShellRiskAction": "Izinkan Android Shell",
+  "androidShellBackend": "Metode koneksi",
+  "androidShellDetails": "Detail",
+  "androidShellReady": "Terhubung",
+  "androidShellShizukuHint": "Gunakan Shizuku yang terpasang dan berjalan dengan izin eksplisit. Android 14, aksesibilitas, dan mode tanpa gangguan tidak diperlukan.",
+  "androidShellAdb": "Self-ADB",
+  "androidShellAdbHint": "Terhubung ke debugging nirkabel ponsel ini dengan identitas ADB privat aplikasi. Perangkat lain tidak dihubungi.",
+  "androidShellInstalled": "Shizuku terpasang",
+  "androidShellRunning": "Shizuku berjalan",
+  "androidShellGranted": "Shizuku diizinkan",
+  "androidShellPaired": "ADB dipasangkan",
+  "androidShellConnected": "ADB terhubung",
+  "androidShellAuthorize": "Minta izin Shizuku",
+  "androidShellAuthorizeHint": "Pasang dan jalankan Shizuku, lalu tekan tombol ini untuk mengizinkan dsh-Go. Membuka atau menyegarkan halaman ini tidak pernah meminta izin.",
+  "androidShellStatus": "Status eksekusi",
+  "androidShellUid": "UID sebenarnya",
+  "androidShellUidUnknown": "Belum dilaporkan",
+  "androidShellRefresh": "Segarkan status",
+  "androidShellStop": "Hentikan Android Shell",
+  "androidShellStopHint": "Batalkan perintah berjalan dan hentikan eksekusi Shell terpisah tanpa menonaktifkan kontrol layar.",
+  "androidShellPairingGuide": "Di Opsi Pengembang, aktifkan Debugging nirkabel dan pilih Pasangkan perangkat dengan kode pasangan. Kode hanya dipakai untuk pemasangan ini dan tidak disimpan atau dicatat.",
+  "androidShellStartPairing": "Buka panduan pemasangan",
+  "androidShellPair": "Masukkan kode pasangan",
+  "androidShellPairSubmit": "Pasangkan",
+  "androidShellPairCode": "Kode pasangan enam digit",
+  "androidShellPairPort": "Port pemasangan (opsional)",
+  "androidShellPairPortHint": "Gunakan port di dialog pemasangan, bukan port koneksi di halaman utama Debugging nirkabel. Biarkan kosong untuk penemuan otomatis.",
+  "androidShellConnect": "Hubungkan ADB",
+  "androidShellConnectChannel": "Hubungkan kanal yang dipilih",
+  "androidShellConnectPort": "Port koneksi (opsional)",
+  "androidShellConnectPortHint": "Gunakan port di bawah Alamat IP & port pada halaman utama Debugging nirkabel, bukan port pemasangan. Hanya ponsel ini yang dihubungi. Biarkan kosong untuk penemuan otomatis.",
+  "androidShellErrorCode": "Kode kesalahan: {code}",
+  "@androidShellErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "androidShellLimits": "Maksimal {seconds} detik dan {bytes} byte keluaran per perintah",
+  "@androidShellLimits": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "androidShellErrorDisabled": "Android Shell nonaktif.",
+  "androidShellErrorNotConnected": "Kanal yang dipilih belum terhubung.",
+  "androidShellErrorShizukuMissing": "Pasang Shizuku terlebih dahulu.",
+  "androidShellErrorShizukuStopped": "Jalankan Shizuku, lalu segarkan status.",
+  "androidShellErrorPermissionRequired": "Diperlukan izin eksplisit di Shizuku.",
+  "androidShellErrorAdbNotPaired": "Pasangkan ponsel ini dengan debugging nirkabel, lalu hubungkan ADB.",
+  "androidShellErrorConnectFailed": "Koneksi gagal. Periksa kanal yang dipilih dan port koneksi debugging nirkabel saat ini, lalu coba lagi.",
+  "androidShellErrorIdentityChanged": "Identitas kanal berubah. Hentikan, lalu izinkan atau hubungkan lagi.",
+  "androidShellErrorHelperStartFailed": "Pembantu Android Shell gagal dimulai. Perintah tidak dijalankan.",
+  "androidShellErrorBusy": "Operasi lain masih tertunda. Coba lagi nanti atau hentikan Android Shell terlebih dahulu.",
+  "androidShellErrorInvalidArguments": "Input tidak valid. Gunakan kode pasangan enam digit dan port 1 sampai 65535.",
+  "androidShellErrorCancelled": "Operasi dibatalkan.",
+  "androidShellErrorTimeout": "Waktu operasi habis. Verifikasi hasilnya terlebih dahulu; jangan pernah mengulang otomatis perintah yang sudah dikirim.",
+  "androidShellErrorConfirmationDenied": "Perintah tidak disetujui.",
+  "androidShellErrorCleanupFailed": "Pembersihan saat penghentian belum selesai. Coba hentikan lagi sebelum menjalankan perintah baru.",
+  "androidShellErrorLocked": "Ponsel terkunci. Buka kunci lalu coba lagi.",
+  "androidShellErrorConfirmationUnavailable": "Konfirmasi native tidak dapat ditampilkan. Kembali ke aplikasi dan periksa izin notifikasi.",
+  "androidShellErrorTransportLost": "Kanal terputus. Verifikasi hasilnya terlebih dahulu; jangan pernah mengulang otomatis perintah yang sudah dikirim. Hubungkan kembali jika perlu.",
+  "androidShellErrorProtocolMismatch": "Modul native tidak mendukung protokol Shell ini. Perbarui aplikasi.",
+  "androidShellErrorNativeUnavailable": "Modul native Android Shell tidak tersedia di build ini.",
+  "androidShellErrorInvalidResponse": "Tidak ada status native yang valid diterima. Segarkan atau perbarui aplikasi.",
+  "androidShellErrorStopped": "Putaran ini sudah berakhir atau dijeda. Aktifkan lagi lalu coba lagi.",
+  "androidShellErrorStopFailed": "Penghentian belum dikonfirmasi. Segarkan status lalu coba hentikan lagi.",
+  "androidShellErrorUnknown": "Hasilnya tidak dapat dikonfirmasi. Verifikasi terlebih dahulu; jangan pernah mengulang otomatis perintah yang sudah dikirim."
+}

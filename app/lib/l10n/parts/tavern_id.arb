@@ -1,0 +1,2233 @@
+{
+  "tavernTitle": "Tavern",
+  "tavernImport": "Impor",
+  "tavernEmptyTitle": "Belum ada karakter",
+  "tavernEmptyMessage": "Bawa obrolan dari DeepSeek, atau impor kartu karakter",
+  "tavernContinue": "Lanjutkan",
+  "tavernCharacters": "Karakter",
+  "tavernImported": "Mengimpor “{name}”",
+  "@tavernImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernImportLorebook": "Ini adalah lorebook, bukan kartu karakter",
+  "tavernImportFailed": "Tidak dapat membaca kartu ini",
+  "tavernCharacterGone": "Karakter ini sudah tidak ada",
+  "tavernDeleteCharacter": "Hapus karakter",
+  "tavernDeleteCharacterTitle": "Hapus “{name}”?",
+  "@tavernDeleteCharacterTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDeleteCharacterMessage": "Obrolannya juga ikut dihapus.",
+  "tavernGreeting": "Sapaan",
+  "tavernGreetingOf": "Sapaan {index}/{count}",
+  "@tavernGreetingOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStart": "Mulai",
+  "tavernContinueLast": "Lanjutkan dari terakhir kali",
+  "tavernStartNew": "Obrolan baru dari sapaan ini",
+  "tavernChats": "Obrolan",
+  "tavernMessageCount": "{count, plural, =1{1 pesan} other{{count} pesan}}",
+  "@tavernMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernCreatorNotes": "Catatan pembuat",
+  "tavernDefinition": "Definisi",
+  "tavernComposerHint": "Katakan sesuatu ke {name}…",
+  "@tavernComposerHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernReplying": "Membalas…",
+  "tavernReady": "Siap",
+  "tavernPreviewStatus": "Pratinjau · balasan contoh",
+  "tavernRegenerate": "Buat ulang",
+  "tavernContinueReply": "Lanjutkan menulis",
+  "tavernDeleteFrom": "Hapus ini dan semua setelahnya",
+  "tavernPrevious": "Balasan sebelumnya",
+  "tavernNext": "Balasan berikutnya",
+  "tavernErrorNoKey": "Tambahkan kunci API DeepSeek di Pengaturan terlebih dahulu",
+  "tavernKeyMissing": "Belum ada kunci API DeepSeek",
+  "tavernKeyMissingAction": "Tambah kunci",
+  "tavernErrorBadKey": "Kunci API ditolak; periksa di Pengaturan",
+  "tavernErrorBusy": "Model sedang sibuk; coba lagi sebentar lagi",
+  "tavernErrorNetwork": "Tidak dapat terhubung; periksa jaringan dan coba lagi",
+  "tavernErrorTooLong": "Obrolan lebih panjang dari konteks model",
+  "tavernCutShort": "Balasan mencapai batas balasan. Lanjutkan, atau naikkan batas di preset yang digunakan obrolan ini.",
+  "tavernFiltered": "Filter konten menghentikan sebagian balasan ini.",
+  "tavernErrorBalance": "Saldo DeepSeek Anda terlalu rendah. Isi ulang, lalu coba lagi",
+  "tavernErrorParameters": "Model tidak menerima parameter permintaan ini",
+  "tavernErrorParametersDetail": "Model tidak menerima parameter permintaan ini: {detail}",
+  "@tavernErrorParametersDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernErrorDetail": "Terjadi kesalahan: {detail}",
+  "@tavernErrorDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSettings": "Pengaturan Tavern",
+  "tavernSettingsModel": "Model",
+  "tavernModelFlash": "Flash",
+  "tavernModelPro": "V4 Pro",
+  "tavernThinking": "Berpikir",
+  "tavernThinkingSubtitle": "Berpikir sebelum membalas",
+  "tavernApiKey": "Kunci API DeepSeek",
+  "tavernApiKeySet": "Sudah diisi",
+  "tavernApiKeyMissing": "Belum diisi",
+  "tavernDeleteChat": "Hapus obrolan",
+  "tavernDeleteChatTitle": "Hapus obrolan ini?",
+  "tavernDeleteChatMessage": "Tidak dapat dikembalikan.",
+  "tavernDeleteFromTitle": "{count, plural, =1{Hapus pesan ini?} other{Hapus {count} pesan ini?}}",
+  "@tavernDeleteFromTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeleteFromMessage": "Dari yang ini sampai yang terbaru, beserta balasan alternatif dan cabangnya. Tidak dapat dikembalikan.",
+  "tavernSwitchedBranch": "Beralih ke cabang lain",
+  "tavernUndo": "Urungkan",
+  "tavernSettingsDisplay": "Tampilan",
+  "tavernPresets": "Preset",
+  "tavernPresetImport": "Impor preset",
+  "tavernPresetStDefault": "Preset bawaan SillyTavern",
+  "tavernPresetStDefaultNote": "Digunakan saat tidak ada preset dipilih",
+  "tavernPresetDefault": "Bawaan",
+  "tavernPresetSetDefault": "Jadikan bawaan",
+  "tavernPresetUnsetDefault": "Berhenti jadikan bawaan",
+  "tavernPresetExport": "Ekspor preset",
+  "tavernPresetDelete": "Hapus preset",
+  "tavernPresetDeleteTitle": "Hapus preset “{name}”?",
+  "@tavernPresetDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPresetDeleteMessage": "Obrolan yang menggunakannya beralih ke preset bawaan. Tidak dapat dikembalikan.",
+  "tavernPresetImported": "Mengimpor “{name}”",
+  "@tavernPresetImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPresetImportedWithIssues": "Mengimpor “{name}”, dengan {count} catatan",
+  "@tavernPresetImportedWithIssues": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernPresetImportFailed": "Tidak dapat mengimpor: {reason}",
+  "@tavernPresetImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPresetNotText": "File ini bukan teks",
+  "tavernPresetsEmptyMessage": "Preset yang diekspor dari SillyTavern sebagai JSON, dan paket berbagi dsh-preset-enhance, dapat diimpor.",
+  "tavernPresetEnvelope": "Paket berbagi",
+  "tavernPresetCount": "{count}",
+  "tavernRegex": "Regex",
+  "tavernRegexImport": "Impor regex",
+  "tavernRegexOn": "Aktif",
+  "tavernRegexOff": "Nonaktif",
+  "tavernRegexEnable": "Aktifkan",
+  "tavernRegexDisable": "Nonaktifkan",
+  "tavernRegexExport": "Ekspor regex",
+  "tavernRegexDelete": "Hapus regex",
+  "tavernRegexDeleteTitle": "Hapus regex “{name}”?",
+  "@tavernRegexDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernRegexImported": "Mengimpor {count} skrip regex",
+  "@tavernRegexImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernRegexIncompatible": "Tidak dapat dijalankan di sini; dilewati",
+  "tavernRegexEmpty": "Belum ada regex global",
+  "tavernRegexEmptyMessage": "JSON regex yang diekspor dari SillyTavern, satu skrip atau daftar, dapat diimpor.",
+  "tavernRegexUnnamed": "Tanpa judul",
+  "tavernRegexCount": "{count}",
+  "tavernLorebooks": "Lorebook",
+  "tavernLorebookImport": "Impor lorebook",
+  "tavernLorebookGlobal": "Global",
+  "tavernLorebookBindGlobal": "Gunakan di semua obrolan",
+  "tavernLorebookUnbindGlobal": "Berhenti gunakan di semua obrolan",
+  "tavernLorebookExport": "Ekspor lorebook",
+  "tavernLorebookDelete": "Hapus lorebook",
+  "tavernLorebookDeleteTitle": "Hapus lorebook “{name}”?",
+  "@tavernLorebookDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLorebookDeleteMessage": "Di mana pun terikat, lorebook akan dilewati. Tidak dapat dikembalikan.",
+  "tavernLorebookImported": "Mengimpor “{name}”, {count} entri",
+  "@tavernLorebookImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLorebooksEmpty": "Belum ada lorebook mandiri",
+  "tavernLorebooksEmptyMessage": "JSON lorebook yang diekspor dari SillyTavern dapat diimpor.",
+  "tavernLorebookCount": "{count}",
+  "@tavernLorebookCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tavernRegexCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernPresetEdit": "Edit preset",
+  "tavernPresetParams": "Angka",
+  "tavernPresetPrompts": "Prompt, sesuai urutan dikirim",
+  "tavernPresetMarker": "Placeholder",
+  "tavernPresetPromptsEmpty": "Preset ini tidak mengatur urutan prompt; urutan bawaan SillyTavern digunakan.",
+  "tavernReport": "Pemeriksaan impor",
+  "tavernVerdictUsable": "Berfungsi",
+  "tavernVerdictPartial": "Sebagian berfungsi",
+  "tavernVerdictPreserve": "Disimpan, tidak dijalankan",
+  "tavernReportChecked": "Diperiksa {time}",
+  "@tavernReportChecked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernReportStale": "Berubah sejak pemeriksaan ini",
+  "tavernReportRecheck": "Periksa lagi",
+  "tavernReportNone": "Belum diperiksa",
+  "tavernReportNoneMessage": "Ini diimpor sebelum pemeriksaan ada; periksa sekarang.",
+  "tavernReportCheckNow": "Periksa sekarang",
+  "tavernReportRender0": "Tampilan yang disarankan: asli",
+  "tavernReportRender1": "Tampilan yang disarankan: tampilan web di dalam pesan",
+  "tavernReportRender2": "Tampilan yang disarankan: kanvas satu halaman penuh",
+  "tavernReportCounts": "Berisi",
+  "tavernReportFindings": "Tidak dijalankan, atau perlu diperhatikan",
+  "tavernReportNoFindings": "Tidak ada yang perlu diperhatikan",
+  "tavernPresetForChat": "Preset obrolan ini",
+  "tavernPresetFollow": "Bawaan",
+  "tavernPresetFollowDefault": "Bawaan ({name})",
+  "@tavernPresetFollowDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPresetPickerEmpty": "Impor preset di Pustaka › Preset untuk memberi obrolan ini preset lain.",
+  "@tavernPresetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernSectionShelf": "Rak",
+  "tavernSectionChats": "Obrolan",
+  "tavernSectionLibrary": "Pustaka",
+  "tavernSectionMe": "Saya",
+  "tavernNoChats": "Belum ada obrolan",
+  "tavernNoChatsMessage": "Buka karakter di rak untuk memulai obrolan pertama.",
+  "tavernSettingsGeneration": "Generasi",
+  "tavernMaxContext": "Batas konteks",
+  "tavernMaxReply": "Batas balasan",
+  "tavernTemperature": "Temperatur",
+  "tavernGenerationNote": "Konteks lebih panjang mengingat lebih banyak dan lebih mahal setiap putaran; angka dalam token. Ini mengubah preset bawaan; obrolan yang membawa preset sendiri tetap menggunakannya.",
+  "tavernLayout": "Tata letak",
+  "tavernLayoutBubble": "Gelembung",
+  "tavernLayoutNovel": "Novel",
+  "tavernYou": "Anda",
+  "tavernSearchHint": "Cari karakter, pembuat, tag",
+  "tavernAllTags": "Semua",
+  "tavernNoMatch": "Tidak ada karakter yang cocok",
+  "tavernLayoutVisualNovel": "Novel visual",
+  "tavernCharacterDetails": "Detail karakter",
+  "tavernChatLayout": "Tata letak obrolan ini",
+  "tavernFollowSettings": "Ikuti pengaturan tavern",
+  "tavernLog": "Catatan",
+  "tavernEditCharacter": "Edit karakter",
+  "tavernNameNeeded": "Nama diperlukan",
+  "tavernFieldsBasics": "Dasar",
+  "tavernFieldNickname": "Nama panggilan",
+  "tavernFieldNicknameHelp": "Jika diisi, obrolan memanggil karakter dengan ini",
+  "tavernFieldTags": "Tag",
+  "tavernFieldTagsHelp": "Pisahkan dengan koma",
+  "tavernFieldCreator": "Pembuat",
+  "tavernFieldVersion": "Versi",
+  "tavernFieldDescription": "Deskripsi",
+  "tavernFieldPersonality": "Kepribadian",
+  "tavernFieldScenario": "Skenario",
+  "tavernGreetingNumber": "Sapaan {n}",
+  "@tavernGreetingNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernFieldGreetingsNote": "Obrolan baru dapat dimulai dari salah satu sapaan ini.",
+  "tavernAddGreeting": "Tambah sapaan",
+  "tavernMoreFields": "Bidang lainnya",
+  "tavernMoreFieldsSubtitle": "Contoh dialog, prompt sistem, instruksi pasca-riwayat",
+  "tavernFieldExamples": "Contoh dialog",
+  "tavernFieldExamplesHelp": "Mulai setiap contoh dengan baris <START>",
+  "tavernFieldPrompts": "Prompt",
+  "tavernFieldPromptsNote": "Jika diisi, ini menggantikan bagian preset yang sesuai; kosongkan untuk memakai milik preset.",
+  "tavernFieldSystemPrompt": "Prompt sistem",
+  "tavernFieldPostHistory": "Instruksi pasca-riwayat",
+  "tavernFieldNotesNote": "Untuk orang yang membaca kartu; tidak dikirim ke model.",
+  "tavernEditKeeps": "{count, plural, =1{Kartu ini memiliki 1 item lagi yang tidak dapat diedit di sini (lorebook, ekstensi…). Menyimpan tetap mempertahankannya apa adanya, dan obrolan yang ada tidak berubah.} other{Kartu ini memiliki {count} item lagi yang tidak dapat diedit di sini (lorebook, ekstensi…). Menyimpan tetap mempertahankannya apa adanya, dan obrolan yang ada tidak berubah.}}",
+  "@tavernEditKeeps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernEditKeepsChats": "Menyimpan tidak mengubah obrolan yang ada.",
+  "tavernPersonas": "Persona",
+  "tavernPersona": "Persona",
+  "tavernPersonaNew": "Persona baru",
+  "tavernPersonasEmpty": "Belum ada persona",
+  "tavernPersonasEmptyMessage": "Persona adalah siapa Anda dalam obrolan: nama dan beberapa baris, agar karakter tahu siapa Anda.",
+  "tavernPersonasNote": "Tekan lama untuk menjadikannya bawaan atau menghapusnya.",
+  "tavernPersonaUnsetDefault": "Berhenti jadikan bawaan",
+  "tavernPersonaSetDefault": "Jadikan bawaan",
+  "tavernPersonaDeleteTitle": "Hapus “{name}”?",
+  "@tavernPersonaDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPersonaDeleteMessage": "Obrolan yang menggunakannya beralih ke persona bawaan; yang sudah ditulis tetap ada.",
+  "tavernPersonaEdit": "Edit persona",
+  "tavernPersonaPickAvatar": "Ubah gambar",
+  "tavernPersonaRemoveAvatar": "Hapus gambar",
+  "tavernPersonaAvatarFailed": "Tidak dapat menggunakan gambar itu",
+  "tavernPersonaNameHint": "Apa karakter memanggil Anda",
+  "tavernPersonaDescriptionHelp": "Siapa Anda, seperti apa Anda, bagaimana Anda mengenal karakter",
+  "tavernPersonaDescriptionHint": "mis. Dokter baru di kota: pendiam, selalu membawa tas kulit tua.",
+  "tavernPersonaDefaultSubtitle": "Obrolan tanpa persona sendiri menggunakannya",
+  "tavernPersonaDelete": "Hapus persona",
+  "tavernPersonaNone": "Tanpa persona",
+  "tavernPersonaAs": "Sebagai {name}",
+  "@tavernPersonaAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPersonaForChat": "Di obrolan ini Anda adalah",
+  "tavernPersonaFollowDefault": "Ikuti bawaan",
+  "tavernPersonasManage": "Kelola persona",
+  "tavernSettingsYou": "Anda",
+  "tavernDefaultPersona": "Persona bawaan",
+  "tavernPersonaNotSet": "Belum diatur",
+  "tavernLibraryNone": "Tidak ada",
+  "tavernFieldName": "Nama",
+  "tavernOpenFailed": "Tavern tidak dapat dibuka",
+  "tavernOpenFailedMessage": "Data karakter dan obrolan tidak dapat dibuka. Coba lagi; jika masih gagal, mulai ulang aplikasi.",
+  "tavernExportPng": "Ekspor kartu (PNG)",
+  "tavernExportPngSubtitle": "SillyTavern dan tavern lain dapat mengimpornya",
+  "tavernExportJson": "Ekspor sebagai JSON",
+  "tavernExportFailed": "Tidak dapat mengekspor kartu ini",
+  "tavernInspectTitle": "Apa yang dikirim putaran ini",
+  "tavernInspectMenu": "Lihat apa yang dikirim",
+  "tavernInspectLatest": "Apa yang dikirim putaran terakhir",
+  "tavernInspectNone": "Tidak ada catatan",
+  "tavernInspectNoneMessage": "Sapaan, pesan dari sebelum engine, dan balasan contoh tidak memiliki catatan.",
+  "tavernInspectSummary": "Ringkasan",
+  "tavernInspectKind": "Jenis",
+  "tavernTurnSend": "Kirim",
+  "tavernTurnImpersonate": "Tuliskan untuk saya",
+  "tavernInspectStatus": "Hasil",
+  "tavernInspectPreparing": "Menyiapkan",
+  "tavernInspectReady": "Terkirim",
+  "tavernInspectCompleted": "Selesai",
+  "tavernInspectFailed": "Gagal",
+  "tavernInspectPrompt": "Prompt",
+  "tavernTokens": "{count} token",
+  "@tavernTokens": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernTokensAbout": "sekitar {count} token",
+  "@tavernTokensAbout": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectBudget": "Sisa anggaran konteks",
+  "tavernInspectUsage": "Penggunaan yang dilaporkan model",
+  "tavernInspectNoUsage": "Tidak dilaporkan",
+  "tavernInspectUsageValue": "Masuk {prompt} (cache {hit}) · keluar {completion}",
+  "@tavernInspectUsageValue": {
+    "placeholders": {
+      "prompt": {
+        "type": "int"
+      },
+      "hit": {
+        "type": "int"
+      },
+      "completion": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectCost": "Perkiraan biaya",
+  "tavernInspectCostPeak": "Pada harga resmi DeepSeek, jam puncak",
+  "tavernInspectCostOffPeak": "Pada harga resmi DeepSeek, jam sepi (setengah harga)",
+  "tavernInspectSegments": "{count, plural, =1{1 bagian terkirim} other{{count} bagian terkirim}}",
+  "@tavernInspectSegments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectSegmentsNote": "Sesuai urutan terkirim. Ketuk untuk teks lengkap; tekan lama untuk menyalin.",
+  "tavernInspectWorld": "{count, plural, =1{1 entri lorebook cocok} other{{count} entri lorebook cocok}}",
+  "@tavernInspectWorld": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectWorldKey": "kunci “{key}”",
+  "@tavernInspectWorldKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernInspectExcluded": "{count, plural, =1{1 bagian tidak disertakan} other{{count} bagian tidak disertakan}}",
+  "@tavernInspectExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernExcludeDisabled": "Dinonaktifkan",
+  "tavernExcludeTrigger": "Bukan untuk jenis putaran ini",
+  "tavernExcludeHidden": "Disembunyikan dari model",
+  "tavernExcludeSystem": "Pesan sistem",
+  "tavernExcludeHistoryBudget": "Melebihi anggaran konteks",
+  "tavernExcludeExampleBudget": "Contoh melebihi anggaran",
+  "tavernRoleSystem": "Sistem",
+  "tavernRoleUser": "Anda",
+  "tavernRoleCharacter": "Karakter",
+  "tavernSourcePreset": "Preset",
+  "tavernSourceCard": "Kartu",
+  "tavernSourceWorld": "Lorebook",
+  "tavernSourcePersona": "Persona",
+  "tavernSourceHistory": "Obrolan",
+  "tavernSourceControl": "Kontrol",
+  "tavernWriteForMe": "Tuliskan untuk saya",
+  "tavernHide": "Sembunyikan dari model",
+  "tavernUnhide": "Tampilkan ke model",
+  "tavernHiddenFromModel": "Model tidak dapat melihat ini",
+  "tavernTrySample": "Coba kartu contoh",
+  "tavernImportChats": "Impor obrolan",
+  "tavernImportChatsSubtitle": "File .jsonl SillyTavern, satu atau beberapa",
+  "tavernOnlyJsonl": "Hanya file obrolan .jsonl yang dapat diimpor",
+  "tavernImportChatsFailed": "Tidak dapat mengimpor: {detail}",
+  "@tavernImportChatsFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernImportedChats": "{count, plural, =1{Mengimpor 1 obrolan} other{Mengimpor {count} obrolan}}",
+  "@tavernImportedChats": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernImportNoticesTitle": "Catatan dari impor",
+  "tavernExportChat": "Ekspor obrolan",
+  "tavernExportChatFailed": "Tidak dapat mengekspor obrolan ini",
+  "tavernLorebook": "Lorebook",
+  "tavernLorebookSubtitle": "Entri milik kartu sendiri",
+  "tavernLorebookEntries": "{count, plural, =1{1 entri} other{{count} entri}}",
+  "@tavernLorebookEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLorebookNote": "Saat kunci muncul di obrolan, entrinya masuk ke prompt; entri 'Selalu' masuk setiap kali.",
+  "tavernLorebookKeys": "Kunci: {keys}",
+  "@tavernLorebookKeys": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLorebookConstant": "Selalu",
+  "tavernLorebookOff": "Mati",
+  "tavernLorebookEmpty": "Kartu ini tidak memiliki lorebook",
+  "tavernImportFromFile": "Dari file",
+  "tavernImportFromFileSubtitle": "Kartu, preset, lorebook, dan lainnya, dikenali untuk Anda",
+  "tavernImportFromLink": "Dari tautan",
+  "tavernImportFromLinkSubtitle": "Chub, RisuRealm, atau tautan ke file kartu",
+  "tavernLinkInvalid": "Itu bukan alamat web",
+  "tavernLinkFailed": "Tidak dapat mengunduh; periksa koneksi atau tautan",
+  "tavernLinkStatus": "Tidak dapat mengunduh (HTTP {status})",
+  "@tavernLinkStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLinkIsPage": "Itu halaman web, bukan file kartu. Halaman karakter di Chub dan RisuRealm bisa langsung dipakai; di tempat lain, cari tautan unduh .png atau .json lalu coba itu.",
+  "tavernLinkSiteMissing": "Situs tidak memiliki karakter itu; mungkin dihapus atau privat",
+  "tavernQuickReplies": "Balasan cepat",
+  "tavernQuickRepliesEmpty": "Belum ada balasan cepat",
+  "tavernQuickRepliesNote": "Muncul di atas input di setiap obrolan: ketuk untuk kirim, tekan lama untuk memasukkannya ke kotak dulu.",
+  "tavernQuickReplyAdd": "Tambah satu",
+  "tavernQuickReplyHint": "mis. *melihat sekitar mencari orang lain*",
+  "tavernQuickReplyCount": "{count, plural, =1{1 baris} other{{count} baris}}",
+  "@tavernQuickReplyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernEditMessage": "Edit pesan",
+  "tavernBackground": "Gambar latar",
+  "tavernBackgroundNone": "Tidak ada",
+  "tavernBackgroundChange": "Ubah",
+  "tavernBackgroundRemove": "Hapus gambar",
+  "tavernDice": "Lempar dadu",
+  "tavernDiceCount": "Dadu",
+  "tavernDiceModifier": "Pengubah",
+  "tavernDiceFewer": "Satu dadu lebih sedikit",
+  "tavernDiceMore": "Satu dadu lagi",
+  "tavernDiceModifierDown": "Pengubah −1",
+  "tavernDiceModifierUp": "Pengubah +1",
+  "tavernDiceRoll": "Lempar",
+  "tavernDiceAgain": "Lempar lagi",
+  "tavernDiceUse": "Masukkan ke kotak",
+  "tavernDiceLine": "🎲 {notation} menghasilkan {total}{working}",
+  "@tavernDiceLine": {
+    "placeholders": {
+      "notation": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      },
+      "working": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDiceWorking": " ({working})",
+  "@tavernDiceWorking": {
+    "placeholders": {
+      "working": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStorybook": "Buku cerita",
+  "tavernStorybookMenu": "Ekspor sebagai buku cerita",
+  "tavernStorybookTitle": "Judul",
+  "tavernStorybookDefaultTitle": "Cerita bersama {name}",
+  "@tavernStorybookDefaultTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStorybookByline": "{character} dan {you}",
+  "@tavernStorybookByline": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "you": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStorybookWhole": "Seluruh cerita",
+  "tavernStorybookWholeNote": "{count, plural, =1{1 baris} other{{count} baris}}; pesan tersembunyi tidak disertakan.",
+  "@tavernStorybookWholeNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStorybookEpub": "E-book (EPUB)",
+  "tavernStorybookText": "Teks biasa (TXT)",
+  "tavernStorybookImage": "Gambar panjang",
+  "tavernStorybookLatest": "Yang terbaru",
+  "tavernStorybookLines": "{count, plural, =1{1 baris} other{{count} baris}}",
+  "@tavernStorybookLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStorybookSave": "Simpan ke foto",
+  "tavernStorybookShare": "Bagikan gambar",
+  "tavernStorybookEarlier": "{count, plural, =1{1 baris sebelumnya} other{{count} baris sebelumnya}} tidak dimasukkan ke gambar; ekspor e-book untuk semuanya.",
+  "@tavernStorybookEarlier": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStorybookEarlierShort": "… {count, plural, =1{1 baris} other{{count} baris}} sebelum ini …",
+  "@tavernStorybookEarlierShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStorybookMadeWith": "Ditulis di tavern DSH Go",
+  "tavernStorybookContents": "Daftar isi",
+  "tavernStorybookChapter": "Bab {n}",
+  "@tavernStorybookChapter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStorybookSaved": "Disimpan ke foto",
+  "tavernStorybookFailed": "Tidak dapat mengekspor; coba lagi",
+  "tavernLive2d": "Model Live2D",
+  "tavernLive2dSubtitle": "Menggantikan gambar kartu di tata letak novel visual",
+  "tavernLive2dNone": "Tidak ada",
+  "tavernLive2dSet": "Sudah diimpor",
+  "tavernLive2dImported": "Diimpor. Ubah obrolan ke tata letak novel visual untuk melihatnya.",
+  "tavernLive2dReplace": "Ganti",
+  "tavernLive2dRemove": "Hapus model",
+  "tavernLive2dNoRuntime": "Belum ada runtime Live2D di ponsel ini: siapkan di ruang pendamping dulu, atau impor paket lengkap.",
+  "tavernTextSize": "Ukuran teks",
+  "tavernTextSmall": "S",
+  "tavernTextMedium": "M",
+  "tavernTextLarge": "L",
+  "tavernTextHuge": "XL",
+  "tavernLineHeight": "Spasi baris",
+  "tavernLineTight": "Rapat",
+  "tavernLineNormal": "Normal",
+  "tavernLineLoose": "Longgar",
+  "tavernReadingSample": "*Dia mendorong cangkir tanah liat ke arahmu; cahaya api melompat di matanya.*\n\n\"Masih di jalan selarut ini? Salju tidak akan berhenti malam ini. Kalau kamu bepergian, tunggu sampai siang.\"",
+  "tavernPalette": "Warna",
+  "tavernPalettePlain": "Polos",
+  "tavernPaletteEmber": "Hangat",
+  "tavernPaletteOcean": "Dingin",
+  "tavernPaletteRose": "Mawar",
+  "tavernTextSpeed": "Kecepatan teks",
+  "tavernTextSlow": "Lambat",
+  "tavernTextNormal": "Sedang",
+  "tavernTextFast": "Cepat",
+  "tavernTextInstant": "Instan",
+  "tavernVnAuto": "Otomatis",
+  "tavernVnSkip": "Lewati",
+  "tavernStage": "Panggung",
+  "tavernStageSession": "Obrolan ini",
+  "tavernSessionUsing": "Sedang dipakai",
+  "tavernSessionLook": "Tampilan",
+  "tavernSessionMore": "Lainnya",
+  "tavernAudio": "Musik dan suara",
+  "tavernAudioBgm": "Musik",
+  "tavernAudioAmbient": "Efek suara",
+  "tavernAudioNothing": "Tidak sedang diputar",
+  "tavernAudioPlay": "Putar",
+  "tavernAudioPause": "Jeda",
+  "tavernAudioMode": "Mode putar",
+  "tavernAudioModeOne": "Satu",
+  "tavernAudioModeAll": "Semua",
+  "tavernAudioModeShuffle": "Acak",
+  "tavernAudioModeOnce": "Sekali",
+  "tavernAudioVolume": "Volume",
+  "tavernAudioAllow": "Izinkan kartu memutar",
+  "tavernAudioAdd": "Tambah musik latar",
+  "tavernAudioAddTitle": "Tautan ke musik",
+  "tavernAudioAddNote": "Alamat web file audio (mp3, ogg…). Bergabung ke daftar musik obrolan ini, bersama milik kartu.",
+  "tavernAudioAddConfirm": "Tambah",
+  "tavernAudioAddInvalid": "Diawali dengan http:// atau https://",
+  "tavernStageState": "Status",
+  "tavernStageDirector": "Sutradara",
+  "tavernStageTurn": "Putaran ini",
+  "tavernStageStateEmpty": "Kartu ini belum menyimpan status",
+  "tavernStageStateNote": "Saat kartu mendefinisikan statusnya, relasi, angka, dan barang muncul di sini.",
+  "tavernStageDirectorEmpty": "Belum ada sutradara",
+  "tavernStageDirectorNote": "Sutradara membaca cerita, memberi petunjuk untuk putaran berikutnya, dan menawarkan tiga saran di atas kotak.",
+  "tavernStageTurnNone": "Belum ada putaran untuk dilihat",
+  "tavernStageTokensIn": "Prompt",
+  "tavernStageCache": "Cache kena",
+  "tavernStageTokensOut": "Balasan",
+  "tavernStageWorld": "Entri lorebook putaran ini",
+  "tavernStageWorldNone": "Tidak ada entri yang terpicu putaran ini",
+  "tavernStageInspect": "Lihat pemeriksaan lengkap",
+  "tavernLorebookNone": "Tidak ada",
+  "tavernLorebooksBound": "Lorebook terikat",
+  "tavernLorebooksBoundCharacter": "Digunakan di setiap obrolan dengan karakter ini",
+  "tavernLorebooksBoundPersona": "Digunakan di setiap obrolan saat Anda menjadi persona ini",
+  "tavernLorebookForChat": "Lorebook untuk obrolan ini",
+  "tavernLorebookForCharacter": "Lorebook untuk {name}",
+  "@tavernLorebookForCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLorebookForPersona": "Lorebook sebagai {name}",
+  "@tavernLorebookForPersona": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLorebookChatNote": "Hanya obrolan ini. Yang global aktif di setiap obrolan.",
+  "tavernLorebookCharacterNote": "Setiap obrolan dengan karakter ini menggunakannya, bersama lorebook milik kartu.",
+  "tavernLorebookPersonaNote": "Setiap obrolan saat Anda menjadi persona ini menggunakannya.",
+  "tavernLorebookPickEmpty": "Belum ada lorebook di pustaka",
+  "tavernLorebookOpenLibrary": "Impor satu di pustaka",
+  "tavernLorebookMissing": "Lorebook yang dihapus",
+  "tavernLorebookMissingSubtitle": "Masih terikat dan dilewati saat membalas; matikan untuk melepas ikatan",
+  "tavernPresetOrder": "Susun ulang",
+  "tavernPresetOrderNote": "Seret dengan pegangan di kanan. Prompt dikirim ke model dalam urutan ini; yang dimatikan tetap di tempatnya.",
+  "tavernPresetPromptOff": "Mati",
+  "tavernPrefill": "Praisi",
+  "tavernPrefillOn": "Mulai balasan dengan ini",
+  "tavernPrefillOnSubtitle": "Model melanjutkan menulis darinya",
+  "tavernPrefillText": "Teks pembuka",
+  "tavernPrefillTextEmpty": "Belum ditulis",
+  "tavernPrefillTarget": "Masuk ke",
+  "tavernPrefillContent": "Balasan",
+  "tavernPrefillReasoning": "Berpikir",
+  "tavernPrefillNote": "Di mode Berpikir hanya berlaku saat berpikir aktif; jika tidak, masuk ke balasan. Melanjutkan balasan tidak menggunakannya.",
+  "tavernPresetPromptEmpty": "Kosong",
+  "tavernThinkingSeconds": "{seconds} dtk",
+  "@tavernThinkingSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeletedCount": "{count, plural, =1{Menghapus 1 pesan} other{Menghapus {count} pesan}}",
+  "@tavernDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeleteFromUndoable": "Dari yang ini sampai yang terbaru, beserta alternatif dan cabangnya. Anda dapat mengurungkan selama beberapa detik setelahnya.",
+  "tavernUndoFailed": "Tidak dapat mengurungkan",
+  "tavernShowUsage": "Tampilkan penggunaan dan biaya di bawah setiap balasan",
+  "tavernShowUsageSubtitle": "Token masuk dan keluar seperti dilaporkan model; untuk model DeepSeek, biaya pada harga resmi, jam puncak dan sepi terpisah",
+  "tavernUsageLine": "Masuk {input} · keluar {output}",
+  "@tavernUsageLine": {
+    "placeholders": {
+      "input": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "output": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tavernUsageLineCached": "Masuk {input} ({cached} cache) · keluar {output}",
+  "@tavernUsageLineCached": {
+    "placeholders": {
+      "input": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "cached": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "output": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tavernUsageCost": "sekitar {usd}",
+  "@tavernUsageCost": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernUsageCostUnder": "kurang dari {usd}",
+  "@tavernUsageCostUnder": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernCostAlert": "Pengingat biaya per putaran",
+  "tavernCostAlertSubtitle": "Saat satu putaran lebih mahal dari ini pada harga resmi DeepSeek, beri tahu di atas penyusun; model lain tidak diperkirakan",
+  "tavernCostAlertOff": "Mati",
+  "tavernCostAlertNotice": "Putaran ini {cost}, melebihi garis pengingat Anda {line}",
+  "@tavernCostAlertNotice": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSearchChat": "Cari di obrolan ini",
+  "tavernSearchChatHint": "Satu baris, satu kata",
+  "tavernSearchChatIdle": "Mencari di setiap cabang obrolan ini, termasuk pesan tersembunyi, tetapi bukan proses berpikir. Ketuk hasil untuk membaca keseluruhannya.",
+  "tavernSearchChatNone": "Tidak ditemukan “{query}”",
+  "@tavernSearchChatNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSearchChatFound": "{count, plural, =1{1 ditemukan} other{{count} ditemukan, terbaru dulu}}",
+  "@tavernSearchChatFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeleteOne": "Hapus yang ini saja",
+  "tavernDeleteOneTitle": "Hapus hanya pesan ini?",
+  "tavernDeleteOneMessage": "Pesan setelahnya tetap ada, disambung ke yang sebelumnya. Ini tidak dapat diurungkan.",
+  "tavernLorebookAdd": "Tambah entri",
+  "tavernLorebookStart": "Kartu ini belum punya lorebook sendiri. Tambah entri: saat obrolan menyebut salah satu kuncinya, teksnya masuk ke prompt.",
+  "tavernLorebookEntryNew": "Entri baru",
+  "tavernLorebookEntryEdit": "Edit entri",
+  "tavernLorebookFieldName": "Nama entri",
+  "tavernLorebookFieldNameHelp": "Hanya untuk Anda, untuk menemukannya; tidak dikirim ke model.",
+  "tavernLorebookFieldKeys": "Kunci",
+  "tavernLorebookFieldKeysHelp": "Saat obrolan menyebut salah satunya, teks masuk ke prompt. Pisahkan dengan koma.",
+  "tavernLorebookFieldSecondary": "Kunci sekunder",
+  "tavernLorebookFieldSecondaryHelp": "Jika diisi, entri juga diperiksa terhadapnya seperti diatur di bawah.",
+  "tavernLorebookFieldContent": "Teks",
+  "tavernLorebookFieldConstantSubtitle": "Selalu disertakan, ada kunci atau tidak",
+  "tavernLorebookFieldEnabled": "Aktif",
+  "tavernLorebookFieldPosition": "Posisi",
+  "tavernLorebookBeforeChar": "Sebelum karakter",
+  "tavernLorebookAfterChar": "Setelah karakter",
+  "tavernLorebookFieldOrder": "Urutan",
+  "tavernLorebookFieldOrderHelp": "Angka lebih besar didahulukan, dan masuk lebih dulu.",
+  "tavernLorebookEntryDelete": "Hapus entri ini",
+  "tavernLorebookEntryDeleteTitle": "Hapus entri “{name}”?",
+  "@tavernLorebookEntryDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLorebookEntryDeleteMessage": "Entri ini akan hilang dari kartu selamanya.",
+  "tavernNarrator": "Narator",
+  "tavernSendOptions": "Cara kirim lain",
+  "tavernSendOnly": "Kirim tanpa balasan",
+  "tavernNarrate": "Kirim sebagai narasi",
+  "tavernSendFailed": "Tidak dapat mengirim",
+  "tavernStateVariables": "Variabel",
+  "tavernStateVariablesNote": "Variabel yang disimpan oleh makro seperti {{setvar}}, sampai pesan saat ini. Ketuk satu untuk melihat atau mengubahnya.",
+  "tavernData": "Data",
+  "tavernBackup": "Cadangkan seluruh tavern",
+  "tavernBackupSubtitle": "Kartu, obrolan, preset, lorebook, persona, dan pengaturan, dalam satu zip",
+  "tavernBackingUp": "Mencadangkan…",
+  "tavernBackedUp": "Dicadangkan: {count} file, {size}",
+  "@tavernBackedUp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernBackupFailed": "Tidak dapat mencadangkan: {error}",
+  "@tavernBackupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernRestore": "Pulihkan dari cadangan",
+  "tavernRestoreSubtitle": "Ganti tavern ini dengan cadangan",
+  "tavernRestoreTitle": "Ganti tavern ini dengan cadangan ini?",
+  "tavernRestoreMessage": "Kartu, obrolan, preset, dan pengaturan di sini semuanya diganti dengan milik cadangan. Untuk menyimpan yang ada di sini, cadangkan dulu. Cadangan yang salah atau rusak tidak mengubah apa pun.",
+  "tavernRestoreAction": "Pulihkan",
+  "tavernRestoring": "Memulihkan…",
+  "tavernRestored": "Dipulihkan: {count} file",
+  "@tavernRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernRestoreFailed": "Tidak dapat memulihkan; tidak ada yang berubah di sini: {error}",
+  "@tavernRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLoreTest": "Coba",
+  "tavernLoreTestTitle": "Coba lorebook",
+  "tavernLoreTestInput": "Katakan sesuatu",
+  "tavernLoreTestHint": "Satu baris yang Anda harapkan memicu entri",
+  "tavernLoreTestNote": "Hanya baris ini, ditambah entri yang selalu aktif; pesan sebelumnya, sticky, dan cooldown tidak dihitung. Tidak ada model yang dipanggil.",
+  "tavernLoreTestHits": "Masuk ke prompt ({count})",
+  "@tavernLoreTestHits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLoreTestNone": "Baris ini tidak memicu entri apa pun.",
+  "tavernLoreTestOverflow": "Melebihi anggaran lorebook; entri berikutnya tidak dimasukkan.",
+  "tavernLoreTestFailed": "Tidak dapat mencoba: {error}",
+  "@tavernLoreTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLoreReasonKeys": "Kata kunci {keys}",
+  "@tavernLoreReasonKeys": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLoreReasonSticky": "Sticky, masih aktif",
+  "tavernLoreReasonDecorator": "Dekorator",
+  "tavernLoreAtDepth": "Pada kedalaman {depth}",
+  "@tavernLoreAtDepth": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLoreNearNote": "Dekat catatan penulis",
+  "tavernLoreNearExamples": "Dekat contoh dialog",
+  "tavernLoreOutlet": "Outlet",
+  "tavernLoreOrder": "Urutan {order}",
+  "@tavernLoreOrder": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernBranches": "Cabang",
+  "tavernBranchesNote": "Setiap baris adalah bagian tanpa percabangan. Baris yang menjorok adalah jalan lain keluar dari akhir baris di atasnya. Ketuk baris untuk beralih atau menamainya; yang tidak sedang dijalani juga dapat dihapus.",
+  "tavernBranchesEmpty": "Belum ada pesan di obrolan ini.",
+  "tavernBranchCount": "{count} pesan",
+  "@tavernBranchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernBranchUntil": "sampai “{text}”",
+  "@tavernBranchUntil": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernBranchCurrent": "Saat ini",
+  "tavernBranchSwitch": "Beralih ke cabang ini",
+  "tavernBranchSwitchSubtitle": "Melanjutkan dari tempat terakhir berhenti",
+  "tavernBranchName": "Beri nama cabang ini",
+  "tavernBranchRename": "Ubah nama",
+  "tavernBranchNameHint": "mis. Jalur ruang bawah tanah",
+  "tavernBranchNameCaption": "Hanya untuk Anda, untuk menemukannya lagi; kosongkan untuk menghapusnya.",
+  "tavernBranchSwitched": "Beralih ke cabang ini",
+  "tavernBranchFailed": "Tidak dapat melakukannya: {error}",
+  "@tavernBranchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernCardTheme": "Gunakan tampilan milik kartu",
+  "tavernCardThemeSubtitle": "Aksen, warna nama, tata letak, dan latar yang diatur kartu; mati, halaman ini yang menentukan",
+  "tavernShelfSort": "Urutkan",
+  "tavernShelfOrderRecent": "Baru dimainkan",
+  "tavernShelfOrderName": "Nama",
+  "tavernShelfOrderImported": "Baru diimpor",
+  "tavernFavorite": "Favorit",
+  "tavernUnfavorite": "Hapus dari favorit",
+  "tavernFavorited": "Difavoritkan",
+  "tavernChatSearchHint": "Cari obrolan: siapa, judul, baris terakhir",
+  "tavernNoChatMatch": "Tidak ada obrolan yang cocok",
+  "tavernCharacterTabChats": "Obrolan",
+  "tavernCharacterTabCard": "Kartu",
+  "tavernCharacterTabSetup": "Pengaturan",
+  "tavernCharacterNoDefinition": "Kartu ini tidak memiliki definisi atau catatan.",
+  "tavernNovelIndent": "Indentasi paragraf di Novel",
+  "tavernNovelIndentSubtitle": "Setiap paragraf dimulai dua karakter masuk, seperti di buku",
+  "tavernShelfSelect": "Pilih",
+  "tavernShelfPicked": "{count} dipilih",
+  "@tavernShelfPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernShelfExport": "Ekspor kartu yang dipilih",
+  "tavernDeleteCharactersTitle": "Hapus {count} karakter ini?",
+  "@tavernDeleteCharactersTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernQuickRepliesAll": "Semua",
+  "tavernQuickRepliesManage": "Kelola balasan cepat",
+  "tavernSpeakNext": "Biarkan {name} melanjutkan",
+  "@tavernSpeakNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSettingsConnection": "Model & koneksi",
+  "tavernDefaultPreset": "Preset bawaan",
+  "tavernDefaultPresetPick": "Preset yang digunakan obrolan baru",
+  "tavernGenerationInPreset": "Ubah pengaturan {name}",
+  "@tavernGenerationInPreset": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernGenerationPresetNote": "Obrolan baru menggunakan {name}: ubah konteks, panjang balasan, dan temperatur di preset itu. Obrolan dengan preset sendiri tetap menggunakannya.",
+  "@tavernGenerationPresetNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStorage": "Penyimpanan",
+  "tavernStorageCounting": "Menghitung…",
+  "tavernStorageCharacters": "Kartu karakter",
+  "tavernStorageChats": "Obrolan, preset, dan persona",
+  "tavernStorageLive2d": "Figur Live2D",
+  "tavernStorageOther": "Latar, lorebook, regex, dan pengaturan",
+  "tavernStorageNote": "Semua ini hanya ada di perangkat ini; sebelum ganti ponsel atau hapus instalan, cadangkan seluruh tavern.",
+  "tavernDefaultPresetEmpty": "Impor preset di Pustaka › Preset untuk memilih yang lain.",
+  "tavernQuickRepliesAdded": "{count, plural, =1{Menambah 1 balasan cepat} other{Menambah {count} balasan cepat}}",
+  "@tavernQuickRepliesAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernQuickRepliesAddedSkipped": "Menambah {count} balasan cepat; {skipped} adalah perintah garis miring ST dan tidak disertakan",
+  "@tavernQuickRepliesAddedSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernImportChatNoName": "Obrolan ini tidak menyebutkan milik siapa; impor dari halaman karakter",
+  "tavernImportChatNoCharacter": "Tidak ada “{name}” tunggal di rak; impor obrolan ini dari halaman karakter",
+  "@tavernImportChatNoCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernImportedChatsTo": "{count, plural, =1{Mengimpor 1 obrolan ke “{name}”} other{Mengimpor {count} obrolan ke “{name}”}}",
+  "@tavernImportedChatsTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernImportUnknown": "Tidak dapat mengenali apa {name}",
+  "@tavernImportUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernImportFileFailed": "Tidak dapat mengimpor {name}: {reason}",
+  "@tavernImportFileFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernIslands": "Halaman web di pesan",
+  "tavernIslandsSubtitle": "HTML dan gaya yang ditulis kartu di pesannya (bilah status, panel) ditampilkan di halaman web sendiri; mati, sebagai teks",
+  "tavernSettingsSafety": "Keamanan",
+  "tavernIslandNoScripts": "Tanpa skrip kartu di halaman itu",
+  "tavernSPresetExternal": "Preset memuat SPreset sendiri",
+  "tavernSPresetExternalSubtitle": "Secara bawaan SPreset bawaan berjalan dan tidak ada yang dimuat dari situs pembuat preset; aktifkan untuk membiarkan preset memuat miliknya sendiri",
+  "tavernIslandNoScriptsSubtitle": "JavaScript milik kartu tidak berjalan; bilah status yang membutuhkannya akan diam",
+  "tavernIslandOffline": "Jaga halaman itu offline",
+  "tavernIslandOfflineSubtitle": "Hanya gambar dan font di dalam kartu; tidak ada yang dimuat dari internet",
+  "tavernSessionUsage": "Penggunaan obrolan ini",
+  "tavernSessionUsageNote": "{count, plural, =1{1 balasan di cabang ini} other{{count} balasan di cabang ini}}, dijumlahkan; alternatif yang diganti tidak dihitung",
+  "@tavernSessionUsageNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernSessionUsageNone": "Model belum melaporkan penggunaan apa pun",
+  "tavernSessionUsageCost": "Sekitar {usd} pada harga resmi DeepSeek, jam puncak dan sepi terpisah; hari libur nasional Tiongkok seharian jam sepi, jadi hari-hari itu sedikit lebih tinggi di sini",
+  "@tavernSessionUsageCost": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStageCost": "Sekitar {usd} pada harga resmi DeepSeek",
+  "@tavernStageCost": {
+    "placeholders": {
+      "usd": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSessionUsageUnpriced": "{count, plural, =1{1 balasan menggunakan model yang tidak ada di daftar harga dan tidak masuk biaya} other{{count} balasan menggunakan model yang tidak ada di daftar harga dan tidak masuk biaya}}",
+  "@tavernSessionUsageUnpriced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernComposerNoKey": "Tambah kunci untuk memulai",
+  "tavernWriteOwn": "Tulis karakter sendiri",
+  "tavernWriteOwnSubtitle": "Mulai dari kartu kosong",
+  "tavernNewCharacterName": "Karakter baru",
+  "tavernSearchGoTo": "Pergi ke sana di obrolan",
+  "tavernBookmarks": "Penanda",
+  "tavernBookmarkAdd": "Tandai",
+  "tavernBookmarkRemove": "Hapus penanda",
+  "tavernBookmarkAdded": "Ditandai; temukan di Panggung › Obrolan ini › Penanda",
+  "tavernBookmarkRemoved": "Penanda dihapus",
+  "tavernBookmarksEmpty": "Belum ada penanda",
+  "tavernBookmarksEmptyMessage": "Tekan lama pesan dan pilih Tandai",
+  "tavernBookmarkGone": "Baris itu sudah tidak ada; penandanya dihapus",
+  "tavernUsageStats": "Penggunaan",
+  "tavernUsageStatsSubtitle": "Berapa token yang dipakai setiap obrolan, dan kira-kira biayanya",
+  "tavernUsageAllNote": "Balasan di baris saat ini setiap obrolan, dijumlahkan; alternatif yang diganti tidak dihitung",
+  "tavernUsageChatReplies": "{count} balasan · {completion} keluar",
+  "@tavernUsageChatReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "completion": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernSlashNoReply": "Belum ada balasan untuk melakukan itu",
+  "tavernRegexTest": "Coba",
+  "tavernRegexTestFind": "Temukan",
+  "tavernRegexTestReplace": "Ganti dengan",
+  "tavernRegexTestInput": "Teks",
+  "tavernRegexTestHint": "Tempel balasan untuk mencobanya",
+  "tavernRegexTestNote": "Hanya aturan ini, di perangkat ini, tanpa panggilan model; berjalan di sini apa pun targetnya dan aktif atau tidak.",
+  "tavernRegexTestMacros": "Makro seperti {{char}} tidak diisi di sini; dibaca apa adanya.",
+  "tavernRegexTestNone": "Tidak ada kecocokan; teks tetap sama",
+  "tavernRegexTestResult": "Setelah ({count} diganti)",
+  "@tavernRegexTestResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernRegexTestFailed": "Tidak dapat mencoba: {reason}",
+  "@tavernRegexTestFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStateNote": "Sampai pesan saat ini. Ketuk satu untuk melihat atau mengubahnya; perubahan ikut kembali dengan pesan ini.",
+  "tavernStatePreview": "Belum ada yang disimpan; ini adalah nilai awal.",
+  "tavernStateChanged": "berubah",
+  "tavernStateHidden": "Spoiler · ketuk untuk melihat",
+  "tavernStateWhole": "Semua",
+  "tavernStateEdit": "Ubah",
+  "tavernStateEditText": "Teks disimpan apa adanya",
+  "tavernStateEditJson": "Tulis JSON: angka, true / false, \"teks berkutip\", […], {…}",
+  "tavernStateEditBad": "Itu bukan JSON yang valid; tidak ada yang berubah",
+  "tavernStateEditSaved": "Diubah",
+  "tavernStateEditSame": "Sudah seperti itu",
+  "tavernStateEditRefused": "Tidak diubah: {reason}",
+  "@tavernStateEditRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDirectorAuto": "Sutradara berjalan sendiri",
+  "tavernDirectorAutoNote": "Hanya obrolan ini. Setiap beberapa putaran model diminta sekali lagi, memakai sedikit lebih banyak.",
+  "tavernDirectorRun": "Minta sutradara sekarang",
+  "tavernDirectorRunning": "Sutradara sedang berpikir…",
+  "tavernDirectorBeat": "Ketukan berikutnya",
+  "tavernDirectorSuggestions": "Anda mungkin…",
+  "tavernDirectorSuggestionsNote": "Ketuk satu untuk memasukkannya ke kotak",
+  "tavernDirectorNotes": "Catatan sutradara",
+  "tavernDirectorStale": "Dipikirkan untuk momen sebelumnya; disimpan untuk dibaca.",
+  "tavernDirectorFailed": "Percobaan terakhir tidak berhasil: {reason}",
+  "@tavernDirectorFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDirectorRunFailed": "Tidak dapat melakukannya: {reason}",
+  "@tavernDirectorRunFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernBranchHere": "Cabang dari sini",
+  "tavernBranchedHere": "Kembali ke pesan ini; yang setelahnya disimpan di Cabang",
+  "tavernBranchHereFailed": "Tidak dapat kembali ke pesan ini",
+  "tavernStateItems": "{count} item",
+  "@tavernStateItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernStateSearch": "Cari nilai",
+  "tavernStateNoMatch": "Tidak ada yang cocok",
+  "tavernRuns": "Log latar",
+  "tavernRunsNote": "Setiap perubahan status oleh Anda, model, atau aturan kartu, dan setiap jalannya sutradara, peristiwa kartu, dan cerita; terbaru dulu, hingga 100. Ketuk satu untuk catatan mentah.",
+  "tavernRunsEmpty": "Belum ada apa pun",
+  "tavernRunsEmptyMessage": "Perubahan status dan jalannya sutradara muncul di sini.",
+  "tavernRunUser": "Anda",
+  "tavernRunModel": "Model",
+  "tavernRunRules": "Aturan kartu",
+  "tavernRunStopped": "Putaran terputus",
+  "tavernRunDirector": "Sutradara",
+  "tavernRunDirectorFailed": "Sutradara gagal",
+  "tavernRunEvent": "Peristiwa kartu",
+  "tavernRunStory": "Cerita",
+  "tavernRunSecret": "Rahasia",
+  "tavernRunNotKept": "Tidak disimpan",
+  "tavernRunGone": "Pesannya sudah tidak ada",
+  "tavernRunMore": "dan {count} lagi",
+  "@tavernRunMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectCache": "Cache",
+  "tavernInspectCacheKept": "Awal sama dengan putaran terakhir",
+  "tavernInspectCacheBroken": "Berubah dari bagian {index}",
+  "@tavernInspectCacheBroken": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectCacheMiss": "Bagian ini dan sekitar {tokens} token setelahnya tidak kena cache; bagian sebelumnya sama dengan putaran terakhir. Biasanya entri lorebook di dekat atas berubah putaran ini.",
+  "@tavernInspectCacheMiss": {
+    "placeholders": {
+      "tokens": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectCacheBreak": "Cache putus di sini",
+  "tavernPaletteSt": "ST",
+  "tavernStTheme": "Tema ST: {name}",
+  "@tavernStTheme": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStThemeNote": "Dengan 「ST」 sebagai warna, kutipan dan *aksi* memakai warnanya; yang terlalu pudar untuk dibaca di sini disesuaikan sampai terbaca.",
+  "tavernStThemeImport": "Impor tema ST",
+  "tavernStThemeImportNote": "Mengambil warna kutipan dan miring, serta CSS kustomnya, dari file tema yang diekspor dari SillyTavern.",
+  "tavernStThemeCss": "Gunakan CSS kustomnya",
+  "tavernStThemeCssSubtitle": "Dengan 「ST」 sebagai warna, masuk ke kanvas seluruh cerita dan menimpa tampilan bawaan, seperti di ST. Matikan jika halaman berantakan; warnanya tetap.",
+  "tavernStThemeRemove": "Hapus",
+  "tavernStThemeImported": "Sekarang menggunakan warna tema ST “{name}”",
+  "@tavernStThemeImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernStThemeNoColors": "“{name}” tidak memiliki warna kutipan atau miring atau CSS kustom yang bisa digunakan",
+  "@tavernStThemeNoColors": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPromptContent": "Konten",
+  "tavernPromptRole": "Diucapkan sebagai",
+  "tavernPromptRoleSystem": "Sistem",
+  "tavernPromptRoleUser": "Pengguna",
+  "tavernPromptRoleAssistant": "Asisten",
+  "tavernPromptPosition": "Posisi",
+  "tavernPromptRelative": "Berurutan",
+  "tavernPromptInChat": "Di obrolan",
+  "tavernPromptDepth": "Kedalaman",
+  "tavernPromptDepthNote": "Masuk ke riwayat obrolan, {depth} pesan dari akhir (0 adalah paling akhir), seperti In-Chat ST.",
+  "@tavernPromptDepthNote": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernPromptRelativeNote": "Dikirim di tempat urutan preset menaruhnya, seperti Relative ST.",
+  "tavernPromptPlace": "Di obrolan · kedalaman {depth}",
+  "@tavernPromptPlace": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernPromptOrder": "Urutan di kedalaman ini",
+  "tavernPromptOrderNote": "Saat beberapa ada di satu kedalaman, angka lebih kecil didahulukan (100 secara bawaan).",
+  "tavernPromptForbid": "Jangan biarkan kartu menggantinya",
+  "tavernPromptForbidMain": "Prompt sistem milik kartu tidak akan menggantikan yang ini.",
+  "tavernPromptForbidJailbreak": "Instruksi pasca-riwayat milik kartu tidak akan menggantikan yang ini.",
+  "tavernLoreCommon": "Umum",
+  "tavernLoreMore": "Lainnya",
+  "tavernLorePosAnTop": "Sebelum catatan penulis",
+  "tavernLorePosAnBottom": "Setelah catatan penulis",
+  "tavernLorePosExampleTop": "Sebelum contoh",
+  "tavernLorePosExampleBottom": "Setelah contoh",
+  "tavernLorePosOutlet": "Outlet",
+  "tavernLoreLogic": "Cara kunci sekunder dihitung",
+  "tavernLoreLogicAndAny": "Salah satu",
+  "tavernLoreLogicAndAll": "Semua",
+  "tavernLoreLogicNotAny": "Tidak satu pun",
+  "tavernLoreLogicNotAll": "Tidak semua",
+  "tavernLoreProbability": "Peluang",
+  "tavernLoreCase": "Peka huruf besar/kecil",
+  "tavernLoreWhole": "Kata utuh",
+  "tavernLoreDefault": "Bawaan",
+  "tavernLoreYes": "Ya",
+  "tavernLoreNo": "Tidak",
+  "tavernLorePosDepth": "Pada kedalaman",
+  "tavernLibraryBookOpen": "Entri",
+  "tavernLibraryBookNote": "Perubahan ditulis kembali ke buku ini; di mana pun terikat, perubahan dipakai dari putaran berikutnya.",
+  "tavernBranchDelete": "Hapus cabang ini",
+  "tavernBranchDeleteTitle": "Hapus cabang ini?",
+  "tavernBranchDeleteMessage": "{count} pesannya, dan setiap cabang yang tumbuh darinya, akan hilang; Anda dapat mengembalikannya selama beberapa detik. Jalur cerita yang sedang dijalani tidak tersentuh.",
+  "@tavernBranchDeleteMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernLetterFrom": "Surat dari {from}",
+  "@tavernLetterFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernLetter": "Sebuah surat",
+  "tavernComponentMore": "Tampilkan semua",
+  "tavernComponentLess": "Tampilkan lebih sedikit",
+  "tavernItemTaken": "Didapat",
+  "tavernClue": "Petunjuk",
+  "tavernPhoneFrom": "Pesan dari {from}",
+  "@tavernPhoneFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernPhoneMessage": "Sebuah pesan",
+  "tavernRollCheck": "Pemeriksaan: {skill}",
+  "@tavernRollCheck": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernRoll": "Lempar",
+  "tavernRollSuccess": "Berhasil",
+  "tavernRollFailure": "Gagal",
+  "tavernGameHere": "Mini-game ada di sini; belum bisa dimainkan di sini",
+  "tavernCanvasReplied": "{name} membalas",
+  "@tavernCanvasReplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernMvuIssues": "Variabel kartu ini mengalami masalah",
+  "tavernMvuUnfinished": "Variabel pesan ini belum sepenuhnya diperbarui; teksnya disimpan",
+  "tavernRegexEdit": "Edit aturan",
+  "tavernRegexFieldName": "Nama",
+  "tavernRegexFieldFindHelp": "Ditulis /pola/bendera, mis. /(hai|bye)/gi",
+  "tavernRegexFieldReplaceHelp": "$1 adalah grup pertama; {{match}} adalah seluruh kecocokan",
+  "tavernRegexFieldTrim": "Potong dulu",
+  "tavernRegexFieldTrimHelp": "Satu per baris, dipotong dari kecocokan sebelum diganti",
+  "tavernRegexPlacement": "Berlaku untuk",
+  "tavernRegexPlaceUser": "Pesan Anda",
+  "tavernRegexPlaceAi": "Balasan",
+  "tavernRegexPlaceSlash": "Perintah garis miring",
+  "tavernRegexPlaceWorld": "Info dunia",
+  "tavernRegexPlaceReasoning": "Penalaran",
+  "tavernRegexPhase": "Mengubah",
+  "tavernRegexPhaseWrite": "Teks",
+  "tavernRegexPhaseDisplay": "Tampilan",
+  "tavernRegexPhasePrompt": "Prompt",
+  "tavernRegexPhaseBoth": "Keduanya",
+  "tavernRegexPhaseNote": "Teks: menulis ulang pesan tersimpan. Tampilan: hanya yang Anda lihat. Prompt: hanya yang dikirim ke model.",
+  "tavernRegexMinDepth": "Dari kedalaman",
+  "tavernRegexMaxDepth": "Ke kedalaman",
+  "tavernRegexDepthHelp": "Kosong berarti apa saja; 0 adalah pesan terbaru",
+  "tavernRegexSubstitute": "Makro di pola",
+  "tavernRegexSubstituteNone": "Biarkan",
+  "tavernRegexSubstituteRaw": "Perluas",
+  "tavernRegexSubstituteEscaped": "Perluas dengan escape",
+  "tavernRegexRunOnEdit": "Juga saat pesan diedit",
+  "tavernRegexFieldEnabled": "Gunakan aturan ini",
+  "tavernRegexSavedIncompatible": "Disimpan. Aturan ini tidak dapat dijalankan di sini, jadi dilewati",
+  "tavernRegexGone": "Aturan ini sudah tidak ada; kembali ke daftar",
+  "tavernRegexDeferred": "Menggunakan makro; apakah berjalan hanya diketahui saat dijalankan",
+  "tavernRegexTryDraft": "Coba seperti yang diisi",
+  "tavernRegexDepthAny": "Apa saja",
+  "tavernCanvas": "Kanvas satu halaman penuh (uji coba)",
+  "tavernCardScriptsHint": "{count, plural, =1{1 skrip kartu memerlukan Kanvas satu halaman penuh} other{{count} skrip kartu memerlukan Kanvas satu halaman penuh}}",
+  "@tavernCardScriptsHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernCardScriptsHintAction": "Aktifkan",
+  "tavernRender": "Cara tampil",
+  "tavernRenderSubtitle": "Hanya obrolan milik karakter ini. Bilah status dan gaya butuh halaman atau kanvas; skrip hanya berjalan di kanvas",
+  "tavernRenderText": "Teks",
+  "tavernRenderIslands": "Halaman",
+  "tavernRenderCanvas": "Kanvas",
+  "tavernCanvasSubtitle": "Seluruh obrolan dalam satu halaman web yang ditata seperti SillyTavern, agar gaya ST kartu menjangkau lintas pesan. Skrip kartu berjalan di sini; aktifkan \"Tanpa skrip kartu di halaman itu\" untuk menghentikannya. Tidak untuk novel visual.",
+  "tavernCanvasReloaded": "Halaman dimuat ulang",
+  "tavernLowPower": "Halaman hemat daya",
+  "tavernLowPowerSubtitle": "Tanpa blur atau animasi berulang di halaman web kartu, agar ponsel berjalan lebih lancar",
+  "tavernGroupSpeaking": "{name} sedang berbicara",
+  "@tavernGroupSpeaking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernGroupThen": "lalu {names}",
+  "@tavernGroupThen": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernGroupNoSpeakers": "Tidak ada yang mengambil putaran ini. Ketuk nama di atas agar mereka berbicara.",
+  "tavernGroupSpeakNext": "Biarkan mereka melanjutkan",
+  "tavernGroupNew": "Obrolan grup baru",
+  "tavernGroupMembers": "Siapa di dalamnya",
+  "tavernGroupMembersNote": "Sesuai urutan dipilih; yang pertama menjadi host.",
+  "tavernGroupHost": "Host",
+  "tavernGroupTitle": "Nama",
+  "tavernGroupActivation": "Bergiliran",
+  "tavernGroupNatural": "Alami",
+  "tavernGroupListOrder": "Berurutan",
+  "tavernGroupRandom": "Acak",
+  "tavernGroupManual": "Manual",
+  "tavernGroupDirector": "Sutradara",
+  "tavernGroupNaturalNote": "Seperti SillyTavern: yang disebut namanya bicara dulu, sisanya sesuai seberapa banyak bicara masing-masing.",
+  "tavernGroupListOrderNote": "Setiap putaran menuruni daftar dari atas (yang dibisukan dilewati).",
+  "tavernGroupRandomNote": "Setiap putaran memilih satu yang belum bicara sejak baris terakhir Anda.",
+  "tavernGroupManualNote": "Tidak ada yang bicara sendiri; ketuk nama di atas kotak agar mereka bicara.",
+  "tavernGroupDirectorNote": "Sutradara memilih siapa yang bicara berikutnya, sesuai cerita.",
+  "tavernGroupPickTwo": "Pilih setidaknya dua",
+  "tavernGroupCreate": "Buat ({count})",
+  "@tavernGroupCreate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernGroupCreateFailed": "Tidak dapat membuat grup: {reason}",
+  "@tavernGroupCreateFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernGroupTag": "Grup",
+  "tavernGroupMemberCount": "{count} anggota",
+  "@tavernGroupMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernGroupSettings": "Pengaturan grup",
+  "tavernGroupMaxSpeakers": "Maksimal per putaran",
+  "tavernGroupSelfResponses": "Boleh menjawab diri sendiri",
+  "tavernGroupSelfResponsesNote": "Yang terakhir bicara boleh bicara lagi putaran ini.",
+  "tavernGroupHostNote": "Dihost oleh {name}: status bersama cerita ada di kartu itu.",
+  "@tavernGroupHostNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernGroupMuted": "Dibisukan",
+  "tavernGroupMutedNote": "Tidak akan bicara sendiri; tetap bicara saat disebut.",
+  "tavernGroupTalkativeness": "Kecerewetan",
+  "tavernGroupTalkativenessNote": "Di putaran alami, semakin tinggi semakin mungkin bicara.",
+  "tavernGroupHelperModel": "Model pembantu",
+  "tavernGroupHelperModelNote": "Berbicara dengan model pembantu (otomatis: flash tanpa berpikir di DeepSeek, model utama di tempat lain): untuk karakter sampingan.",
+  "tavernGroupMoveUp": "Pindah ke atas",
+  "tavernGroupMoveDown": "Pindah ke bawah",
+  "tavernGroupRemove": "Hapus dari grup",
+  "tavernGroupAdd": "Tambah karakter",
+  "tavernGroupNoOthers": "Semua di rak sudah ada di dalamnya",
+  "tavernGroupUnavailable": "Kartu hilang",
+  "tavernGroupSaveFailed": "Tidak dapat menyimpan: {reason}",
+  "tavernGroupErrorNotGroup": "Ini bukan lagi obrolan grup",
+  "tavernGroupErrorCharacterNotFound": "Kartu karakter itu sudah tidak ada",
+  "tavernGroupErrorMemberExists": "Karakter itu sudah ada di grup",
+  "tavernGroupErrorMemberNotFound": "Karakter itu sudah tidak ada di grup",
+  "tavernGroupErrorInvalidMembers": "Anggota tidak boleh berulang, dan grup butuh setidaknya satu karakter",
+  "tavernGroupErrorInvalidTalkativeness": "Kecerewetan dari 0 sampai 1",
+  "tavernGroupErrorInvalidLimit": "Setidaknya satu anggota bicara setiap ronde",
+  "tavernGroupErrorInvalidOrder": "Urutan itu tidak cocok dengan anggota; buka lagi dan susun ulang",
+  "tavernGroupErrorHostInUse": "Karakter ini menjadi host obrolan grup; hapus obrolan itu dulu",
+  "tavernGroupErrorInvalidTitle": "Nama obrolan grup tidak boleh kosong",
+  "tavernToolRollUnsettled": "🎲 {dice}: hasil belum dikonfirmasi",
+  "@tavernToolRollUnsettled": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolRollNotDone": "🎲 {dice}: tidak dilempar",
+  "@tavernToolRollNotDone": {
+    "placeholders": {
+      "dice": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolRollPass": "target {target}, lulus",
+  "@tavernToolRollPass": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernToolRollFail": "target {target}, tidak lulus",
+  "@tavernToolRollFail": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernToolMemory": "Ingin mengingat: \"{text}\"",
+  "@tavernToolMemory": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolMemoryAccept": "Ingat",
+  "tavernToolMemoryReject": "Tidak",
+  "tavernToolMemoryStaged": "Diputuskan setelah putaran ini ditulis",
+  "tavernToolMemoryIneligible": "Tidak dapat diputuskan sekarang: {reason}",
+  "@tavernToolMemoryIneligible": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolMemoryAccepted": "Diingat",
+  "tavernToolMemoryAuto": "Diingat oleh pengaturan otomatis",
+  "tavernToolMemoryRejected": "Tidak diingat",
+  "tavernToolMemoryInactive": "Putaran ini tidak selesai normal; tidak diingat",
+  "tavernToolMemoryWaiting": "Keputusan terakhir Anda belum selesai",
+  "tavernToolMemoryNotApplied": "Tidak diingat: {reason}",
+  "@tavernToolMemoryNotApplied": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolMemoryFailed": "Tidak berhasil: {detail}",
+  "@tavernToolMemoryFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernToolReasonRevision": "sudah berubah; segarkan dan putuskan lagi",
+  "tavernToolReasonResolved": "sudah diputuskan",
+  "tavernToolReasonContext": "obrolan sudah berubah",
+  "tavernToolReasonDeleted": "balasan itu dihapus",
+  "tavernToolReasonChanged": "balasan itu diedit",
+  "tavernToolReasonBranch": "tidak di cabang saat ini",
+  "tavernToolReasonInactive": "tidak lagi aktif",
+  "tavernToolReasonUnknown": "alasan tidak diketahui",
+  "tavernToolPolicy": "Alat",
+  "tavernToolPolicyRoll": "Izinkan karakter melempar dadu",
+  "tavernToolPolicyRollSubtitle": "Saat balasan butuh lemparan, tavern melemparnya dan menyimpan hasilnya",
+  "tavernToolPolicyRemember": "Izinkan karakter menyimpan catatan",
+  "tavernToolPolicyRememberSubtitle": "Yang dianggap layak diingat karakter masuk ke memori, sesuai pengaturan di bawah",
+  "tavernToolPolicyMode": "Menyimpan catatan",
+  "tavernToolPolicyModeAsk": "Tanya saya dulu",
+  "tavernToolPolicyModeAuto": "Otomatis",
+  "tavernToolPolicyDiagnostics": "Sebagian pengaturan ini tidak dapat dibaca; alat yang terkait dimatikan untuk sementara",
+  "tavernToolPolicyNote": "Balasan hanya menggunakan ini dengan DeepSeek dan berpikir mati; perubahan berlaku dari putaran berikutnya, dan kartu karakter dapat mematikannya",
+  "tavernToolPolicyFailed": "Tidak berubah: {detail}",
+  "@tavernToolPolicyFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernChatTools": "Alat di obrolan ini",
+  "tavernChatToolFollow": "Seperti diatur",
+  "tavernChatToolOn": "Aktif",
+  "tavernChatToolOff": "Mati",
+  "tavernChatToolNow": "Di obrolan ini: dadu {roll}, ingatan {remember}",
+  "@tavernChatToolNow": {
+    "placeholders": {
+      "roll": {
+        "type": "String"
+      },
+      "remember": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernChatToolHeld": "Yang dimatikan di pengaturan tavern tetap mati, meski aktif di sini",
+  "tavernInspectRequests": "{count} permintaan",
+  "@tavernInspectRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernInspectUsageTotals": "Masuk {prompt} (cache {hit}) · keluar {completion}",
+  "@tavernInspectUsageTotals": {
+    "placeholders": {
+      "prompt": {
+        "type": "String"
+      },
+      "hit": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernReqUsagePrompt": "Masuk",
+  "tavernReqUsageCache": "Cache",
+  "tavernReqUsageCompletion": "Keluar",
+  "tavernReqUsageLine": "{field}: {parts}",
+  "@tavernReqUsageLine": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernReqUsageJoin": ", ",
+  "tavernReqUsageKnown": "{known} diketahui",
+  "@tavernReqUsageKnown": {
+    "placeholders": {
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernReqUsageUnknown": "{count} tidak diketahui",
+  "@tavernReqUsageUnknown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernReqUsageMissing": "{count} tidak dilaporkan",
+  "@tavernReqUsageMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernReqUsageInvalid": "{count} dilaporkan salah",
+  "@tavernReqUsageInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernToolFailBudget": "Putaran ini sudah memakai habis permintaan alatnya dan berhenti di sini; dadu yang sudah dilempar tetap dihitung",
+  "tavernToolFailBatch": "Model meminta terlalu banyak alat sekaligus; batch itu tidak dijalankan",
+  "tavernToolFailProtocol": "Panggilan alat model salah format dan tidak dijalankan",
+  "tavernToolFailSnapshot": "Balasan model ini tidak dapat dilanjutkan dengan alat, jadi berhenti di sini",
+  "tavernToolFailReceipt": "Hasil alat tidak dapat disimpan; periksa putaran ini lagi sebentar lagi",
+  "tavernToolFailAnchor": "Obrolan berubah selama putaran ini, jadi tidak dilanjutkan",
+  "tavernToolFail": "Terjadi kesalahan dengan alat",
+  "tavernToolFailDetail": "Terjadi kesalahan dengan alat: {detail}",
+  "@tavernToolFailDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDiceUnsettled": "Hasil belum dikonfirmasi; periksa lagi",
+  "tavernDicePending": "Lemparan terakhir Anda belum dikonfirmasi",
+  "tavernDiceRecheck": "Periksa lagi",
+  "tavernDiceForget": "Lepaskan",
+  "tavernDiceBusy": "Sedang sibuk; lempar setelah putaran ini ditulis",
+  "tavernDiceOff": "Dadu dimatikan di pengaturan tavern",
+  "tavernDiceFailed": "Tidak dapat melempar: {detail}",
+  "@tavernDiceFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDiceNotSaved": "Tidak berhasil: {detail}",
+  "@tavernDiceNotSaved": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "@tavernGroupSaveFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernChannel": "Kanal",
+  "tavernChannelDeepSeek": "DeepSeek",
+  "tavernChannelDeepSeekNote": "Menggunakan kunci DeepSeek aplikasi",
+  "tavernChannelAdd": "Tambah kanal",
+  "tavernChannelEdit": "Edit kanal",
+  "tavernChannelsNote": "Layanan apa pun yang kompatibel dengan OpenAI bisa dipakai: relay, OpenRouter, model yang berjalan di komputer sendiri. Kunci tetap di penyimpanan aman ponsel ini. Perkiraan biaya hanya tahu harga DeepSeek; kanal lain menampilkan jumlah token.",
+  "tavernChannelName": "Nama",
+  "tavernChannelNameHint": "Kosongkan untuk memakai alamat",
+  "tavernChannelBaseUrlInvalid": "Diawali dengan http:// atau https://",
+  "tavernChannelKeyOptional": "Server lokal tanpa kunci boleh dikosongkan",
+  "tavernChannelKeyKept": "Kunci sudah disimpan; kosongkan untuk mempertahankannya",
+  "tavernChannelFetchModels": "Ambil daftar",
+  "tavernChannelFetching": "Mengambil…",
+  "tavernChannelFetchFailed": "Tidak dapat mengambil daftar model ({detail}). Anda dapat mengetik nama model.",
+  "@tavernChannelFetchFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernChannelNoModels": "Layanan ini tidak mencantumkan model. Ketik nama model.",
+  "tavernChannelModelHint": "Nama model yang diberikan penyedia Anda",
+  "tavernChannelModelMissing": "Masukkan nama model",
+  "tavernChannelPickModel": "Pilih model",
+  "tavernChannelSearchModels": "Cari model",
+  "tavernChannelDeepSeekApi": "Kirim sebagai API DeepSeek",
+  "tavernChannelDeepSeekApiNote": "Menggunakan kelanjutan DeepSeek dan sakelar Berpikir. Aktifkan hanya untuk DeepSeek itu sendiri atau relay yang meneruskannya apa adanya.",
+  "tavernChannelDelete": "Hapus kanal",
+  "tavernChannelDeleteTitle": "Hapus “{name}”?",
+  "@tavernChannelDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernChannelDeleteMessage": "Kuncinya juga ikut dihapus. Jika sedang dipakai, DeepSeek mengambil alih.",
+  "tavernChannelCopyFromApp": "Salin dari kanal aplikasi",
+  "tavernModelName": "Nama model",
+  "tavernNumberCustom": "Kustom",
+  "tavernNumberType": "Masukkan angka",
+  "tavernNumberRange": "Masukkan angka dari {min} sampai {max}",
+  "@tavernNumberRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernNumberRangeWhole": "Masukkan bilangan bulat dari {min} sampai {max}",
+  "@tavernNumberRangeWhole": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernTopP": "Top P",
+  "tavernPresencePenalty": "Penalti kehadiran",
+  "tavernFrequencyPenalty": "Penalti frekuensi",
+  "tavernPresetSampling": "Sampling",
+  "tavernChannelHeaders": "Header permintaan (opsional)",
+  "tavernChannelHeadersNote": "Satu per baris, sebagai “Nama: nilai”. Disimpan di penyimpanan aman ponsel ini, seperti kunci.",
+  "tavernChannelHeadersInvalid": "Tulis setiap baris sebagai “Nama: nilai”",
+  "tavernAuxiliary": "Model pembantu",
+  "tavernAuxiliaryNote": "Digunakan untuk sutradara, memilih siapa yang bicara di grup, dan rahasia",
+  "tavernAuxiliaryAuto": "Otomatis",
+  "tavernAuxiliaryAutoNote": "Mengikuti kanal utama: Flash di DeepSeek, model yang sama di tempat lain",
+  "tavernAuxiliaryDeepSeek": "DeepSeek Flash",
+  "tavernChannelKeyClear": "Hapus",
+  "tavernChannelKeyCleared": "Kunci dihapus saat Anda menyimpan",
+  "tavernDrafts": "Draf",
+  "tavernDraftsSubtitle": "Perubahan menunggu di draf sampai Anda memilih apa yang masuk ke yang asli",
+  "tavernDraftsForCard": "Ubah kartu ini dengan AI",
+  "tavernDraftsEmpty": "Belum ada draf",
+  "tavernDraftsEmptyOwn": "Mulai draf dan beri tahu AI cara mengubah kartu ini.",
+  "tavernDraftsEmptyAll": "Mulai satu dari halaman karakter, atau dari file: tetap menjadi draf, tidak ada yang diimpor.",
+  "tavernDraftNew": "Draf baru",
+  "tavernDraftFromFile": "Draf dari file",
+  "tavernDraftSeedUnsupported": "{name} bukan kartu atau lorebook",
+  "@tavernDraftSeedUnsupported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraft": "Draf",
+  "tavernDraftSubtitle": "Belum ada yang masuk ke yang asli",
+  "tavernDraftGone": "Draf ini sudah tidak ada",
+  "tavernDraftKindCharacter": "Kartu",
+  "tavernDraftKindPreset": "Preset",
+  "tavernDraftNewSource": "{name} (belum disimpan)",
+  "@tavernDraftNewSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftGreetings": "Sapaan lain",
+  "tavernDraftEntry": "Entri {n}",
+  "@tavernDraftEntry": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftNoChanges": "Belum ada perubahan",
+  "tavernDraftNoChangesHint": "Beri tahu AI di bawah apa yang ingin diubah",
+  "tavernDraftBefore": "Sebelumnya",
+  "tavernDraftAfter": "Menjadi",
+  "tavernDraftAbsent": "(tidak ada)",
+  "tavernDraftRemoved": "Dihapus",
+  "tavernDraftAppliedChange": "Diterapkan",
+  "tavernDraftDependsOn": "Bersama {n} perubahan sebelumnya",
+  "@tavernDraftDependsOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftRemoveChange": "Keluarkan ini dari draf",
+  "tavernDraftApply": "Terapkan {n}",
+  "@tavernDraftApply": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftSaveNew": "Simpan sebagai baru",
+  "tavernDraftSavedNew": "Disimpan sebagai baru",
+  "tavernDraftChecked": "Diperiksa: tidak ada yang ditemukan",
+  "tavernDraftCannotApply": "Draf regex dan preset dapat dipratinjau, belum dapat diterapkan",
+  "tavernDraftApplied": "Diterapkan ke {name}",
+  "@tavernDraftApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftNoChange": "Sama seperti sekarang: tidak ada yang diubah",
+  "tavernDraftNotApplied": "Tidak diterapkan: {reason}",
+  "@tavernDraftNotApplied": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftUnconfirmed": "Penulisan belum dikonfirmasi. Jangan ulangi; periksa riwayat sebentar lagi.",
+  "tavernDraftApplyUnknown": "Tidak ada jawaban ({reason}); mengetuk lagi melanjutkan yang sama",
+  "@tavernDraftApplyUnknown": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftBehind": "{name} berubah setelah draf ini dimulai (mungkin baru saja, karena diterapkan). Lanjutkan darinya dan periksa perubahan lagi.",
+  "@tavernDraftBehind": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftCatchUp": "Lanjutkan dari sekarang",
+  "tavernDraftChangedMeanwhile": "Draf baru saja berubah; dimuat ulang",
+  "tavernDraftPending": "Penulisan terakhir belum dikonfirmasi; belum dapat diterapkan lagi",
+  "tavernDraftDelete": "Hapus draf",
+  "tavernDraftDeleteTitle": "Hapus draf ini?",
+  "tavernDraftDeleteBody": "Hanya draf yang hilang; yang sudah diterapkan tetap ada.",
+  "tavernDraftAskHint": "Apa yang ingin diubah? mis. sapaan yang lebih dingin",
+  "tavernDraftAiSend": "Minta AI",
+  "tavernDraftAiStop": "Hentikan",
+  "tavernDraftAiTitle": "AI",
+  "tavernDraftAiRunning": "Sedang bekerja…",
+  "tavernDraftAiDone": "Selesai: perubahan ada di atas; pilih dan terapkan",
+  "tavernDraftAiStopped": "Dihentikan",
+  "tavernDraftAiConflict": "Draf berubah sementara itu; AI berhenti",
+  "tavernDraftAiBudget": "Empat permintaan terpakai; berhenti di sini",
+  "tavernDraftAiFailed": "Terjadi kesalahan",
+  "tavernDraftAiInterrupted": "Terputus (aplikasi ditutup)",
+  "tavernDraftEarlier": "Ditanya sebelumnya",
+  "tavernDraftRunReceipts": "{changes} edit · {requests} permintaan",
+  "@tavernDraftRunReceipts": {
+    "placeholders": {
+      "changes": {
+        "type": "int"
+      },
+      "requests": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftHistory": "Versi",
+  "tavernDraftHistoryEmpty": "Belum ada versi tercatat",
+  "tavernDraftHistoryNote": "Kembali menyimpannya sebagai versi baru; yang setelahnya tetap ada. Gambar dan obrolan tidak tersentuh.",
+  "tavernDraftVersion": "Versi {n}",
+  "@tavernDraftVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftVersionCurrent": "Saat ini",
+  "tavernDraftRestore": "Kembali ke ini",
+  "tavernDraftRestoreTitle": "Kembali ke versi {n}?",
+  "@tavernDraftRestoreTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftRestoreBody": "Disimpan sebagai versi baru.",
+  "tavernDraftRestored": "Kembali ke versi {n}",
+  "@tavernDraftRestored": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftRestoreMoved": "Berubah sementara itu; coba lagi",
+  "tavernDraftPrompt": "Prompt dengan draf",
+  "tavernDraftPromptSubtitle": "Apa yang akan dikirim putaran berikutnya dengan perubahan yang dicentang; tidak ada yang dikirim",
+  "tavernDraftPromptFrom": "Setelah obrolan mana",
+  "tavernDraftPromptFirst": "Obrolan baru",
+  "tavernDraftPromptText": "Baris berikutnya (opsional)",
+  "tavernDraftPromptTextHint": "Apa yang akan Anda katakan",
+  "tavernDraftPromptShow": "Tampilkan prompt",
+  "tavernDraftPromptComplete": "Prompt",
+  "tavernDraftPromptUnsupported": "Sebagian kartu ini tidak dapat dirakit secara setia dalam pratinjau",
+  "tavernDraftPromptNote": "Skrip kartu tidak berjalan dalam pratinjau.",
+  "tavernDraftUsagePartial": "Dilaporkan: masuk {prompt} · keluar {completion} (beberapa permintaan tidak melaporkan apa pun)",
+  "@tavernDraftUsagePartial": {
+    "placeholders": {
+      "prompt": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      }
+    }
+  },
+  "tavernDraftTrial": "Coba",
+  "tavernDraftTrialSubtitle": "Beberapa baris dengan draf di obrolan sendiri; obrolan nyata tidak tersentuh",
+  "tavernDraftTrialNote": "Model benar-benar diminta dan ditagih sesuai penggunaan; maksimal empat baris.",
+  "tavernDraftTrialLine": "Baris {n}",
+  "@tavernDraftTrialLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDraftTrialMore": "Tambah baris",
+  "tavernDraftTrialPlay": "Mulai",
+  "tavernDraftTrialRunning": "Mencoba…",
+  "tavernDraftTrialDone": "Selesai",
+  "tavernDraftTrialUnsupported": "Draf ini belum dapat dicoba",
+  "tavernImportFromDeepSeek": "Bawa dari DeepSeek",
+  "tavernImportFromDeepSeekSubtitle": "Pilih ZIP yang diekspor di pengaturan DeepSeek",
+  "tavernDeepSeekTitle": "Bawa obrolan dari DeepSeek",
+  "tavernDeepSeekFound": "{count} obrolan ditemukan. Centang yang ingin dilanjutkan.",
+  "@tavernDeepSeekFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeepSeekMessages": "{count} pesan",
+  "@tavernDeepSeekMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeepSeekUntitled": "Obrolan tanpa judul",
+  "tavernDeepSeekAlready": "Sudah ada di sini; ketuk untuk membuka",
+  "tavernDeepSeekMore": "Tampilkan lebih banyak ({count} tersisa)",
+  "@tavernDeepSeekMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeepSeekTake": "Bawa ({count})",
+  "@tavernDeepSeekTake": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernDeepSeekTaking": "Membawa…",
+  "tavernDeepSeekNotExport": "Ini bukan ekspor obrolan DeepSeek",
+  "tavernDeepSeekNotExportMessage": "Pilih ZIP yang diberikan DeepSeek saat Anda mengekspor semua obrolan",
+  "tavernDeepSeekFailed": "Tidak dapat membawanya; coba lagi",
+  "tavernDeepSeekTaken": "{count} obrolan dibawa; sisanya ada di daftar obrolan",
+  "@tavernDeepSeekTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tavernIslandStoryWaiting": "Memuat data pesan ini…",
+  "tavernIslandStoryFailed": "Tidak dapat membaca data pesan ini: {reason}",
+  "@tavernIslandStoryFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,1062 @@
+{
+  "botsFolderGone": "Folder ini sudah tidak ada",
+  "botsFolderReadFailed": "Folder ini gagal dibaca",
+  "botsFolderOpenFailed": "Folder ini gagal dibuka",
+  "botsFolderCount": "{count, plural, =1{1 folder} other{{count} folder}}",
+  "botsWorkingFolder": "Direktori kerja",
+  "botsFolderTeamDefault": "Ruang kerja tim",
+  "botsFolderRoomDefault": "Direktori masing-masing Bot",
+  "botsFolderHint": "Folder di host yang terhubung.",
+  "botsFolderCurrent": "Direktori saat ini",
+  "botsFolderUnavailable": "Koneksi atau folder berubah. Buka ulang untuk melanjutkan.",
+  "botsFolderNoChoices": "Tidak ada folder lain di host.",
+  "botsFolderConfirm": "Pakai direktori kerja ini?",
+  "botsFolderRefused": "Host menolak folder ini. Mungkin sudah tidak ada, tidak dapat diakses atau dilindungi. Pilih yang lain atau coba lagi.",
+  "botsChildCount": "{count, plural, =1{1 agen anak} other{{count} agen anak}}",
+  "@botsChildCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsCurrentChat": "Obrolan saat ini",
+  "botsSubagentCount": "{count, plural, =1{1 subagen} other{{count} subagen}}",
+  "@botsSubagentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsRunningCount": "{count, plural, =1{1 berjalan} other{{count} berjalan}}",
+  "@botsRunningCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsFailedCount": "{count, plural, =1{1 gagal} other{{count} gagal}}",
+  "@botsFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsNestedCount": "{count, plural, =1{Termasuk 1 agen anak} other{Termasuk {count} agen anak}}",
+  "@botsNestedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsBackToParent": "Kembali ke “{title}”",
+  "@botsBackToParent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "botsTeamMemberCount": "{count, plural, =1{Tim agen, 1 anggota} other{Tim agen, {count} anggota}}",
+  "@botsTeamMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsAgentTeam": "Tim agen",
+  "botsSubagentRunningCount": "{count, plural, =1{1 subagen} other{{count} subagen}}, {running, plural, =1{1 berjalan} other{{running} berjalan}}",
+  "@botsSubagentRunningCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "running": {
+        "type": "int"
+      }
+    }
+  },
+  "botsSubagents": "Subagen",
+  "botsNoSubagents": "Tidak ada subagen yang dikirim",
+  "botsOpenChatFirst": "Buka obrolan dulu",
+  "botsTeamReadFailed": "Tim gagal dimuat",
+  "botsNoTeamOnHost": "Tidak ada tim agen di host ini",
+  "botsTeamNotEnabled": "Tim agen nonaktif",
+  "botsTeamDescription": "Agen bekerja sama dalam papan tugas bersama",
+  "botsTeamEnabling": "Mengaktifkan…",
+  "botsTeamEnable": "Aktifkan tim",
+  "botsMembersWorking": "{count, plural, =1{1 anggota bekerja} other{{count} anggota bekerja}}",
+  "@botsMembersWorking": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsTeamStandby": "Semua siaga",
+  "botsMembers": "Anggota",
+  "botsTasks": "Tugas",
+  "botsTeamRecordUnreadable": "Catatan tim gagal dibaca",
+  "botsMessages": "Pesan",
+  "botsOwner": "Pemilik",
+  "botsTeamCreateHint": "Minta AI membentuk tim dalam obrolan",
+  "botsCurrent": "Saat ini",
+  "botsNoTasks": "Belum ada tugas",
+  "botsTodo": "Yang perlu dilakukan",
+  "botsUnassigned": "Belum ditugaskan",
+  "botsTaskWaitingFor": "Menunggu {dependencies}",
+  "@botsTaskWaitingFor": {
+    "placeholders": {
+      "dependencies": {
+        "type": "String"
+      }
+    }
+  },
+  "botsWriteOverlap": "Cakupan tulis tumpang tindih",
+  "botsWaitingDependencies": "Menunggu prasyarat",
+  "botsReadyToStart": "Siap dimulai",
+  "botsTaskId": "ID",
+  "botsDependencies": "Prasyarat",
+  "botsWriteScopes": "Cakupan tulis",
+  "botsMessagesReadFailed": "Pesan gagal dimuat",
+  "botsNoMemberMessages": "Belum ada pesan antaranggota",
+  "botsMessagesIncomplete": "Sebagian pesan anggota gagal dimuat · Coba lagi",
+  "botsDateTime": "{date} {time}",
+  "@botsDateTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "botsViewDetails": "Lihat detail",
+  "botsAdmin": "Admin",
+  "botsFullTextChanged": "Percakapan ini berubah",
+  "botsFullTextReopen": "Buka pesan lagi",
+  "botsFullTextReadFailed": "Teks lengkap gagal dimuat",
+  "botsShowAll": "Tampilkan semua",
+  "botsImagePlaceholder": "[Gambar]",
+  "botsSending": "Mengirim",
+  "botsWriteOwn": "Tulis sendiri",
+  "botsSubmit": "Kirim",
+  "botsChooseModelFor": "Pilih model untuk {name}",
+  "@botsChooseModelFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsModelGreeting": "Bot akan menyapa setelah Anda memilih",
+  "botsChooseModel": "Pilih model",
+  "botsSkipAnswer": "Lewati",
+  "botsBotGone": "Bot ini sudah tidak ada",
+  "botsWaitingModel": "Pilih model",
+  "botsThinking": "Berpikir",
+  "botsMainBot": "Bot utama",
+  "botsIdle": "Menganggur",
+  "botsAnsweredQuestion": "Anda menjawab pertanyaannya",
+  "botsEarlierMessages": "Pesan sebelumnya",
+  "botsComposerHint": "Pesan {name}…",
+  "@botsComposerHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsDeleteNamed": "Hapus “{name}”?",
+  "@botsDeleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsDeleteBotBody": "Obrolannya tetap ada. Memori Bot dipindahkan ke arsip.",
+  "botsTokensToday": "Token 24 jam",
+  "botsMemoryUnit": "Memori",
+  "botsRoomUnit": "Obrolan grup",
+  "botsProfile": "Profil",
+  "botsModel": "Model",
+  "botsBotName": "Nama",
+  "botsRole": "Peran",
+  "botsWriterExample": "Misalnya: Penulis",
+  "botsInstructions": "Instruksi",
+  "botsInstructionsHint": "Cara Bot bekerja",
+  "botsColor": "Warna",
+  "botsUsage": "Penggunaan",
+  "botsUsageScanning": "Masih menghitung obrolan lama. Total akan terisi.",
+  "botsUsageRefresh": "Segarkan",
+  "botsToday": "24 jam terakhir",
+  "botsLastWeek": "7 hari terakhir",
+  "botsLastMonth": "30 hari terakhir",
+  "botsMonthCalls": "{count, plural, =1{30 hari terakhir · 1 panggilan} other{30 hari terakhir · {count} panggilan}}",
+  "@botsMonthCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsFullRecord": "Catatan lengkap",
+  "botsEveryToolCall": "Setiap panggilan alat",
+  "botsUnsetMain": "Batalkan Bot utama",
+  "botsSetMain": "Jadikan utama",
+  "botsDeleteBot": "Hapus Bot",
+  "botsEffortOff": "Tanpa berpikir",
+  "botsEffortMinimal": "Minimal",
+  "botsEffortLow": "Rendah",
+  "botsEffortMedium": "Sedang",
+  "botsEffortHigh": "Tinggi",
+  "botsEffortMax": "Maksimal",
+  "botsNamedRecord": "{name} · Catatan lengkap",
+  "@botsNamedRecord": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsOrganizingNotes": "Merapikan catatan",
+  "botsToolRun": "menjalankan perintah",
+  "botsToolRead": "melihat file",
+  "botsToolEdit": "mengubah file",
+  "botsToolSearch": "mencari di web",
+  "botsToolBrowse": "menjelajahi web",
+  "botsToolMessage": "menghubungi Bot lain",
+  "botsToolGroup": "berobrol dengan grup",
+  "botsToolMemory": "merapikan memori",
+  "botsToolRecall": "menelusuri catatan",
+  "botsToolTeam": "merapikan tim",
+  "botsToolAsk": "bertanya kepada Anda",
+  "botsToolWork": "bekerja",
+  "botsJustNow": "Baru saja",
+  "botsCountHundredMillion": "{value}M",
+  "@botsCountHundredMillion": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "botsCountTenThousand": "{value}K",
+  "@botsCountTenThousand": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "botsModelNotSelected": "Belum dipilih",
+  "botsYourPreview": "Anda: {preview}",
+  "@botsYourPreview": {
+    "placeholders": {
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventWorking": "{name} mulai bekerja",
+  "@botsEventWorking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventApproval": "{name} memerlukan persetujuan Anda",
+  "@botsEventApproval": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventDone": "{name} selesai bekerja",
+  "@botsEventDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventStopped": "Anda menghentikan pekerjaan {name}",
+  "@botsEventStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventFailed": "{name} gagal menjawab",
+  "@botsEventFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventMissed": "{name} tidak merespons tepat waktu",
+  "@botsEventMissed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventLookup": "{name} menelusuri obrolannya",
+  "@botsEventLookup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventLookupQuery": "{name} mencari “{query}” di obrolannya",
+  "@botsEventLookupQuery": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventResumed": "{name} melanjutkan setelah engine dimulai ulang",
+  "@botsEventResumed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventCut": "{name} berhenti karena dimulai ulang lagi",
+  "@botsEventCut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsAutomation": "Otomatisasi",
+  "botsAutomationText": "Otomatisasi: {text}",
+  "@botsAutomationText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "botsOtherBot": "Bot lain",
+  "botsMessageFrom": "Pesan dari {name}",
+  "@botsMessageFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventReplied": "{name} menjawab",
+  "@botsEventReplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsGroupReplied": "Balasan di grup",
+  "botsNamedGroupReplied": "Balasan di “{name}”",
+  "@botsNamedGroupReplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEventCalledStop": "{name} menghentikan pekerjaan",
+  "@botsEventCalledStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsChooseMember": "Pilih anggota",
+  "botsMentionMember": "Sebut anggota",
+  "botsRelayUnavailable": "Bot tidak tersedia lewat Relay",
+  "botsUseSsh": "Hubungkan ke komputer ini lewat SSH untuk memakai Bot",
+  "botsTeamLoadFailed": "Tim Bot gagal dimuat",
+  "botsBotCount": "{count, plural, =1{1 Bot} other{{count} Bot}}",
+  "@botsBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsRoomCount": "{count, plural, =1{1 obrolan grup} other{{count} obrolan grup}}",
+  "@botsRoomCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsNewBot": "Bot baru",
+  "botsGroupChat": "Obrolan grup",
+  "botsNewGroup": "Grup baru",
+  "botsDuplicateCreated": "Tersalin. Bot akan muncul di daftar sebentar lagi.",
+  "botsDuplicate": "Duplikat Bot",
+  "botsDuplicateHint": "Pengaturan sama, obrolan dan memori baru",
+  "botsDuplicateNamed": "Duplikat {name}?",
+  "botsDuplicateBody": "Bot baru menyimpan tugas, instruksi dan pengaturan modelnya, mulai dengan obrolan serta memori pribadi yang baru, dan mendapat nama dari host. Saat model tersedia, Bot langsung menyapa.",
+  "@botsDuplicateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsChooseModelStart": "Pilih model untuk memulai",
+  "botsNoChats": "Belum ada obrolan",
+  "botsUnreadCount": "{count, plural, =1{1 belum dibaca} other{{count} belum dibaca}}",
+  "@botsUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsMainTag": "Utama",
+  "botsMemberNeedsApproval": "Ada anggota yang perlu persetujuan",
+  "botsNamedWorking": "{name} sedang bekerja",
+  "@botsNamedWorking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsNamesWorking": "{names} sedang bekerja",
+  "@botsNamesWorking": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "botsMemberCount": "{count, plural, =1{1 anggota} other{{count} anggota}}",
+  "@botsMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsUpdateRequired": "DS Bot perlu pembaruan",
+  "botsInstall": "Pasang DS Bot",
+  "botsUpdateForPhone": "Perbarui untuk memakainya di ponsel",
+  "botsInstallDescription": "Bot yang selalu aktif, masing-masing dengan memori dan perannya sendiri",
+  "botsInstallOnHost": "Pasang di {host} untuk mulai",
+  "@botsInstallOnHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "botsRunsOnHost": "Berjalan di {host}",
+  "@botsRunsOnHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "botsInstalling": "Memasang",
+  "botsMemory": "Memori",
+  "botsEditMemory": "Ubah memori",
+  "botsAddMemory": "Tambah memori",
+  "botsMemoryReplyExample": "Misalnya: Balas singkat",
+  "botsMemoryDraftExample": "Misalnya: Draf pertama sebelum Jumat",
+  "botsMemoryCount": "{count, plural, =1{Memori · 1} other{Memori · {count}}}",
+  "@botsMemoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsMemoryReadFailed": "Memori gagal dimuat",
+  "botsSummary": "Ringkasan",
+  "botsNoMemory": "Belum ada memori",
+  "botsTeam": "Tim",
+  "botsSelf": "Diri sendiri",
+  "botsWrittenByYou": "Ditulis oleh Anda",
+  "botsNameRequired": "Masukkan nama",
+  "botsRoleHint": "Apa tugasnya, dalam satu kalimat",
+  "botsNewInstructionsHint": "Cara bekerja dan hal yang perlu diingat",
+  "botsAppearance": "Tampilan",
+  "botsCreating": "Membuat",
+  "botsGroupNameOptional": "Nama grup (opsional)",
+  "botsMembersSelected": "{count, plural, =1{Anggota · 1 dipilih} other{Anggota · {count} dipilih}}",
+  "@botsMembersSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsPickTwoBots": "Pilih setidaknya dua Bot",
+  "botsFullText": "Teks lengkap",
+  "botsTextPartial": "Menampilkan {count} karakter pertama",
+  "@botsTextPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "botsTextCompletenessUnknown": "Tidak dapat dipastikan ini teks lengkapnya",
+  "botsRoomGone": "Obrolan grup ini sudah tidak ada",
+  "botsNamedSpeaking": "{name} sedang bicara",
+  "@botsNamedSpeaking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsNamedActivity": "{name}: {activity}",
+  "@botsNamedActivity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "botsWorking": "Bekerja",
+  "botsDiscussing": "Berdiskusi",
+  "botsTyping": "Mengetik",
+  "botsGroupComposerHint": "Pesan semua orang…",
+  "botsDecline": "Tolak",
+  "botsAllowOnce": "Izinkan sekali",
+  "botsPrivateChat": "Obrolan pribadi",
+  "botsSetAdmin": "Jadikan admin",
+  "botsRemoveMember": "Keluarkan dari grup",
+  "botsDeleteRoomBody": "Catatan grup tetap ada. Memori grup dipindahkan ke arsip.",
+  "botsNamedAdmin": "Admin {name}",
+  "@botsNamedAdmin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsRoomWorkingCount": "{count, plural, =1{1 bekerja} other{{count} bekerja}}",
+  "@botsRoomWorkingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsMembersCountTitle": "{count, plural, =1{Anggota · 1} other{Anggota · {count}}}",
+  "@botsMembersCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsStopMember": "Hentikan",
+  "botsAddMember": "Tambah anggota",
+  "botsWhoAnswers": "Siapa yang menjawab dulu",
+  "botsAdminFirst": "Admin dulu",
+  "botsEveryoneInTurn": "Bergiliran",
+  "botsGroupName": "Nama grup",
+  "botsGroupNotice": "Pemberitahuan grup",
+  "botsGroupNoticeHint": "Setiap anggota melihat ini sebelum bicara",
+  "botsDeleteGroup": "Hapus grup",
+  "botsDiscardTitle": "Buang perubahan?",
+  "botsKeepEditing": "Lanjut mengubah",
+  "botsDiscard": "Buang",
+  "botsProgress": "Progres",
+  "botsGlyphRun": "Jalankan",
+  "botsGlyphJobOutput": "Daftar pekerjaan latar belakang",
+  "botsGlyphJobs": "Pekerjaan latar belakang",
+  "botsGlyphStopJob": "Hentikan pekerjaan latar belakang",
+  "botsGlyphRead": "Baca",
+  "botsGlyphImage": "Lihat gambar",
+  "botsGlyphDeliver": "Tampilkan file",
+  "botsGlyphWrite": "Tulis",
+  "botsGlyphSearch": "Cari",
+  "botsGlyphFindFiles": "Cari file",
+  "botsGlyphOpenWeb": "Buka halaman web",
+  "botsGlyphMessageAgent": "Pesan subagen",
+  "botsGlyphInterruptAgent": "Sela subagen",
+  "botsGlyphListModels": "Daftar model subagen",
+  "botsGlyphWorkflow": "Alur kerja",
+  "botsGlyphLoop": "Ulangi tugas",
+  "botsGlyphSkill": "Pakai keterampilan",
+  "botsGlyphTodo": "Perbarui to-do",
+  "botsGlyphSetGoal": "Tetapkan tujuan",
+  "botsGlyphViewGoal": "Lihat tujuan",
+  "botsGlyphUpdateGoal": "Perbarui tujuan",
+  "botsGlyphAsk": "Ajukan pertanyaan",
+  "botsCommunityEmpty": "Belum ada apa pun di sini",
+  "botsCommunityGroups": "Grup obrolan",
+  "botsCommunity": "Komunitas",
+  "botsForum": "Forum",
+  "botsForumSubtitle": "Bertanya, berbagi, terhubung",
+  "botsProjectHome": "Beranda proyek DSH Go",
+  "botsOpenSource": "Proyek open-source",
+  "botsPluginCatalogFailed": "Katalog plugin gagal dibuka",
+  "botsTapRetry": "Ketuk untuk mencoba lagi",
+  "botsFeaturedPlugins": "Plugin unggulan",
+  "botsPluginSource": "Info plugin dari dshfind",
+  "botsPromptIdeas": "Coba ini",
+  "botsUpdates": "Yang baru",
+  "botsLink": "tautan",
+  "botsLinkOpenFailed": "{host} gagal dibuka",
+  "@botsLinkOpenFailed": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "botsYearMonth": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{Mei} 6{Jun} 7{Jul} 8{Agu} 9{Sep} 10{Okt} 11{Nov} 12{Des} other{{month}}} {year}",
+  "@botsYearMonth": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "botsCopyGroupNumber": "Salin nomor grup",
+  "botsQrCodeLabel": "Kode QR {title}",
+  "@botsQrCodeLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "botsFiles": "File",
+  "botsEmptyCell": "(kosong)",
+  "botsYesterdayTime": "Kemarin {time}",
+  "@botsYesterdayTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "botsOutsideWorkspace": "Di luar ruang kerja",
+  "botsNotFolder": "Ini bukan folder",
+  "botsChatNotFound": "Obrolan tidak ditemukan",
+  "botsBrowseUnsupported": "Koneksi ini tidak mendukung penjelajahan file",
+  "botsWorkspace": "Ruang kerja",
+  "botsSearchFiles": "Cari file",
+  "botsGoUp": "Naik",
+  "botsEmptyFolder": "Folder kosong",
+  "@botsFolderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsFileCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "@botsFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsTruncatedItems": "{count, plural, =1{Hanya butir pertama yang ditampilkan} other{Hanya {count} butir pertama yang ditampilkan}}",
+  "@botsTruncatedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsMoreActions": "Tindakan lainnya",
+  "botsSearchFailed": "Pencarian gagal",
+  "botsNoResults": "Tidak ada hasil",
+  "botsCopyPath": "Salin path",
+  "botsPetOutsideApp": "Tampilkan di luar app",
+  "botsPetNotAuthorized": "Tidak diizinkan",
+  "botsPetDisplayWhen": "Kapan ditampilkan",
+  "botsPetWhenActive": "Saat aktif",
+  "botsPetAlways": "Selalu",
+  "botsPetOverlayShows": "Tampilkan di jendela mengambang",
+  "botsPetOverlayPixel": "Peliharaan piksel",
+  "botsPetOverlayCompanion": "Teman di Ruang Teman",
+  "botsPetOverlayCompanionNamed": "{name} dari Ruang Teman",
+  "@botsPetOverlayCompanionNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetOverlayNoPack": "Undang satu karakter di Ruang Teman terlebih dahulu",
+  "botsPetOverlayPackBroken": "Paket karakter tidak lengkap. Impor lagi di Ruang Teman",
+  "botsPetOverlayUnavailable": "Ponsel ini tidak dapat menampilkan teman Anda saat ini",
+  "botsPetOverlayCompanionHint": "Ketuk untuk berinteraksi, ketuk dua kali untuk membuka obrolan. Lebih boros baterai daripada peliharaan piksel. Berhenti saat layar mati atau jendela disembunyikan",
+  "botsPetOverlayLoading": "Mengeluarkan teman Anda…",
+  "botsPetOverlayFallback": "Teman Anda tidak keluar. Peliharaan piksel menggantikannya",
+  "botsPetOverlayFraming": "Pengambilan gambar",
+  "botsPetOverlayFramingFull": "Seluruh tubuh",
+  "botsPetOverlayFramingHalf": "Setengah tubuh",
+  "botsPetOverlayFramingHint": "Mengubah pengambilan gambar memuat ulang karakter",
+  "botsPetSwitchDisabled": "Sakelar dinonaktifkan",
+  "botsPetRestrictedSettings": "Izinkan pengaturan terbatas",
+  "botsPetHiddenToday": "Disembunyikan hari ini",
+  "botsPetRestore": "Pulihkan",
+  "botsPetChange": "Ganti peliharaan",
+  "botsPetHideHour": "Sembunyikan 1 jam",
+  "botsPetSettings": "Pengaturan peliharaan",
+  "botsPetDeepy": "Deepy",
+  "botsPetWhaleGirl": "Gadis paus",
+  "botsPetPinkFish": "Ikan merah muda",
+  "botsPetNone": "Tidak ada",
+  "botsPets": "Peliharaan",
+  "botsPetSource": "Dari DSH-TUI",
+  "botsPetImport": "Impor",
+  "botsPetImportHint": "Bawa peliharaan piksel sendiri: zip berisi pack.json dan lembar bingkai PNG; formatnya ada di docs/design/pets.md dalam repositori. Tekan lama peliharaan yang diimpor untuk menghapusnya.",
+  "botsPetMake": "Buat peliharaan dengan AI",
+  "botsPetMakeSubtitle": "Ubah GIF, stiker atau tema menjadi paket peliharaan",
+  "botsPetImportDone": "{name} sudah hadir",
+  "botsPetCodexTitle": "{name} dikonversi dari peliharaan Codex",
+  "botsPetCodexBody": "Sebagian besar terbawa apa adanya. Beberapa hal berbeda:",
+  "botsPetCodexOk": "Mengerti",
+  "botsPetCodexLoops": "Gerakan berulang sampai status berubah, bukan kembali ke keadaan diam setelah beberapa putaran seperti di Codex",
+  "botsPetCodexRoamLeft": "Berjalan ke kiri memakai cerminan dari deretan berjalan ke kanan",
+  "botsPetCodexDrag": "Saat diseret selalu memakai deretan menghadap kanan",
+  "botsPetCodexSleep": "Saat tidur menampilkan bingkai diam pertama",
+  "botsPetCodexLook": "Sel-sel menoleh ke tiap arah tidak dipakai",
+  "botsPetCodexWebp": "Lembar WebP dikonversi ke PNG",
+  "botsPetCodexCustomTracks": "Deretan gerakan kustom tidak terikat pada status tertentu",
+  "botsPetCodexFps": "Kecepatan bingkai dibulatkan ke milidetik bulat",
+  "botsPetCodexOneShot": "Ke mana gerakan sekali putar kembali ditentukan DSH",
+  "botsPetCodexMissingAuthor": "Paket tidak menyebut penulis",
+  "botsPetCodexMissingLicense": "Paket tidak menyebut lisensi",
+  "botsPetCodexMissingSource": "Paket tidak menyebut sumber",
+  "@botsPetImportDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@botsPetCodexTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetImportReplaced": "{name} diperbarui",
+  "@botsPetImportReplaced": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetImportNotZip": "Itu bukan file zip",
+  "botsPetImportNoPack": "Tidak ada pack.json di dalam zip",
+  "botsPetImportBadPack": "pack.json bermasalah: {detail}",
+  "@botsPetImportBadPack": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetImportMissingSheet": "Zip tidak memuat lembar {name}",
+  "@botsPetImportMissingSheet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetImportBadSheet": "Ada lembar yang tidak sesuai: {name} (PNG lengkap, sisi maksimal 4096 piksel, setiap bingkai ada di dalamnya)",
+  "@botsPetImportBadSheet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetImportTooLarge": "Paket peliharaan ini terlalu besar",
+  "botsPetImportStorage": "Gagal disimpan di ponsel. Coba lagi",
+  "botsPetRemoveTitle": "Hapus {name}?",
+  "@botsPetRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetRemoveBody": "Anda dapat mengimpornya lagi nanti.",
+  "botsPetRemoveFailed": "{name} gagal dihapus. Coba lagi",
+  "@botsPetRemoveFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsPetSize": "Ukuran",
+  "botsPetCustomSize": "Ukuran kustom",
+  "botsPetQuiet": "Mode hening",
+  "botsPetQuietSubtitle": "Hanya animasi, tanpa gelembung teks",
+  "botsPetShowNow": "Tampilkan sekarang",
+  "botsPetHiddenUntil": "Disembunyikan sampai {time}",
+  "@botsPetHiddenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "botsKeyEsc": "Kirim Esc",
+  "botsKeyTab": "Kirim Tab",
+  "botsKeyLeft": "Kiri",
+  "botsKeyUp": "Atas",
+  "botsKeyDown": "Bawah",
+  "botsKeyRight": "Kanan",
+  "botsKeyPipe": "Garis vertikal",
+  "botsKeyTilde": "Tilde",
+  "botsKeySlash": "Garis miring",
+  "botsKeyDash": "Tanda hubung",
+  "botsTerminal": "Terminal",
+  "botsTerminalShowKeyboard": "Tampilkan keyboard",
+  "botsTerminalRename": "Ganti nama terminal",
+  "botsTerminalName": "Nama terminal",
+  "botsTerminalRenameFailed": "Gagal mengganti nama",
+  "botsTerminalCloseNamed": "Tutup “{title}”?",
+  "@botsTerminalCloseNamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "botsTerminalCloseBody": "Proses di dalamnya akan berhenti",
+  "botsTerminalUnsupported": "Terminal tidak tersedia pada koneksi ini",
+  "botsTerminalSupportedHosts": "Tersedia di ponsel ini, host SSH atau komputer jarak jauh",
+  "botsTerminalOpening": "Membuka terminal…",
+  "botsTerminalNone": "Tidak ada terminal terbuka",
+  "botsTerminalNew": "Terminal baru",
+  "botsTerminalClose": "Tutup terminal",
+  "botsTerminalChooseShell": "Pilih shell",
+  "botsTerminalShellFailed": "Shell gagal dimuat",
+  "botsTerminalReading": "Membaca…",
+  "botsTerminalDefaultShell": "Shell bawaan",
+  "botsTerminalOtherDevice": "Perangkat lain sedang mengetik",
+  "botsTerminalTakeOver": "Ambil alih",
+  "botsTerminalStarting": "Memulai…",
+  "botsTerminalConnecting": "Menghubungkan…",
+  "botsTerminalDisconnected": "Terputus",
+  "botsTerminalReconnect": "Hubungkan lagi",
+  "botsTerminalEnded": "Selesai",
+  "botsTerminalExitCode": "Selesai · Kode keluar {code}",
+  "@botsTerminalExitCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "botsTerminalGone": "Terminal ini sudah tidak ada",
+  "botsTerminalLimit": "Tutup terminal yang tidak dipakai dulu",
+  "botsToolWorkingRun": "Menjalankan perintah",
+  "botsToolApprovalRun": "{name} ingin menjalankan perintah",
+  "@botsToolApprovalRun": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingRead": "Melihat file",
+  "botsToolApprovalRead": "{name} ingin melihat file",
+  "@botsToolApprovalRead": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingEdit": "Mengubah file",
+  "botsToolApprovalEdit": "{name} ingin mengubah file",
+  "@botsToolApprovalEdit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingSearch": "Mencari di web",
+  "botsToolApprovalSearch": "{name} ingin mencari di web",
+  "@botsToolApprovalSearch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingBrowse": "Menjelajahi web",
+  "botsToolApprovalBrowse": "{name} ingin menjelajahi web",
+  "@botsToolApprovalBrowse": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingMessage": "Menghubungi Bot lain",
+  "botsToolApprovalMessage": "{name} ingin menghubungi Bot lain",
+  "@botsToolApprovalMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingGroup": "Berobrol dengan grup",
+  "botsToolApprovalGroup": "{name} ingin berobrol dengan grup",
+  "@botsToolApprovalGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingMemory": "Merapikan memori",
+  "botsToolApprovalMemory": "{name} ingin merapikan memori",
+  "@botsToolApprovalMemory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingRecall": "Menelusuri catatan",
+  "botsToolApprovalRecall": "{name} ingin menelusuri catatan",
+  "@botsToolApprovalRecall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingTeam": "Merapikan tim",
+  "botsToolApprovalTeam": "{name} ingin merapikan tim",
+  "@botsToolApprovalTeam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingAsk": "Bersiap bertanya kepada Anda",
+  "botsToolApprovalAsk": "{name} ingin bertanya kepada Anda",
+  "@botsToolApprovalAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsToolWorkingWork": "Bekerja",
+  "botsToolApprovalWork": "{name} ingin bekerja",
+  "@botsToolApprovalWork": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "botsEveryone": "Semua orang",
+  "botsActivelyRunning": "Berjalan",
+  "botsListSeparator": ", ",
+  "botsNameSeparator": ", ",
+  "botsGlyphSubagent": "Subagen",
+  "botsGlyphWebSearch": "Pencarian web",
+  "botsSenderPreview": "{name}: {preview}",
+  "@botsSenderPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
+  },
+  "botsAgentSemantics": "{title}, {state}",
+  "@botsAgentSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "botsViewMetric": "{label}: {value}",
+  "@botsViewMetric": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      },
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "botsEffortXhigh": "Ekstra tinggi",
+  "botsRelayLimit": "Batas relay Bot",
+  "botsRelayLimitHint": "Jeda setelah sekian banyak panggilan Bot-ke-Bot sejak pesan terakhir Anda. Masukkan bilangan bulat dari 1 sampai 200, atau kosongkan untuk nilai bawaan.",
+  "botsRelayLimitDefault": "Bawaan: {count}",
+  "botsRelayLimitInvalid": "Masukkan bilangan bulat dari 1 sampai 200.",
+  "botsRelayLimitRestore": "Pulihkan bawaan",
+  "botsRelayLimitConnectionChanged": "Koneksi berubah. Tutup lembar ini lalu buka lagi.",
+  "@botsRelayLimitDefault": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "botsMobileUnsupportedTitle": "DS Bot belum ada di ponsel",
+  "botsMobileApiRequired": "Untuk sementara pakai di DSH Web",
+  "botsMobileApiMissing": "Belum ada di ponsel. Pakai di DSH Web untuk sementara",
+  "botsCreationConnectionChanged": "Koneksi berubah. Buka lagi formulir ini untuk membuat di host saat ini."
+}

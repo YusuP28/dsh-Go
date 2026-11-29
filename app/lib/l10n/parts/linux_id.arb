@@ -1,0 +1,67 @@
+{
+  "linuxTitle": "Lingkungan Linux",
+  "linuxSubtitle": "Jalankan gh, Python, git dan alat baris perintah lain di ponsel ini",
+  "linuxSwitch": "Aktifkan Linux",
+  "linuxStatus": "Status",
+  "linuxFirstHint": "Pemakaian pertama mengunduh sistem dasar 3,5 MB dan memasangnya, yang membutuhkan satu atau dua menit. Setelah itu startup hanya butuh beberapa detik.",
+  "linuxMemoryNote": "Saat Linux aktif, app memakai sekitar 100 MB memori tambahan. Mematikannya mengembalikan memori tersebut; mengaktifkannya lagi memerlukan app dibuka ulang.",
+  "linuxStateOn": "Aktif",
+  "linuxStateOff": "Nonaktif",
+  "linuxStateInstalling": "Menyiapkan",
+  "linuxStateStopping": "Mematikan",
+  "linuxStateFailed": "Gagal",
+  "linuxStateUnavailable": "Tidak tersedia",
+  "linuxStageDownload": "Mengunduh sistem dasar",
+  "linuxStageDisk": "Menyiapkan disk",
+  "linuxStageBoot": "Memulai",
+  "linuxStageTools": "Memasang alat",
+  "linuxEngineOffline": "Engine di perangkat tidak berjalan. Mulai engine, lalu aktifkan Linux.",
+  "linuxRequestFailed": "Engine tidak dapat dijangkau. Coba lagi sebentar.",
+  "linuxRestartRequired": "Linux telah berhenti. Buka ulang app untuk mengaktifkannya lagi.",
+  "linuxReopenApp": "Buka ulang app",
+  "linuxReopenFailed": "App gagal dibuka ulang. Keluar lalu buka lagi.",
+  "linuxErrorWithCode": "Gagal mengaktifkan: {code}",
+  "@linuxErrorWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstall": "Pasang ulang Linux",
+  "linuxReinstallHint": "Menghapus semua isi Linux; mengaktifkannya lagi memasangnya dari awal",
+  "linuxReinstallAfterRestart": "Linux sudah pernah dimulai dalam sesi app ini. Keluar dan buka ulang app untuk memasang ulang",
+  "linuxReinstallTitle": "Pasang ulang Linux?",
+  "linuxReinstallBody": "Ini menghapus semua isi Linux: perangkat lunak dan paket Python yang terpasang, file yang hanya ada di dalam Linux, serta akun yang masuk di sana (seperti gh). File di ruang kerja obrolan Anda tidak tersentuh.\n\nSakelar tetap mati; mengaktifkannya setelah itu mengunduh dan memasang Linux lagi.",
+  "linuxRetainedRefused": "Data Linux yang ada tidak dapat dipakai lagi (biasanya setelah pembaruan app), dan app tidak akan menimpanya sendiri. Ketuk Pasang ulang Linux untuk menghapusnya, lalu aktifkan Linux untuk pemasangan baru. ({code})",
+  "@linuxRetainedRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstallRestart": "Linux sudah dimulai dalam sesi app ini, jadi datanya mungkin masih dipakai. Keluar dan buka ulang app, lalu ketuk Pasang ulang Linux.",
+  "linuxReinstallFailed": "Gagal memasang ulang: {code}",
+  "@linuxReinstallFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxProxyTitle": "Proksi jaringan",
+  "linuxProxyFooter": "Hanya berlaku untuk perintah di dalam Linux. Gitee, Huawei Cloud dan mirror lain di China selalu terhubung langsung.",
+  "linuxProxyMode": "Mode",
+  "linuxProxyInherit": "Sama seperti app",
+  "linuxProxyDirect": "Tanpa proksi",
+  "linuxProxyManual": "Manual",
+  "linuxProxyHttp": "Proksi HTTP",
+  "linuxProxyHttps": "Proksi HTTPS",
+  "linuxProxyNoProxy": "Dilewati untuk",
+  "linuxProxyUnset": "Belum diatur",
+  "linuxProxySameAsHttp": "Sama seperti HTTP",
+  "linuxProxyLoopbackNote": "127.0.0.1 berarti ponsel ini, bukan komputer Anda.",
+  "linuxProxyUrlInvalid": "Masukkan alamat yang diawali http:// atau https://, misalnya http://127.0.0.1:7890",
+  "searchKwLinux": "Linux,terminal,baris perintah,machine virtual,gh,GitHub CLI,python,pip,proksi"
+}

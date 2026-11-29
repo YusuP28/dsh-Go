@@ -1,0 +1,14 @@
+{
+  "mediaImageLoading": "Memuat gambar",
+  "mediaImageReload": "Muat ulang gambar",
+  "mediaImageReloadHint": "Membaca file lagi; tidak menghasilkan ulang atau dikenakan biaya generasi",
+  "mediaVideoNoPoster": "Ketuk untuk memutar video",
+  "mediaSavedFilesCount": "Menyimpan {count} file ke galeri",
+  "@mediaSavedFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

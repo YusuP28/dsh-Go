@@ -1,0 +1,138 @@
+{
+  "@@locale": "id",
+  "phoneSkillsTitle": "Keterampilan ponsel",
+  "phoneSkillsSummaryNone": "Hal yang berhasil dilakukan DSH menjadi keterampilan di sini",
+  "phoneSkillsSummary": "{count, plural, =1{1 keterampilan dipelajari} other{{count} keterampilan dipelajari}}",
+  "@phoneSkillsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillsSummaryDrafts": "{count, plural, =1{1 keterampilan} other{{count} keterampilan}} · {drafts} perlu ditinjau",
+  "@phoneSkillsSummaryDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "drafts": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillsLearn": "Pelajari dari apa yang dilakukan DSH",
+  "phoneSkillsLearnHint": "Tugas yang berhasil menjadi draf; DSH hanya memakainya setelah Anda menerimanya",
+  "phoneSkillsLearnOffHint": "Saat mati, tidak ada draf baru; keterampilan yang diterima tetap berfungsi",
+  "phoneSkillsTabMine": "Keterampilan saya",
+  "phoneSkillsTabDrafts": "Perlu ditinjau {count}",
+  "@phoneSkillsTabDrafts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillsTabDraftsNone": "Perlu ditinjau",
+  "phoneSkillsEmpty": "Belum ada keterampilan. Saat kontrol ponsel berhasil melakukan sesuatu, DSH membuat draf keterampilan untuk Anda terima.",
+  "phoneSkillsDraftsEmpty": "Tidak ada yang perlu ditinjau",
+  "phoneSkillsFootnote": "Keterampilan adalah catatan cara melakukan sesuatu bagi DSH: lain kali melakukan hal serupa, DSH membaca catatan itu lebih dulu. Semakin sering dipakai, DSH semakin baik.",
+  "phoneSkillStateActive": "{uses, plural, =1{Dipakai · pernah dipakai sekali} other{Dipakai · dipakai {uses} kali}}",
+  "@phoneSkillStateActive": {
+    "placeholders": {
+      "uses": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillStateTrial": "Dalam uji coba · belum terbukti",
+  "phoneSkillStateSuspended": "Dimatikan",
+  "phoneSkillStateSuspendedMisses": "Dimatikan · akhirnya tidak berfungsi",
+  "phoneSkillSourceWritten": "Ditulis atas permintaan Anda",
+  "phoneSkillUse": "Pakai keterampilan ini",
+  "phoneSkillLearnedTitle": "DSH mempelajari cara baru melakukan ini",
+  "phoneSkillUpdateTitle": "DSH ingin menyempurnakan “{name}”",
+  "@phoneSkillUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillAccept": "Terima",
+  "phoneSkillAcceptUpdate": "Terima perubahan",
+  "phoneSkillEditDraft": "Ubah",
+  "phoneSkillDiscard": "Buang",
+  "phoneSkillDiscarded": "Draf dibuang",
+  "phoneSkillAccepted": "“{name}” diterima; sedang dalam uji coba",
+  "@phoneSkillAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillOpenSource": "Buka obrolan itu",
+  "phoneSkillLegacyTitle": "Tersimpan sebelumnya",
+  "phoneSkillLegacyHint": "Templat dari versi lama. DSH tidak memakainya; Anda dapat menghapusnya",
+  "phoneSkillDelete": "Hapus keterampilan",
+  "phoneSkillDeleteTitle": "Hapus “{name}”?",
+  "@phoneSkillDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillDeleteBody": "DSH akan berhenti memakainya.",
+  "phoneSkillRestore": "Pulihkan versi sebelumnya",
+  "phoneSkillRestored": "Versi sebelumnya dipulihkan",
+  "phoneSkillUseInChat": "Pakai dalam obrolan",
+  "phoneSkillSaved": "Tersimpan",
+  "phoneSkillSectionEntry": "Titik awal",
+  "phoneSkillSectionSteps": "Langkah",
+  "phoneSkillSectionPitfalls": "Yang perlu diwaspadai",
+  "phoneSkillSectionSuccess": "Selesai saat",
+  "phoneSkillSectionHandoff": "Berhenti dan serahkan kembali saat",
+  "phoneSkillFieldName": "Nama",
+  "phoneSkillFieldDescription": "Apa fungsinya",
+  "phoneSkillFieldWhen": "Kapan memakainya",
+  "phoneSkillEditHint": "Tulis nama, angka dan teks tertentu sebagai <placeholder>; DSH mengisinya dari tiap permintaan.",
+  "phoneSkillRecent": "Pemakaian terbaru",
+  "phoneSkillRecentNone": "Belum dipakai",
+  "phoneSkillRecentOk": "berhasil",
+  "phoneSkillRecentMiss": "gagal",
+  "phoneSkillRecentVoid": "tidak dihitung",
+  "phoneSkillRecentSeparator": ", ",
+  "phoneSkillErrorChanged": "Keterampilan berubah sementara itu, jadi pengubahan ini tidak menimpanya. Kembali dan periksa lagi.",
+  "phoneSkillErrorInvalid": "Ada bagian yang kosong atau salah bentuk; isi semua bagian lalu simpan lagi.",
+  "phoneSkillErrorSensitive": "Isinya memuat kata sandi atau kode; hapus lalu simpan lagi.",
+  "phoneSkillErrorUnavailable": "Keterampilan ponsel tidak tersedia saat ini; coba lagi nanti.",
+  "phoneSkillPromoted": "“{name}” berhasil, jadi sekarang dipakai secara tetap",
+  "@phoneSkillPromoted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillSuspended": "“{name}” akhirnya tidak berhasil, jadi untuk sementara dimatikan",
+  "@phoneSkillSuspended": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillTurnOn": "Aktifkan",
+  "phoneSkillApps": "Untuk {apps}",
+  "@phoneSkillApps": {
+    "placeholders": {
+      "apps": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillUndo": "Batalkan",
+  "searchKwPhoneSkills": "keterampilan,pelajari,kebiasaan,cara melakukan,keterampilan tersimpan"
+}

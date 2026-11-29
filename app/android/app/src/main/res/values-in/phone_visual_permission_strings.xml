@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_prompt_allow_visual">Izinkan ketukan visual dalam cakupan ini untuk tugas ini</string>
+    <string name="phone_confirm_visual_main">Izinkan tugas ini menggunakan ketukan tangkapan layar pada target biasa yang teridentifikasi jelas di jendela “%1$s” saat ini? Target yang tidak dikenal atau sensitif tetap memerlukan konfirmasi individual.</string>
+    <string name="phone_confirm_visual_background">Izinkan tugas ini menggunakan ketukan tangkapan layar pada target biasa yang teridentifikasi jelas dalam cakupan tugas latar belakang “%1$s” saat ini? Target yang tidak dikenal atau sensitif tetap memerlukan konfirmasi individual. Kartu ini tidak menyertakan tangkapan layar asli.</string>
+</resources>

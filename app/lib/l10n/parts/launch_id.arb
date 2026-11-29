@@ -1,0 +1,48 @@
+{
+  "launchScreenTitle": "Layar peluncuran",
+  "launchDefault": "Bawaan",
+  "launchCustom": "Kustom",
+  "launchFit": "Penyesuaian",
+  "launchFitFill": "Isi",
+  "launchFitCenter": "Tengah",
+  "launchFrame": "Atur posisi",
+  "launchBackground": "Latar belakang",
+  "launchBackdropAuto": "Otomatis",
+  "launchBackdropEdge": "Dari gambar",
+  "launchBackdropWhite": "Putih",
+  "launchBackdropBlack": "Hitam",
+  "launchReplace": "Ganti gambar atau video",
+  "launchPreview": "Pratinjau",
+  "launchFooter": "Gambar dan animasi hingga 8 MB, video hingga 30 MB. Diputar sekali saat mulai dingin; ketuk untuk melewati.",
+  "launchChanged": "Layar peluncuran diubah",
+  "launchChangedSize": "Layar peluncuran diubah · {size}",
+  "@launchChangedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "launchTooLarge": "Gambar melebihi 8 MB",
+  "launchOverLimit": "File melebihi 30 MB",
+  "launchUnsupported": "Gunakan PNG, JPEG, WebP, GIF, atau MP4",
+  "launchUnreadable": "Tidak dapat membaca file ini",
+  "launchUnavailable": "Tidak dapat membuka foto",
+  "launchBroken": "Tidak dapat dibaca",
+  "iconShortcutRow": "Pintasan gambar",
+  "iconShortcutRowSubtitle": "Gambar sendiri di layar utama",
+  "iconShortcutPick": "Pilih gambar",
+  "iconShortcutChange": "Ganti gambar",
+  "iconShortcutHint": "Seret atau cubit untuk menyesuaikan",
+  "iconShortcutName": "Nama",
+  "iconShortcutAdd": "Tambahkan ke layar utama",
+  "iconShortcutNote": "Android tidak mengizinkan aplikasi memakai gambar apa pun sebagai ikonnya, jadi ini menambahkan pintasan terpisah yang membuka DSH Go. Beberapa layar utama menambahkan lencana kecil di sudutnya.",
+  "iconShortcutAdded": "Ditambahkan ke layar utama",
+  "iconShortcutConfirm": "Konfirmasi di dialog yang muncul",
+  "iconShortcutNoDialog": "Tidak ada dialog? Izinkan DSH Go membuat pintasan layar utama di pengaturan sistem.",
+  "iconShortcutSettings": "Pengaturan",
+  "iconShortcutUnsupported": "Layar utama ini tidak mendukung pintasan",
+  "iconShortcutFailed": "Tidak dapat menambahkan. Coba lagi nanti.",
+  "searchKwLaunchScreen": "splash,mulai,animasi peluncuran,layar pembuka",
+  "searchKwIconShortcut": "pintasan,ikon kustom,gambar layar utama"
+}

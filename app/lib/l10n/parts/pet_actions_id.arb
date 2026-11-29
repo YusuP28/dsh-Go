@@ -1,0 +1,11 @@
+{
+  "petActionSending": "Mengirim…",
+  "petActionTargetChanged": "Host berubah. Buka ulang Tanya singkat; teks tetap tersimpan.",
+  "petActionSendFailed": "Tidak dapat mengirim. Teks tetap tersimpan; coba lagi.",
+  "petActionBusy": "Obrolan ini sedang sibuk. Pilih Obrolan baru.",
+  "petActionVoiceMissing": "Unduh model suara offline di aplikasi terlebih dahulu.",
+  "petActionVoiceTitle": "Suara untuk Tanya singkat",
+  "petActionVoiceReturn": "Kembali ke peliharaan",
+  "petActionVoiceStop": "Selesai merekam",
+  "petActionVoiceStart": "Mulai merekam"
+}

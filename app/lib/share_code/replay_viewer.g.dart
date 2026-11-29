@@ -11,7 +11,7 @@ const replayViewerPage = r'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SQx9DjHcIv7KDXzxussj4x+ZyUAaCegGkYXT1lOZc8A='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kQMgKdKS7NRwF/A8ZPcrXrA6CzYZmuEHI6V+1yWKFpo='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <title>__DSHGO_TITLE__</title>
 <style>/* dsh-go conversation viewer (viewer.js). Shared by the landing page and the
@@ -264,8 +264,8 @@ const replayViewerPage = r'''<!doctype html>
 (function (root) {
   // A non-browser runtime may expose a default navigator; keep tests in Chinese.
   var browserLanguage = typeof document !== 'undefined' && typeof navigator !== 'undefined' ? navigator.language || '' : '';
-  var lang = !browserLanguage || /^zh/i.test(browserLanguage) ? 'zh' : 'en';
-  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  var lang = !browserLanguage ? 'zh' : /^zh/i.test(browserLanguage) ? 'zh' : /^id/i.test(browserLanguage) ? 'id' : 'en';
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'id' ? 'id' : 'en';
   var I18N = {
     "zh": {
       "chat": "对话",
@@ -403,6 +403,82 @@ const replayViewerPage = r'''<!doctype html>
         "other": "{count} tokens"
       },
       "viewerTitle": "View chat · dsh-go"
+    },
+    "id": {
+      "chat": "Obrolan",
+      "copy": "Salin",
+      "copied": "Tersalin",
+      "allText": "Teks lengkap",
+      "progress": "Progres putar ulang",
+      "speed": "Kecepatan",
+      "openApp": "Buka di dsh-go",
+      "download": "Unduh dsh-go",
+      "saveChat": "Simpan file obrolan",
+      "pause": "Jeda",
+      "replay": "Putar ulang",
+      "play": "Putar",
+      "goalResume": "Target dilanjutkan",
+      "schedule": "Otomatisasi",
+      "auto": "Otomatis",
+      "image": "Gambar",
+      "thinkingActive": "Sedang berpikir…",
+      "thinking": "Berpikir",
+      "interrupted": "Dihentikan",
+      "declined": "Ditolak",
+      "failed": "Gagal",
+      "cancelled": "Dibatalkan",
+      "outputCut": "Output (terpotong)",
+      "output": "Output",
+      "stopped": "Dihentikan",
+      "error": "Ada yang salah",
+      "completed": "Selesai",
+      "allDone": "Semua selesai",
+      "now": "Sedang: ",
+      "next": "Berikutnya: ",
+      "goal": "Target",
+      "paused": "Dijeda",
+      "blocked": "Terblokir",
+      "achieved": "Tercapai",
+      "pickFile": "Pilih file",
+      "viewChat": "Lihat obrolan",
+      "pickHint": "Pilih atau jatuhkan file .dshgo",
+      "fileTooLarge": "File terlalu besar",
+      "drop": "Jatuhkan untuk membuka",
+      "opening": "Membuka…",
+      "errorNewer": "Perbarui dsh-go untuk membuka ini",
+      "errorBrowser": "Tidak dapat dibuka di browser ini. Coba browser yang lebih baru.",
+      "errorKind": "Ini bukan file obrolan",
+      "errorGone": "Tautan ini kedaluwarsa atau sudah dihapus",
+      "errorNetwork": "Tidak dapat membuka. Periksa jaringan lalu coba lagi.",
+      "errorKey": "Tautan ini tidak lengkap",
+      "errorFormat": "File ini tidak lengkap atau rusak",
+      "seconds": "{n} dtk",
+      "minutes": "{n} mnt",
+      "hours": "{n} jam",
+      "date": "{day}-{month}-{year}",
+      "turnRangeOne": "Putaran {from} dari {total}",
+      "turnRange": "Putaran {from}–{to} dari {total}",
+      "steps": {
+        "one": "{n} langkah",
+        "other": "{n} langkah"
+      },
+      "toolCalls": {
+        "one": "{n} panggilan alat",
+        "other": "{n} panggilan alat"
+      },
+      "messages": {
+        "one": "{n} pesan",
+        "other": "{n} pesan"
+      },
+      "thoughts": {
+        "one": "{n} pemikiran",
+        "other": "{n} pemikiran"
+      },
+      "tokenCount": {
+        "one": "{count} token",
+        "other": "{count} token"
+      },
+      "viewerTitle": "Lihat obrolan · dsh-go"
     }
   };
 
@@ -1163,7 +1239,7 @@ const replayViewerPage = r'''<!doctype html>
     var sub = el('div', 'dv-sub');
     var subParts = [];
     var started = new Date(conv.start);
-    subParts.push(lang === 'zh' ? tr('date', {year: started.getFullYear(), month: started.getMonth() + 1, day: started.getDate()}) : started.toLocaleDateString('en', {year: 'numeric', month: 'short', day: 'numeric'}));
+    subParts.push(lang === 'zh' ? tr('date', {year: started.getFullYear(), month: started.getMonth() + 1, day: started.getDate()}) : started.toLocaleDateString(lang === 'id' ? 'id' : 'en', {year: 'numeric', month: 'short', day: 'numeric'}));
     if (conv.model) subParts.push(modelName(conv.model));
     var last = 0;
     entries.forEach(function (e) { last = Math.max(last, e.t + (e.d || 0)); });
@@ -1891,4 +1967,4 @@ DshgoViewer.boot();
 ''';
 
 /// What the page was built from (test/share_code/replay_viewer_sync_test.dart).
-const replayViewerSourceHash = '676f55f8a99ddb882587d2a928116e5ee77900c9c399b08085815875c23b881b';
+const replayViewerSourceHash = 'b93c660b854294bcf82040cdd71961a09bc06f55ceefd66a1d694cab86f8fa3e';

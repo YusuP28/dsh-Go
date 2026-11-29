@@ -1,0 +1,830 @@
+{
+  "activityThinkingUntangle": "Hmm… biar kuurai dulu",
+  "activityThinkingWorkThrough": "Mari kita kerjakan",
+  "activityThinkingGears": "Roda otak berputar",
+  "activityThinkingSecond": "Tunggu sebentar",
+  "activityThinkingSmoking": "Otak kerja lembur",
+  "activityThinkingOnIt": "Sedang dipikirkan",
+  "activityThinkingNoRush": "Satu pikiran dulu",
+  "activityThinkingPonder": "Biar kupikirkan dulu",
+  "activityThinkingLogic": "Sedang merunut logikanya",
+  "activityThinkingBrain": "Otak mulai kerja",
+  "activityThinkingSort": "Biar kuperapikan dulu",
+  "activityThinkingMemory": "Mencari di ingatan",
+  "activityThinkingStorm": "Mencetuskan ide",
+  "activityThinkingSavor": "Hmm… biar meresap dulu",
+  "activityThinkingMoment": "Sebentar, sedang berpikir",
+  "activityThinkingHeadScratch": "Sedang garuk kepala…",
+  "activityThinkingPlayOut": "Mari kita lihat ke mana ini pergi",
+  "activityThinkingLoading": "Pikiran sedang dimuat",
+  "activityThinkingMulling": "Masih dipertimbangkan",
+  "activityThinkingBreakDown": "Hmm… biar kupecah dulu",
+  "activityThinkingTrain": "Naik kereta pikiran",
+  "activityThinkingSomething": "Hmm… ada sesuatu di sini",
+  "activityThinkingJog": "Membawa ide ini jalan-jalan",
+  "activityThinkingPicture": "Tunggu, sudah terbayang",
+  "activityThinkingBubbles": "Gelembung pikiran",
+  "activityThinkingWaves": "Gelombang otak datang",
+  "activityThinkingCoffee": "Otak sedang menyeduh kopi",
+  "activityThinkingDraft": "Menyusun draf di kepala",
+  "activityThinkingComing": "Ah, sudah mulai terang",
+  "activityThinkingBubbling": "Ide mulai muncul",
+  "activityThinkingTackle": "Hmm… mari kita hadapi",
+  "activityThinkingSpark": "Satu percikan ide",
+  "activityThinkingLogicFirst": "Mari bereskan logikanya dulu",
+  "activityThinkingLocate": "Sedang mencari titiknya",
+  "activityThinkingInvestigate": "Sedang memeriksa",
+  "activityThinkingGif": "berpikir.gif",
+  "activityThinkingLook": "Biar kulihat dulu",
+  "activityThinkingInteresting": "Hmm… menarik",
+  "activityThinkingHands": "Mememanaskan otak",
+  "activityThinkingFiveMinutes": "Lima menit. Proyek besar ini",
+  "activityThinkingSerious": "Saatnya serius",
+  "activityThinkingTricky": "Ini agak rumit",
+  "activityThinkingAscend": "Menuju level lebih tinggi",
+  "activityThinkingAlmostPromise": "Hampir selesai, sumpah",
+  "activityThinkingLongWay": "Lewat jalur pemandangan",
+  "activityThinkingWrapping": "Sedang menyelesaikan",
+  "activityThinkingSong": "Kasih waktu satu lagu",
+  "activityThinkingBigMove": "Menyiapkan langkah besar",
+  "activityThinkingSimple": "Permintaan mudah. Atau tidak?",
+  "activityThinkingOneMinute": "Satu menit lagi, masih berpikir",
+  "activityThinkingChallenge": "Nah, ini tantangan",
+  "activityThinkingDig": "Biar menggali lebih dalam",
+  "activityThinkingNotSimple": "Ada lebih dari ini",
+  "activityThinkingDeep": "Makin dalam memikirkannya",
+  "activityThinkingBurning": "Sel otak berpendar",
+  "activityThinkingNearlyClear": "Hampir ketemu",
+  "activityThinkingTwisty": "Ini agak berbelit…",
+  "activityThinkingWorkout": "Melatih otak…",
+  "activityThinkingStay": "Tunggu sebentar, hampir selesai",
+  "activityThinkingCloser": "Biar kupikirkan sampai tuntas",
+  "activityThinkingThirtySeconds": "Tiga puluh detik lagi, masih terus",
+  "activityThinkingSoon": "Sabar, hampir sampai",
+  "activityThinkingAnotherPass": "Biar kutinjau sekali lagi",
+  "activityThinkingTrack": "Masih di jalur yang benar",
+  "activityThinkingLead": "Mulai ada petunjuk",
+  "activityThinkingCircles": "Berputar-putar…",
+  "activityThinkingAnyMoment": "Sebentar lagi",
+  "activityThinkingStillLocate": "Masih mempersempit cariannya",
+  "activityWaitingCall": "Memanggil model…",
+  "activityWaitingOnWay": "Model sedang dalam perjalanan",
+  "activityWaitingSpeak": "Menunggu satu kata…",
+  "activityWaitingWords": "Mencari kata yang tepat",
+  "activityWaitingAwake": "Model sudah bangun belum?",
+  "activityWaitingStretch": "Biar diregangkan dulu",
+  "activityWaitingYawn": "Model baru saja menguap",
+  "activityWaitingComing": "Model: sedang ke sana",
+  "activityWaitingText": "Menunggu kata pertama",
+  "activityWaitingQueue": "Masih dalam antrean",
+  "activityWaitingBrew": "Ada sesuatu yang disiapkan",
+  "activityWaitingWater": "Model sedang minum",
+  "activityWaitingWarmup": "Biar dipanaskan dulu",
+  "activityWaitingMeditate": "Model sedang bermeditasi",
+  "activityWaitingBlink": "Menunggu kedipannya",
+  "activityWaitingMoment": "Katanya, “sebentar”",
+  "activityWritingWords": "Mencari kata",
+  "activityWritingTyping": "Sedang mengetik",
+  "activityWritingInspired": "Kata-kata mengalir",
+  "activityWritingOnIt": "Sedang menulis",
+  "activityWritingCareful": "Memilih tiap kata",
+  "activityWritingFlow": "Lancar sekali",
+  "activityWritingPlain": "Menyampaikan dengan kata sederhana",
+  "activityWritingIdeas": "Menuangkan ide ke dalam kata",
+  "activityWritingKeys": "Terus mengetik",
+  "activityWritingAlmost": "Hampir selesai menulis",
+  "activityWritingTell": "Biar kuceritakan",
+  "activityWritingFast": "Menulis tanpa henti",
+  "activityWritingBreeze": "Kata-kata beterbangan ke halaman",
+  "activityWritingFormat": "Merapikan tata letak",
+  "activityNightAscend": "Melampaui jam tidur…",
+  "activityNightHello": "Sapaan larut malam",
+  "activityNightOwl": "Anda juga burung hantu?",
+  "activityNightMoon": "Kalau bulan masih terang, saya juga",
+  "activityNightSlow": "Otak larut malam, pelan-pelan saja",
+  "activityNightChampion": "Juara burung hantu online",
+  "activityNightSleepy": "Mengantuk, tapi saya bisa",
+  "activityNightMidnight": "Masih jalan lewat tengah malam",
+  "activityNightOpen": "Siap untuk shift malam",
+  "activityNightStars": "Bintang saja sudah tidur",
+  "activityNightDawn": "Berpikir sampai menjelang pagi",
+  "activityWeekendChill": "Santai akhir pekan",
+  "activityWeekendHere": "Ada juga di akhir pekan!",
+  "activityWeekendCompany": "Ada juga di hari libur",
+  "activityWeekendOnline": "Tidak ada libur akhir pekan",
+  "activityWeekendSneak": "Diam-diam berpikir di akhir pekan",
+  "activityWeekendWorking": "Kerja juga di akhir pekan?",
+  "activityWeekendMode": "Mode akhir pekan AKTIF",
+  "activityWeekendBugs": "Memperbaiki bug akhir pekan",
+  "activityWeekendSkin": "Tampilan eksklusif akhir pekan",
+  "activityNewYearCheers": "Selamat Tahun Baru!",
+  "activityNewYearDay": "Selamat Tahun Baru",
+  "activityNewYearBugs": "Tahun baru, bug baru",
+  "activityNewYearFirstLine": "Baris kode pertama tahun ini",
+  "activityNewYearWork": "Untuk awal yang baik",
+  "activityValentineCode": "Ngoding juga di Hari Valentine",
+  "activityValentineLove": "Kode adalah cinta sejati",
+  "activityValentineDate": "Tidak ada kencan hari ini?",
+  "activityValentineKeyboard": "Keyboard adalah mawar saya",
+  "activityPiDay": "Selamat Hari π",
+  "activityPiCircle": "Lingkaran lebih bulat hari ini",
+  "activityAprilFools": "Selamat Hari April Mop",
+  "activityAprilBug": "Bug ini cuma lelucon, kan?",
+  "activityAprilErrors": "Waspadai error palsu",
+  "activityAprilKidding": "Bercanda, tidak ada error",
+  "activityLaborWorking": "Masih bekerja di Hari Buruh",
+  "activityLaborPride": "Bangga sedikit dengan hasil kerja",
+  "activityLaborSpirit": "Mode pekerja: penuh semangat",
+  "activityChildrenDay": "Selamat Hari Anak",
+  "activityChildrenHeart": "Kita semua masih anak-anak di hati",
+  "activityChildrenCode": "Kode imut hanya hari ini",
+  "activityProgrammerCheers": "Selamat Hari Programmer 1024",
+  "activityProgrammerDay": "Hari ini Hari Programmer",
+  "activityProgrammer1024": "1024, selamat ngoding",
+  "activityProgrammerCode": "Ngoding juga di hari libur kami",
+  "activityHalloween": "Selamat Halloween",
+  "activityHalloweenTreat": "Trik atau permen",
+  "activityHalloweenCode": "Kode juga bisa menyeramkan",
+  "activityChristmasEve": "Selamat Malam Natal",
+  "activityChristmasEveThinking": "Berpikir juga di Malam Natal",
+  "activityChristmasEveGift": "Ngoding malam ini, hadiah menanti",
+  "activityChristmas": "Selamat Natal",
+  "activityChristmasCompany": "Menemani Anda di Natal",
+  "activityChristmasEgg": "Telur Paskah khusus Natal",
+  "activityChristmasReindeer": "Rusa mengantar kode",
+  "activityYearEndEve": "Malam Tahun Baru",
+  "activityYearEndLast": "Satu pikiran terakhir tahun ini",
+  "activityYearEndReady": "Siap menyambut tahun baru",
+  "activityYearEndSeeYou": "Sampai jumpa tahun depan!",
+  "activityZodiacRat": "Tikus",
+  "activityZodiacOx": "Kerbau",
+  "activityZodiacTiger": "Macan",
+  "activityZodiacRabbit": "Kelinci",
+  "activityZodiacDragon": "Naga",
+  "activityZodiacSnake": "Ular",
+  "activityZodiacHorse": "Kuda",
+  "activityZodiacGoat": "Kambing",
+  "activityZodiacMonkey": "Monyet",
+  "activityZodiacRooster": "Ayam",
+  "activityZodiacDog": "Anjing",
+  "activityZodiacPig": "Babi",
+  "activityLunarCheers": "Selamat Tahun Baru Imlek!",
+  "activityLunarCode": "Masih ngoding saat tahun baru",
+  "activityLunarEnvelope": "Angpao, boleh dong",
+  "activityLunarSpring": "Selamat Tahun Baru Spring",
+  "activityLunarGreeting": "Ucapan tahun baru",
+  "activityLunarCodeGreeting": "Kode mengucapkan Selamat Tahun Baru",
+  "activityRareSsr": "SSR! Telur Paskah langka",
+  "activityRareUr": "Drop UR",
+  "activityRareLegend": "Drop legendaris!",
+  "activityRareOrange": "Drop tingkat oranye",
+  "activityRareEgg": "Telur Paskah menemukan Anda",
+  "activityRareChosen": "Momen yang terpilih",
+  "activityRareHidden": "Anda menemukan edisi tersembunyi",
+  "activityRareChat": "Obrolan rahasia terbuka",
+  "activityRareMax": "Kelangkaan MAKS",
+  "activityRareLucky": "Keberuntungan ada di pihak Anda",
+  "activityRareCritical": "Serangan kritis",
+  "activityRareNextLevel": "Berpikir level dewa",
+  "activityFailCrash": "Yah, jadi melenceng",
+  "activityFailOops": "Waduh",
+  "activityFailRun": "Itu gagal dijalankan",
+  "activityFailTrip": "Tersandung sedikit",
+  "activityFailWrong": "Itu tidak benar",
+  "activityFailHiccup": "Ada hambatan",
+  "activityFailBroken": "Itu tidak berfungsi",
+  "activityFailLocal": "Di mesin saya sih jalan",
+  "activityFailYesterday": "Kemarin masih jalan",
+  "activityFailTough": "Ini sulit",
+  "activityFailCrack": "Yah, hancur berantakan",
+  "activityFailPressure": "Sedang ditekan",
+  "activityFailCareless": "Agak kurang hati-hati",
+  "activityFailSlip": "Salah ketuk",
+  "activityFailTryAgain": "Mari coba cara lain",
+  "activityFailChance": "Kasih saya kesempatan lagi",
+  "activityTestGreen": "Semua tes hijau",
+  "activityTestAllGreen": "Semua hijau. Mantap",
+  "activityTestFirstTry": "Lulus percobaan pertama!",
+  "activityTestNoErrors": "Tidak ada kesalahan",
+  "activityTestPassed": "Lulus!",
+  "activityTestSolid": "Kelihatan kokoh",
+  "activityTestRed": "Merah. Mari lihat apa yang rusak",
+  "activityTestInvestigate": "Tes gagal. Sedang diperiksa",
+  "activityTestStubborn": "Satu tes yang membandel",
+  "activityTestFix": "Lampu merah. Kembali memperbaiki",
+  "activityGitCommitSave": "Sudah di-commit. Progres tersimpan",
+  "activityGitSaved": "Progres tersimpan",
+  "activityGitCommitRelief": "Sudah di-commit. Lega rasanya",
+  "activityGitPushed": "Sudah di-push",
+  "activityGitPushDone": "Sudah di-push. Terus berjalan",
+  "activityGitCodeOut": "Kode sudah keluar",
+  "activityInstallDone": "Dependensi terpasang",
+  "activityInstallInternet": "Setengah internet sudah terunduh",
+  "activityInstallPackages": "Semua paket sudah ada",
+  "activityMilestoneFive": "Alat x5, makin serius",
+  "activityMilestoneTen": "Kombo alat x10",
+  "activityMilestoneTwenty": "Alat x20, sedang melaju",
+  "activityMilestoneFifty": "Alat x50, kerja lembur",
+  "activityRetryWait": "Sabar, sedang mencoba lagi",
+  "activityRetryBackoff": "Ditolak. Mundur dulu sebentar",
+  "activityRetryKnock": "Mengetuk sekali lagi",
+  "activityRateLimited": "Terkena batas laju. Istirahat sebentar",
+  "activityRate429": "429. Tarik napas, lalu coba lagi",
+  "activityRateQueue": "Antrean panjang hari ini",
+  "activityCompactContext": "Merapikan konteks…",
+  "activityCompactBag": "Merapikan ransel…",
+  "activityCompactSpace": "Membuat ruang",
+  "activityCompactMemory": "Memangkas ingatan",
+  "activityCompactChats": "Mengemas obrolan lama",
+  "activityReminderWater": "Setengah jam. Minum dulu?",
+  "activityReminderTenMinutes": "Sepuluh menit. Tugas yang berat",
+  "activityDiffTitle": "Perubahan putaran",
+  "activityDiffCopied": "Patch tersalin",
+  "activityDiffNoWrap": "Jangan bungkus baris",
+  "activityDiffWrap": "Bungkus baris",
+  "activityDiffCopy": "Salin patch",
+  "activityDiffEmpty": "File kosong, tidak ada perubahan",
+  "activityDiffNewFile": "File baru",
+  "activityDiffUnknownLines": "Nomor baris tidak diketahui",
+  "activityDiffCopyPath": "Salin path",
+  "activityThinking": "Berpikir",
+  "activityReplyInterrupted": "Balasan (terputus)",
+  "activityWaitingApproval": "Menunggu persetujuan",
+  "activityWaitingAnswer": "Menunggu jawaban",
+  "activityWriting": "Menulis balasan",
+  "activityThinkingNow": "Berpikir",
+  "activityRetrying": "Mencoba lagi",
+  "activityCompacting": "Memadatkan konteks",
+  "activityVerbRun": "Jalankan",
+  "activityVerbWrite": "Tulis",
+  "activityVerbEdit": "Ubah",
+  "activityVerbImage": "Lihat gambar",
+  "activityVerbRead": "Baca",
+  "activityVerbFind": "Temukan",
+  "activityVerbSearch": "Cari",
+  "activityVerbWebSearch": "Cari di web",
+  "activityVerbWebView": "Lihat web",
+  "activityVerbSubagent": "Kirim subagen",
+  "activityVerbTodo": "Perbarui to-do",
+  "activitySecretHide": "Sembunyikan kunci",
+  "activitySecretShow": "Tampilkan kunci",
+  "activitySlashNoMatch": "Tidak ada perintah yang cocok. Kirim sebagai pesan",
+  "activitySlashCommands": "Perintah",
+  "activitySlashEnterArgs": "Masukkan argumen, lalu kirim",
+  "activitySlashRunIntent": "Perintah · Jalankan",
+  "activitySlashInsertIntent": "Perintah · Sisipkan",
+  "activitySlashSkillIntent": "Keterampilan · Sisipkan",
+  "activityStepTitle": "Detail langkah",
+  "activityStepMissing": "Langkah ini tidak ada dalam riwayat yang dimuat",
+  "activityStepQuestion": "Pertanyaan",
+  "activityStepSuccess": "Berhasil",
+  "activityStepNeedsPermission": "Perlu izin",
+  "activityTools": "Alat",
+  "activityStepDispatched": "Dikirim",
+  "activityStepExecution": "Eksekusi",
+  "activityStepLocation": "Lokasi",
+  "activityStepArguments": "Argumen",
+  "activityStepChanges": "Perubahan",
+  "activityStepFullScreen": "Lihat layar penuh",
+  "activityStepReadContent": "Isi yang dibaca",
+  "activityStepWrittenContent": "Isi yang ditulis",
+  "activityStepError": "Kesalahan",
+  "activityOutput": "Keluaran",
+  "activityStepResult": "Hasil",
+  "activityStepDeclined": "Anda menolak panggilan alat ini",
+  "activityStepNoOutput": "Tidak ada keluaran",
+  "activityStepStart": "Dimulai",
+  "activityDuration": "Durasi",
+  "activityFirstToken": "Token pertama",
+  "activityStepGeneration": "Pembuatan",
+  "activityStepSpeed": "Kecepatan",
+  "activityModel": "Model",
+  "activityStepTiming": "Waktu",
+  "activityUsage": "Penggunaan",
+  "activityInput": "Input",
+  "activityStepCacheHit": "  Cache hit",
+  "activityStepCacheMiss": "  Cache miss",
+  "activityStepCacheWrite": "  Cache write",
+  "activityStepReasoning": "  Penalaran",
+  "activityStepAnswer": "  Jawaban",
+  "activityStepThinking": "Berpikir",
+  "activityStepExplanation": "Penjelasan",
+  "activityStepToolCalls": "Alat yang dipanggil di langkah ini",
+  "activityStepProcessing": "Model sedang memproses",
+  "activityApprovalAllowed": "Diizinkan",
+  "activityApprovalUnanswered": "Tidak ada persetujuan",
+  "activityApprovalAnswered": "Sudah dijawab",
+  "activityToolRead": "Baca",
+  "activityToolWrite": "Tulis",
+  "activityToolCall": "Panggil alat",
+  "activityTraceTitle": "Lintasan putaran",
+  "activityTraceNotLoaded": "Riwayat putaran ini belum dimuat",
+  "activityTraceOutputLimit": "Batas keluaran tercapai",
+  "activityTraceEngineRestarted": "Terputus karena engine dimulai ulang",
+  "activityTraceBlocked": "Diblokir",
+  "activityTraceHeading": "Lintasan putaran  ",
+  "activityTraceWaiting": "Menunggu Anda",
+  "activityTraceNoSteps": "Tidak ada langkah berwaktu di putaran ini",
+  "activityUsageInputIncludesCache": "Input sudah termasuk cache hit",
+  "activityCacheHit": "Cache hit",
+  "activitySummaryTodo": "To-do diperbarui",
+  "activityUsageBalance": "Saldo DeepSeek",
+  "activityUsageContext": "Konteks",
+  "activityUsageChat": "Obrolan ini",
+  "activityUsageAfterMessage": "Tampil setelah Anda mengirim pesan",
+  "activityUsageWaiting": "Menunggu data penggunaan konteks",
+  "activityUsageProjected": "Perkiraan permintaan berikutnya",
+  "activityUsageLastRequest": "Permintaan terakhir",
+  "activityUsageBreakdownEstimate": "Setiap butiran adalah perkiraan tersendiri dan dapat berbeda dari total",
+  "activityUsageCumulativeInput": "Total input",
+  "activityUsageContextFull": "Konteks hampir penuh. Kirim /compact untuk memadatkannya",
+  "activitySpanZero": "0 detik",
+  "activitySpanTiny": "<0.1 detik",
+  "activityTokensTenThousands": "{value}K",
+  "@activityTokensTenThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTokensHundredMillions": "{value}M",
+  "@activityTokensHundredMillions": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageContextSemantics": "Konteks {percent} terpakai, lihat penggunaan",
+  "@activityUsageContextSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageSystemTokens": "Sistem {tokens}",
+  "@activityUsageSystemTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageToolTokens": "Alat {tokens}",
+  "@activityUsageToolTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageMessageTokens": "Pesan {tokens}",
+  "@activityUsageMessageTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageTurns": "{count, plural, =1{total 1 putaran} other{total {count} putaran}}",
+  "@activityUsageTurns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityUsageCacheWriteTokens": "Cache write {tokens}",
+  "@activityUsageCacheWriteTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySummaryCommands": "{count, plural, =1{Menjalankan 1 perintah} other{Menjalankan {count} perintah}}",
+  "@activitySummaryCommands": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryEditedFiles": "{count, plural, =1{Mengubah 1 file} other{Mengubah {count} file}}",
+  "@activitySummaryEditedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryReadFiles": "{count, plural, =1{Membaca 1 file} other{Membaca {count} file}}",
+  "@activitySummaryReadFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummarySearches": "{count, plural, =1{Mencari 1 kali} other{Mencari {count} kali}}",
+  "@activitySummarySearches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryWeb": "{count, plural, =1{Memakai web 1 kali} other{Memakai web {count} kali}}",
+  "@activitySummaryWeb": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummarySubagents": "{count, plural, =1{Memanggil subagen 1 kali} other{Memanggil subagen {count} kali}}",
+  "@activitySummarySubagents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryOther": "{count, plural, =1{Alat lain: 1 panggilan} other{Alat lain: {count} panggilan}}",
+  "@activitySummaryOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryTotal": "{count, plural, =1{Memakai 1 alat} other{Memakai {count} alat}}",
+  "@activitySummaryTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffBlockMarker": "@@ Perubahan {index}/{total} @@",
+  "@activityDiffBlockMarker": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffEditMarker": "Ubah {index} dari {total}",
+  "@activityDiffEditMarker": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "activityTraceSpanSemantics": "{title} {detail}, durasi {duration}",
+  "@activityTraceSpanSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTraceGroupSemantics": "{label}, durasi {duration}",
+  "@activityTraceGroupSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTraceEstimatedCost": "{cost} (perkiraan tarif resmi)",
+  "@activityTraceEstimatedCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTraceReasoningTokens": "Reasoning: {tokens}",
+  "@activityTraceReasoningTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStepPosition": "Putaran {turn} · Langkah {step}",
+  "@activityStepPosition": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      },
+      "step": {
+        "type": "Object"
+      }
+    }
+  },
+  "activityStepTokenSpeed": "{speed} token/detik",
+  "@activityStepTokenSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStepRetryCount": "{count, plural, =1{1 kali} other{{count} kali}}",
+  "@activityStepRetryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityStepTruncated": "{text}\n… (Hanya menampilkan {count}k karakter pertama. Salin untuk teks lengkap)",
+  "@activityStepTruncated": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityStepLiveElapsed": "{elapsed} · Sedang berjalan{suffix}",
+  "@activityStepLiveElapsed": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStepCopySection": "Salin {title}",
+  "@activityStepCopySection": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStepCopiedSection": "{title} tersalin",
+  "@activityStepCopiedSection": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySlashDescriptionArgs": "{description} · Masukkan argumen, lalu kirim",
+  "@activitySlashDescriptionArgs": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySpanSecondsText": "{seconds} detik",
+  "@activitySpanSecondsText": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySpanSeconds": "{seconds} detik",
+  "@activitySpanSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySpanMinutesSeconds": "{minutes} menit {seconds} detik",
+  "@activitySpanMinutesSeconds": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySpanHoursMinutes": "{hours} jam {minutes} menit",
+  "@activitySpanHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCostUnderCent": "Di bawah {symbol}0.01",
+  "@activityCostUnderCent": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCostApprox": "≈ {symbol}{amount}",
+  "@activityCostApprox": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySpanRetries": "{count, plural, =1{Mencoba ulang 1 kali} other{Mencoba ulang {count} kali}}",
+  "@activitySpanRetries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySpanToolCalls": "{count, plural, =1{Memilih memanggil 1 alat} other{Memilih memanggil {count} alat}}",
+  "@activitySpanToolCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityRunningItems": "{count, plural, =1{dari 1 butir} other{dari {count} butir}}",
+  "@activityRunningItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityRetryAttempt": "Percobaan {count}",
+  "@activityRetryAttempt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffFileCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "@activityDiffFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffFileSemantics": "{path}, {added, plural, =1{1 baris ditambahkan} other{{added} baris ditambahkan}}, {removed, plural, =1{1 baris dihapus} other{{removed} baris dihapus}}",
+  "@activityDiffFileSemantics": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffEditNumber": "Ubah {edit}",
+  "@activityDiffEditNumber": {
+    "placeholders": {
+      "edit": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffHunkNumber": "Perubahan {index}",
+  "@activityDiffHunkNumber": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffFromLine": "Mulai baris {line}",
+  "@activityDiffFromLine": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "activityDiffEditCount": "{count, plural, =1{Diubah 1 kali} other{Diubah {count} kali}}",
+  "@activityDiffEditCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityLunarZodiac": "Semoga beruntung di Tahun {animal}",
+  "@activityLunarZodiac": {
+    "placeholders": {
+      "animal": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReminderHours": "{hours, plural, =1{Satu jam terus. Istirahat dulu?} other{{hours} jam terus. Istirahat dulu?}}",
+  "@activityReminderHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "activityStepModelRequest": "Satu permintaan model",
+  "activityStepModelRequestDetail": "Satu permintaan model · {detail}",
+  "@activityStepModelRequestDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "activityUsageEstimatedCost": "≈ {symbol}{amount}",
+  "@activityUsageEstimatedCost": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySlashCommandSemantics": "{label}, /{name}",
+  "@activitySlashCommandSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityQuotaTitle": "Penggunaan langganan",
+  "activityQuotaRefresh": "Segarkan penggunaan",
+  "activityQuotaPermissionDenied": "Langganan ini tidak memiliki izin mengakses penggunaan.",
+  "activityQuotaAuthError": "Masa masuk habis atau akses ditolak. Periksa masuk langganan Anda.",
+  "activityQuotaNetworkError": "Kesalahan jaringan. Coba lagi nanti.",
+  "activityQuotaRateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+  "activityQuotaLoading": "Memuat penggunaan langganan…",
+  "activityQuotaUnavailable": "Penggunaan langganan tidak dapat dimuat saat ini. Coba lagi nanti.",
+  "activityQuotaUnsupported": "Host ini tidak mendukung penggunaan langganan",
+  "activityQuotaSignedOut": "Langganan telah keluar",
+  "activityQuotaPrimary": "Batas utama",
+  "activityQuotaSecondary": "Batas sekunder",
+  "activityQuotaFiveHour": "5 jam",
+  "activityQuotaSevenDay": "7 hari",
+  "activityQuotaSevenDaySonnet": "7 hari · Sonnet",
+  "activityQuotaSevenDayOpus": "7 hari · Opus",
+  "activityQuotaUsed": "{value} terpakai",
+  "@activityQuotaUsed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "activityQuotaReset": "Reset: {time}",
+  "@activityQuotaReset": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "activityToolListSeparator": ", "
+}

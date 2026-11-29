@@ -1,0 +1,12 @@
+"DSH Go is working" = "DSH Go sedang bekerja";
+"This conversation is still going" = "Putaran percakapan ini masih berlangsung";
+"Ask DSH Go" = "Tanya DSH Go";
+"Ask" = "Tanya";
+"Message" = "Pesan";
+"What would you like to ask?" = "Ingin bertanya apa?";
+"Ask DSH Go ${text}" = "Tanya DSH Go ${text}";
+"Opens a new conversation with this message in the composer." = "Membuka percakapan baru dengan pesan ini di kolom input.";
+"Voice Input" = "Input suara";
+"Opens a new conversation and starts dictating." = "Membuka percakapan baru dan mulai mendikte.";
+"New Conversation" = "Percakapan baru";
+"Opens a new conversation." = "Membuka percakapan baru.";

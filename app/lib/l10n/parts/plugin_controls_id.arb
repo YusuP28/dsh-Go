@@ -1,0 +1,79 @@
+{
+  "plugInputRequired": "Isi kolom ini",
+  "plugInputInvalidValue": "Nilai tidak valid",
+  "plugInputNumber": "Masukkan angka yang valid",
+  "plugInputBounds": "Masukkan nilai dari {min} sampai {max}",
+  "@plugInputBounds": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "plugInputLength": "Gunakan {min}–{max} karakter",
+  "@plugInputLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugInputPattern": "Periksa formatnya",
+  "plugInputDate": "Pilih tanggal yang valid",
+  "plugInputTime": "Pilih waktu yang valid",
+  "plugInputUnavailable": "Komponen ini tidak didukung di sini",
+  "plugInputNoPassword": "Plugin tidak bisa memakai kolom kata sandi",
+  "plugInputBadBinding": "Ikatan input harus berupa jalur kolom di bawah data",
+  "plugInputDuplicateBinding": "Setiap kolom hanya bisa terikat pada satu input",
+  "plugInputNamedPattern": "Gunakan pola validasi bawaan",
+  "plugInputNestedForm": "Form tidak bisa bertingkat",
+  "plugInputSubmitMissing": "Form memerlukan aksi kirim",
+  "plugInputTooLarge": "Konten terlalu banyak. Persingkat lalu coba lagi",
+  "plugInputCheckFields": "Periksa kolom yang ditandai",
+  "plugInputFailed": "Belum tersimpan. Coba lagi",
+  "plugInputSubmit": "Simpan",
+  "plugInputChoose": "Pilih",
+  "plugInputPrevious": "Sebelumnya",
+  "plugInputNext": "Berikutnya",
+  "plugInputDecrease": "Kurangi {label}",
+  "@plugInputDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "plugInputIncrease": "Tambah {label}",
+  "@plugInputIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "plugInputRating": "{label}: {value} dari {max}",
+  "@plugInputRating": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugInputFormula": "Formula tidak valid atau batas formula terlampaui",
+  "plugInputDatePicker": "Tanggal plugin",
+  "plugInputTimePicker": "Waktu plugin",
+  "plugInputChoices": "Pilihan plugin",
+  "plugInputGestureRequired": "Efek ini memerlukan ketukan dari pengguna"
+}

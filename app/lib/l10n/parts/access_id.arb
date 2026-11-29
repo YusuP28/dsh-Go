@@ -1,0 +1,139 @@
+{
+  "@@locale": "id",
+  "accessPickTitle": "Apa yang ingin dibantu DSH Go?",
+  "accessPickMessage": "Pilih yang diinginkan, lalu aktifkan satu per satu",
+  "accessPickConfirm": "Aktifkan yang dipilih",
+  "accessSkip": "Lewati",
+  "accessFeatureFiles": "Baca dan tulis file ponsel",
+  "accessFeatureFilesNeeds": "Memerlukan akses file",
+  "accessFeaturePet": "Peliharaan di atas aplikasi lain",
+  "accessFeaturePetNeeds": "Memerlukan tampilan di atas aplikasi lain",
+  "accessFeaturePhone": "Kontrol ponsel",
+  "accessFeaturePhoneNeeds": "Memerlukan aksesibilitas dan notifikasi",
+  "accessFeatureBackground": "Tetap berjalan di latar belakang",
+  "accessFeatureBackgroundNeeds": "Memberi tahu saat tugas selesai; memerlukan notifikasi dan akses latar belakang",
+  "accessFeatureVoice": "Input suara",
+  "accessFeatureVoiceNeeds": "Memerlukan mikrofon",
+  "accessFeatureAlerts": "Balas notifikasi",
+  "accessFeatureAlertsNeeds": "Memerlukan notifikasi",
+  "accessVoiceModel": "Bekerja offline; mengunduh model suara sekitar {size} MB",
+  "@accessVoiceModel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessVoiceMetered": "Anda menggunakan data seluler; unduhan akan memakainya",
+  "accessFilesRiskBody": "AI dapat membaca dan mengubah foto, unduhan, dan dokumen Anda.",
+  "accessStepCount": "{index} / {total}",
+  "@accessStepCount": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accessTurnOn": "Aktifkan",
+  "accessOpenSettings": "Buka pengaturan",
+  "accessItsSet": "Sudah diatur",
+  "accessOpenAgain": "Buka lagi",
+  "accessIsOn": "Aktif",
+  "accessNotOnYet": "Belum aktif",
+  "accessDidYouSet": "Sudah diaktifkan di halaman itu?",
+  "accessWhere": "Lokasi: {path}",
+  "@accessWhere": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOpenFailed": "Gagal membuka pengaturan sistem",
+  "accessMicTitle": "Izinkan mikrofon",
+  "accessMicWhy": "Untuk input suara",
+  "accessStorageTitle": "Izinkan akses file",
+  "accessStorageWhy": "Memungkinkan AI membaca dan menulis foto, unduhan, dan dokumen",
+  "accessNotifyTitle": "Izinkan notifikasi",
+  "accessNotifyWhy": "Memberi tahu saat tugas selesai atau memerlukan Anda",
+  "accessBatteryTitle": "Izinkan berjalan di latar belakang",
+  "accessBatteryWhy": "Tugas tetap berjalan saat Anda berpindah aplikasi",
+  "accessVendorBackgroundWhy": "Mencegah sistem menghentikan tugas di latar belakang",
+  "accessAutostartTitle": "Izinkan mulai otomatis",
+  "accessAutostartWhy": "Memungkinkan DSH Go kembali setelah sistem membersihkannya",
+  "accessVivoAutostartPath": "Manajemen izin › Mulai otomatis › {app}",
+  "@accessVivoAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiAutostartPath": "Kelola aplikasi › {app} › Mulai otomatis",
+  "@accessXiaomiAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessA11yTitle": "Aktifkan aksesibilitas",
+  "accessA11yWhy": "Kontrol ponsel membaca layar dan mengetuk melaluinya",
+  "accessPopupTitle": "Izinkan popup di latar belakang",
+  "accessPopupWhy": "Membawa Anda kembali ke DSH Go setelah kontrol ponsel selesai",
+  "accessVivoPopupPath": "Manajemen izin › {app} › Tampilkan jendela popup di latar belakang",
+  "@accessVivoPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiPopupPath": "Kelola aplikasi › {app} › Izin lain › Tampilkan jendela popup saat berjalan di latar belakang",
+  "@accessXiaomiPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOverlayTitle": "Izinkan tampil di atas aplikasi lain",
+  "accessOverlayWhy": "Memungkinkan peliharaan Anda muncul di atas aplikasi lain",
+  "accessOverlayGreyed": "Tombolnya abu-abu?",
+  "accessRestrictedTitle": "Izinkan pengaturan terbatas terlebih dahulu",
+  "accessRestrictedTap": "Di Aksesibilitas, ketuk “Kontrol Ponsel DSH”; saat “Pengaturan terbatas” muncul, ketuk OK",
+  "accessRestrictedMenu": "Di info aplikasi, ketuk tiga titik di kanan atas dan pilih “Izinkan pengaturan terbatas”",
+  "accessRestrictedAdvanced": "Di info aplikasi, buka “Pengaturan lanjutan” dan aktifkan “Izinkan pengaturan terbatas”",
+  "accessRestrictedBack": "Kembali ke Aksesibilitas, aktifkan “Kontrol Ponsel DSH”",
+  "accessRestrictedHelp": "Lihat caranya",
+  "accessOpenA11y": "Buka aksesibilitas",
+  "accessOpenAppInfo": "Buka info aplikasi",
+  "accessStateOn": "Aktif",
+  "accessStateOff": "Nonaktif",
+  "accessStateVisited": "Sudah dikunjungi",
+  "accessStateUnknown": "Siapkan",
+  "accessSummaryAllSet": "Semua sudah aktif",
+  "accessSummaryLeft": "{count, plural, =1{1 masih nonaktif} other{{count} masih nonaktif}}",
+  "@accessSummaryLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accessSummaryMessage": "Aktifkan sisanya kapan saja di Pengaturan › Umum › Izin sistem",
+  "accessFinishFailed": "Gagal menyelesaikan penyiapan",
+  "accessVoiceDownload": "Model suara (sekitar {size} MB) mulai diunduh setelah engine siap. Pantau di Pengaturan › Umum › Input suara.",
+  "@accessVoiceDownload": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessPageTitle": "Izin sistem",
+  "accessPageSubtitle": "Yang dibutuhkan setiap fitur dari Android"
+}

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- String layanan aksesibilitas kontrol ponsel (phone/a11y). File sendiri agar edit string
+     modul lain tidak bertabrakan dengannya. English di values/, Indonesia di values-in/. -->
+<resources>
+    <string name="phone_a11y_label">Kontrol Ponsel DSH</string>
+    <string name="phone_a11y_description">Bekerja hanya saat kamu meminta DSH melakukan sesuatu di ponselmu: membaca teks di layar saat ini (dan mengambil tangkapan layar jika diperlukan), lalu mengetuk, mengetik, dan mengusap sesuai permintaanmu. Konten layar dikirim ke model DeepSeek yang kamu pilih di DSH. Saat bekerja, bilah di bagian atas layar memungkinkanmu menjeda, menghentikan, atau mengarahkan kapan saja; tindakan seperti mengirim, membayar, atau menghapus akan meminta persetujuanmu terlebih dahulu. DSH tidak pernah mengisi kata sandi atau kode verifikasi, tidak pernah membayar untukmu, dan tidak pernah mengubah pengaturan sistem atau izin.</string>
+    <!-- Kontrol: bola, kapsul, dan kartu (phone/a11y/OverlayBall.kt, OverlayCapsule.kt); docs/design/phone-overlay.md. -->
+    <string name="overlay_ball_running">DSH sedang menggunakan ponselmu. Ketuk untuk memperluas, tahan untuk menghentikan</string>
+    <string name="overlay_ball_paused">Dijeda. Ketuk untuk memperluas, tahan untuk menghentikan</string>
+    <string name="overlay_ball_waiting">DSH sedang menunggumu. Ketuk untuk memperluas</string>
+    <string name="overlay_ball_stopped">Dihentikan</string>
+    <string name="overlay_collapse">Sembunyikan detail</string>
+    <string name="overlay_expand">Tampilkan detail</string>
+    <string name="overlay_fold">Kecilkan menjadi bola</string>
+    <string name="overlay_fold_row">Kecilkan menjadi bola</string>
+    <string name="overlay_hold_hint">Tahan jeda atau bola selama satu detik untuk menghentikan</string>
+    <string name="overlay_thought">Apa yang DSH pikirkan</string>
+    <string name="overlay_stop_description">Hentikan tindakan DSH</string>
+    <string name="overlay_back_description">Kembali ke DSH Go</string>
+    <string name="overlay_stop_row">Hentikan</string>
+    <string name="overlay_step">Langkah %1$d</string>
+    <string name="overlay_dsh_working">DSH sedang bekerja</string>
+    <string name="overlay_screen_view">Layar latar belakang, hanya lihat. Ketuk untuk mengubah ukuran</string>
+    <string name="overlay_screen_minimize">Minimalkan layar latar belakang</string>
+    <string name="overlay_screen_restore">Layar latar belakang diminimalkan. Ketuk untuk memperluas</string>
+    <string name="overlay_paused_short">Dijeda</string>
+    <string name="overlay_waiting">Menunggumu di bawah</string>
+    <string name="overlay_waived">Tidak perlu persetujuan</string>
+    <string name="overlay_meta_separator">" · "</string>
+    <string name="overlay_unlocks_review">Tinjau</string>
+    <string name="overlay_unlock_system">pengaturan sistem</string>
+    <string name="overlay_unlock_secrets">kata sandi dan kode</string>
+    <string name="overlay_unlock_own_app">DSH Go itu sendiri</string>
+    <string name="overlay_list_separator">", "</string>
+    <!-- Aksi pembaca layar bola yang menghentikan tugas. -->
+    <item type="id" name="overlay_action_stop" />
+    <!-- Aksi pembaca layar kapsul: tempatnya bersandar (tidak bisa diseret oleh touch exploration), dan melipat. -->
+    <item type="id" name="overlay_action_left" />
+    <item type="id" name="overlay_action_centre" />
+    <item type="id" name="overlay_action_right" />
+    <item type="id" name="overlay_action_fold" />
+    <string name="overlay_move_left">Pindah ke kiri</string>
+    <string name="overlay_move_centre">Pindah ke tengah</string>
+    <string name="overlay_move_right">Pindah ke kanan</string>
+    <string name="overlay_preview_waiting">Menunggu layar latar belakang…</string>
+    <string name="overlay_preview_protected">Layar terlindungi. Pratinjau disembunyikan.</string>
+    <string name="overlay_preview_unavailable">Pratinjau latar belakang tidak tersedia.</string>
+    <string name="overlay_control_rejected">Tugas tidak menerima kontrol ini.</string>
+    <string name="overlay_steer_rejected">Tidak terkirim. Tugas tidak lagi menerima pesan ini; teksmu disimpan.</string>
+    <string name="overlay_preview_in_use">Tugas lain sedang dipratinjau</string>
+    <string name="background_parallel_limit_invalid">Pilih 1, 2, atau 3 tugas latar belakang.</string>
+    <string name="background_parallel_limit_save_failed">Tidak dapat menyimpan batas tugas latar belakang. Coba lagi.</string>
+</resources>

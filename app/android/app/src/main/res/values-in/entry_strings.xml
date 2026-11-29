@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pintasan peluncur dan ubin Pengaturan Cepat (shortcuts/, tile/). File sendiri agar edit string
+     modul lain tidak bertabrakan dengannya. English di values/, Indonesia di values-in/. -->
+<resources>
+    <string name="shortcut_new_chat">Obrolan baru</string>
+    <string name="shortcut_voice_input">Masukan suara</string>
+    <string name="tile_new_chat">Obrolan baru</string>
+</resources>

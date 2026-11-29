@@ -4,6 +4,8 @@
 
 本文描述 `app/tool/l10n_merge.py --locale` 的构建准备能力。默认仍只生成中文、英文。放入俄语、日语、韩语或西班牙语草稿，**不会自动使应用支持这些语言**；语言设置、系统语言解析、原生/插件边界和实际显示还需独立实现与验证。
 
+本 fork 已把 `id` 作为第三个完整语言接入：79 个 `<area>_id.arb` 与中英模板逐键对应，`AppLocale`、语言设置、Android/iOS/鸿蒙原生字符串、分享页和 CI 的生成器调用都显式包含 `id`。生成 `gen/app_localizations_id.dart` 仍需 `flutter gen-l10n`。
+
 ## 文案来源与显式选择
 
 来源保持分片结构：`app/lib/l10n/parts/<area>_<locale>.arb`。`zh` 是模板，`en` 始终必需；额外语言用重复的 `--locale` 参数显式选择。支持规范 ARB locale 形式，如 `ru`、`ja`、`ko`、`es`、`es_MX`、`zh_Hant`。不接受路径片段或 `ru-RU` 这种带连字符的形式。脚本/地区语言必须同时选择基础语言，例如 `--locale es --locale es_MX`；`zh_Hant` 的基础 `zh` 已默认包含。

@@ -4,7 +4,7 @@
 //  - Without a BuildContext (state, services, error mapping): `appL10n.xxx`,
 //    which always follows the language the app is showing.
 //
-// Strings live in lib/l10n/parts/<area>_{zh,en}.arb; tool/l10n_merge.py
+// Strings live in lib/l10n/parts/<area>_{zh,en,id}.arb; tool/l10n_merge.py
 // merges them and regenerates lib/l10n/gen/.
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -22,10 +22,11 @@ bool get wordsForIos => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 abstract final class AppLocale {
   static const zhCN = Locale('zh', 'CN');
   static const en = Locale('en');
+  static const id = Locale('id');
 
   /// Locales MaterialApp offers. zh_CN (not bare zh) keeps CJK glyphs
   /// Chinese on non-Chinese systems (typography.dart「汉字字形」).
-  static const supported = [zhCN, en];
+  static const supported = [zhCN, en, id];
 
   static Locale _locale = zhCN;
   static L10n _l10n = lookupL10n(zhCN);
@@ -33,24 +34,39 @@ abstract final class AppLocale {
   /// The locale in use (zh_CN until the app resolves one; tests keep it).
   static Locale get current => _locale;
 
-  static bool get isEnglish => _locale.languageCode == 'en';
+  /// True when copy that only has zh/en variants falls back to English.
+  /// Indonesian uses English there until each call site gets an id variant.
+  static bool get isEnglish => _locale.languageCode != 'zh';
 
   static L10n get l10n => _l10n;
 
-  /// Switches [appL10n] to [locale] (zh_CN or en).
+  /// Switches [appL10n] to [locale] (zh_CN, en, or id).
   static void use(Locale locale) {
-    final next = locale.languageCode == 'en' ? en : zhCN;
+    final next = switch (locale.languageCode) {
+      'en' => en,
+      'id' => id,
+      _ => zhCN,
+    };
     if (next == _locale) return;
     _locale = next;
     _l10n = lookupL10n(next);
   }
 
-  /// Chinese for any Chinese system language, English for everything else.
+  /// Chinese for Chinese systems, Indonesian for Indonesian systems,
+  /// English for the rest. An explicit choice always wins.
   static Locale resolve(Locale? chosen, List<Locale>? system) {
-    if (chosen != null) return chosen.languageCode == 'en' ? en : zhCN;
+    if (chosen != null) {
+      return switch (chosen.languageCode) {
+        'zh' => zhCN,
+        'en' => en,
+        'id' => id,
+        _ => zhCN,
+      };
+    }
     for (final l in system ?? const <Locale>[]) {
       if (l.languageCode == 'zh') return zhCN;
       if (l.languageCode == 'en') return en;
+      if (l.languageCode == 'id') return id;
     }
     return (system == null || system.isEmpty) ? zhCN : en;
   }

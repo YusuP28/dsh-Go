@@ -1,0 +1,30 @@
+{
+  "fileImageName": "gambar",
+  "fileSharedText": "Teks yang dibagikan.txt",
+  "fileChatFallback": "obrolan",
+  "fileUploadToHost": "Kirim file ke komputer",
+  "fileUploadToHostHint": "Ke ruang kerja obrolan ini di komputer, tanpa kompresi",
+  "fileUploadProgress": "Mengirim {done}/{total}: {name}",
+  "@fileUploadProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileUploadDone": "Terkirim ke komputer: {names}",
+  "@fileUploadDone": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "fileUploadFailed": "Gagal mengirim ke komputer"
+}

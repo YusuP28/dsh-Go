@@ -1,0 +1,97 @@
+{
+  "workshopMinePublish": "Kirim",
+  "workshopMinePublishHint": "Muncul di Jelajah setelah disetujui",
+  "workshopMineSignInTitle": "Kiriman terikat pada akun GitHub",
+  "workshopMineSignInMessage": "Masuk untuk melihat apa yang sudah Anda kirim.",
+  "workshopMineConsentTitle": "Satu langkah lagi",
+  "workshopMineConsentMessage": "Workshop memeriksa identitas Anda lewat masuk GitHub. Setujui untuk melihat kiriman Anda.",
+  "workshopMineConsentAction": "Lihat detail",
+  "workshopMineEmptyTitle": "Belum ada kiriman",
+  "workshopMineEmptyMessage": "Sudah membuat peliharaan atau pendamping? Kirim agar bisa dipakai orang lain.",
+  "workshopMineEmptyFiltered": "Tidak ada dengan status ini",
+  "workshopMineLoadFailed": "Gagal memuat kiriman Anda",
+  "workshopMineStale": "Gagal mendapatkan data terbaru. Menampilkan yang dimuat sebelumnya.",
+  "workshopMineLoadMore": "Muat lebih banyak",
+  "workshopMineStatusPending": "Sedang ditinjau",
+  "workshopMineStatusApproved": "Disetujui",
+  "workshopMineStatusRejected": "Ditolak",
+  "workshopMineStatusWithdrawn": "Ditarik",
+  "workshopMineStatusDraft": "Draf",
+  "workshopMineDetailTitle": "Kiriman",
+  "workshopMineRefreshOne": "Segarkan yang ini",
+  "workshopMineAboutPending": "Sudah dikirim dan menunggu tinjauan. Muncul di Jelajah setelah disetujui.",
+  "workshopMineAboutApproved": "Disetujui. Status publik saat ini terlihat di Jelajah.",
+  "workshopMineAboutRejected": "Tidak disetujui.",
+  "workshopMineAboutWithdrawn": "Ditarik. Tidak dapat dibatalkan.",
+  "workshopMineAboutDraft": "File belum selesai diunggah, sehingga belum ditinjau.",
+  "workshopMineReviewReason": "Catatan peninjau",
+  "workshopMineWithdrawReason": "Alasan penarikan",
+  "workshopMineWithdrawReasonHint": "Misalnya: file salah, ingin mengubahnya dulu",
+  "workshopMineCreatedAt": "Dikirim",
+  "workshopMineUpdatedAt": "Terakhir diperbarui",
+  "workshopMineDetailStale": "Gagal menyegarkan yang ini. Menampilkan status yang dimuat sebelumnya.",
+  "workshopMineAccountChanged": "Akun sudah berubah",
+  "workshopMineAccountChangedMessage": "Kiriman ini milik akun sebelumnya dan tidak lagi ditampilkan.",
+  "workshopMineWithdraw": "Tarik",
+  "workshopMineWithdrawConfirmTitle": "Tarik kiriman ini?",
+  "workshopMineWithdrawConfirmMessage": "Tidak dapat dibatalkan. Jika \"{title}\" sudah publik, tidak ada yang dapat mengunduh versi ini, dan nomor versi yang sama tidak dapat diterbitkan lagi.",
+  "@workshopMineWithdrawConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineWithdrawConfirm": "Tarik",
+  "workshopMineWithdrawing": "Menarik…",
+  "workshopMineWithdrawDone": "Kiriman ditarik",
+  "workshopMineWithdrawUnknown": "Tidak yakin apakah kiriman sudah ditarik. Periksa hasilnya dulu; jangan tarik lagi untuk saat ini.",
+  "workshopMineWithdrawQuery": "Periksa hasil",
+  "workshopMineWithdrawStill": "Kiriman belum ditarik. Anda dapat menariknya lagi jika tetap ingin.",
+  "workshopMineWithdrawReconciled": "Kiriman sudah ditarik.",
+  "workshopMineReasonEmpty": "Tulis alasan terlebih dahulu.",
+  "workshopMineReasonTooLong": "Maksimal {max} karakter. Terlalu panjang.",
+  "@workshopMineReasonTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineReasonBadChars": "Berisi karakter yang tidak diperbolehkan. Hapus lalu coba lagi.",
+  "workshopMineReasonRejected": "Alasan ini tidak diterima. Ubah lalu coba lagi.",
+  "workshopReportTarget": "{title} · {version}",
+  "@workshopReportTarget": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportReason": "Alasan",
+  "workshopReportReasonHint": "Apa masalahnya, misalnya pelanggaran atau konten yang tidak pantas",
+  "workshopReportNote": "Peninjau akan melihat laporan ini. Melapor tidak otomatis menurunkan item tersebut.",
+  "workshopReportSubmit": "Kirim laporan",
+  "workshopReportSending": "Mengirim…",
+  "workshopReportDone": "Laporan diterima. Peninjau akan melihatnya.",
+  "workshopReportSignInTitle": "Melaporkan memerlukan akun GitHub",
+  "workshopReportSignInMessage": "Masuk untuk mengirim laporan.",
+  "workshopReportConsentMessage": "Workshop memeriksa identitas Anda lewat masuk GitHub. Setujui untuk melapor.",
+  "workshopReportUnknownTitle": "Tidak yakin laporan sampai",
+  "workshopReportUnknownMessage": "Laporan terakhir bisa saja sudah atau belum diterima, dan tidak ada cara untuk memeriksanya. Mengirim lagi bisa membuat laporan ganda.",
+  "workshopReportUnknownOther": "Laporan itu tentang {id} {version}.",
+  "@workshopReportUnknownOther": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportUnknownAgain": "Saya mengerti, tulis lagi"
+}

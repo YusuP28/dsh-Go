@@ -1,0 +1,177 @@
+{
+  "plugViewInvalid": "Tampilan plugin mengalami kesalahan",
+  "plugViewEmpty": "Belum ada data",
+  "plugViewImageUnavailable": "Gambar tidak dapat ditampilkan",
+  "plugViewUnavailableList": "Daftar tidak dapat ditampilkan",
+  "plugViewUnavailableKeyValue": "Detail tidak dapat ditampilkan",
+  "plugViewUnavailableProgress": "Progres tidak dapat ditampilkan",
+  "plugViewUnavailableTable": "Tabel tidak dapat ditampilkan",
+  "plugViewUnavailableActions": "Tombol tidak dapat ditampilkan",
+  "plugViewFrom": "Dari {name}",
+  "@plugViewFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewUnknownTone": "Nada {value} tidak dikenal, diabaikan; tersedia: good, warn, bad, info, muted",
+  "@plugViewUnknownTone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadActionId": "ID aksi {value} tidak valid; elemen ini tidak dapat diketuk",
+  "@plugViewBadActionId": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadAction": "Aksi harus berupa string id atau {shape}; diabaikan",
+  "@plugViewBadAction": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewArgsLimit": "Argumen aksi melebihi {limit, plural, =1{1 byte} other{{limit} byte}}; diabaikan",
+  "@plugViewArgsLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewUnknownIcon": "Ikon {value} tidak dikenal; digambar dengan ikon default",
+  "@plugViewUnknownIcon": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewExpectedItems": "Diharapkan larik {shape}",
+  "@plugViewExpectedItems": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewSkippedItem": "Diharapkan {shape}; item dilewati",
+  "@plugViewSkippedItem": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadMax": "max harus berupa angka lebih dari 0; memakai 100",
+  "plugViewColumnLimit": "{first, plural, =1{1 kolom} other{{first} kolom}}, melebihi batas {second}",
+  "@plugViewColumnLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstColumns": "Hanya menampilkan {limit, plural, =1{1 kolom} other{{limit} kolom}} pertama",
+  "@plugViewFirstColumns": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstRows": "Hanya menampilkan {limit, plural, =1{1 baris} other{{limit} baris}} pertama",
+  "@plugViewFirstRows": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewOnePrimary": "Sebuah tampilan paling banyak memiliki satu tombol utama; tombol ini digambar biasa",
+  "plugViewBadImageSource": "Gambar memakai aset plugin (asset:<path>, png, jpg, webp, atau gif) atau URL data:image/…",
+  "plugViewBadAspect": "aspect harus berupa angka dari 0.25 sampai 4; diabaikan",
+  "plugViewImageTooLarge": "data: gambar melebihi {limit, plural, =1{1 byte} other{{limit} byte}}",
+  "@plugViewImageTooLarge": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewImageDecode": "Gambar tidak dapat didekode (hanya PNG, JPEG, WebP, atau GIF)",
+  "plugViewImagePixels": "Gambar melebihi batas ukuran: 4096 per sisi, 4 juta piksel secara total",
+  "plugViewTooDeep": "JSON bertingkat lebih dari {limit, plural, =1{1 tingkat} other{{limit} tingkat}}",
+  "@plugViewTooDeep": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewV2Content": "Konten plugin",
+  "plugViewVersionFallback": "Versi tampilan {version} tidak didukung; memakai tampilan yang kompatibel",
+  "@plugViewVersionFallback": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleInvalid": "Gaya tidak valid; diharapkan {values}",
+  "@plugViewStyleInvalid": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleReserved": "Tampilan ini dikhususkan untuk aplikasi; diabaikan",
+  "plugViewStyleContainerOnly": "Gaya ini hanya tersedia pada stack dan row",
+  "plugViewStyleTextOnly": "Gaya ini hanya tersedia pada text, metric, dan callout",
+  "plugViewContrastAdjusted": "{mode}: {before} disesuaikan menjadi {after}, kontras minimal {minimum}:1",
+  "@plugViewContrastAdjusted": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewRichLimit": "Teks kaya melebihi batas; dipotong",
+  "plugViewBadTrend": "trend memerlukan 2–{max} angka (null diperbolehkan); diabaikan",
+  "@plugViewBadTrend": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewGalleryPicture": "Gambar {index}",
+  "@plugViewGalleryPicture": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  }
+}

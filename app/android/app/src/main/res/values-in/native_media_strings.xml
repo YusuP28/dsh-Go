@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kemampuan plugin (nativemedia/): indikator mendengarkan dan tombol tutup takarir. -->
+<resources>
+    <string name="native_media_listening">%1$s sedang mendengarkan</string>
+    <string name="native_media_stop">Hentikan</string>
+    <string name="native_media_close_caption">Tutup takarir</string>
+</resources>

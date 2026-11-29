@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_gate_checking">Menghubungkan saluran layar latar belakang…</string>
+    <string name="background_setup_old_service">Layanan latar belakang lama dari sebelum pembaruan aplikasi masih berjalan dan tidak dapat diganti. Hentikan layanan DSH Go di Shizuku, lalu sambungkan kembali.</string>
+    <string name="background_setup_bind_timeout">Koneksi Shizuku kehabisan waktu. Periksa bahwa Shizuku berjalan dan sambungkan kembali.</string>
+    <string name="background_setup_unbind_wait">Koneksi lama masih ditutup. Sambungkan kembali sebentar lagi.</string>
+    <string name="background_setup_unbind_failed">Koneksi lama tidak dapat dilepaskan. Mulai ulang layanan DSH Go di Shizuku.</string>
+    <string name="background_setup_bind_failed">Tidak dapat terhubung ke layanan latar belakang Shizuku. Sambungkan kembali.</string>
+</resources>

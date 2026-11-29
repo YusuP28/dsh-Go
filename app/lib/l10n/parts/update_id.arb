@@ -1,0 +1,166 @@
+{
+  "updateCheck": "Periksa pembaruan",
+  "updateAutoCheck": "Periksa otomatis",
+  "updateAutoCheckDaily": "Sekali sehari",
+  "updateTileDownloading": "Mengunduh",
+  "updateTileDownloadingPercent": "Mengunduh {percent}%",
+  "@updateTileDownloadingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateTileVerifying": "Memverifikasi",
+  "updateTileReady": "Siap dipasang",
+  "updateTileInstalling": "Memasang",
+  "updateTileSkipped": "Dilewati {version}",
+  "@updateTileSkipped": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTileNewVersion": "Baru: {version}",
+  "@updateTileNewVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTileUpToDate": "Sudah terbaru",
+  "updateTileUnavailable": "Tidak dapat memeriksa sekarang",
+  "updateUpToDate": "Sudah menggunakan versi terbaru",
+  "updateCheckUnavailable": "Tidak dapat memeriksa pembaruan sekarang. Coba lagi nanti.",
+  "updateDownloadInterrupted": "Unduhan terputus",
+  "updateDownloadInterruptedMessage": "Jaringan terputus atau terlalu lambat. Coba lagi untuk melanjutkan.",
+  "updateDownloadUnavailable": "Tautan unduhan tidak tersedia",
+  "updateDownloadUnavailableMessage": "Coba lagi nanti, atau unduh dari halaman rilis.",
+  "updateChecksumFailed": "Verifikasi paket gagal",
+  "updateChecksumFailedMessage": "File tidak sesuai dengan rilis dan sudah dihapus. Coba lagi.",
+  "updateChecksumMissing": "Informasi verifikasi tidak ada",
+  "updateChecksumMissingMessage": "Demi keamanan, unduh dari halaman rilis untuk memasangnya.",
+  "updateStorageWriteFailed": "Gagal menyimpan paket",
+  "updateStorageWriteFailedMessage": "Penyimpanan mungkin penuh. Kosongkan ruang dan coba lagi.",
+  "updateFreeSpaceRetry": "Kosongkan ruang dan coba lagi.",
+  "updateSpaceRequired": "Perlu sekitar {size} ruang kosong. Kosongkan ruang dan coba lagi.",
+  "@updateSpaceRequired": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateSettingsOpenFailed": "Gagal membuka pengaturan sistem",
+  "updateSettingsOpenFailedMessage": "Izinkan “Instal aplikasi tak dikenal” di Pengaturan → Aplikasi → DSH Go, lalu kembali untuk memasang.",
+  "updateInstallCancelled": "Pemasangan dibatalkan",
+  "updateInstallCancelledMessage": "Paket sudah disimpan. Anda dapat memasangnya kapan saja.",
+  "updateInstallUnconfirmed": "Hasil pemasangan belum terkonfirmasi",
+  "updateInstallUnconfirmedMessage": "Paket sudah disimpan. Periksa prompt sistem, lalu coba lagi atau buka dengan penginstal sistem.",
+  "updateSignatureMismatch": "Tanda tangan aplikasi tidak cocok",
+  "updateSignatureMismatchMessage": "DSH Go di ponsel Anda memiliki tanda tangan berbeda (biasanya build uji). Hapus instalan sebelum memasang versi ini. Menghapus instalan akan menghilangkan obrolan, lingkungan Linux, dan pengaturan Anda.",
+  "updateWrongPackage": "Ini bukan paket DSH",
+  "updateWrongPackageMessage": "File yang terunduh salah dan sudah dihapus. Coba lagi nanti.",
+  "updateDowngradeBlocked": "Tidak dapat memasang versi lebih lama",
+  "updateDowngradeBlockedMessage": "DSH di ponsel Anda lebih baru daripada paket ini.",
+  "updateIncompatible": "Tidak kompatibel dengan ponsel ini",
+  "updateIncompatibleMessage": "Versi Android atau arsitektur prosesor yang dibutuhkan paket tidak sesuai dengan ponsel Anda.",
+  "updatePackageCorrupt": "Paket rusak",
+  "updatePackageCorruptMessage": "Paket sudah dihapus. Unduh lagi.",
+  "updateInstallBlocked": "Pemasangan diblokir",
+  "updateInstallBlockedMessage": "Izinkan pemasangan di prompt sistem. Jika sistem langsung memblokirnya (Xiaomi dan lainnya), coba Shizuku atau ADB di ponsel di bawah Rute pemasangan; cara itu tidak memerlukan tanda tangan baru.",
+  "updateInstallIncomplete": "Pemasangan tidak selesai",
+  "updateInstallIncompleteMessage": "Coba lagi, atau unduh dari halaman rilis.",
+  "updateBrowserOpenFailed": "Gagal membuka browser. Kunjungi {host}{path} secara manual.",
+  "@updateBrowserOpenFailed": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "updateUpToDateVersion": "Sudah menggunakan versi terbaru: {version}",
+  "@updateUpToDateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCurrentVersion": "Saat ini {version}",
+  "@updateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNewVersionFound": "Versi baru tersedia",
+  "updateReleaseNotes": "Apa yang baru",
+  "updateNoReleaseNotes": "Tidak ada catatan rilis untuk versi ini.",
+  "updateInstallKeepsData": "DSH Go akan ditutup untuk pemasangan. Obrolan dan pengaturan Anda tetap tersimpan.",
+  "updateNoCompatiblePackage": "Tidak ada paket untuk ponsel ini",
+  "updateDownloading": "Mengunduh",
+  "updateDownloadSource": "Melalui {source}",
+  "@updateDownloadSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadInBackgroundNote": "Unduhan berlanjut setelah jendela ini ditutup",
+  "updateVerifyingPackage": "Memverifikasi paket…",
+  "updateVerifyingPackageNote": "Memeriksa kesesuaian file dengan rilis",
+  "updateInstalling": "Memasang…",
+  "updateConfirmInstallNote": "Konfirmasi pemasangan di prompt sistem",
+  "updatePackageDownloaded": "Paket terunduh",
+  "updateReadyToInstall": "Terverifikasi dan siap dipasang.",
+  "updateAllowInstall": "Izinkan DSH Go memasang aplikasi",
+  "updateAllowInstallMessage": "Aktifkan “Instal aplikasi tak dikenal” di pengaturan sistem. Pemasangan berlanjut saat Anda kembali.",
+  "updateOpenReleasePage": "Buka halaman rilis",
+  "updateUpdateNow": "Perbarui sekarang",
+  "updateSkipVersion": "Lewati versi ini",
+  "updateInstallWithSystem": "Pasang dengan penginstal sistem",
+  "updateSystemInstallerFailed": "Gagal membuka penginstal sistem",
+  "updateExportApk": "Simpan paket",
+  "updateExportApkTitle": "Simpan paket?",
+  "updateExportApkMessage": "Menyalin paket yang baru diunduh dan diverifikasi ke Downloads/DSH-Go, agar Anda bisa menandatanganinya sendiri (MT Manager dan sejenisnya) lalu memasangnya.\n\nPaket yang Anda tandatangani memiliki tanda tangan berbeda dari paket kami: pembaruan dalam aplikasi akan selalu melaporkan ketidaksesuaian tanda tangan, dan setiap versi berikutnya harus ditandatangani dan dipasang manual.\n\nJika sistem hanya memblokir pemasangan (Xiaomi dan vendor lain), coba Shizuku atau ADB di ponsel di bawah Rute pemasangan terlebih dahulu; cara itu tidak memerlukan penandatanganan ulang.",
+  "updateExportApkDone": "Tersimpan di Downloads/{path}",
+  "@updateExportApkDone": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "updateExportApkFailed": "Gagal menyimpan paket",
+  "updateStarProject": "Beri bintang",
+  "updateCancelDownload": "Batalkan unduhan",
+  "updateDownloadInBackground": "Unduh di latar belakang",
+  "updateVerifying": "Memverifikasi…",
+  "updateInstallingBusy": "Memasang…",
+  "updateOpenPermissionSettings": "Aktifkan",
+  "updateNoAbiPackage": "Belum ada paket {abi} untuk rilis ini. Periksa halaman rilis.",
+  "@updateNoAbiPackage": {
+    "placeholders": {
+      "abi": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNoPackage": "Belum ada paket untuk rilis ini. Periksa halaman rilis.",
+  "updateDownloadingPercent": "Mengunduh {percent}%",
+  "@updateDownloadingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}

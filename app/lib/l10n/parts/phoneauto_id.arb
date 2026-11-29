@@ -1,0 +1,83 @@
+{
+  "phoneModeTitle": "Cara DSH mengonfirmasi",
+  "phoneModeMessage": "Anda dapat mengubahnya di Pengaturan kapan saja",
+  "phoneModeAsk": "Tanyakan pada saya di langkah penting",
+  "phoneModeAskHint": "Sebelum app baru, pengiriman, penghapusan atau pembayaran",
+  "phoneModeAuto": "Otomatis sepenuhnya",
+  "phoneModeAutoHint": "Tidak pernah bertanya, tidak pernah menyela",
+  "phoneModeAutoNoteTitle": "Ini tetap ada pada Anda",
+  "phoneModeAutoNote": "Pengaturan sistem dan halaman izin, kata sandi serta kode verifikasi, dan DSH Go sendiri tetap ada pada Anda. App perbankan dan pembayaran dilarang secara bawaan; Anda dapat mengubahnya di Pengaturan.",
+  "phoneModeAutoUnlockNote": "Agar AI dapat menangani pengaturan sistem, kata sandi dan sejenisnya, aktifkan di Pengaturan › Kontrol ponsel › Cabut batasan.",
+  "phoneModeConfirmAuto": "Pakai mode otomatis penuh",
+  "phoneYoursTitle": "Ini tetap ada pada Anda",
+  "phoneYoursSystem": "Pengaturan sistem dan halaman izin",
+  "phoneYoursSecrets": "Kata sandi dan kode verifikasi",
+  "phoneYoursOwnApp": "DSH Go sendiri",
+  "phoneYoursDenyList": "App yang diatur ke Jangan sentuh di Aturan app, perbankan dan pembayaran secara bawaan",
+  "phoneUnlockTitle": "Cabut batasan",
+  "phoneUnlockSubtitle": "Izinkan AI melakukan hal yang secara bawaan menjadi milik Anda",
+  "phoneUnlockSystem": "Pengaturan sistem",
+  "phoneUnlockSystemHint": "Izin, penginstal, pusat keamanan, notifikasi",
+  "phoneUnlockSecrets": "Kata sandi dan kode",
+  "phoneUnlockSecretsHint": "Isi kata sandi, kode verifikasi dan kode pembayaran",
+  "phoneUnlockOwnApp": "DSH Go sendiri",
+  "phoneUnlockOwnAppHint": "Ketuk dan ketik di dalam DSH Go",
+  "phoneUnlockBusy": "Tidak dapat diaktifkan saat ada tugas berjalan",
+  "phoneUnlockFootnote": "Setelah aktif, konsekuensinya menjadi tanggung jawab Anda. Aktifkan hanya saat diperlukan dan matikan setelah selesai.",
+  "phoneUnlockBanks": "App perbankan dan pembayaran",
+  "phoneUnlockBanksHint": "Ubah di Aturan app",
+  "phoneUnlockNone": "Tidak ada yang aktif",
+  "phoneUnlockCount": "{count, plural, =1{1 aktif} other{{count} aktif}}",
+  "@phoneUnlockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneUnlockedBadge": "Batasan dicabut",
+  "phoneUnlockConfirmSystemTitle": "Izinkan AI mengoperasikan pengaturan sistem?",
+  "phoneUnlockConfirmSecretsTitle": "Izinkan AI mengisi kata sandi dan kode?",
+  "phoneUnlockConfirmOwnAppTitle": "Izinkan AI mengoperasikan DSH Go sendiri?",
+  "phoneUnlockCanTitle": "Setelah aktif, AI dapat",
+  "phoneUnlockRiskTitle": "Apa yang bisa salah",
+  "phoneUnlockDisclaimerTitle": "Penafian",
+  "phoneUnlockSystemCan1": "Membuka dan mengubah pengaturan sistem, termasuk izin, aksesibilitas dan opsi pengembang",
+  "phoneUnlockSystemCan2": "Memasang, memperbarui atau menghapus instalan app di penginstal",
+  "phoneUnlockSystemCan3": "Mengetuk di pusat keamanan dan panel notifikasi, termasuk tombol pada notifikasi",
+  "phoneUnlockSystemRisk1": "Instruksi berbahaya di laman web, pesan atau file dapat membuat AI mematikan perlindungan, memberi izin ke app lain atau memasang app",
+  "phoneUnlockSystemRisk2": "Perubahan pada pengaturan jaringan, akun atau keamanan yang terjadi karena kesalahan menjadi tanggung jawab Anda untuk memulihkannya",
+  "phoneUnlockSecretsCan1": "Mengetik di kolom kata sandi, kode verifikasi dan kode pembayaran",
+  "phoneUnlockSecretsCan2": "Memakai kode yang dilihatnya di obrolan, pesan teks atau notifikasi untuk masuk atau verifikasi",
+  "phoneUnlockSecretsCan3": "Log tindakan menampilkan •••• dan tidak pernah menampilkan apa yang diketik",
+  "phoneUnlockSecretsRisk1": "Instruksi berbahaya dapat membuat AI memasukkan kode di tempat lain, sehingga orang lain masuk ke akun Anda",
+  "phoneUnlockSecretsRisk2": "AI dapat menyelesaikan pembayaran atau transfer yang tidak Anda maksud",
+  "phoneUnlockOwnAppCan1": "Mengetuk dan mengetik di dalam DSH Go, termasuk mengubah pengaturan",
+  "phoneUnlockOwnAppCan2": "Membaca percakapan dan pengaturan di layar DSH Go",
+  "phoneUnlockOwnAppRisk1": "Instruksi berbahaya dapat membuat AI menyetujui permintaannya sendiri atau mematikan konfirmasi",
+  "phoneUnlockOwnAppRisk2": "Apa yang tampil di layar tersebut dikirim ke model",
+  "phoneUnlockDisclaimer1": "Setelah aktif, AI dapat melakukan hal di atas tanpa konfirmasi dari siapa pun.",
+  "phoneUnlockDisclaimer2": "AI dapat disesatkan oleh konten di laman web, pesan atau file.",
+  "phoneUnlockDisclaimer3": "Kerugian apa pun pada akun, uang, data atau perangkat Anda yang timbul menjadi tanggung jawab Anda. DSH Go dan pengembangnya tidak bertanggung jawab.",
+  "phoneUnlockDisclaimer4": "Aktifkan hanya saat diperlukan dan matikan setelah selesai.",
+  "phoneUnlockDisclaimer5": "Kami menyarankan untuk tidak mengaktifkannya pada perangkat yang menyimpan data pembayaran atau perbankan.",
+  "phoneUnlockHold": "Saya memahami risikonya, aktifkan",
+  "phoneUnlockHoldHint": "Tekan dan tahan sekitar 1,5 detik",
+  "phoneUnlockOnNotice": "“{name}” aktif",
+  "@phoneUnlockOnNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneUnlockOffNotice": "“{name}” nonaktif",
+  "@phoneUnlockOffNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchKwPhoneUnlock": "cabut batasan,buka kunci,kata sandi,kode,pengaturan sistem,diri sendiri,risiko,penafian"
+}

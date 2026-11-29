@@ -1,0 +1,840 @@
+{
+  "pluginsOperationHostChanged": "Host berubah — tidak ada tindakan yang dilakukan",
+  "pluginsReloadLocal": "Mulai ulang engine untuk memuat ulang",
+  "pluginsReloadInterrupts": "Menghentikan tugas yang berjalan",
+  "pluginsReloadConfirm": "Muat ulang “{name}”?",
+  "pluginsReloadExplanation": "Ini memulai ulang engine lokal dan memuat ulang plugin. Tugas yang berjalan akan dihentikan.",
+  "pluginsReloadProceed": "Mulai ulang dan muat ulang",
+  "pluginsReloadRequested": "Permintaan mulai ulang engine dikirim",
+  "pluginsReloadChanged": "Host atau status plugin berubah. Coba lagi.",
+  "pluginsReloadFailed": "Gagal memulai ulang engine. Periksa log engine.",
+  "@pluginsReloadConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsFile": "File",
+  "pluginsChat": "Obrolan",
+  "pluginsImage": "Gambar",
+  "pluginsNamespaceDefaultModel": "Model default",
+  "pluginsNamespaceDefaultPreset": "Preset default",
+  "pluginsNamespaceAgent": "Agen",
+  "pluginsNamespaceSubagent": "Subagen",
+  "pluginsNamespaceSubagentModels": "Model subagen",
+  "pluginsNamespaceDeepSeekModel": "Model DeepSeek",
+  "pluginsNamespaceAccountModel": "Model akun DeepSeek",
+  "pluginsNamespaceCustomModels": "Layanan model kustom",
+  "pluginsNamespaceNetwork": "Akses internet",
+  "pluginsNamespaceWebSearch": "Pencarian web",
+  "pluginsNamespaceSearchApi": "API pencarian web",
+  "pluginsNamespaceCommands": "Eksekusi perintah",
+  "pluginsNamespacePermissions": "Izin",
+  "pluginsNamespaceChatLog": "Log obrolan",
+  "pluginsNamespaceThinkingTranslation": "Terjemahan proses berpikir",
+  "pluginsNamespaceTranslation": "Terjemahan",
+  "pluginsNamespaceLanguage": "Bahasa",
+  "pluginsNamespaceWebAppearance": "Tampilan web",
+  "pluginsNamespaceWebChat": "Obrolan web",
+  "pluginsNamespaceWebInput": "Input web",
+  "pluginsNamespaceWebSettings": "Pengaturan web",
+  "pluginsNamespaceWebGeneral": "Umum web",
+  "pluginsNamespaceAutoReview": "Tinjauan otomatis",
+  "pluginsNamespaceAgentTeam": "Tim agen",
+  "pluginsNamespaceVoiceInput": "Input suara",
+  "pluginsOfficialPlugin": "Plugin resmi",
+  "pluginsLocalUnshareable": "Dipasang secara lokal, tidak dapat dibagikan",
+  "pluginsIncludesPresets": "Termasuk preset “{names}”",
+  "@pluginsIncludesPresets": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSecretsUnshareable": "Berisi rahasia, tidak dapat dibagikan",
+  "pluginsLineCount": "{count, plural, =1{1 baris} other{{count} baris}}",
+  "@pluginsLineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsEmptyValue": "Kosong",
+  "pluginsOnValue": "Aktif",
+  "pluginsOffValue": "Nonaktif",
+  "pluginsOfficialUnavailable": "Host ini tidak memiliki plugin resmi ini",
+  "pluginsEnabled": "Aktif",
+  "pluginsVersionMismatch": "Versi berbeda dari versi yang dibagikan",
+  "pluginsCurrentVersion": "Versi saat ini",
+  "pluginsNewVersion": "Versi baru",
+  "pluginsAddedWith": "Ditambahkan dengan “{title}”",
+  "@pluginsAddedWith": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsApplyAfterInstall": "Diterapkan setelah memasang plugin · {detail}",
+  "@pluginsApplyAfterInstall": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSettingsReadFailed": "Gagal membaca pengaturan host ini",
+  "pluginsSettingUnavailable": "Host ini tidak memiliki pengaturan ini",
+  "pluginsSettingsReadOnly": "Pengaturan host ini bersifat hanya baca",
+  "pluginsImportLocalOnly": "Hanya dapat diimpor ke ponsel ini",
+  "pluginsReplaceSkill": "Ganti keterampilan dengan nama yang sama",
+  "pluginsReplaceContent": "Ganti konten yang sudah ada",
+  "pluginsSafeModeInstallBlocked": "Plugin tidak dapat dipasang dalam Mode Aman",
+  "pluginsHostInstallBlocked": "Plugin tidak dapat dipasang di host ini dari sini",
+  "pluginsInstallFailed": "Pemasangan gagal",
+  "pluginsAfterRestart": "Berlaku setelah mulai ulang",
+  "pluginsSettingsChanged": "Pengaturan baru saja berubah",
+  "pluginsWriteFailed": "Gagal menulis",
+  "pluginsHostUnreachable": "Host tidak dapat dijangkau",
+  "pluginsFileWriteFailed": "Gagal menulis file",
+  "pluginsProfileTitle": "Pengaturan DSH Go",
+  "pluginsGistTokenInvalid": "Token GitHub tidak valid atau tidak memiliki izin Gist",
+  "pluginsGistCreateHttpFailed": "Gagal membuat Gist (HTTP {status})",
+  "@pluginsGistCreateHttpFailed": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsGistCreateFailed": "Gagal membuat Gist",
+  "pluginsGitHubUnreachable": "GitHub tidak dapat dijangkau",
+  "pluginsGitHubTimeout": "Waktu koneksi ke GitHub habis",
+  "pluginsGistNotFound": "Gist tidak ditemukan",
+  "pluginsGistNoProfile": "Gist ini tidak memiliki pengaturan untuk diimpor",
+  "pluginsGistReadFailed": "Gagal membaca Gist",
+  "pluginsListReadFailed": "Gagal membaca daftar plugin",
+  "pluginsReadingPlugins": "Membaca plugin…",
+  "pluginsDshOfficial": "Resmi DSH",
+  "pluginsOfficialToggleOnly": "Komponen resmi hanya dapat diaktifkan atau dinonaktifkan, dan berlaku untuk semua obrolan di host ini",
+  "pluginsOfficial": "Resmi",
+  "pluginsNoThirdParty": "Belum ada plugin pihak ketiga",
+  "pluginsPluginsDescription": "Tambahkan alat, memori, dan model ke DSH",
+  "pluginsBrowseMarket": "Jelajahi plugin",
+  "pluginsLoading": "Memuat",
+  "pluginsIslandClosed": "Antarmuka plugin ditutup",
+  "pluginsReopen": "Buka ulang",
+  "pluginsOpenBrowserHost": "Buka {host} di browser Anda?",
+  "@pluginsOpenBrowserHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSearch": "Cari plugin",
+  "pluginsMarketLoading": "Memuat direktori plugin…",
+  "pluginsMarketLoadFailed": "Gagal membuka direktori plugin",
+  "pluginsMarketInvalid": "Format direktori tidak valid",
+  "pluginsAll": "Semua",
+  "pluginsMarketCount": "{count, plural, =1{1 plugin} other{{count} plugin}} · dari dshfind",
+  "@pluginsMarketCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsHideWeb": "Sembunyikan plugin Web",
+  "pluginsShowWebCount": "{count, plural, =1{Tampilkan 1 plugin Web} other{Tampilkan {count} plugin Web}}",
+  "@pluginsShowWebCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsNoCategoryPlugins": "Tidak ada plugin dalam kategori ini",
+  "pluginsNoSearchResults": "Tidak ada hasil untuk “{query}”",
+  "@pluginsNoSearchResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsFailureDetails": "{title} · Ketuk untuk melihat",
+  "@pluginsFailureDetails": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsFeatured": "Direkomendasikan",
+  "pluginsInstalledRemoteRestart": "“{name}” terpasang. Mulai ulang DSH di {host} untuk menerapkannya.",
+  "@pluginsInstalledRemoteRestart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsInstalledNamed": "“{name}” terpasang",
+  "@pluginsInstalledNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsInstallCancelled": "Pemasangan dibatalkan",
+  "pluginsInstallFailureNamed": "“{name}” {reason}",
+  "@pluginsInstallFailureNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsRestartRequired": "Engine perlu dimulai ulang",
+  "pluginsRestartExplanation": "Mulai ulang engine untuk menerapkan “{name}”. Balasan yang sedang berjalan akan dihentikan.",
+  "@pluginsRestartExplanation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsRestartEngine": "Mulai ulang engine",
+  "pluginsAllowBuildScripts": "Izinkan skrip build?",
+  "pluginsBuildScriptPackages": "Paket ini menjalankan skrip saat pemasangan:",
+  "pluginsBuildScriptWarning": "Skrip berjalan dengan izin DSH di {host} dan dapat membaca serta menulis file dan mengakses internet. Izinkan hanya jika Anda mempercayai plugin ini.",
+  "@pluginsBuildScriptWarning": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsThisDevice": "Perangkat ini",
+  "pluginsAllowRetry": "Izinkan dan coba lagi",
+  "pluginsUpdateNamed": "Perbarui “{name}”?",
+  "@pluginsUpdateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUninstallNamed": "Hapus instalan “{title}”?",
+  "@pluginsUninstallNamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUninstallExplanation": "Plugin akan dihapus dari {host}. Data dan pengaturannya tetap ada.",
+  "@pluginsUninstallExplanation": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsThisHost": "Host ini",
+  "pluginsUninstall": "Hapus instalan",
+  "pluginsUninstalledNamed": "“{title}” dihapus instalannya",
+  "@pluginsUninstalledNamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsRestartNow": "Mulai ulang sekarang",
+  "pluginsUninstallFailed": "Gagal menghapus instalan",
+  "pluginsThatComputer": "Komputer itu",
+  "pluginsCommandAfterInstall": "Setelah pemasangan, mulai ulang DSH di komputer itu, lalu segarkan di sini",
+  "pluginsError": "Kesalahan",
+  "pluginsInventoryTitle": "Daftar plugin",
+  "pluginsGlobalPlugins": "Plugin global",
+  "pluginsAgentPresets": "Preset agen",
+  "pluginsInventoryReadFailed": "Gagal membaca daftar plugin",
+  "pluginsComponentCount": "{count, plural, =1{1 komponen} other{{count} komponen}}",
+  "@pluginsComponentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsEnabledCount": "{count, plural, =1{1 aktif} other{{count} aktif}}",
+  "@pluginsEnabledCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsErrorCount": "{count, plural, =1{1 kesalahan} other{{count} kesalahan}}",
+  "@pluginsErrorCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsNoPlugins": "Tidak ada plugin",
+  "pluginsNoMatchingPlugins": "Tidak ada plugin yang cocok",
+  "pluginsPresetLoadFailed": "Gagal memuat preset ini",
+  "pluginsPresetNoPlugins": "Preset ini tidak memiliki plugin",
+  "pluginsStandard": "Standar",
+  "pluginsMinimal": "Minimal",
+  "pluginsDefaultPresetName": "{name} (default)",
+  "@pluginsDefaultPresetName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSystemComponents": "Komponen sistem",
+  "pluginsCount": "{count, plural, =1{1 item} other{{count} item}}",
+  "@pluginsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsSource": "Sumber",
+  "pluginsDisableCondition": "Dinonaktifkan saat",
+  "pluginsProvidedByPreset": "Disediakan oleh preset",
+  "pluginsDetailsTitle": "Detail plugin",
+  "pluginsPackageInfoError": "Info paket tidak valid: {error}",
+  "@pluginsPackageInfoError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsInstalling": "Memasang",
+  "pluginsGet": "Ambil",
+  "pluginsLoadingCannotCancel": "Memuat plugin. Langkah ini tidak dapat dibatalkan.",
+  "pluginsInstallDuration": "Memerlukan satu atau dua menit. Anda dapat meninggalkan halaman ini.",
+  "pluginsViewInstallLogs": "Lihat log pemasangan",
+  "pluginsViewDetails": "Lihat detail",
+  "pluginsCopyCommand": "Salin perintah",
+  "pluginsCommandCopied": "Perintah tersalin",
+  "pluginsMissingFiles": "File plugin tidak ada. Pasang ulang untuk memperbaikinya.",
+  "pluginsNotDshPlugin": "Bukan plugin DSH, tidak dapat dimuat",
+  "pluginsIncompatible": "Tidak kompatibel dengan versi DSH ini, tidak dimuat",
+  "pluginsRequiresDshVersion": "Memerlukan DSH {requiredVersion}, saat ini {currentVersion}, tidak dimuat",
+  "@pluginsRequiresDshVersion": {
+    "placeholders": {
+      "requiredVersion": {
+        "type": "String"
+      },
+      "currentVersion": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsLoadFailure": "Gagal memuat: {reason}",
+  "@pluginsLoadFailure": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUnknownReason": "Alasan tidak diketahui",
+  "pluginsBundleProblem": "Masalah: {reason}",
+  "@pluginsBundleProblem": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsRefreshFailure": "Gagal menyegarkan: {reason}",
+  "@pluginsRefreshFailure": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsTitle": "Plugin",
+  "pluginsRefresh": "Segarkan",
+  "pluginsMarketTitle": "Pasar plugin",
+  "pluginsConnectToManage": "Terhubung ke engine untuk mengelola plugin",
+  "pluginsSafeModeOperationsBlocked": "Plugin tidak dapat dipasang atau dihapus instalannya dalam Mode Aman",
+  "pluginsRelayToggleOnly": "{host} · Relay hanya mendukung mengaktifkan atau menonaktifkan plugin. Pasang di komputer itu.",
+  "@pluginsRelayToggleOnly": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsInstallThisPhone": "Pasang ke: Ponsel ini",
+  "pluginsInstallHost": "Pasang ke: {host}",
+  "@pluginsInstallHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsOfflineDescription": "Plugin yang terpasang muncul saat engine berjalan. Anda dapat menjelajahi pasar sekarang.",
+  "pluginsIconChanged": "Ikon dipilih. Kembali ke layar utama untuk melihat perubahannya.",
+  "pluginsIconChangeFailed": "Gagal mengubah ikon. Coba lagi nanti.",
+  "pluginsTheme": "Tema",
+  "pluginsAppearance": "Tampilan",
+  "pluginsColors": "Warna",
+  "pluginsFeatureIcons": "Ikon fitur",
+  "pluginsAppIcon": "Ikon aplikasi",
+  "pluginsPet": "Peliharaan",
+  "pluginsCustomColor": "Kustom",
+  "pluginsColorLabel": "Warna: {label}",
+  "@pluginsColorLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsCoral": "Koral",
+  "pluginsRouge": "Merah tua",
+  "pluginsOchre": "Oker",
+  "pluginsMoss": "Lumut",
+  "pluginsLake": "Danau",
+  "pluginsIndigo": "Nila",
+  "pluginsHue": "Rona",
+  "pluginsWallpaper": "Wallpaper",
+  "pluginsFollowWallpaper": "Gunakan warna wallpaper",
+  "pluginsAllowHighPower": "Izinkan penggunaan daya latar belakang tinggi",
+  "pluginsVivoBatteryPath": "Baterai › Pengelolaan konsumsi daya latar belakang › {app}",
+  "@pluginsVivoBatteryPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsXiaomiBatterySetting": "Penghemat baterai: Tanpa pembatasan",
+  "pluginsXiaomiBatteryPath": "Kelola aplikasi › {app} › Penghemat baterai",
+  "@pluginsXiaomiBatteryPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsHuaweiBatterySetting": "Izinkan aktivitas latar belakang",
+  "pluginsHuaweiBatteryPath": "Baterai › Peluncuran aplikasi › {app}",
+  "@pluginsHuaweiBatteryPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsOppoBatterySetting": "Izinkan aktivitas latar belakang",
+  "pluginsOppoBatteryPath": "Baterai › Pengelolaan baterai aplikasi › {app}",
+  "@pluginsOppoBatteryPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSamsungBatterySetting": "Baterai: Tanpa batasan",
+  "pluginsSamsungBatteryPath": "Aplikasi › {app} › Baterai",
+  "@pluginsSamsungBatteryPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsVivoBatteryStep": "Aktifkan “Izinkan penggunaan daya latar belakang tinggi”",
+  "pluginsXiaomiBatteryFullPath": "Pengaturan aplikasi › Kelola aplikasi › {app} › Penghemat baterai › Tanpa pembatasan",
+  "@pluginsXiaomiBatteryFullPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsXiaomiAutostart": "Aktifkan “Mulai otomatis” di halaman yang sama",
+  "pluginsHuaweiBatteryStep": "Nonaktifkan “Kelola otomatis” dan aktifkan “Izinkan aktivitas latar belakang”",
+  "pluginsOppoBatteryStep": "Aktifkan “Izinkan aktivitas latar belakang”",
+  "pluginsSamsungBatteryStep": "Pilih “Tanpa batasan”",
+  "pluginsBackgroundTitle": "Berjalan di latar belakang",
+  "pluginsBackgroundDescription": "Biarkan obrolan selesai di latar belakang",
+  "pluginsSystem": "Sistem",
+  "pluginsSystemBatteryOptimization": "Optimasi baterai sistem",
+  "pluginsTurnedOff": "Nonaktif",
+  "pluginsNotTurnedOff": "Aktif",
+  "pluginsStayOnline": "Tetap daring",
+  "pluginsKeepEngineNotification": "Pertahankan notifikasi “Engine berjalan”",
+  "pluginsLockInRecents": "Kunci {app} di aplikasi terbaru",
+  "@pluginsLockInRecents": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsPhoneBrands": "Merek ponsel",
+  "pluginsOtherBrands": "Merek lain",
+  "pluginsConnectedHost": "Terhubung ({host})",
+  "@pluginsConnectedHost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsConnectionError": "Gagal terhubung: {error}",
+  "@pluginsConnectionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsConnecting": "Menghubungkan",
+  "pluginsDiagnosticsCopied": "Diagnostik tersalin",
+  "pluginsDiagnostics": "Diagnostik",
+  "pluginsDiagnosticsDescription": "Sertakan dengan laporan bug. Tidak ada kunci API atau token.",
+  "pluginsRuntime": "Runtime",
+  "pluginsArchitecture": "Arsitektur",
+  "pluginsBundledVersion": "Versi bawaan",
+  "pluginsInstalledVersion": "Versi terpasang",
+  "pluginsErrorLabel": "Kesalahan",
+  "pluginsConnection": "Koneksi",
+  "pluginsAddress": "Alamat",
+  "pluginsClient": "Klien",
+  "pluginsConfigured": "Ditetapkan",
+  "pluginsExport": "Ekspor",
+  "pluginsCopyDiagnostics": "Salin diagnostik",
+  "pluginsDiagnosticsContents": "Hanya versi dan status koneksi",
+  "pluginsNotificationsPartlyBlocked": "Sebagian diblokir sistem",
+  "pluginsNotificationsBlocked": "Diblokir sistem",
+  "pluginsTurnedOn": "Aktif",
+  "pluginsNotifications": "Notifikasi",
+  "pluginsNotificationSettingsFailed": "Gagal membuka pengaturan sistem. Aktifkan notifikasi di Pengaturan → Aplikasi → DSH Go → Notifikasi.",
+  "pluginsSystemNotificationsOff": "Notifikasi sistem nonaktif",
+  "pluginsBackgroundNoAlerts": "Anda tidak akan mendapat notifikasi saat aplikasi di latar belakang",
+  "pluginsApprovalNotificationsOff": "Notifikasi “Perlu persetujuan” nonaktif",
+  "pluginsBackgroundNoApprovalAlerts": "Anda tidak akan mendapat notifikasi persetujuan saat aplikasi di latar belakang",
+  "pluginsDoneNotificationsOff": "Notifikasi “Putaran selesai” nonaktif",
+  "pluginsBackgroundNoDoneAlerts": "Anda tidak akan mendapat notifikasi selesai atau kesalahan saat aplikasi di latar belakang",
+  "pluginsTurnOn": "Aktifkan",
+  "pluginsNotificationsDescription": "Dapatkan notifikasi saat obrolan selesai atau memerlukan Anda",
+  "pluginsAllowNotifications": "Izinkan notifikasi",
+  "pluginsNotificationsAndBanners": "Notifikasi sistem dan banner atas",
+  "pluginsAlerts": "Notifikasi",
+  "pluginsRemoteAlertsRequirement": "Notifikasi host jarak jauh memerlukan aplikasi berjalan dan terhubung",
+  "pluginsTurnComplete": "Putaran selesai",
+  "pluginsReplyPreview": "Sertakan awal balasan",
+  "pluginsErrorOrStopped": "Kesalahan atau dihentikan",
+  "pluginsErrorOrStoppedDescription": "Permintaan gagal, engine dimulai ulang, atau dihentikan",
+  "pluginsApprovalDescription": "Persetujuan diperlukan untuk menjalankan perintah, mengubah file, dan lainnya",
+  "pluginsQuestions": "Pertanyaan untuk Anda",
+  "pluginsQuestionsDescription": "AI memerlukan jawaban Anda",
+  "pluginsSystemSettings": "Pengaturan sistem",
+  "pluginsLockScreenPrivacy": "Isi obrolan tetap tersembunyi di layar kunci",
+  "pluginsSoundBannerLockScreen": "Suara, banner, dan layar kunci",
+  "pluginsEnableFloatingNotifications": "Aktifkan “Notifikasi mengambang” jika banner tidak muncul",
+  "pluginsPersonalPreferences": "Preferensi pribadi",
+  "pluginsPreferencesDescription": "Obrolan baru akan mengikuti petunjuk ini",
+  "pluginsPreferencesHint": "Misalnya: Balas dalam bahasa Tionghoa. Saya terutama menulis Flutter.",
+  "pluginsSaving": "Menyimpan",
+  "pluginsShareLink": "Bagikan tautan",
+  "pluginsInstallPlugin": "Pasang plugin",
+  "pluginsImportProfile": "Impor pengaturan",
+  "pluginsImportTo": "Impor ke",
+  "pluginsInstallTo": "Pasang ke",
+  "pluginsVerification": "Verifikasi",
+  "pluginsSize": "Ukuran",
+  "pluginsVerified": "Terverifikasi",
+  "pluginsVerificationMismatch": "Verifikasi tidak cocok",
+  "pluginsCannotVerify": "Tidak dapat diverifikasi",
+  "pluginsVerifying": "Memverifikasi",
+  "pluginsPresets": "Preset",
+  "pluginsSkills": "Keterampilan",
+  "pluginsAdded": "Ditambahkan",
+  "pluginsModified": "Diubah",
+  "pluginsNoChanges": "Tidak perlu perubahan",
+  "pluginsUnavailable": "Tidak tersedia",
+  "pluginsHostProfileReadFailed": "Gagal membaca pengaturan host ini",
+  "pluginsAlreadyMatches": "Host ini sudah sesuai",
+  "pluginsUnsuccessful": "Gagal",
+  "pluginsSkipped": "Dilewati",
+  "pluginsView": "Periksa",
+  "pluginsImport": "Impor",
+  "pluginsHostPluginsReadFailed": "Gagal membaca plugin host ini",
+  "pluginsUpdateTo": "Perbarui ke {version}",
+  "@pluginsUpdateTo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsImportCount": "{count, plural, =1{Impor 1 item} other{Impor {count} item}}",
+  "@pluginsImportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsImporting": "Mengimpor",
+  "pluginsInstallingActive": "Memasang",
+  "pluginsImportFailedCount": "{count, plural, =1{1 item gagal} other{{count} item gagal}}",
+  "@pluginsImportFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsCouldNotInstall": "Gagal memasang",
+  "pluginsEngineRestartToApply": "Mulai ulang engine untuk menerapkan",
+  "pluginsRemoteRestartToApply": "Mulai ulang DSH di {host} untuk menerapkan",
+  "@pluginsRemoteRestartToApply": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsImportedCount": "{count, plural, =1{1 item diimpor} other{{count} item diimpor}}",
+  "@pluginsImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsLocalPluginUnshareable": "Plugin ini dipasang secara lokal dan tidak dapat dibagikan",
+  "pluginsSharePlugin": "Bagikan plugin",
+  "pluginsPluginCount": "{count, plural, =1{1 plugin} other{{count} plugin}}",
+  "@pluginsPluginCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsSettingsCount": "{count, plural, =1{1 pengaturan} other{{count} pengaturan}}",
+  "@pluginsSettingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsPresetCount": "{count, plural, =1{1 preset} other{{count} preset}}",
+  "@pluginsPresetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsSkillCount": "{count, plural, =1{1 keterampilan} other{{count} keterampilan}}",
+  "@pluginsSkillCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsNothingSelected": "Tidak ada yang dipilih",
+  "pluginsNext": "Berikutnya",
+  "pluginsNothingToShare": "Tidak ada yang dibagikan",
+  "pluginsProfileReadFailed": "Gagal membaca pengaturan",
+  "pluginsShareProfile": "Bagikan konfigurasi",
+  "pluginsFileCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "@pluginsFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsShareNeedsUpdate": "Perbarui aplikasi untuk membuka ini",
+  "pluginsShareUnusable": "Kode berbagi ini tidak dapat dipakai",
+  "pluginsShareDamaged": "Kode berbagi ini tidak lengkap atau rusak",
+  "pluginsShareFileReadFailed": "Gagal membaca file ini",
+  "pluginsShareOpenFailed": "Gagal membuka kode berbagi ini",
+  "pluginsPluginShareTitle": "Plugin DSH Go",
+  "pluginsShareSheetOpenFailed": "Gagal membuka berbagi",
+  "pluginsSavePermissionDenied": "Gagal menyimpan tanpa izin penyimpanan",
+  "pluginsQrCode": "Kode QR",
+  "pluginsSaveAsFile": "Simpan sebagai file",
+  "pluginsGistLinkReady": "Tautan Gist dibuat",
+  "pluginsTooLargeShareFile": "Konten terlalu banyak. Bagikan sebagai file.",
+  "pluginsGenerateLink": "Buat tautan",
+  "pluginsGitHubToken": "Token GitHub",
+  "pluginsGistPermissionNeeded": "Izin Gist diperlukan",
+  "pluginsGenerateGistLink": "Buat tautan Gist",
+  "pluginsShareQrCode": "Kode QR kode berbagi",
+  "pluginsUpdateCurrentWarning": "Versi saat ini akan dihapus instalannya, lalu {to} dipasang. Jika pemasangan gagal, plugin perlu dipasang ulang.",
+  "@pluginsUpdateCurrentWarning": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUpdateVersionWarning": "{from} akan dihapus instalannya, lalu {to} dipasang. Jika pemasangan gagal, plugin perlu dipasang ulang.",
+  "@pluginsUpdateVersionWarning": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUninstalledRestartLocal": "“{title}” dihapus instalannya. Mulai ulang engine untuk menyelesaikan penghapusannya.",
+  "@pluginsUninstalledRestartLocal": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsUninstalledRestartRemote": "“{title}” dihapus instalannya. Mulai ulang DSH di {host} untuk menyelesaikan penghapusannya.",
+  "@pluginsUninstalledRestartRemote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsEnableFailed": "Gagal mengaktifkan",
+  "pluginsDisableFailed": "Gagal menonaktifkan",
+  "pluginsEnabledRestartLocal": "Diaktifkan. Mulai ulang engine untuk menerapkannya.",
+  "pluginsEnabledRestartRemote": "Diaktifkan. Mulai ulang DSH di {host} untuk menerapkannya.",
+  "@pluginsEnabledRestartRemote": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsDisabledRestartLocal": "Dinonaktifkan. Mulai ulang engine untuk menerapkannya.",
+  "pluginsDisabledRestartRemote": "Dinonaktifkan. Mulai ulang DSH di {host} untuk menerapkannya.",
+  "@pluginsDisabledRestartRemote": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsRelayCommandInstruction": "DSH Remote hanya mendukung mengaktifkan atau menonaktifkan plugin. Jalankan ini di terminal pada {host}:",
+  "@pluginsRelayCommandInstruction": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsPermissionLocalThirdParty": "Plugin berjalan dengan izin DSH: plugin dapat membaca dan menulis file, menjalankan perintah, serta membaca kunci API dan penyimpanan ponsel yang telah Anda izinkan. Plugin tidak dibatasi oleh sandbox ruang kerja. Disediakan oleh pihak ketiga dan tidak ditinjau oleh DSH.",
+  "pluginsPermissionLocalTrusted": "Plugin berjalan dengan izin DSH: plugin dapat membaca dan menulis file, menjalankan perintah, serta membaca kunci API dan penyimpanan ponsel yang telah Anda izinkan. Plugin tidak dibatasi oleh sandbox ruang kerja. Pasang hanya plugin yang Anda percayai.",
+  "pluginsPermissionRemoteThirdParty": "Plugin berjalan dengan izin DSH: plugin dapat membaca dan menulis file, menjalankan perintah, serta membaca kunci API. Plugin tidak dibatasi oleh sandbox ruang kerja. Disediakan oleh pihak ketiga dan tidak ditinjau oleh DSH.",
+  "pluginsPermissionRemoteTrusted": "Plugin berjalan dengan izin DSH: plugin dapat membaca dan menulis file, menjalankan perintah, serta membaca kunci API. Plugin tidak dibatasi oleh sandbox ruang kerja. Pasang hanya plugin yang Anda percayai.",
+  "pluginsSelectedQrCount": "{count, plural, =1{1 item dipilih} other{{count} item dipilih}} · Kode QR tersedia",
+  "@pluginsSelectedQrCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsSelectedFileCount": "{count, plural, =1{1 item dipilih} other{{count} item dipilih}} · Bagikan sebagai file",
+  "@pluginsSelectedFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsListSeparator": ", ",
+  "pluginsActionFailure": "{action}: {reason}",
+  "@pluginsActionFailure": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsInventorySemantics": "{title}, {status}",
+  "@pluginsInventorySemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginsSettingsChanges": "{shown} dan lainnya · {count, plural, =1{1 item} other{{count} item}}",
+  "@pluginsSettingsChanges": {
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsLoadStatus": "Status pemuatan",
+  "pluginsLoadPartial": "Aktif sebagian",
+  "pluginsLoadFailed": "Gagal memuat",
+  "pluginsLoadNotReady": "Belum siap",
+  "pluginsLoadMetadata": "Diagnostik metadata",
+  "pluginsLoadRunningCount": "{running} dari {total} komponen berjalan",
+  "pluginsLoadUnreported": "Belum dilaporkan",
+  "pluginsLoadNoRuntimeDetail": "Host tidak mengembalikan detail kesalahan runtime. Periksa log engine-nya.",
+  "pluginsLoadRemoteLogs": "Periksa log engine di host ini.",
+  "@pluginsLoadRunningCount": {
+    "placeholders": {
+      "running": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

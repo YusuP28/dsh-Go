@@ -1,0 +1,75 @@
+{
+  "backupRecordFailed": "Ponsel gagal menyimpan catatan pemulihan. Simpan ID percakapan di atas dan periksa target; jangan impor ulang.",
+  "backupSearchKeywords": "cadangan,pulihkan,migrasi,salin percakapan,sinkron,backup,restore",
+  "backupTitle": "Cadangan percakapan",
+  "backupHint": "Cadangkan ke ponsel ini, lalu ganti host untuk memulihkan ke ruang kerja yang sudah ada. Setiap pemulihan membuat percakapan baru; lampiran, file sumber, dan relasi antar sesi tidak disertakan.",
+  "backupCancelled": "Dibatalkan. Cadangan yang sudah diverifikasi dan disimpan tetap tersedia.",
+  "backupUnknown": "Hasil perlu diperiksa. Hubungkan kembali ke target awal untuk menanyakan hasilnya, atau periksa dulu di host tersebut. Tidak ada impor ulang otomatis.",
+  "backupFailed": "Operasi gagal ({code}). Periksa koneksi atau penyimpanan sebelum mencoba lagi.",
+  "@backupFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSaved": "Tersimpan {count} cadangan.",
+  "@backupSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSavedCloseFailed": "Tersimpan {count} cadangan. Handle ekspor di sumber gagal ditutup; koneksi terputus atau tidak ada aktivitas akan melepaskannya.",
+  "@backupSavedCloseFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreConfirm": "Pulihkan “{title}” ke “{workspace}”? Ini membuat percakapan baru tanpa menggabungkan atau menimpa riwayat yang ada.",
+  "@backupRestoreConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "workspace": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestored": "Dipulihkan. Percakapan baru: {id}",
+  "@backupRestored": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoredDetached": "Riwayat dipulihkan tetapi tidak terhubung ke ruang kerja. ID percakapan: {id}. Cari di target; jangan impor ulang.",
+  "@backupRestoredDetached": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "backupOriginalDevice": "Gunakan identitas perangkat Remote yang sama untuk terhubung ke target awal dan menanyakan hasil pengiriman.",
+  "backupStorageFailed": "Cadangan tidak dapat dibaca. Periksa penyimpanan aplikasi dan kunci sistem. Cadangan yang ada tidak akan direset atau ditimpa.",
+  "backupConnectHost": "Hubungkan host Remote yang sudah dipasangkan untuk mencadangkan atau memulihkan percakapan.",
+  "backupNoWorkspace": "Menunggu ruang kerja dari host. Jika belum ada, buat dulu di host.",
+  "backupWorkspace": "Seluruh ruang kerja",
+  "backupToPhone": "Cadangkan ke ponsel",
+  "backupExportUnsupported": "Host ini tidak menyediakan ekspor sesi. Perbarui plugin Remote-nya.",
+  "backupImportUnsupported": "Host ini tidak menyediakan impor sesi. Perbarui plugin Remote-nya.",
+  "backupPending": "Pemulihan yang perlu diperiksa",
+  "backupCheck": "Periksa",
+  "backupAcknowledge": "Sudah diperiksa di target",
+  "backupAcknowledgeConfirm": "Sudah diperiksa di target? Menghapus catatan tertunda ini mengizinkan impor manual lagi, yang dapat membuat percakapan ganda.",
+  "backupOnPhone": "Cadangan di ponsel ini",
+  "backupEmpty": "Belum ada cadangan. Cadangan hanya disimpan di ponsel ini dan akan hilang saat aplikasi dihapus.",
+  "backupRestore": "Pulihkan ke ruang kerja saat ini",
+  "backupDeleteConfirm": "Hapus cadangan lokal ini dan catatan pemulihannya? Percakapan di host tidak akan dihapus."
+}
