@@ -1,6 +1,6 @@
 # Pelaporan masalah keamanan
 
-[中文](SECURITY.md) · [English](SECURITY.en.md) · [Ringkasan proyek](README.id.md)
+[中文](SECURITY.md) · [English](SECURITY.en.md) · [Ringkasan proyek](README.md)
 
 Jangan kirim detail eksploitasi, kunci API, kunci privat, data pengguna nyata, atau paket diagnostik lengkap ke Issue, komentar, maupun Pull Request publik.
 
