@@ -102,6 +102,29 @@ jobs:
         run: |
           flutter pub get --enforce-lockfile
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+      - name: Maven mirror
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/maven-mirror.gradle" <<'EOF'
+          // Maven Central rate-limits shared runner IPs (HTTP 429). Google's
+          // mirror is a full copy of it and is not rate-limited.
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = mirror }
+              }
+          }
+
+          gradle.allprojects { project ->
+              project.buildscript.repositories {
+                  maven { url = mirror }
+              }
+              project.repositories {
+                  maven { url = mirror }
+              }
+          }
+          EOF
       - name: Build the APK
         env:
           # The runner image points ANDROID_NDK_HOME at its own NDK; tawcroot
