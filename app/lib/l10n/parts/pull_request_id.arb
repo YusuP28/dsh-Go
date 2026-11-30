@@ -26,7 +26,7 @@
   "pullRequestChecksTruncated": "Hanya 100 pertama yang ditampilkan",
   "pullRequestChecksShowRest": "{count} lainnya",
   "pullRequestChecksHideRest": "Tampilkan lebih sedikit",
-  "pullRequestReview": "Tinjuan",
+  "pullRequestReview": "Tinjauan",
   "pullRequestReviewNone": "Belum ada tinjauan",
   "pullRequestReviewWaiting": "Menunggu tinjauan",
   "pullRequestMerge": "Gabung",
