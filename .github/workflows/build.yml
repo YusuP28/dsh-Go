@@ -116,6 +116,10 @@ jobs:
           beforeSettings { settings ->
               settings.pluginManagement.repositories {
                   maven { url = mirror }
+                  // An explicit repository list replaces the default portal for
+                  // builds without pluginManagement (Flutter's included gradle
+                  // build), and kotlin-dsl lives only on the portal.
+                  gradlePluginPortal()
               }
               settings.dependencyResolutionManagement.repositories {
                   maven { url = mirror }
