@@ -1,7 +1,12 @@
 # Builds the dsh-go APK on a Linux runner and uploads it as an artifact:
 #
-#   gh workflow run build.yml --ref main
-#   gh run download <run-id> -n dshgo-apk -D app/build/apk
+#   gh workflow run build.yml --ref main                      (arm64, release)
+#   gh workflow run build.yml -f flavor=all -f mode=release    (split per ABI)
+#   git push origin main:build-all                             (same, via a branch)
+#
+# The push trigger exists because a fork without manual dispatch enabled cannot
+# run the workflow from the UI; any build-* branch builds the flavor in its name
+# (build-arm64, build-x64, build-all).
 #
 # The APK is release mode without the licensed companion pack (it stays out of
 # the repository, docs/release.md) and without the star prompt. Without a
@@ -13,19 +18,17 @@ on:
   workflow_dispatch:
     inputs:
       flavor:
-        description: 'ABI flavor: arm64 (phone) or x64 (emulator)'
+        description: 'ABI flavor: arm64 (phone), x64 (emulator) or all (split per ABI)'
         required: true
         default: arm64
         type: choice
-        options: [arm64, x64]
+        options: [arm64, x64, all]
       mode:
         description: 'Build mode'
         required: true
         default: release
         type: choice
         options: [release, debug]
-  # Push-triggered builds: any build-* branch builds arm64 release, so a fork
-  # without manual dispatch enabled can still produce an APK.
   push:
     branches: [build-*]
 
@@ -36,14 +39,10 @@ concurrency:
   group: build-apk-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  DSH_FLAVOR: ${{ inputs.flavor || 'arm64' }} # the push trigger has no inputs
-  DSH_MODE: ${{ inputs.mode || 'release' }}
-
 jobs:
   apk:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       # Project dependencies use the repo's Aliyun mirror defaults: Maven
       # Central answers 429 to shared runner IPs. Plugins and buildscript
@@ -53,6 +52,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Resolve the build target
+        id: target
+        run: |
+          # A dispatch passes its inputs; a push uses the branch suffix.
+          flavor="${{ inputs.flavor }}"
+          if [[ -z $flavor ]]; then
+            flavor="${GITHUB_REF_NAME#build-}"
+          fi
+          if [[ -z $flavor ]]; then
+            flavor=arm64
+          fi
+          case "$flavor" in
+            arm64 | x64 | all) ;;
+            *) echo "unknown flavor: $flavor" >&2; exit 1 ;;
+          esac
+          echo "flavor=$flavor" >> "$GITHUB_OUTPUT"
+          echo "mode=${{ inputs.mode || 'release' }}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
@@ -70,16 +86,12 @@ jobs:
           if [[ ! -d "$ANDROID_HOME/ndk/$version" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version"
           fi
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME-<unset>}"
-          ls "$ANDROID_HOME/ndk"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "path=$ANDROID_HOME/ndk/$version" >> "$GITHUB_OUTPUT"
       - name: Cache the NDK
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.ndk.outputs.path }}
-          key: ndk-${{ steps.ndk.outputs.version }}
+          key: ndk-${{ steps.ndk.outputs.path }}
       # The PRoot runtime bundle, same cache as the Runtime workflow.
       - name: Restore the download cache
         id: cache
@@ -89,10 +101,13 @@ jobs:
           key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
           restore-keys: runtime-downloads-v1-
       - name: Build the runtime
+        env:
+          FLAVOR: ${{ steps.target.outputs.flavor }}
         run: |
-          case "$DSH_FLAVOR" in
+          case "$FLAVOR" in
             arm64) runtime/build-runtime.sh arm64-v8a ;;
             x64) runtime/build-runtime.sh x86_64 ;;
+            all) runtime/build-runtime.sh ;; # both ABIs, x86_64 first
           esac
       - name: Save the download cache
         if: steps.cache.outputs.cache-hit != 'true'
@@ -139,12 +154,14 @@ jobs:
           # The runner image points ANDROID_NDK_HOME at its own NDK; tawcroot
           # refuses anything but the pinned revision.
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.path }}
+          FLAVOR: ${{ steps.target.outputs.flavor }}
+          MODE: ${{ steps.target.outputs.mode }}
         run: |
-          tooling/build-apk.sh -f "$DSH_FLAVOR" --"$DSH_MODE" --no-companion --no-star
+          tooling/build-apk.sh -f "$FLAVOR" --"$MODE" --no-companion --no-star
       - name: Upload the APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dshgo-${{ env.DSH_FLAVOR }}-${{ env.DSH_MODE }}
-          path: app/build/app/outputs/flutter-apk/app-${{ env.DSH_FLAVOR }}-${{ env.DSH_MODE }}.apk
+          name: dshgo-${{ steps.target.outputs.flavor }}-${{ steps.target.outputs.mode }}
+          path: app/build/app/outputs/flutter-apk/*.apk
           retention-days: 14
           if-no-files-found: error
