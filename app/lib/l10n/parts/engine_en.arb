@@ -374,5 +374,8 @@
   "engineFieldEditOnWeb": "Edit this item on the web",
   "engineSettingsHostChanged": "The host changed. Reopen these settings to edit.",
   "engineSecretTargetChanged": "This field changed. Reopen it to edit.",
-  "engineSettingsGroupCount": "{count, plural, =1{1 setting} other{{count} settings}}"
+  "engineSettingsGroupCount": "{count, plural, =1{1 setting} other{{count} settings}}",
+  "engineProviderPreset": "Preset",
+  "engineProviderPresetNone": "Manual",
+  "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself."
 }

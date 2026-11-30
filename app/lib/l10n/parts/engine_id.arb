@@ -719,5 +719,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "engineProviderPreset": "Preset",
+  "engineProviderPresetNone": "Manual",
+  "engineProviderPresetHint": "Mengisi nama dan Base URL. API key tetap diisi sendiri."
 }
