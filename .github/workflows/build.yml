@@ -61,7 +61,7 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Cache the NDK
-        uses: actions/cache@0408b0e41e60c3cd968537c5fdf2ff0b52ddaccc # v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.ANDROID_HOME }}/ndk/${{ steps.ndk.outputs.version }}
           key: ndk-${{ steps.ndk.outputs.version }}
