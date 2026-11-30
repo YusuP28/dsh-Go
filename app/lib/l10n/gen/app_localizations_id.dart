@@ -18290,7 +18290,7 @@ class L10nId extends L10n {
   String get pullRequestChecksHideRest => 'Tampilkan lebih sedikit';
 
   @override
-  String get pullRequestReview => 'Tinjuan';
+  String get pullRequestReview => 'Tinjauan';
 
   @override
   String get pullRequestReviewNone => 'Belum ada tinjauan';
