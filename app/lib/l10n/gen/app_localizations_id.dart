@@ -8933,6 +8933,77 @@ class L10nId extends L10n {
   String get engineProviderTestConnection => 'Uji koneksi';
 
   @override
+  String get engineProviderResponseTitle => 'Uji respons';
+
+  @override
+  String get engineProviderResponseTestHint => 'Kirim satu permintaan kecil ke setiap model';
+
+  @override
+  String get engineProviderResponseIntro =>
+      'Kirim satu permintaan kecil ke setiap model. Yang menjawab bisa dipakai; yang tidak menjawab tidak bisa dipakai.';
+
+  @override
+  String get engineProviderResponseNotice =>
+      'Uji ini memakai kuota atau biaya sesuai penyedia. Respons berhasil belum tentu gratis; cek tagihan penyedia.';
+
+  @override
+  String get engineProviderResponseStart => 'Uji semua model';
+
+  @override
+  String get engineProviderResponseStop => 'Hentikan';
+
+  @override
+  String get engineProviderResponseTesting => 'Menguji…';
+
+  @override
+  String engineProviderResponseProgress(int done, int total) {
+    return 'Menguji $done dari $total';
+  }
+
+  @override
+  String engineProviderResponseSummary(int ok, int failed) {
+    return '$ok menjawab · $failed tidak menjawab';
+  }
+
+  @override
+  String get engineProviderResponseOk => 'Ada respons';
+
+  @override
+  String get engineProviderResponseTimeout => 'Tidak ada respons · waktu habis';
+
+  @override
+  String get engineProviderResponseNetwork => 'Tidak ada respons · jaringan gagal';
+
+  @override
+  String get engineProviderResponseUnauthorized => 'Tidak ada respons · kunci ditolak';
+
+  @override
+  String get engineProviderResponsePayment => 'Tidak ada respons · perlu pembayaran';
+
+  @override
+  String get engineProviderResponseNotFound => 'Tidak ada respons · model tidak ditemukan';
+
+  @override
+  String get engineProviderResponseRateLimited => 'Tidak ada respons · batas/kuota';
+
+  @override
+  String engineProviderResponseHttp(int status) {
+    return 'Tidak ada respons · HTTP $status';
+  }
+
+  @override
+  String get engineProviderResponseNoModels => 'Penyedia ini belum punya model.';
+
+  @override
+  String get engineProviderResponseUnknownProtocol => 'Protokol penyedia tidak dikenal.';
+
+  @override
+  String get engineProviderResponseKeyHint => 'Isi jika kunci API belum tersimpan di ponsel';
+
+  @override
+  String get engineProviderResponseKeyStored => 'Kosongkan untuk memakai kunci yang tersimpan';
+
+  @override
   String get engineProviderKeyFirst => 'Masukkan kunci API terlebih dahulu';
 
   @override

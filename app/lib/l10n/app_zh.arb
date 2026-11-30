@@ -4770,6 +4770,54 @@
   "engineProviderConfigFile": "由引擎配置文件提供，无法在这里删除",
   "engineProviderTesting": "正在测试",
   "engineProviderTestConnection": "测试连接",
+  "engineProviderResponseTitle": "测试响应",
+  "engineProviderResponseTestHint": "向每个模型发一次很小的请求",
+  "engineProviderResponseIntro": "向每个模型发一次很小的请求。有响应的模型可以使用，没有响应的不能用。",
+  "engineProviderResponseNotice": "测试会消耗服务方的额度或余额。有响应不等于免费，请以服务方的计费为准。",
+  "engineProviderResponseStart": "测试全部模型",
+  "engineProviderResponseStop": "停止",
+  "engineProviderResponseTesting": "正在测试…",
+  "engineProviderResponseProgress": "正在测试 {done}/{total}",
+  "@engineProviderResponseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseSummary": "{ok} 个有响应 · {failed} 个没有响应",
+  "@engineProviderResponseSummary": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseOk": "有响应",
+  "engineProviderResponseTimeout": "没有响应 · 超时",
+  "engineProviderResponseNetwork": "没有响应 · 网络失败",
+  "engineProviderResponseUnauthorized": "没有响应 · Key 被拒绝",
+  "engineProviderResponsePayment": "没有响应 · 需要付费",
+  "engineProviderResponseNotFound": "没有响应 · 找不到模型",
+  "engineProviderResponseRateLimited": "没有响应 · 触发限额",
+  "engineProviderResponseHttp": "没有响应 · HTTP {status}",
+  "@engineProviderResponseHttp": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseNoModels": "这个渠道还没有模型。",
+  "engineProviderResponseUnknownProtocol": "无法识别渠道协议。",
+  "engineProviderResponseKeyHint": "手机上没有保存 Key 时在这里填写",
+  "engineProviderResponseKeyStored": "留空则使用已保存的 Key",
   "engineProviderKeyFirst": "先填写 API Key",
   "engineProviderNoDiscoveredModels": "服务没有列出模型，请手动添加",
   "engineProviderNeedModel": "至少添加一个模型",

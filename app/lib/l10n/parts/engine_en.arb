@@ -243,6 +243,54 @@
   "engineProviderConfigFile": "Provided by the engine config file. Can’t delete it here",
   "engineProviderTesting": "Testing",
   "engineProviderTestConnection": "Test connection",
+  "engineProviderResponseTitle": "Response test",
+  "engineProviderResponseTestHint": "Send one small request to each model",
+  "engineProviderResponseIntro": "Sends one small request to each model. Models that answer can be used; models that do not cannot be used.",
+  "engineProviderResponseNotice": "The test uses provider quota or credit. A successful response does not prove the model is free; check the provider's billing.",
+  "engineProviderResponseStart": "Test all models",
+  "engineProviderResponseStop": "Stop",
+  "engineProviderResponseTesting": "Testing…",
+  "engineProviderResponseProgress": "Testing {done} of {total}",
+  "@engineProviderResponseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseSummary": "{ok} answered · {failed} did not",
+  "@engineProviderResponseSummary": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseOk": "Answered",
+  "engineProviderResponseTimeout": "No response · timed out",
+  "engineProviderResponseNetwork": "No response · network failed",
+  "engineProviderResponseUnauthorized": "No response · key rejected",
+  "engineProviderResponsePayment": "No response · payment required",
+  "engineProviderResponseNotFound": "No response · model not found",
+  "engineProviderResponseRateLimited": "No response · rate/quota limit",
+  "engineProviderResponseHttp": "No response · HTTP {status}",
+  "@engineProviderResponseHttp": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseNoModels": "This provider has no models yet.",
+  "engineProviderResponseUnknownProtocol": "Unknown provider protocol.",
+  "engineProviderResponseKeyHint": "Enter a key if none is saved on this phone",
+  "engineProviderResponseKeyStored": "Leave blank to use the saved key",
   "engineProviderKeyFirst": "Enter an API key first",
   "engineProviderNoDiscoveredModels": "The service listed no models. Add them manually.",
   "engineProviderNeedModel": "Add at least one model",

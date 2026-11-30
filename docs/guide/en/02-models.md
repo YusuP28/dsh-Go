@@ -67,6 +67,7 @@ On the provider's page, tap **Save** to apply right away. While adding or editin
 Tap a provider in the list to open it:
 
 - **Test connection**: reads the model list with the saved key. Uses no tokens.
+- **Response test**: sends one small request to each model. A response means the model can be used; no response means it can't. This spends the provider's quota or credit, and an answer does not prove the model is free.
 - To edit, tap the pencil at the top right, or the API key row. Leave the API key blank to keep the saved one.
 - **Delete provider**: deletes the provider and its API key. Chats using it will need another model.
 

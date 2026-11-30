@@ -18,6 +18,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'provider_form_page.dart';
 import 'provider_model_page.dart';
+import 'provider_response_page.dart';
 import 'provider_widgets.dart';
 
 /// Short protocol name for the hero's figures.
@@ -235,6 +236,14 @@ class _ProviderDetailPageState extends ConsumerState<ProviderDetailPage> {
                   onTap: canEdit ? () => _push(ProviderFormPage(existing: provider)) : null,
                 ),
                 _TestRow(probe: _probe, onTap: _probe is _Testing ? null : () => _test(provider)),
+                ListPageRow(
+                  icon: AppIcons.modelItem,
+                  title: l10n.engineProviderResponseTitle,
+                  subtitle: l10n.engineProviderResponseTestHint,
+                  subtitleMaxLines: 2,
+                  chevron: provider.models.isNotEmpty,
+                  onTap: provider.models.isEmpty ? null : () => _push(ProviderResponsePage(provider: provider)),
+                ),
               ],
             ),
             gap,
