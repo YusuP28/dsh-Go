@@ -67,13 +67,16 @@ jobs:
           if [[ ! -d "$ANDROID_HOME/ndk/$version" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version"
           fi
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME-<unset>}"
+          ls "$ANDROID_HOME/ndk"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "path=$ANDROID_HOME/ndk/$version" >> "$GITHUB_OUTPUT"
       - name: Cache the NDK
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.ANDROID_HOME }}/ndk/${{ steps.ndk.outputs.version }}
+          path: ${{ steps.ndk.outputs.path }}
           key: ndk-${{ steps.ndk.outputs.version }}
-          save-cache-on-termination: true
       # The PRoot runtime bundle, same cache as the Runtime workflow.
       - name: Restore the download cache
         id: cache
@@ -100,6 +103,10 @@ jobs:
           flutter pub get --enforce-lockfile
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
       - name: Build the APK
+        env:
+          # The runner image points ANDROID_NDK_HOME at its own NDK; tawcroot
+          # refuses anything but the pinned revision.
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.path }}
         run: |
           tooling/build-apk.sh -f "$DSH_FLAVOR" --"$DSH_MODE" --no-companion --no-star
       - name: Upload the APK
