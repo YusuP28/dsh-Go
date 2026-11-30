@@ -771,5 +771,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chatHeaderJobs": "{count, plural, =1{1 pekerjaan latar belakang} other{{count} pekerjaan latar belakang}}"
 }

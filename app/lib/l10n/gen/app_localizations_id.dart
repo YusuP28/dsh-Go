@@ -3989,6 +3989,17 @@ class L10nId extends L10n {
   String get chatBackgroundTaskMessage => 'Pesan tugas latar belakang';
 
   @override
+  String chatHeaderJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pekerjaan latar belakang',
+      one: '1 pekerjaan latar belakang',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chatDeclineQuestion => 'Lewati';
 
   @override
@@ -10755,6 +10766,45 @@ class L10nId extends L10n {
   String get featuresPermissionResetDefault => 'Pulihkan default';
 
   @override
+  String get feelSection => 'Suara & getaran';
+
+  @override
+  String get feelHaptics => 'Umpan balik getaran';
+
+  @override
+  String get feelHapticsHint =>
+      'Getaran ringan saat menekan atau berpindah; selesai, menunggu persetujuan, pertanyaan, dan error masing-masing punya ritme sendiri';
+
+  @override
+  String get feelStreamHaptics => 'Getaran saat membalas';
+
+  @override
+  String get feelStreamHapticsHint =>
+      'Terasa saat balasan masuk: kata-kata sangat ringan, paragraf baru sedikit lebih kuat, kode lebih tajam, dan satu getaran saat tiap alat dimulai serta selesai';
+
+  @override
+  String get feelSounds => 'Suara antarmuka';
+
+  @override
+  String get feelSoundsHint =>
+      'Suara singkat saat mengirim, balasan panjang selesai, ada yang menunggu persetujuan, pertanyaan, error, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap';
+
+  @override
+  String get feelLaunchSound => 'Suara pembuka';
+
+  @override
+  String get feelLaunchSoundHint => 'Suara singkat bersama layar pembuka saat aplikasi dibuka';
+
+  @override
+  String get searchKwFeelHaptics => 'getaran,vibrasi,haptic,taktik,umpan balik,sentuhan';
+
+  @override
+  String get searchKwFeelSounds => 'suara,suara antarmuka,efek suara,dering,audio,senyap,sound';
+
+  @override
+  String get searchKwFeelLaunchSound => 'suara pembuka,suara startup,layar pembuka,dering,launch sound';
+
+  @override
   String get fileImageName => 'gambar';
 
   @override
@@ -11272,6 +11322,12 @@ class L10nId extends L10n {
 
   @override
   String get hubTabSubagents => 'Subagen';
+
+  @override
+  String get hubTabJobs => 'Tugas';
+
+  @override
+  String get hubSessionJobs => 'Tugas';
 
   @override
   String get hubPlugins => 'Plugin';
@@ -16575,6 +16631,24 @@ class L10nId extends L10n {
   String get pluginsSettingsReadOnly => 'Pengaturan host ini bersifat hanya baca';
 
   @override
+  String get pluginsImportLocal => 'Impor dari file lokal';
+
+  @override
+  String pluginsImportLocalConfirm(String name, String version) {
+    return 'Paket: $name · Versi: $version\n\nKode plugin ini akan berjalan di engine lokal di ponsel ini.\n\nHanya pasang paket yang kamu percaya.';
+  }
+
+  @override
+  String get pluginsImportLocalInvalid => 'Pilih plugin DSH .tgz yang dibuat dengan npm pack.';
+
+  @override
+  String get pluginsImportLocalTooLarge =>
+      'Paket terlalu besar: arsip maksimal 32 MB terkompresi dan 128 MB setelah dibongkar.';
+
+  @override
+  String get pluginsImportLocalReadFailed => 'Gagal membaca atau menyimpan paket. Pilih lagi filenya.';
+
+  @override
   String get pluginsImportLocalOnly => 'Hanya dapat diimpor ke ponsel ini';
 
   @override
@@ -18119,6 +18193,182 @@ class L10nId extends L10n {
   String plugViewGalleryPicture(int index) {
     return 'Gambar $index';
   }
+
+  @override
+  String get pullRequestRowTitle => 'PR';
+
+  @override
+  String get pullRequestDraft => 'Draf';
+
+  @override
+  String get pullRequestMerged => 'Digabung';
+
+  @override
+  String get pullRequestClosed => 'Ditutup';
+
+  @override
+  String get pullRequestOpen => 'Terbuka';
+
+  @override
+  String pullRequestChecksShort(int passed, int total) {
+    return 'CI $passed/$total';
+  }
+
+  @override
+  String get pullRequestConflicts => 'Konflik';
+
+  @override
+  String get pullRequestChangesRequested => 'Diminta perubahan';
+
+  @override
+  String get pullRequestApproved => 'Disetujui';
+
+  @override
+  String get pullRequestReviewRequired => 'Perlu tinjauan';
+
+  @override
+  String get pullRequestSignInValue => 'Masuk untuk melihat';
+
+  @override
+  String get pullRequestNoAccessValue => 'Tidak ada akses';
+
+  @override
+  String get pullRequestRateLimitedValue => 'Batas laju GitHub';
+
+  @override
+  String get pullRequestCiFailing => 'Sebagian pemeriksaan gagal';
+
+  @override
+  String get pullRequestCiRunning => 'Pemeriksaan berjalan';
+
+  @override
+  String get pullRequestCiPassing => 'Semua pemeriksaan lolos';
+
+  @override
+  String get pullRequestCiCancelled => 'Sebuah pemeriksaan dibatalkan';
+
+  @override
+  String get pullRequestChecks => 'Pemeriksaan';
+
+  @override
+  String pullRequestChecksFailed(int count) {
+    return '$count gagal';
+  }
+
+  @override
+  String pullRequestChecksRunning(int count) {
+    return '$count berjalan';
+  }
+
+  @override
+  String pullRequestChecksPassed(int count) {
+    return '$count lolos';
+  }
+
+  @override
+  String pullRequestChecksCancelled(int count) {
+    return '$count dibatalkan';
+  }
+
+  @override
+  String pullRequestChecksSkipped(int count) {
+    return '$count dilewati';
+  }
+
+  @override
+  String get pullRequestChecksNone => 'Tidak ada pemeriksaan pada commit ini';
+
+  @override
+  String get pullRequestChecksTruncated => 'Hanya 100 pertama yang ditampilkan';
+
+  @override
+  String pullRequestChecksShowRest(int count) {
+    return '$count lainnya';
+  }
+
+  @override
+  String get pullRequestChecksHideRest => 'Tampilkan lebih sedikit';
+
+  @override
+  String get pullRequestReview => 'Tinjuan';
+
+  @override
+  String get pullRequestReviewNone => 'Belum ada tinjauan';
+
+  @override
+  String get pullRequestReviewWaiting => 'Menunggu tinjauan';
+
+  @override
+  String get pullRequestMerge => 'Gabung';
+
+  @override
+  String get pullRequestMergeReady => 'Siap digabung';
+
+  @override
+  String get pullRequestMergeConflicts => 'Ada konflik yang perlu diselesaikan';
+
+  @override
+  String get pullRequestMergeBlocked => 'Diblokir oleh perlindungan cabang';
+
+  @override
+  String pullRequestMergeBehind(String base) {
+    return 'Tertinggal dari $base';
+  }
+
+  @override
+  String get pullRequestMergeUnknown => 'GitHub masih memeriksa';
+
+  @override
+  String get pullRequestOpenOnGitHub => 'Buka di GitHub';
+
+  @override
+  String get pullRequestOpenFailed => 'Gagal membuka browser';
+
+  @override
+  String get pullRequestRefresh => 'Muat ulang';
+
+  @override
+  String get pullRequestStale => 'Tidak dapat menjangkau GitHub saat ini. Ini yang terakhir dilaporkan.';
+
+  @override
+  String pullRequestRateLimited(String time) {
+    return 'Tanpa masuk, GitHub mengizinkan 60 permintaan per jam per jaringan; lebih banyak lagi pada $time. Setelah masuk, batasnya 5000 per jam.';
+  }
+
+  @override
+  String pullRequestSignInNeeded(String repo) {
+    return '$repo mungkin privat. Masuk ke GitHub untuk melihat pull request dan pemeriksaannya.';
+  }
+
+  @override
+  String pullRequestNoAccess(String login, String repo) {
+    return 'Akun GitHub @$login tidak dapat melihat $repo. Organisasi mungkin perlu menyetujui aplikasi ini di GitHub dulu, atau gunakan akun yang punya akses.';
+  }
+
+  @override
+  String get pullRequestSignIn => 'Masuk ke GitHub';
+
+  @override
+  String get pullRequestSwitchAccount => 'Gunakan akun lain';
+
+  @override
+  String pullRequestSignedIn(String login) {
+    return 'Diperiksa sebagai @$login di GitHub';
+  }
+
+  @override
+  String get pullRequestAnonymous =>
+      'Tidak masuk ke GitHub: hanya repositori publik, dan GitHub mengizinkan 60 permintaan per jam per jaringan';
+
+  @override
+  String get pullRequestSignOut => 'Keluar';
+
+  @override
+  String get pullRequestSignInTitle => 'Masuk ke GitHub untuk PR';
+
+  @override
+  String get pullRequestSignInLead =>
+      'Setelah masuk, pull request dan CI repositori privat ikut terlihat. Cakupan repo GitHub juga memberi izin tulis; aplikasi hanya memakainya untuk membaca pull request, pemeriksaan, dan tinjauan. Token tersimpan di perangkat ini dan hanya dikirim ke api.github.com. Kamu bisa mencabutnya kapan saja di Settings › Applications di GitHub.';
 
   @override
   String get readListUpdating => 'Memperbarui · hasil sebelumnya';
@@ -21884,6 +22134,23 @@ class L10nId extends L10n {
 
   @override
   String get shellPanelNoPlugins => 'Belum ada panel plugin untuk obrolan ini';
+
+  @override
+  String shellPanelTokensUsed(String tokens) {
+    return '$tokens token terpakai';
+  }
+
+  @override
+  String shellPanelMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lagi', one: '1 lagi');
+    return '$_temp0';
+  }
+
+  @override
+  String shellPanelTodosLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tugas lagi', one: '1 tugas lagi');
+    return '$_temp0';
+  }
 
   @override
   String get shellQuickPanel => 'Pintasan';

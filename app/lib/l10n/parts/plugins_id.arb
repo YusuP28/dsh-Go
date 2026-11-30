@@ -836,5 +836,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pluginsImportLocal": "Impor dari file lokal",
+  "pluginsImportLocalConfirm": "Paket: {name} · Versi: {version}\n\nKode plugin ini akan berjalan di engine lokal di ponsel ini.\n\nHanya pasang paket yang kamu percaya.",
+  "pluginsImportLocalInvalid": "Pilih plugin DSH .tgz yang dibuat dengan npm pack.",
+  "pluginsImportLocalTooLarge": "Paket terlalu besar: arsip maksimal 32 MB terkompresi dan 128 MB setelah dibongkar.",
+  "pluginsImportLocalReadFailed": "Gagal membaca atau menyimpan paket. Pilih lagi filenya."
 }

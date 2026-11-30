@@ -610,5 +610,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "shellPanelTokensUsed": "{tokens} token terpakai",
+  "shellPanelMore": "{count, plural, =1{1 lagi} other{{count} lagi}}",
+  "shellPanelTodosLeft": "{count, plural, =1{1 tugas lagi} other{{count} tugas lagi}}"
 }

@@ -337,5 +337,7 @@
   "hubQuickPanelSwipe": "Buka dengan geseran ke kiri",
   "hubQuickPanelSwipeHint": "Geser dari kanan ke kiri di atas obrolan. Blok kode, tabel dan konten lain yang bergulir ke samping tidak terpengaruh.",
   "hubQuickPanelItems": "Apa yang dicantumkan",
-  "hubQuickPanelItemsNone": "Tidak ada yang dipilih: geseran ke kiri tidak membukanya"
+  "hubQuickPanelItemsNone": "Tidak ada yang dipilih: geseran ke kiri tidak membukanya",
+  "hubTabJobs": "Tugas",
+  "hubSessionJobs": "Tugas"
 }
