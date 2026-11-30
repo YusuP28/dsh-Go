@@ -243,6 +243,54 @@
   "engineProviderConfigFile": "Disediakan oleh file konfigurasi engine. Tidak bisa dihapus di sini",
   "engineProviderTesting": "Menguji",
   "engineProviderTestConnection": "Uji koneksi",
+  "engineProviderResponseTitle": "Uji respons",
+  "engineProviderResponseTestHint": "Kirim satu permintaan kecil ke setiap model",
+  "engineProviderResponseIntro": "Kirim satu permintaan kecil ke setiap model. Yang menjawab bisa dipakai; yang tidak menjawab tidak bisa dipakai.",
+  "engineProviderResponseNotice": "Uji ini memakai kuota atau biaya sesuai penyedia. Respons berhasil belum tentu gratis; cek tagihan penyedia.",
+  "engineProviderResponseStart": "Uji semua model",
+  "engineProviderResponseStop": "Hentikan",
+  "engineProviderResponseTesting": "Menguji…",
+  "engineProviderResponseProgress": "Menguji {done} dari {total}",
+  "@engineProviderResponseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseSummary": "{ok} menjawab · {failed} tidak menjawab",
+  "@engineProviderResponseSummary": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseOk": "Ada respons",
+  "engineProviderResponseTimeout": "Tidak ada respons · waktu habis",
+  "engineProviderResponseNetwork": "Tidak ada respons · jaringan gagal",
+  "engineProviderResponseUnauthorized": "Tidak ada respons · kunci ditolak",
+  "engineProviderResponsePayment": "Tidak ada respons · perlu pembayaran",
+  "engineProviderResponseNotFound": "Tidak ada respons · model tidak ditemukan",
+  "engineProviderResponseRateLimited": "Tidak ada respons · batas/kuota",
+  "engineProviderResponseHttp": "Tidak ada respons · HTTP {status}",
+  "@engineProviderResponseHttp": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderResponseNoModels": "Penyedia ini belum punya model.",
+  "engineProviderResponseUnknownProtocol": "Protokol penyedia tidak dikenal.",
+  "engineProviderResponseKeyHint": "Isi jika kunci API belum tersimpan di ponsel",
+  "engineProviderResponseKeyStored": "Kosongkan untuk memakai kunci yang tersimpan",
   "engineProviderKeyFirst": "Masukkan kunci API terlebih dahulu",
   "engineProviderNoDiscoveredModels": "Layanan tidak mencantumkan model apa pun. Tambahkan manual.",
   "engineProviderNeedModel": "Tambahkan setidaknya satu model",

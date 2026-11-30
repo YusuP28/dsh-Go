@@ -8881,6 +8881,77 @@ class L10nEn extends L10n {
   String get engineProviderTestConnection => 'Test connection';
 
   @override
+  String get engineProviderResponseTitle => 'Response test';
+
+  @override
+  String get engineProviderResponseTestHint => 'Send one small request to each model';
+
+  @override
+  String get engineProviderResponseIntro =>
+      'Sends one small request to each model. Models that answer can be used; models that do not cannot be used.';
+
+  @override
+  String get engineProviderResponseNotice =>
+      'The test uses provider quota or credit. A successful response does not prove the model is free; check the provider\'s billing.';
+
+  @override
+  String get engineProviderResponseStart => 'Test all models';
+
+  @override
+  String get engineProviderResponseStop => 'Stop';
+
+  @override
+  String get engineProviderResponseTesting => 'Testing…';
+
+  @override
+  String engineProviderResponseProgress(int done, int total) {
+    return 'Testing $done of $total';
+  }
+
+  @override
+  String engineProviderResponseSummary(int ok, int failed) {
+    return '$ok answered · $failed did not';
+  }
+
+  @override
+  String get engineProviderResponseOk => 'Answered';
+
+  @override
+  String get engineProviderResponseTimeout => 'No response · timed out';
+
+  @override
+  String get engineProviderResponseNetwork => 'No response · network failed';
+
+  @override
+  String get engineProviderResponseUnauthorized => 'No response · key rejected';
+
+  @override
+  String get engineProviderResponsePayment => 'No response · payment required';
+
+  @override
+  String get engineProviderResponseNotFound => 'No response · model not found';
+
+  @override
+  String get engineProviderResponseRateLimited => 'No response · rate/quota limit';
+
+  @override
+  String engineProviderResponseHttp(int status) {
+    return 'No response · HTTP $status';
+  }
+
+  @override
+  String get engineProviderResponseNoModels => 'This provider has no models yet.';
+
+  @override
+  String get engineProviderResponseUnknownProtocol => 'Unknown provider protocol.';
+
+  @override
+  String get engineProviderResponseKeyHint => 'Enter a key if none is saved on this phone';
+
+  @override
+  String get engineProviderResponseKeyStored => 'Leave blank to use the saved key';
+
+  @override
   String get engineProviderKeyFirst => 'Enter an API key first';
 
   @override

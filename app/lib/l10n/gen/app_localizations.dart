@@ -15691,6 +15691,132 @@ abstract class L10n {
   /// **'测试连接'**
   String get engineProviderTestConnection;
 
+  /// No description provided for @engineProviderResponseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试响应'**
+  String get engineProviderResponseTitle;
+
+  /// No description provided for @engineProviderResponseTestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'向每个模型发一次很小的请求'**
+  String get engineProviderResponseTestHint;
+
+  /// No description provided for @engineProviderResponseIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'向每个模型发一次很小的请求。有响应的模型可以使用，没有响应的不能用。'**
+  String get engineProviderResponseIntro;
+
+  /// No description provided for @engineProviderResponseNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试会消耗服务方的额度或余额。有响应不等于免费，请以服务方的计费为准。'**
+  String get engineProviderResponseNotice;
+
+  /// No description provided for @engineProviderResponseStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试全部模型'**
+  String get engineProviderResponseStart;
+
+  /// No description provided for @engineProviderResponseStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'停止'**
+  String get engineProviderResponseStop;
+
+  /// No description provided for @engineProviderResponseTesting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在测试…'**
+  String get engineProviderResponseTesting;
+
+  /// No description provided for @engineProviderResponseProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在测试 {done}/{total}'**
+  String engineProviderResponseProgress(int done, int total);
+
+  /// No description provided for @engineProviderResponseSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'{ok} 个有响应 · {failed} 个没有响应'**
+  String engineProviderResponseSummary(int ok, int failed);
+
+  /// No description provided for @engineProviderResponseOk.
+  ///
+  /// In zh, this message translates to:
+  /// **'有响应'**
+  String get engineProviderResponseOk;
+
+  /// No description provided for @engineProviderResponseTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · 超时'**
+  String get engineProviderResponseTimeout;
+
+  /// No description provided for @engineProviderResponseNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · 网络失败'**
+  String get engineProviderResponseNetwork;
+
+  /// No description provided for @engineProviderResponseUnauthorized.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · Key 被拒绝'**
+  String get engineProviderResponseUnauthorized;
+
+  /// No description provided for @engineProviderResponsePayment.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · 需要付费'**
+  String get engineProviderResponsePayment;
+
+  /// No description provided for @engineProviderResponseNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · 找不到模型'**
+  String get engineProviderResponseNotFound;
+
+  /// No description provided for @engineProviderResponseRateLimited.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · 触发限额'**
+  String get engineProviderResponseRateLimited;
+
+  /// No description provided for @engineProviderResponseHttp.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有响应 · HTTP {status}'**
+  String engineProviderResponseHttp(int status);
+
+  /// No description provided for @engineProviderResponseNoModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个渠道还没有模型。'**
+  String get engineProviderResponseNoModels;
+
+  /// No description provided for @engineProviderResponseUnknownProtocol.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法识别渠道协议。'**
+  String get engineProviderResponseUnknownProtocol;
+
+  /// No description provided for @engineProviderResponseKeyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机上没有保存 Key 时在这里填写'**
+  String get engineProviderResponseKeyHint;
+
+  /// No description provided for @engineProviderResponseKeyStored.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空则使用已保存的 Key'**
+  String get engineProviderResponseKeyStored;
+
   /// No description provided for @engineProviderKeyFirst.
   ///
   /// In zh, this message translates to:

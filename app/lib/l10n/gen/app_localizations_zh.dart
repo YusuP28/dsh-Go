@@ -8382,6 +8382,75 @@ class L10nZh extends L10n {
   String get engineProviderTestConnection => '测试连接';
 
   @override
+  String get engineProviderResponseTitle => '测试响应';
+
+  @override
+  String get engineProviderResponseTestHint => '向每个模型发一次很小的请求';
+
+  @override
+  String get engineProviderResponseIntro => '向每个模型发一次很小的请求。有响应的模型可以使用，没有响应的不能用。';
+
+  @override
+  String get engineProviderResponseNotice => '测试会消耗服务方的额度或余额。有响应不等于免费，请以服务方的计费为准。';
+
+  @override
+  String get engineProviderResponseStart => '测试全部模型';
+
+  @override
+  String get engineProviderResponseStop => '停止';
+
+  @override
+  String get engineProviderResponseTesting => '正在测试…';
+
+  @override
+  String engineProviderResponseProgress(int done, int total) {
+    return '正在测试 $done/$total';
+  }
+
+  @override
+  String engineProviderResponseSummary(int ok, int failed) {
+    return '$ok 个有响应 · $failed 个没有响应';
+  }
+
+  @override
+  String get engineProviderResponseOk => '有响应';
+
+  @override
+  String get engineProviderResponseTimeout => '没有响应 · 超时';
+
+  @override
+  String get engineProviderResponseNetwork => '没有响应 · 网络失败';
+
+  @override
+  String get engineProviderResponseUnauthorized => '没有响应 · Key 被拒绝';
+
+  @override
+  String get engineProviderResponsePayment => '没有响应 · 需要付费';
+
+  @override
+  String get engineProviderResponseNotFound => '没有响应 · 找不到模型';
+
+  @override
+  String get engineProviderResponseRateLimited => '没有响应 · 触发限额';
+
+  @override
+  String engineProviderResponseHttp(int status) {
+    return '没有响应 · HTTP $status';
+  }
+
+  @override
+  String get engineProviderResponseNoModels => '这个渠道还没有模型。';
+
+  @override
+  String get engineProviderResponseUnknownProtocol => '无法识别渠道协议。';
+
+  @override
+  String get engineProviderResponseKeyHint => '手机上没有保存 Key 时在这里填写';
+
+  @override
+  String get engineProviderResponseKeyStored => '留空则使用已保存的 Key';
+
+  @override
   String get engineProviderKeyFirst => '先填写 API Key';
 
   @override
