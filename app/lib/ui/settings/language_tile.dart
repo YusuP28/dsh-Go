@@ -8,7 +8,7 @@ import '../../state/locale_state.dart';
 import '../theme/app_icons.dart';
 import 'settings_widgets.dart';
 
-/// 设置 → 外观: 语言 (跟随系统 / 简体中文 / English / Bahasa Indonesia).
+/// 设置 → 外观: 语言 (跟随系统 / 简体中文 / English / Indonesia).
 /// Language names are written in their own language, the way system pickers show them.
 class LanguageSettingsTile extends ConsumerWidget {
   const LanguageSettingsTile({super.key, this.tint = 0});

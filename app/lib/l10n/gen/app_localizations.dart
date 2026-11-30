@@ -21892,7 +21892,7 @@ abstract class L10n {
   /// No description provided for @localeId.
   ///
   /// In zh, this message translates to:
-  /// **'Bahasa Indonesia'**
+  /// **'Indonesia'**
   String get localeId;
 
   /// No description provided for @localEnvChooseTitle.

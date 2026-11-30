@@ -98,7 +98,7 @@ void main() {
     await pump(tester);
     expect(find.text('ctx 取消'), findsOneWidget);
 
-    await tester.tap(find.text('Bahasa Indonesia'));
+    await tester.tap(find.text('Indonesia'));
     await tester.pumpAndSettle();
     expect(find.text('ctx Batal'), findsOneWidget);
     expect(find.text('plain Batal'), findsOneWidget);

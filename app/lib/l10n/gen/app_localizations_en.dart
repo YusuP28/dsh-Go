@@ -12467,7 +12467,7 @@ class L10nEn extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localeId => 'Bahasa Indonesia';
+  String get localeId => 'Indonesia';
 
   @override
   String get localEnvChooseTitle => 'Where should DSH run?';
