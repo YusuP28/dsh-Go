@@ -719,5 +719,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "engineProviderPreset": "预设渠道",
+  "engineProviderPresetNone": "手动",
+  "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。"
 }

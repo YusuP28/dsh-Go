@@ -16441,6 +16441,24 @@ abstract class L10n {
   /// **'{count} 项'**
   String engineSettingsGroupCount(int count);
 
+  /// No description provided for @engineProviderPreset.
+  ///
+  /// In zh, this message translates to:
+  /// **'预设渠道'**
+  String get engineProviderPreset;
+
+  /// No description provided for @engineProviderPresetNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动'**
+  String get engineProviderPresetNone;
+
+  /// No description provided for @engineProviderPresetHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动填写名称和 Base URL，API Key 仍需自行填写。'**
+  String get engineProviderPresetHint;
+
   /// No description provided for @featuresCordisSubtitle.
   ///
   /// In zh, this message translates to:

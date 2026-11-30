@@ -52,6 +52,168 @@ const _protocols = [
   PillSegment(ProviderApi.openaiResponses, 'Responses'),
 ];
 
+/// Base URLs from the provider directory used by opencode2/9Router. Model IDs
+/// are discovered from the endpoint, never pinned here.
+const _providerPresets = <String, ({String name, String baseUrl, ProviderApi api})>{
+  'groq': (name: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', api: ProviderApi.openaiCompletions),
+  'openrouter': (name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', api: ProviderApi.openaiCompletions),
+  'gemini': (
+    name: 'Google Gemini',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'deepseek': (name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', api: ProviderApi.openaiCompletions),
+  'minimax-cn': (
+    name: 'Minimax (China)',
+    baseUrl: 'https://api.minimaxi.com/anthropic/v1',
+    api: ProviderApi.anthropicMessages,
+  ),
+  'minimax': (
+    name: 'Minimax Coding',
+    baseUrl: 'https://api.minimax.io/anthropic/v1',
+    api: ProviderApi.anthropicMessages,
+  ),
+  'alitp-intl': (
+    name: 'Alibaba Token Plan',
+    baseUrl: 'https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'alicode-intl': (
+    name: 'Alibaba Coding',
+    baseUrl: 'https://coding-intl.dashscope.aliyuncs.com/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'alicode': (name: 'Alibaba', baseUrl: 'https://coding.dashscope.aliyuncs.com/v1', api: ProviderApi.openaiCompletions),
+  'anthropic': (name: 'Anthropic', baseUrl: 'https://api.anthropic.com/v1', api: ProviderApi.anthropicMessages),
+  'assemblyai': (
+    name: 'AssemblyAI',
+    baseUrl: 'https://api.assemblyai.com/v1/audio/transcriptions',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'blackbox': (name: 'Blackbox AI', baseUrl: 'https://api.blackbox.ai/v1', api: ProviderApi.openaiCompletions),
+  'byteplus': (
+    name: 'BytePlus ModelArk',
+    baseUrl: 'https://ark.ap-southeast.bytepluses.com/api/coding/v3',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'cerebras': (name: 'Cerebras', baseUrl: 'https://api.cerebras.ai/v1', api: ProviderApi.openaiCompletions),
+  'chutes': (name: 'Chutes AI', baseUrl: 'https://llm.chutes.ai/v1', api: ProviderApi.openaiCompletions),
+  'cohere': (name: 'Cohere', baseUrl: 'https://api.cohere.ai/v1', api: ProviderApi.openaiCompletions),
+  'commandcode': (
+    name: 'Command Code',
+    baseUrl: 'https://api.commandcode.ai/alpha/generate',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'deepgram': (name: 'Deepgram', baseUrl: 'https://api.deepgram.com/v1/listen', api: ProviderApi.openaiCompletions),
+  'featherless': (name: 'Featherless', baseUrl: 'https://api.featherless.ai/v1', api: ProviderApi.openaiCompletions),
+  'fireworks': (
+    name: 'Fireworks AI',
+    baseUrl: 'https://api.fireworks.ai/inference/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'glm-cn': (
+    name: 'GLM (China)',
+    baseUrl: 'https://open.bigmodel.cn/api/coding/paas/v4',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'hyperbolic': (name: 'Hyperbolic', baseUrl: 'https://api.hyperbolic.xyz/v1', api: ProviderApi.openaiCompletions),
+  'kimchi': (name: 'Kimchi', baseUrl: 'https://llm.kimchi.dev/openai/v1', api: ProviderApi.openaiCompletions),
+  'mistral': (name: 'Mistral', baseUrl: 'https://api.mistral.ai/v1', api: ProviderApi.openaiCompletions),
+  'mmf': (
+    name: 'MMF',
+    baseUrl: 'https://api.xiaomimimo.com/api/free-ai/openai/chat',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'nanobanana': (
+    name: 'NanoBanana API',
+    baseUrl: 'https://api.nanobananaapi.ai/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'nebius': (name: 'Nebius AI', baseUrl: 'https://api.studio.nebius.ai/v1', api: ProviderApi.openaiCompletions),
+  'nvidia': (name: 'NVIDIA NIM', baseUrl: 'https://integrate.api.nvidia.com/v1', api: ProviderApi.openaiCompletions),
+  'ollama': (name: 'Ollama Cloud', baseUrl: 'https://ollama.com/api/chat', api: ProviderApi.openaiCompletions),
+  'openai': (name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', api: ProviderApi.openaiCompletions),
+  'opencode-go': (
+    name: 'OpenCode Go',
+    baseUrl: 'https://opencode.ai/inference/go/openai/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'opencode-zen': (name: 'OpenCode Zen', baseUrl: 'https://opencode.ai/zen/v1', api: ProviderApi.openaiCompletions),
+  'perplexity': (name: 'Perplexity', baseUrl: 'https://api.perplexity.ai', api: ProviderApi.openaiCompletions),
+  'perplexity-agent': (
+    name: 'Perplexity Agent',
+    baseUrl: 'https://api.perplexity.ai/v1',
+    api: ProviderApi.openaiResponses,
+  ),
+  'siliconflow': (name: 'SiliconFlow', baseUrl: 'https://api.siliconflow.com/v1', api: ProviderApi.openaiCompletions),
+  'sensenova': (name: 'SenseNova', baseUrl: 'https://token.sensenova.cn/v1', api: ProviderApi.openaiCompletions),
+  'together': (name: 'Together AI', baseUrl: 'https://api.together.xyz/v1', api: ProviderApi.openaiCompletions),
+  'venice': (name: 'Venice AI', baseUrl: 'https://api.venice.ai/api/v1', api: ProviderApi.openaiCompletions),
+  'vercel-ai-gateway': (
+    name: 'Vercel AI Gateway',
+    baseUrl: 'https://ai-gateway.vercel.sh/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'vertex-partner': (
+    name: 'Vertex Partner',
+    baseUrl: 'https://aiplatform.googleapis.com',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'vertex': (name: 'Vertex AI', baseUrl: 'https://aiplatform.googleapis.com', api: ProviderApi.openaiCompletions),
+  'volcengine-ark': (
+    name: 'Volcengine Ark',
+    baseUrl: 'https://ark.cn-beijing.volces.com/api/coding/v3',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'alims-intl': (
+    name: 'Alibaba Studio',
+    baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'api-airforce': (name: 'API.airforce', baseUrl: 'https://api.airforce/v1', api: ProviderApi.openaiCompletions),
+  'baidu': (name: 'Baidu Qianfan', baseUrl: 'https://qianfan.baidubce.com/v2', api: ProviderApi.openaiCompletions),
+  'bazaarlink': (name: 'Bazaarlink', baseUrl: 'https://bazaarlink.ai/api/v1', api: ProviderApi.openaiCompletions),
+  'bluesminds': (name: 'BluesMinds', baseUrl: 'https://api.bluesminds.com/v1', api: ProviderApi.openaiCompletions),
+  'kilo-gateway': (
+    name: 'Kilo Gateway',
+    baseUrl: 'https://api.kilo.ai/api/gateway',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'llm7': (name: 'LLM7', baseUrl: 'https://api.llm7.io/v1', api: ProviderApi.openaiCompletions),
+  'sambanova': (name: 'SambaNova', baseUrl: 'https://api.sambanova.ai/v1', api: ProviderApi.openaiCompletions),
+  'tencent': (
+    name: 'Tencent Hunyuan',
+    baseUrl: 'https://api.hunyuan.cloud.tencent.com/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'morph': (name: 'Morph', baseUrl: 'https://api.morphllm.com/v1', api: ProviderApi.openaiCompletions),
+  'poolside': (name: 'Poolside', baseUrl: 'https://inference.poolside.ai/v1', api: ProviderApi.openaiCompletions),
+  'tokenrouter': (name: 'TokenRouter', baseUrl: 'https://api.tokenrouter.com/v1', api: ProviderApi.openaiCompletions),
+  'tokenharbor': (name: 'Token Harbor', baseUrl: 'https://tokenharbor.ai/v1', api: ProviderApi.openaiCompletions),
+  'dahl': (name: 'Dahl Inference', baseUrl: 'https://inference.dahl.global/v1', api: ProviderApi.openaiCompletions),
+  'atria': (name: 'Atria Dawn', baseUrl: 'https://api.atria-asi.ai/v1', api: ProviderApi.openaiCompletions),
+  'agnes': (name: 'Agnes AI', baseUrl: 'https://apihub.agnes-ai.com/v1', api: ProviderApi.openaiCompletions),
+  'bai': (name: 'B.AI', baseUrl: 'https://api.b.ai/v1', api: ProviderApi.openaiCompletions),
+  'runcrate': (name: 'Runcrate', baseUrl: 'https://api.runcrate.ai/v1', api: ProviderApi.openaiCompletions),
+  'sensenova-intl': (
+    name: 'SenseNova (Intl)',
+    baseUrl: 'https://token.sensenova.ai/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'synthetic': (name: 'Synthetic', baseUrl: 'https://api.synthetic.new/openai/v1', api: ProviderApi.openaiCompletions),
+  'opendesign-go': (
+    name: 'OpenDesign Go',
+    baseUrl: 'https://amr-link.open-design.ai/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+  'deeprelay': (name: 'DeepRelay', baseUrl: 'https://api.deeprelay.ai/v1', api: ProviderApi.openaiCompletions),
+  'qwencloud': (
+    name: 'QwenCloud',
+    baseUrl: 'https://token-plan.maas.qwencloudapi.com/compatible-mode/v1',
+    api: ProviderApi.openaiCompletions,
+  ),
+};
+
 /// Pops with the provider id once saved.
 class ProviderFormPage extends ConsumerStatefulWidget {
   const ProviderFormPage({super.key, this.existing});
@@ -80,6 +242,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   late final _baseUrl = TextEditingController(text: widget.existing?.baseUrl ?? '');
   final _key = TextEditingController();
   late ProviderApi _api = widget.existing?.api ?? ProviderApi.openaiCompletions;
+  String _preset = 'manual';
   late List<ProviderModelSpec> _models = [...?widget.existing?.models];
   late final _headers = [
     for (final entry in (widget.existing?.headers ?? const <String, String>{}).entries)
@@ -391,6 +554,36 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
               children: [
                 FormFieldGroup(
                   children: [
+                    if (widget.existing == null)
+                      FormFieldBlock(
+                        label: l10n.engineProviderPreset,
+                        helper: l10n.engineProviderPresetHint,
+                        child: DropdownButtonFormField<String>(
+                          key: const ValueKey('provider-preset'),
+                          initialValue: _preset,
+                          isExpanded: true,
+                          items: [
+                            DropdownMenuItem(value: 'manual', child: Text(l10n.engineProviderPresetNone)),
+                            for (final entry in _providerPresets.entries)
+                              DropdownMenuItem(value: entry.key, child: Text(entry.value.name)),
+                          ],
+                          onChanged: busy
+                              ? null
+                              : (value) {
+                                  if (value == null) return;
+                                  final preset = _providerPresets[value];
+                                  setState(() {
+                                    _preset = value;
+                                    if (preset == null) return;
+                                    _name.text = preset.name;
+                                    _baseUrl.text = preset.baseUrl;
+                                    _api = preset.api;
+                                    _baseUrlNote = null;
+                                  });
+                                  _edited(_F.baseUrl);
+                                },
+                        ),
+                      ),
                     FormFieldBlock(
                       label: l10n.commonName,
                       child: TextField(

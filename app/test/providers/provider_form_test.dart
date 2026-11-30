@@ -146,6 +146,14 @@ Future<void> _manualModel(WidgetTester tester) async {
   await settle(tester);
 }
 
+Future<void> _pickPreset(WidgetTester tester, String label) async {
+  await _tapVisible(tester, find.byKey(const ValueKey('provider-preset')));
+  await tester.tap(find.text(label).last);
+  await settle(tester);
+}
+
+String _textOf(WidgetTester tester, Finder field) => tester.widget<TextField>(field).controller!.text;
+
 void main() {
   testWidgets('late discovery preserves an endpoint edited while loading', (tester) async {
     final backend = _DelayedDiscovery();
@@ -939,5 +947,68 @@ void main() {
       expect(find.text('qwen3-coder'), findsOneWidget);
       expect(find.text('m0'), findsNothing);
     });
+  });
+
+  testWidgets('preset fills name and base URL but keeps the typed key', (tester) async {
+    final backend = FakeProviderBackend();
+    await _open(tester, backend);
+    await _type(tester, 'API Key', 'sk-user');
+    await _pickPreset(tester, 'OpenRouter');
+    expect(_textOf(tester, _field('名称')), 'OpenRouter');
+    expect(_textOf(tester, _field('Base URL')), 'https://openrouter.ai/api/v1');
+    expect(_textOf(tester, _field('API Key')), 'sk-user');
+  });
+
+  testWidgets('preset resets protocol to OpenAI', (tester) async {
+    await _open(tester, FakeProviderBackend());
+    await tester.tap(find.text('Anthropic'));
+    await settle(tester);
+    await _pickPreset(tester, 'Groq');
+    expect(_textOf(tester, _field('Base URL')), 'https://api.groq.com/openai/v1');
+    expect(
+      tester.widget<SegmentedPill<ProviderApi>>(find.byType(SegmentedPill<ProviderApi>)).selected,
+      ProviderApi.openaiCompletions,
+    );
+  });
+
+  testWidgets('Anthropic preset keeps its protocol', (tester) async {
+    await _open(tester, FakeProviderBackend());
+    await _pickPreset(tester, 'Minimax Coding');
+    expect(_textOf(tester, _field('Base URL')), 'https://api.minimax.io/anthropic/v1');
+    expect(
+      tester.widget<SegmentedPill<ProviderApi>>(find.byType(SegmentedPill<ProviderApi>)).selected,
+      ProviderApi.anthropicMessages,
+    );
+  });
+
+  testWidgets('Gemini preset sends normalized base URL', (tester) async {
+    final backend = FakeProviderBackend();
+    await _open(tester, backend);
+    await _pickPreset(tester, 'Google Gemini');
+    await _type(tester, 'API Key', 'sk-gemini');
+    await _tapVisible(tester, find.text('获取模型'));
+    expect(
+      backend.calls.any(
+        (call) =>
+            call.$1 == 'discover' && call.$2['baseURL'] == 'https://generativelanguage.googleapis.com/v1beta/openai',
+      ),
+      isTrue,
+    );
+  });
+
+  testWidgets('manual leaves fields untouched', (tester) async {
+    await _open(tester, FakeProviderBackend());
+    await _type(tester, 'Base URL', 'https://custom.example.com/v1');
+    await _type(tester, '名称', 'Custom');
+    await _pickPreset(tester, 'OpenRouter');
+    await _pickPreset(tester, '手动');
+    expect(_textOf(tester, _field('名称')), 'OpenRouter');
+    expect(_textOf(tester, _field('Base URL')), 'https://openrouter.ai/api/v1');
+  });
+
+  testWidgets('edit mode has no preset selector', (tester) async {
+    await _open(tester, FakeProviderBackend(), existing: CustomProvider.fromProfile(_headerProfile));
+    expect(find.byKey(const ValueKey('provider-preset')), findsNothing);
+    expect(_textOf(tester, _field('Base URL')), 'https://gw.example.com/v1');
   });
 }

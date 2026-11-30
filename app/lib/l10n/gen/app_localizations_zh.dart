@@ -8855,6 +8855,15 @@ class L10nZh extends L10n {
   }
 
   @override
+  String get engineProviderPreset => '预设渠道';
+
+  @override
+  String get engineProviderPresetNone => '手动';
+
+  @override
+  String get engineProviderPresetHint => '自动填写名称和 Base URL，API Key 仍需自行填写。';
+
+  @override
   String get featuresCordisSubtitle => '动态插件 · 引擎重启后清空';
 
   @override
