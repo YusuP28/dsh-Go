@@ -12543,7 +12543,7 @@ class L10nId extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localeId => 'Bahasa Indonesia';
+  String get localeId => 'Indonesia';
 
   @override
   String get localEnvChooseTitle => 'Di mana DSH harus berjalan?';

@@ -11780,7 +11780,7 @@ class L10nZh extends L10n {
   String get localeEn => 'English';
 
   @override
-  String get localeId => 'Bahasa Indonesia';
+  String get localeId => 'Indonesia';
 
   @override
   String get localEnvChooseTitle => 'DSH 在哪里运行？';
