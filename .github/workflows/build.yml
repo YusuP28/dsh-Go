@@ -45,7 +45,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      DSH_MAVEN_MIRRORS: 0 # The Aliyun mirrors are slow and unreliable from a US runner.
+      # Project dependencies use the repo's Aliyun mirror defaults: Maven
+      # Central answers 429 to shared runner IPs. Plugins and buildscript
+      # classpaths go through Google's mirror (init script below).
+      DSH_MAVEN_MIRRORS: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -114,13 +117,15 @@ jobs:
               settings.pluginManagement.repositories {
                   maven { url = mirror }
               }
-          }
-
-          gradle.allprojects { project ->
-              project.buildscript.repositories {
+              settings.dependencyResolutionManagement.repositories {
                   maven { url = mirror }
               }
-              project.repositories {
+          }
+
+          // Project repositories stay untouched: Flutter's gradle plugin builds
+          // with FAIL_ON_PROJECT_REPOS. Buildscript classpaths are separate.
+          gradle.allprojects { project ->
+              project.buildscript.repositories {
                   maven { url = mirror }
               }
           }
