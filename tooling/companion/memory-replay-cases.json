@@ -8,7 +8,6 @@
       "command": [
         "dart",
         "test",
-        "--no-pub",
         "tool/companion_memory_replay_test.dart",
         "--reporter",
         "expanded"
