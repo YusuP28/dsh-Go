@@ -8933,6 +8933,9 @@ class L10nZh extends L10n {
   String get engineProviderPresetHint => '自动填写名称和 Base URL，API Key 仍需自行填写。';
 
   @override
+  String get engineProviderPresetSearchHint => '搜索预设…';
+
+  @override
   String get featuresCordisSubtitle => '动态插件 · 引擎重启后清空';
 
   @override

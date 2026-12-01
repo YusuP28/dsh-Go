@@ -9465,6 +9465,9 @@ class L10nEn extends L10n {
   String get engineProviderPresetHint => 'Fills the name and Base URL. Enter the API key yourself.';
 
   @override
+  String get engineProviderPresetSearchHint => 'Search presets…';
+
+  @override
   String get featuresCordisSubtitle => 'Dynamic plugins · Cleared when the engine restarts';
 
   @override

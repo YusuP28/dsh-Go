@@ -5298,6 +5298,7 @@
   "engineProviderPreset": "预设渠道",
   "engineProviderPresetNone": "手动",
   "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。",
+  "engineProviderPresetSearchHint": "搜索预设…",
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
   "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",

@@ -146,8 +146,16 @@ Future<void> _manualModel(WidgetTester tester) async {
   await settle(tester);
 }
 
+Finder get _presetField => find.descendant(
+  of: find.byKey(const ValueKey('provider-preset')),
+  matching: find.byType(TextField),
+);
+
+/// Types the preset's name so the options view builds that entry, then picks it.
 Future<void> _pickPreset(WidgetTester tester, String label) async {
-  await _tapVisible(tester, find.byKey(const ValueKey('provider-preset')));
+  await _tapVisible(tester, _presetField);
+  await tester.enterText(_presetField, label);
+  await settle(tester);
   await tester.tap(find.text(label).last);
   await settle(tester);
 }
@@ -1004,6 +1012,16 @@ void main() {
     await _pickPreset(tester, '手动');
     expect(_textOf(tester, _field('名称')), 'OpenRouter');
     expect(_textOf(tester, _field('Base URL')), 'https://openrouter.ai/api/v1');
+  });
+
+  testWidgets('preset search narrows the list by name', (tester) async {
+    await _open(tester, FakeProviderBackend());
+    await _tapVisible(tester, _presetField);
+    await tester.enterText(_presetField, 'deep');
+    await settle(tester);
+    expect(find.text('DeepSeek'), findsOneWidget);
+    expect(find.text('Deepgram'), findsOneWidget);
+    expect(find.text('Groq'), findsNothing);
   });
 
   testWidgets('edit mode has no preset selector', (tester) async {

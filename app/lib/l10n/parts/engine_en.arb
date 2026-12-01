@@ -425,5 +425,6 @@
   "engineSettingsGroupCount": "{count, plural, =1{1 setting} other{{count} settings}}",
   "engineProviderPreset": "Preset",
   "engineProviderPresetNone": "Manual",
-  "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself."
+  "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself.",
+  "engineProviderPresetSearchHint": "Search presets…"
 }
