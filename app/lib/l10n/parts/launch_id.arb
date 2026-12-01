@@ -12,6 +12,8 @@
   "launchBackdropWhite": "Putih",
   "launchBackdropBlack": "Hitam",
   "launchReplace": "Ganti gambar atau video",
+  "launchSound": "Putar suara",
+  "launchSoundHint": "Suara asli video; diam saat ponsel senyap atau getar",
   "launchPreview": "Pratinjau",
   "launchFooter": "Gambar dan animasi hingga 8 MB, video hingga 30 MB. Diputar sekali saat mulai dingin; ketuk untuk melewati.",
   "launchChanged": "Layar peluncuran diubah",
@@ -43,6 +45,6 @@
   "iconShortcutSettings": "Pengaturan",
   "iconShortcutUnsupported": "Layar utama ini tidak mendukung pintasan",
   "iconShortcutFailed": "Tidak dapat menambahkan. Coba lagi nanti.",
-  "searchKwLaunchScreen": "splash,mulai,animasi peluncuran,layar pembuka",
+  "searchKwLaunchScreen": "splash,mulai,animasi peluncuran,layar pembuka,suara pembuka,video pembuka",
   "searchKwIconShortcut": "pintasan,ikon kustom,gambar layar utama"
 }

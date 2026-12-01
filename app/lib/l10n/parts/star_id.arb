@@ -33,5 +33,8 @@
   "starPromptStar": "Beri Star di GitHub",
   "starPromptDone": "Sudah diberi Star",
   "starPromptLater": "Nanti saja",
-  "starSettingsTitle": "Beri Star DSH Go di GitHub"
+  "starSettingsTitle": "Beri Star DSH Go di GitHub",
+  "starMonthTitle": "DSH Go genap sebulan⁠~",
+  "starMonthBody": "Selama bulan pertama uji terbuka, DSH Go merilis lebih dari 20 versi dan banyak fitur baru, dan tetap gratis serta sumber terbuka. Makin banyak Star, makin banyak orang menemukannya — pada ulang tahun pertamanya, mau beri satu?",
+  "starMonthPlea": "Lebih dari 35.000 orang sudah memberi Star — tinggal kamu yang belum~ Bantu wujudkan AI untuk semua!"
 }
