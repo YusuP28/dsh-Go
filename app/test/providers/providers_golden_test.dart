@@ -88,6 +88,11 @@ List<Override> _withNewChatDefaults(List<Override> overrides) {
   ];
 }
 
+Finder _field(String label) => find.descendant(
+  of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
+  matching: find.byType(TextField),
+);
+
 void main() {
   // Everything at once: DeepSeek, both subscriptions (one signed in), three
   // custom providers in three states.
@@ -123,7 +128,7 @@ void main() {
     () => const ProviderFormPage(),
     overrides: () => providerOverrides(FakeProviderBackend()),
     before: (tester) async {
-      await tester.enterText(find.byType(TextField).at(1), 'gw.example.com');
+      await tester.enterText(_field('Base URL'), 'gw.example.com');
       await tester.tap(find.text('保存'));
       await settle(tester);
     },
@@ -139,9 +144,9 @@ void main() {
             url == 'https://gw.example.com/v1' ? discovered : listingRefused('https://gw.example.com', 404),
     ),
     before: (tester) async {
-      await tester.enterText(find.byType(TextField).at(0), 'My Gateway');
-      await tester.enterText(find.byType(TextField).at(1), 'https://gw.example.com/');
-      await tester.enterText(find.byType(TextField).at(2), 'sk-or-v1-0123456789abcdef');
+      await tester.enterText(_field('名称'), 'My Gateway');
+      await tester.enterText(_field('Base URL'), 'https://gw.example.com/');
+      await tester.enterText(_field('API Key'), 'sk-or-v1-0123456789abcdef');
       await tester.tap(find.text('获取模型'));
       await settle(tester);
       await tester.tap(find.text('添加 3 个模型'));
@@ -162,8 +167,8 @@ void main() {
       ),
     ),
     before: (tester) async {
-      await tester.enterText(find.byType(TextField).at(1), 'https://gw.example.com/v1');
-      await tester.enterText(find.byType(TextField).at(2), 'sk-or-v1-0123456789abcdef');
+      await tester.enterText(_field('Base URL'), 'https://gw.example.com/v1');
+      await tester.enterText(_field('API Key'), 'sk-or-v1-0123456789abcdef');
       await tester.ensureVisible(find.text('获取模型'));
       await tester.pump();
       await tester.tap(find.text('获取模型'));
