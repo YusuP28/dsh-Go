@@ -10867,7 +10867,7 @@ class L10nId extends L10n {
 
   @override
   String get feelSoundsHint =>
-      'Suara singkat saat mengirim, balasan panjang selesai, ada yang menunggu persetujuan, pertanyaan, error, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap';
+      'Suara singkat saat mengirim, balasan selesai atau dihentikan, ada yang menunggu persetujuan, pertanyaan, error, sakelar, tekan lama, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap';
 
   @override
   String get feelLaunchSound => 'Suara pembuka';
@@ -12333,6 +12333,12 @@ class L10nId extends L10n {
   String get launchBackdropBlack => 'Hitam';
 
   @override
+  String get launchSound => 'Putar suara';
+
+  @override
+  String get launchSoundHint => 'Suara asli video; diam saat ponsel senyap atau getar';
+
+  @override
   String get launchReplace => 'Ganti gambar atau video';
 
   @override
@@ -12413,7 +12419,7 @@ class L10nId extends L10n {
   String get iconShortcutFailed => 'Tidak dapat menambahkan. Coba lagi nanti.';
 
   @override
-  String get searchKwLaunchScreen => 'splash,mulai,animasi peluncuran,layar pembuka';
+  String get searchKwLaunchScreen => 'splash,mulai,animasi peluncuran,layar pembuka,suara pembuka,video pembuka';
 
   @override
   String get searchKwIconShortcut => 'pintasan,ikon kustom,gambar layar utama';
@@ -22652,6 +22658,17 @@ class L10nId extends L10n {
   String get starSettingsTitle => 'Beri Star DSH Go di GitHub';
 
   @override
+  String get starMonthTitle => 'DSH Go genap sebulan⁠~';
+
+  @override
+  String get starMonthBody =>
+      'Selama bulan pertama uji terbuka, DSH Go merilis lebih dari 20 versi dan banyak fitur baru, dan tetap gratis serta sumber terbuka. Makin banyak Star, makin banyak orang menemukannya — pada ulang tahun pertamanya, mau beri satu?';
+
+  @override
+  String get starMonthPlea =>
+      'Lebih dari 35.000 orang sudah memberi Star — tinggal kamu yang belum~ Bantu wujudkan AI untuk semua!';
+
+  @override
   String get hubStartPage => 'Halaman awal';
 
   @override
@@ -30418,6 +30435,18 @@ class L10nId extends L10n {
   String get wallpaperPlayHint => 'Menampilkan bingkai pertama saat pengurangan gerak aktif';
 
   @override
+  String get wallpaperPlayVideo => 'Putar video';
+
+  @override
+  String get wallpaperPlayVideoHint => 'Menampilkan bingkai pertama saat pengurangan gerak atau mode Ringan aktif';
+
+  @override
+  String get wallpaperVolume => 'Suara video';
+
+  @override
+  String get wallpaperReplaceMedia => 'Ganti gambar atau video';
+
+  @override
   String get wallpaperReplace => 'Ganti gambar';
 
   @override
@@ -30428,13 +30457,23 @@ class L10nId extends L10n {
       'Ditampilkan di beranda, obrolan, dan laci navigasi. Terangkan berlaku di mode terang, Gelapkan di mode gelap. PNG, JPEG, WebP, atau GIF, maksimal 15 MB.';
 
   @override
+  String get wallpaperFooterMedia =>
+      'Ditampilkan di beranda, obrolan, dan laci navigasi. Terangkan berlaku di mode terang, Gelapkan di mode gelap. Gambar (PNG, JPEG, WebP, atau GIF) maksimal 15 MB, video MP4 maksimal 30 MB; video berulang, dengan suara mati sampai kamu menyalakannya.';
+
+  @override
   String get wallpaperChanged => 'Wallpaper diubah';
 
   @override
   String get wallpaperTooLarge => 'Gambar melebihi 15 MB';
 
   @override
-  String get wallpaperUnsupported => 'Gunakan PNG, JPEG, atau WebP';
+  String get wallpaperOverLimit => 'File melebihi 30 MB';
+
+  @override
+  String get wallpaperUnsupported => 'Gunakan PNG, JPEG, WebP, atau GIF';
+
+  @override
+  String get wallpaperUnsupportedMedia => 'Gunakan PNG, JPEG, WebP, GIF, atau MP4';
 
   @override
   String get wallpaperUnreadable => 'Gagal membaca gambar ini';
@@ -30472,7 +30511,7 @@ class L10nId extends L10n {
 
   @override
   String get searchKwWallpaper =>
-      'latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis';
+      'latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis,wallpaper video,mp4,suara wallpaper';
 
   @override
   String get webTitle => 'DSH Web';

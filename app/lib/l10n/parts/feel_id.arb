@@ -5,7 +5,7 @@
   "feelStreamHaptics": "Getaran saat membalas",
   "feelStreamHapticsHint": "Terasa saat balasan masuk: kata-kata sangat ringan, paragraf baru sedikit lebih kuat, kode lebih tajam, dan satu getaran saat tiap alat dimulai serta selesai",
   "feelSounds": "Suara antarmuka",
-  "feelSoundsHint": "Suara singkat saat mengirim, balasan panjang selesai, ada yang menunggu persetujuan, pertanyaan, error, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap",
+  "feelSoundsHint": "Suara singkat saat mengirim, balasan selesai atau dihentikan, ada yang menunggu persetujuan, pertanyaan, error, sakelar, tekan lama, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap",
   "feelLaunchSound": "Suara pembuka",
   "feelLaunchSoundHint": "Suara singkat bersama layar pembuka saat aplikasi dibuka",
   "searchKwFeelHaptics": "getaran,vibrasi,haptic,taktik,umpan balik,sentuhan",

@@ -11,12 +11,19 @@
   "wallpaperGuardMotionHint": "Saat animasi diputar, hanya warna teks yang disesuaikan; tidak ada lapisan di atas gambar",
   "wallpaperPlay": "Putar animasi",
   "wallpaperPlayHint": "Menampilkan bingkai pertama saat pengurangan gerak aktif",
+  "wallpaperPlayVideo": "Putar video",
+  "wallpaperPlayVideoHint": "Menampilkan bingkai pertama saat pengurangan gerak atau mode Ringan aktif",
+  "wallpaperVolume": "Suara video",
   "wallpaperReplace": "Ganti gambar",
+  "wallpaperReplaceMedia": "Ganti gambar atau video",
   "wallpaperPreview": "Pratinjau",
   "wallpaperFooter": "Ditampilkan di beranda, obrolan, dan laci navigasi. Terangkan berlaku di mode terang, Gelapkan di mode gelap. PNG, JPEG, WebP, atau GIF, maksimal 15 MB.",
+  "wallpaperFooterMedia": "Ditampilkan di beranda, obrolan, dan laci navigasi. Terangkan berlaku di mode terang, Gelapkan di mode gelap. Gambar (PNG, JPEG, WebP, atau GIF) maksimal 15 MB, video MP4 maksimal 30 MB; video berulang, dengan suara mati sampai kamu menyalakannya.",
   "wallpaperChanged": "Wallpaper diubah",
   "wallpaperTooLarge": "Gambar melebihi 15 MB",
-  "wallpaperUnsupported": "Gunakan PNG, JPEG, atau WebP",
+  "wallpaperOverLimit": "File melebihi 30 MB",
+  "wallpaperUnsupported": "Gunakan PNG, JPEG, WebP, atau GIF",
+  "wallpaperUnsupportedMedia": "Gunakan PNG, JPEG, WebP, GIF, atau MP4",
   "wallpaperUnreadable": "Gagal membaca gambar ini",
   "wallpaperUnavailable": "Gagal membuka foto Anda",
   "wallpaperBroken": "Tidak dapat dibaca",
@@ -28,5 +35,5 @@
   "wallpaperSampleAnswer": "Ya. Sabtu sore cerah dengan angin sepoi-sepoi dan ombak kurang dari setengah meter, hari terbaik pekan ini.",
   "wallpaperSampleNote": "Suhu turun cepat menjelang malam, jadi bawa jaket tipis.",
   "wallpaperSampleTool": "Memeriksa 3 sumber cuaca",
-  "searchKwWallpaper": "latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis"
+  "searchKwWallpaper": "latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis,wallpaper video,mp4,suara wallpaper"
 }
