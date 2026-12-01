@@ -440,6 +440,8 @@ jobs:
           name: companion-engine-replay
           path: ${{ runner.temp }}/companion-engine
       - name: Replay fifteen fixtures without a model service
+        env:
+          PUB_HOSTED_URL: https://pub.flutter-io.cn
         run: >-
           python3 tooling/companion/replay-memory.py
           --engine-report "$RUNNER_TEMP/companion-engine/companion-engine.xml"
