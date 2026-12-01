@@ -2745,6 +2745,7 @@
   "engineProviderPreset": "Preset",
   "engineProviderPresetNone": "Manual",
   "engineProviderPresetHint": "Mengisi nama dan Base URL. API key tetap diisi sendiri.",
+  "engineProviderPresetSearchHint": "Cari preset…",
   "featuresCordisSubtitle": "Plugin dinamis · Dihapus saat engine dimulai ulang",
   "featuresCordisUnavailable": "Cordis tidak tersedia di sini",
   "featuresCordisRemoteUnavailable": "Tidak tersedia melalui DSH Remote",

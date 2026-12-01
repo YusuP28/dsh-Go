@@ -2745,6 +2745,7 @@
   "engineProviderPreset": "Preset",
   "engineProviderPresetNone": "Manual",
   "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself.",
+  "engineProviderPresetSearchHint": "Search presets…",
   "featuresCordisSubtitle": "Dynamic plugins · Cleared when the engine restarts",
   "featuresCordisUnavailable": "Cordis isn’t available here",
   "featuresCordisRemoteUnavailable": "Unavailable over DSH Remote",

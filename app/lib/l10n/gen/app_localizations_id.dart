@@ -9527,6 +9527,9 @@ class L10nId extends L10n {
   String get engineProviderPresetHint => 'Mengisi nama dan Base URL. API key tetap diisi sendiri.';
 
   @override
+  String get engineProviderPresetSearchHint => 'Cari preset…';
+
+  @override
   String get featuresCordisSubtitle => 'Plugin dinamis · Dihapus saat engine dimulai ulang';
 
   @override

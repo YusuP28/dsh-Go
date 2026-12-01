@@ -540,6 +540,11 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     final anthropic = _api == ProviderApi.anthropicMessages;
     final busy = _saving || _discovering;
     final modelsMessage = _errors[_F.models] ?? _modelsError;
+    // Preset keys with the names shown while searching.
+    final presetLabels = <String, String>{
+      'manual': l10n.engineProviderPresetNone,
+      for (final entry in _providerPresets.entries) entry.key: entry.value.name,
+    };
 
     final page = AppPage.list(
       title: _isEdit ? l10n.engineProviderEdit : l10n.engineProviderAdd,
@@ -558,22 +563,25 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                       FormFieldBlock(
                         label: l10n.engineProviderPreset,
                         helper: l10n.engineProviderPresetHint,
-                        child: DropdownButtonFormField<String>(
+                        child: Autocomplete<String>(
                           key: const ValueKey('provider-preset'),
-                          initialValue: _preset,
-                          isExpanded: true,
-                          items: [
-                            DropdownMenuItem(value: 'manual', child: Text(l10n.engineProviderPresetNone)),
-                            for (final entry in _providerPresets.entries)
-                              DropdownMenuItem(value: entry.key, child: Text(entry.value.name)),
-                          ],
-                          onChanged: busy
+                          initialValue: TextEditingValue(text: _preset == 'manual' ? '' : presetLabels[_preset] ?? ''),
+                          optionsMaxHeight: 280,
+                          displayStringForOption: (option) => presetLabels[option] ?? option,
+                          optionsBuilder: (value) {
+                            final query = value.text.toLowerCase();
+                            if (query.isEmpty) return presetLabels.keys;
+                            return presetLabels.entries
+                                .where((e) => e.value.toLowerCase().contains(query))
+                                .map((e) => e.key);
+                          },
+                          onSelected: busy
                               ? null
                               : (value) {
-                                  if (value == null) return;
-                                  final preset = _providerPresets[value];
                                   setState(() {
                                     _preset = value;
+                                    if (value == 'manual') return;
+                                    final preset = _providerPresets[value];
                                     if (preset == null) return;
                                     _name.text = preset.name;
                                     _baseUrl.text = preset.baseUrl;
@@ -582,6 +590,17 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                                   });
                                   _edited(_F.baseUrl);
                                 },
+                          fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
+                            return TextField(
+                              controller: controller,
+                              focusNode: focusNode,
+                              decoration: InputDecoration(
+                                hintText: l10n.engineProviderPresetSearchHint,
+                                prefixIcon: const Icon(AppIcons.search),
+                              ),
+                              onSubmitted: (_) => onFieldSubmitted(),
+                            );
+                          },
                         ),
                       ),
                     FormFieldBlock(

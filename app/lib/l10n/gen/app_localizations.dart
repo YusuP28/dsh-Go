@@ -16585,6 +16585,12 @@ abstract class L10n {
   /// **'自动填写名称和 Base URL，API Key 仍需自行填写。'**
   String get engineProviderPresetHint;
 
+  /// No description provided for @engineProviderPresetSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索预设…'**
+  String get engineProviderPresetSearchHint;
+
   /// No description provided for @featuresCordisSubtitle.
   ///
   /// In zh, this message translates to:
