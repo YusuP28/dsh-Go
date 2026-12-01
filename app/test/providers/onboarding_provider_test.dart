@@ -13,6 +13,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../shell/golden_harness.dart' show goldenApp, loadGoldenFonts;
 import 'support.dart';
 
+Finder _field(String label) => find.descendant(
+  of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
+  matching: find.byType(TextField),
+);
+
 void main() {
   testWidgets('其他模型渠道 → add form → save finishes the connect step', (tester) async {
     await tester.runAsync(loadGoldenFonts);
@@ -44,8 +49,8 @@ void main() {
     await settle(tester);
     expect(find.byType(ProviderFormPage), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).at(1), 'https://api.siliconflow.cn/v1');
-    await tester.enterText(find.byType(TextField).at(2), 'sk-sf-1');
+    await tester.enterText(_field('Base URL'), 'https://api.siliconflow.cn/v1');
+    await tester.enterText(_field('API Key'), 'sk-sf-1');
     await tester.tap(find.text('手动添加'));
     await settle(tester);
     await tester.enterText(
