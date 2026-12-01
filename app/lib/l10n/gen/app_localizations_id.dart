@@ -22666,7 +22666,7 @@ class L10nId extends L10n {
 
   @override
   String get starMonthPlea =>
-      'Lebih dari 35.000 orang sudah memberi Star — tinggal kamu yang belum~ Bantu wujudkan AI untuk semua!';
+      'Lebih dari 35.000 orang sudah memberi Star — tinggal kamu yang belum⁠~ Bantu wujudkan AI untuk semua!';
 
   @override
   String get hubStartPage => 'Halaman awal';
