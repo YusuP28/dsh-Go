@@ -31,6 +31,7 @@ import '../about_page.dart';
 import '../appearance/appearance_page.dart';
 import '../background_guide_page.dart';
 import '../diagnostics_page.dart';
+import '../github_page.dart';
 import '../interface_page.dart';
 import '../media_settings_page.dart';
 import '../notification_settings.dart';
@@ -82,6 +83,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.media => const MediaSettingsPage(),
   SettingsPageId.pluginInventory => const PluginInventoryPage(),
   SettingsPageId.plugins => const PluginsScreen(),
+  SettingsPageId.github => const GitHubPage(),
   SettingsPageId.allFeatures => const AllFeaturesPage(),
   SettingsPageId.account => const AccountPage(),
   SettingsPageId.remote => const RemoteScreen(),

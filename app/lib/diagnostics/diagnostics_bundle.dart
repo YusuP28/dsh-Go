@@ -140,6 +140,7 @@ abstract final class DiagnosticsBundle {
     'webPhoneLayout': s.webPhoneLayout,
     'foldCompletedTurns': s.foldCompletedTurns,
     'visualReplies': s.visualReplies,
+    'githubEngineAccess': s.githubEngineAccess,
   };
 
   /// The native crash classification: the last unexpected exit and, when it

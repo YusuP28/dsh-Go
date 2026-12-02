@@ -79,6 +79,7 @@ enum SettingsPageId {
   webSearch,
   media,
   plugins,
+  github,
   appearance,
   pets,
   interface,
@@ -511,6 +512,14 @@ final _pages = <SettingsPageMeta>[
     freq: Freq.medium,
     links: const ['plugins'],
   ),
+  SettingsPageMeta(
+    SettingsPageId.github,
+    title: (l) => l.githubTitle,
+    group: _abilities,
+    keywords: (l) => l.searchKwGithub,
+    freq: Freq.medium,
+    links: const ['github'],
+  ),
   // 外观
   SettingsPageMeta(
     SettingsPageId.appearance,
@@ -836,6 +845,22 @@ abstract final class Spots {
     page: SettingsPageId.plugins,
     title: (l) => l.pluginsMarketTitle,
     keywords: (l) => l.searchKwPluginsMarket,
+  );
+
+  // GitHub (the account and the local agent's access to it).
+  static final githubAccount = SettingSpot(
+    'github-account',
+    page: SettingsPageId.github,
+    title: (l) => l.githubAccount,
+    keywords: (l) => l.searchKwGithub,
+    freq: Freq.medium,
+  );
+  static final githubAgent = SettingSpot(
+    'github-agent',
+    page: SettingsPageId.github,
+    title: (l) => l.githubAgentAccess,
+    keywords: (l) => l.searchKwGithub,
+    androidOnly: true,
   );
 
   // 联网搜索 (drawn from the engine's schema).
@@ -1305,6 +1330,8 @@ final _rows = <SettingSpot>[
   Spots.phoneReturn,
   Spots.phoneBackgroundGuide,
   Spots.pluginsMarket,
+  Spots.githubAccount,
+  Spots.githubAgent,
   Spots.webSearchKey,
   Spots.darkMode,
   Spots.accent,

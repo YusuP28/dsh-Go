@@ -18967,6 +18967,84 @@ abstract class L10n {
   /// **'没能传到电脑'**
   String get fileUploadFailed;
 
+  /// No description provided for @githubTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub'**
+  String get githubTitle;
+
+  /// No description provided for @githubAccount.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub 账号'**
+  String get githubAccount;
+
+  /// No description provided for @githubAccountSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号'**
+  String get githubAccountSection;
+
+  /// No description provided for @githubSignIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get githubSignIn;
+
+  /// No description provided for @githubSignOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get githubSignOut;
+
+  /// No description provided for @githubSignInHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后可读取私有仓库的 PR，并允许本地 agent 使用这个账号。'**
+  String get githubSignInHint;
+
+  /// No description provided for @githubSignInTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用 GitHub 登录'**
+  String get githubSignInTitle;
+
+  /// No description provided for @githubSignInLead.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后，本地 agent 可以 clone 和 push 私有仓库。GitHub 的 repo 权限包含写入；令牌只留在这台手机上，只发给 api.github.com 和本地引擎。可在 GitHub 的 Settings › Applications 撤销。'**
+  String get githubSignInLead;
+
+  /// No description provided for @githubAgentSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'Agent 访问'**
+  String get githubAgentSection;
+
+  /// No description provided for @githubAgentAccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许本地 agent 使用此账号'**
+  String get githubAgentAccess;
+
+  /// No description provided for @githubAgentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'Agent 可以 clone 和 push 你有写权限的仓库，并使用 gh。令牌保存在这台手机上。'**
+  String get githubAgentHint;
+
+  /// No description provided for @githubAgentSignInFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先登录账号。'**
+  String get githubAgentSignInFirst;
+
+  /// No description provided for @githubAgentFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录会关闭此开关并从这台手机删除令牌。要撤销 App 在 GitHub 的授权，打开 Settings › Applications。'**
+  String get githubAgentFooter;
+
   /// No description provided for @harmonyUnknownResults.
   ///
   /// In zh, this message translates to:
@@ -35682,6 +35760,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'扩展,市场,安装插件,插件市场'**
   String get searchKwPlugins;
+
+  /// No description provided for @searchKwGithub.
+  ///
+  /// In zh, this message translates to:
+  /// **'github,git,仓库,克隆,推送,拉取请求,pr,gh,账号'**
+  String get searchKwGithub;
 
   /// No description provided for @searchKwAllFeatures.
   ///
