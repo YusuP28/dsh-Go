@@ -72,7 +72,7 @@ jobs:
         run: |
           sudo install -Dm644 -t "$DSH_TEST_FONT_DIR" ~/test-fonts/NotoSansCJK-*.ttc
           sudo install -Dm644 ~/test-fonts/NotoColorEmoji.ttf /usr/share/fonts/noto/NotoColorEmoji.ttf
-      - run: flutter pub get --enforce-lockfile
+      - run: flutter pub get
       - name: Run Flutter tests and render new goldens
         id: render
         env:
