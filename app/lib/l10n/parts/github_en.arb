@@ -11,5 +11,20 @@
   "githubAgentAccess": "Let the local agent use this account",
   "githubAgentHint": "The agent can clone and push repositories you can write to, and use gh. The token is stored on this phone.",
   "githubAgentSignInFirst": "Sign in to the account first.",
-  "githubAgentFooter": "Signing out turns this off and removes the token from this phone. To revoke the app on GitHub, open Settings › Applications."
+  "githubAgentFooter": "Signing out turns this off and removes the token from this phone. To revoke the app on GitHub, open Settings › Applications.",
+  "githubEngineReady": "The engine is signed in as @{login}.",
+  "@githubEngineReady": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "githubEnginePending": "Handing the account to the engine…",
+  "githubEngineFailed": "The account did not reach the engine. Turn agent access off and on to retry.",
+  "githubEngineCheck": "Check engine access",
+  "githubEngineCheckHint": "Asks the engine which account it holds.",
+  "githubEngineCheckReady": "The engine has your account.",
+  "githubEngineCheckMissing": "The engine has no account. Turn agent access on to write it.",
+  "githubAgentRestartHint": "The agent reads these GitHub instructions when the engine next starts."
 }

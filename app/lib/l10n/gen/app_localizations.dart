@@ -19045,6 +19045,54 @@ abstract class L10n {
   /// **'退出登录会关闭此开关并从这台手机删除令牌。要撤销 App 在 GitHub 的授权，打开 Settings › Applications。'**
   String get githubAgentFooter;
 
+  /// No description provided for @githubEngineReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'引擎已登录 @{login}。'**
+  String get githubEngineReady;
+
+  /// No description provided for @githubEnginePending.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在把账号交给引擎…'**
+  String get githubEnginePending;
+
+  /// No description provided for @githubEngineFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号没有写进引擎。关掉再打开「Agent 访问」重试。'**
+  String get githubEngineFailed;
+
+  /// No description provided for @githubEngineCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查引擎访问'**
+  String get githubEngineCheck;
+
+  /// No description provided for @githubEngineCheckHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'向引擎确认它当前持有的账号。'**
+  String get githubEngineCheckHint;
+
+  /// No description provided for @githubEngineCheckReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'引擎里有你的账号。'**
+  String get githubEngineCheckReady;
+
+  /// No description provided for @githubEngineCheckMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'引擎里没有账号。打开「Agent 访问」写入。'**
+  String get githubEngineCheckMissing;
+
+  /// No description provided for @githubAgentRestartHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'Agent 会在引擎下次启动时读到这些 GitHub 说明。'**
+  String get githubAgentRestartHint;
+
   /// No description provided for @harmonyUnknownResults.
   ///
   /// In zh, this message translates to:

@@ -84,7 +84,7 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     ref.read(tileStyleProvider);
     // Keep the engine's GitHub credentials in step with the account and the
     // agent-access switch for the whole life of the app.
-    ref.read(githubEngineSyncProvider);
+    ref.read(githubEngineSyncProvider.notifier);
     // Anonymous usage statistics live as long as the app, in either 界面
     // (release builds: today is noted, and earlier days go out).
     ref.read(usageStatsProvider);

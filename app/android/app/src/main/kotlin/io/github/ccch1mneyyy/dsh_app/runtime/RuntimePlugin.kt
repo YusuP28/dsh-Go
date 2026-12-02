@@ -221,6 +221,7 @@ class RuntimePlugin :
                 }
             }
             "githubClear" -> result.success(controller.clearGitHub())
+            "githubStatus" -> result.success(controller.githubStatus())
             "batteryExempt" -> {
                 val pm = appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
                 result.success(pm.isIgnoringBatteryOptimizations(appContext.packageName))

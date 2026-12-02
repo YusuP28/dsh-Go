@@ -10894,6 +10894,30 @@ class L10nEn extends L10n {
       'Signing out turns this off and removes the token from this phone. To revoke the app on GitHub, open Settings › Applications.';
 
   @override
+  String get githubEngineReady => 'The engine is signed in as @{login}.';
+
+  @override
+  String get githubEnginePending => 'Handing the account to the engine…';
+
+  @override
+  String get githubEngineFailed => 'The account did not reach the engine. Turn agent access off and on to retry.';
+
+  @override
+  String get githubEngineCheck => 'Check engine access';
+
+  @override
+  String get githubEngineCheckHint => 'Asks the engine which account it holds.';
+
+  @override
+  String get githubEngineCheckReady => 'The engine has your account.';
+
+  @override
+  String get githubEngineCheckMissing => 'The engine has no account. Turn agent access on to write it.';
+
+  @override
+  String get githubAgentRestartHint => 'The agent reads these GitHub instructions when the engine next starts.';
+
+  @override
   String get harmonyUnknownResults =>
       'Some tool calls never got a result. They may or may not have run. This conversation can\'t call tools until you deal with them.';
 
