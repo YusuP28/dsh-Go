@@ -55,6 +55,7 @@ import 'about_page.dart';
 import 'appearance/appearance_page.dart';
 import 'background_guide_page.dart';
 import 'diagnostics_page.dart';
+import 'github_page.dart';
 import 'interface_page.dart';
 import 'language_tile.dart';
 import 'linux_environment_page.dart';
@@ -215,6 +216,12 @@ class SettingsScreen extends ConsumerWidget {
                       style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!),
                     ),
               onTap: () => _push(context, const PluginsScreen()),
+            ),
+            SettingsTile(
+              icon: AppIcons.link,
+              tint: SettingsHues.abilities,
+              spot: SettingsIndex.entry(SettingsPageId.github),
+              onTap: () => _push(context, const GitHubPage()),
             ),
             // The plugins' own settings sections, when the host has any.
             ...pluginSettingsTiles(ref, tint: SettingsHues.abilities),

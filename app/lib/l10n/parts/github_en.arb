@@ -1,0 +1,15 @@
+{
+  "githubTitle": "GitHub",
+  "githubAccount": "GitHub account",
+  "githubAccountSection": "Account",
+  "githubSignIn": "Sign in",
+  "githubSignOut": "Sign out",
+  "githubSignInHint": "Sign in to read private pull requests and let the local agent use your account.",
+  "githubSignInTitle": "Sign in with GitHub",
+  "githubSignInLead": "Sign in to let the local agent clone and push private repositories. GitHub's repo permission includes write; the token stays on this phone and is sent only to api.github.com and the local engine. Revoke it in GitHub's Settings › Applications.",
+  "githubAgentSection": "Agent access",
+  "githubAgentAccess": "Let the local agent use this account",
+  "githubAgentHint": "The agent can clone and push repositories you can write to, and use gh. The token is stored on this phone.",
+  "githubAgentSignInFirst": "Sign in to the account first.",
+  "githubAgentFooter": "Signing out turns this off and removes the token from this phone. To revoke the app on GitHub, open Settings › Applications."
+}

@@ -210,6 +210,17 @@ class RuntimePlugin :
                 }
             }
             "failureLog" -> result.success(controller.failureLog())
+            "githubConfigure" -> {
+                val token = call.argument<String>("token")
+                val login = call.argument<String>("login")
+                val id = call.argument<Int>("id")
+                if (token == null || login == null || id == null) {
+                    result.error("github_invalid", "token, login and id are required", null)
+                } else {
+                    result.success(controller.configureGitHub(token, login, id))
+                }
+            }
+            "githubClear" -> result.success(controller.clearGitHub())
             "batteryExempt" -> {
                 val pm = appContext.getSystemService(Context.POWER_SERVICE) as PowerManager
                 result.success(pm.isIgnoringBatteryOptimizations(appContext.packageName))

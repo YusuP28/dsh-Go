@@ -10852,6 +10852,48 @@ class L10nEn extends L10n {
   String get fileUploadFailed => 'Couldn’t send to the computer';
 
   @override
+  String get githubTitle => 'GitHub';
+
+  @override
+  String get githubAccount => 'GitHub account';
+
+  @override
+  String get githubAccountSection => 'Account';
+
+  @override
+  String get githubSignIn => 'Sign in';
+
+  @override
+  String get githubSignOut => 'Sign out';
+
+  @override
+  String get githubSignInHint => 'Sign in to read private pull requests and let the local agent use your account.';
+
+  @override
+  String get githubSignInTitle => 'Sign in with GitHub';
+
+  @override
+  String get githubSignInLead =>
+      'Sign in to let the local agent clone and push private repositories. GitHub\'s repo permission includes write; the token stays on this phone and is sent only to api.github.com and the local engine. Revoke it in GitHub\'s Settings › Applications.';
+
+  @override
+  String get githubAgentSection => 'Agent access';
+
+  @override
+  String get githubAgentAccess => 'Let the local agent use this account';
+
+  @override
+  String get githubAgentHint =>
+      'The agent can clone and push repositories you can write to, and use gh. The token is stored on this phone.';
+
+  @override
+  String get githubAgentSignInFirst => 'Sign in to the account first.';
+
+  @override
+  String get githubAgentFooter =>
+      'Signing out turns this off and removes the token from this phone. To revoke the app on GitHub, open Settings › Applications.';
+
+  @override
   String get harmonyUnknownResults =>
       'Some tool calls never got a result. They may or may not have run. This conversation can\'t call tools until you deal with them.';
 
@@ -20479,6 +20521,9 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwPlugins => 'extensions,market,install,marketplace';
+
+  @override
+  String get searchKwGithub => 'github,git,repo,repository,clone,push,pull request,pr,gh,account';
 
   @override
   String get searchKwAllFeatures => 'features,catalog,everything';

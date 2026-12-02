@@ -10916,6 +10916,48 @@ class L10nId extends L10n {
   String get fileUploadFailed => 'Gagal mengirim ke komputer';
 
   @override
+  String get githubTitle => 'GitHub';
+
+  @override
+  String get githubAccount => 'Akun GitHub';
+
+  @override
+  String get githubAccountSection => 'Akun';
+
+  @override
+  String get githubSignIn => 'Masuk';
+
+  @override
+  String get githubSignOut => 'Keluar';
+
+  @override
+  String get githubSignInHint => 'Masuk untuk membaca pull request privat dan mengizinkan agent lokal memakai akunmu.';
+
+  @override
+  String get githubSignInTitle => 'Masuk dengan GitHub';
+
+  @override
+  String get githubSignInLead =>
+      'Masuk agar agent lokal bisa clone dan push repo privat. Izin repo GitHub mencakup tulis; token tetap di ponsel ini dan hanya dikirim ke api.github.com dan engine lokal. Cabut lewat Settings › Applications di GitHub.';
+
+  @override
+  String get githubAgentSection => 'Akses agent';
+
+  @override
+  String get githubAgentAccess => 'Izinkan agent lokal memakai akun ini';
+
+  @override
+  String get githubAgentHint =>
+      'Agent bisa clone dan push repo yang boleh kamu tulis, dan memakai gh. Token disimpan di ponsel ini.';
+
+  @override
+  String get githubAgentSignInFirst => 'Masuk ke akun dulu.';
+
+  @override
+  String get githubAgentFooter =>
+      'Keluar akan mematikan ini dan menghapus token dari ponsel ini. Untuk mencabut aplikasi di GitHub, buka Settings › Applications.';
+
+  @override
   String get harmonyUnknownResults =>
       'Ada panggilan alat yang tidak pernah mendapat hasil. Bisa jadi sudah dijalankan, bisa jadi tidak. Percakapan ini tidak dapat memanggil alat sampai Anda menanganinya.';
 
@@ -20602,6 +20644,9 @@ class L10nId extends L10n {
 
   @override
   String get searchKwPlugins => 'ekstensi,pasar,pasang,pasar plugin';
+
+  @override
+  String get searchKwGithub => 'github,git,repo,repositori,clone,push,pull request,pr,gh,akun';
 
   @override
   String get searchKwAllFeatures => 'fitur,katalog,semua';

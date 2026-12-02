@@ -10256,6 +10256,46 @@ class L10nZh extends L10n {
   String get fileUploadFailed => '没能传到电脑';
 
   @override
+  String get githubTitle => 'GitHub';
+
+  @override
+  String get githubAccount => 'GitHub 账号';
+
+  @override
+  String get githubAccountSection => '账号';
+
+  @override
+  String get githubSignIn => '登录';
+
+  @override
+  String get githubSignOut => '退出登录';
+
+  @override
+  String get githubSignInHint => '登录后可读取私有仓库的 PR，并允许本地 agent 使用这个账号。';
+
+  @override
+  String get githubSignInTitle => '使用 GitHub 登录';
+
+  @override
+  String get githubSignInLead =>
+      '登录后，本地 agent 可以 clone 和 push 私有仓库。GitHub 的 repo 权限包含写入；令牌只留在这台手机上，只发给 api.github.com 和本地引擎。可在 GitHub 的 Settings › Applications 撤销。';
+
+  @override
+  String get githubAgentSection => 'Agent 访问';
+
+  @override
+  String get githubAgentAccess => '允许本地 agent 使用此账号';
+
+  @override
+  String get githubAgentHint => 'Agent 可以 clone 和 push 你有写权限的仓库，并使用 gh。令牌保存在这台手机上。';
+
+  @override
+  String get githubAgentSignInFirst => '请先登录账号。';
+
+  @override
+  String get githubAgentFooter => '退出登录会关闭此开关并从这台手机删除令牌。要撤销 App 在 GitHub 的授权，打开 Settings › Applications。';
+
+  @override
   String get harmonyUnknownResults => '有工具调用没等到结果，可能已经执行，也可能没有。处理之前，这个对话不能再调用工具。';
 
   @override
@@ -19415,6 +19455,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwPlugins => '扩展,市场,安装插件,插件市场';
+
+  @override
+  String get searchKwGithub => 'github,git,仓库,克隆,推送,拉取请求,pr,gh,账号';
 
   @override
   String get searchKwAllFeatures => '功能,目录,所有功能';

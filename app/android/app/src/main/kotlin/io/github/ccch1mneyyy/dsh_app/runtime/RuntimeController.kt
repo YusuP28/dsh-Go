@@ -864,6 +864,13 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         emitStatus()
     }
 
+    /** Hands the signed-in GitHub account to the installed rootfs; false before it is installed. */
+    fun configureGitHub(token: String, login: String, id: Int): Boolean =
+        GitHubGuest.configure(installer.rootfs, token, login, id)
+
+    /** Removes the account from the installed rootfs; a no-op when there is none. */
+    fun clearGitHub(): Boolean = GitHubGuest.clear(installer.rootfs)
+
     /** Output around the failure on the card, else around the main profile's last failure (tokens masked). */
     fun failureLog(): List<String> {
         val name = when {
