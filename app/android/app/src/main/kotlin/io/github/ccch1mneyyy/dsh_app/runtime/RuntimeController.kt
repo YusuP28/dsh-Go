@@ -675,6 +675,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                     if (!safe) GuestSetup.writeAgentsMd(
                         installer.rootfs, storage, phone && PhoneControl.switchedOn(app), pendingVisualReplies, actualDirect,
                         nativeLocale = if (AppStrings.isEnglish(app)) "en" else "zh-CN",
+                        githubLogin = prefs.getString(K_GITHUB_LOGIN, null),
                     )
                 }
                 if (phone) PhoneControl.get(app).launched(p.phoneMounted)
@@ -865,11 +866,22 @@ class RuntimeController private constructor(private val app: Context) : DshProce
     }
 
     /** Hands the signed-in GitHub account to the installed rootfs; false before it is installed. */
-    fun configureGitHub(token: String, login: String, id: Int): Boolean =
-        GitHubGuest.configure(installer.rootfs, token, login, id)
+    fun configureGitHub(token: String, login: String, id: Int): Boolean {
+        val ok = GitHubGuest.configure(installer.rootfs, token, login, id)
+        // The agent's instructions follow the files: no stale login when the write failed.
+        prefs.edit().apply { if (ok) putString(K_GITHUB_LOGIN, login) else remove(K_GITHUB_LOGIN) }.apply()
+        return ok
+    }
 
     /** Removes the account from the installed rootfs; a no-op when there is none. */
-    fun clearGitHub(): Boolean = GitHubGuest.clear(installer.rootfs)
+    fun clearGitHub(): Boolean {
+        val ok = GitHubGuest.clear(installer.rootfs)
+        if (ok) prefs.edit().remove(K_GITHUB_LOGIN).apply()
+        return ok
+    }
+
+    /** What the engine holds: `{configured, login, complete}`; read back, never written. */
+    fun githubStatus(): Map<String, Any?> = GitHubGuest.status(installer.rootfs)
 
     /** Output around the failure on the card, else around the main profile's last failure (tokens masked). */
     fun failureLog(): List<String> {
@@ -1312,6 +1324,8 @@ class RuntimeController private constructor(private val app: Context) : DshProce
         private const val K_TAWC_ENGINE = "tawcEngine"
         /** Runtime version tawcroot failed to start DSH with. */
         private const val K_TAWC_FAILED = "tawcEngineFailedRuntime"
+        /** The GitHub login handed to the engine; absent when agent access is off. */
+        private const val K_GITHUB_LOGIN = "githubEngineLogin"
         private const val MAIN_FAILURE_LOG = "failure-normal.log"
         private const val LATEST_FAILURE_LOG = "failure-latest.log"
 

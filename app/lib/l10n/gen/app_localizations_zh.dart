@@ -10296,6 +10296,30 @@ class L10nZh extends L10n {
   String get githubAgentFooter => '退出登录会关闭此开关并从这台手机删除令牌。要撤销 App 在 GitHub 的授权，打开 Settings › Applications。';
 
   @override
+  String get githubEngineReady => '引擎已登录 @{login}。';
+
+  @override
+  String get githubEnginePending => '正在把账号交给引擎…';
+
+  @override
+  String get githubEngineFailed => '账号没有写进引擎。关掉再打开「Agent 访问」重试。';
+
+  @override
+  String get githubEngineCheck => '检查引擎访问';
+
+  @override
+  String get githubEngineCheckHint => '向引擎确认它当前持有的账号。';
+
+  @override
+  String get githubEngineCheckReady => '引擎里有你的账号。';
+
+  @override
+  String get githubEngineCheckMissing => '引擎里没有账号。打开「Agent 访问」写入。';
+
+  @override
+  String get githubAgentRestartHint => 'Agent 会在引擎下次启动时读到这些 GitHub 说明。';
+
+  @override
   String get harmonyUnknownResults => '有工具调用没等到结果，可能已经执行，也可能没有。处理之前，这个对话不能再调用工具。';
 
   @override

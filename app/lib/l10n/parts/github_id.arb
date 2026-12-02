@@ -11,5 +11,13 @@
   "githubAgentAccess": "Izinkan agent lokal memakai akun ini",
   "githubAgentHint": "Agent bisa clone dan push repo yang boleh kamu tulis, dan memakai gh. Token disimpan di ponsel ini.",
   "githubAgentSignInFirst": "Masuk ke akun dulu.",
-  "githubAgentFooter": "Keluar akan mematikan ini dan menghapus token dari ponsel ini. Untuk mencabut aplikasi di GitHub, buka Settings › Applications."
+  "githubAgentFooter": "Keluar akan mematikan ini dan menghapus token dari ponsel ini. Untuk mencabut aplikasi di GitHub, buka Settings › Applications.",
+  "githubEngineReady": "Engine sudah masuk sebagai @{login}.",
+  "githubEnginePending": "Menyalin akun ke engine…",
+  "githubEngineFailed": "Akun tidak sampai ke engine. Matikan lalu nyalakan lagi Akses agent untuk mengulang.",
+  "githubEngineCheck": "Periksa akses engine",
+  "githubEngineCheckHint": "Menanyakan akun mana yang dipegang engine.",
+  "githubEngineCheckReady": "Engine memegang akunmu.",
+  "githubEngineCheckMissing": "Engine belum punya akun. Nyalakan Akses agent untuk menulisnya.",
+  "githubAgentRestartHint": "Agent membaca petunjuk GitHub ini saat engine mulai berikutnya."
 }

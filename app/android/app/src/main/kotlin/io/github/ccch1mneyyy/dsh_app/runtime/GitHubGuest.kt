@@ -23,6 +23,7 @@ object GitHubGuest {
 
     private val TOKEN = Regex("^[A-Za-z0-9_]{1,255}$")
     private val LOGIN = Regex("^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
+    private val USER_LINE = Regex("(?m)^\\s+user:\\s*(\\S+)\\s*$")
 
     /** Writes `gh`'s host file, git's credential file and the managed `.gitconfig` block. */
     fun configure(rootfs: File, token: String, login: String, id: Int): Boolean {
@@ -60,6 +61,31 @@ object GitHubGuest {
         } catch (_: Exception) {
             false
         }
+    }
+
+    /**
+     * What the engine holds right now, read back from the files it will use:
+     * `{configured, login, complete}`. Nothing here leaves the phone.
+     */
+    fun status(rootfs: File): Map<String, Any?> {
+        val root = File(rootfs, "root")
+        if (!rootfs.isDirectory || !root.isDirectory) return mapOf("configured" to false)
+        if (!Files.isRegularFile(File(root, MARKER).toPath(), NOFOLLOW_LINKS)) return mapOf("configured" to false)
+        val login = try {
+            val hosts = File(root, HOSTS).toPath()
+            if (Files.isRegularFile(hosts, NOFOLLOW_LINKS)) {
+                USER_LINE.find(Files.readString(hosts))?.groupValues?.get(1)
+            } else null
+        } catch (_: Exception) {
+            null
+        }
+        val credentials = try {
+            val file = File(root, CREDENTIALS).toPath()
+            Files.isRegularFile(file, NOFOLLOW_LINKS) && Files.readString(file).contains("github.com")
+        } catch (_: Exception) {
+            false
+        }
+        return mapOf("configured" to true, "login" to login, "complete" to (login != null && credentials))
     }
 
     private fun hosts(token: String, login: String) =

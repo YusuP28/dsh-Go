@@ -163,6 +163,26 @@ class GitHubGuestTest {
         assertTrue(credentials.isFile)
     }
 
+    @Test fun statusReadsBackWhatTheEngineHolds() {
+        val root = rootfs()
+        assertFalse(GitHubGuest.status(root)["configured"] as Boolean)
+
+        assertTrue(GitHubGuest.configure(root, token, login, id))
+        val status = GitHubGuest.status(root)
+        assertEquals(true, status["configured"])
+        assertEquals(login, status["login"])
+        assertEquals(true, status["complete"])
+
+        // A missing credential file is an incomplete hand-off, not a silent success.
+        file(root, "root/.git-credentials").delete()
+        val partial = GitHubGuest.status(root)
+        assertEquals(login, partial["login"])
+        assertEquals(false, partial["complete"])
+
+        assertTrue(GitHubGuest.clear(root))
+        assertFalse(GitHubGuest.status(root)["configured"] as Boolean)
+    }
+
     @Test fun clearDoesNotDeleteThroughADirectorySymlink() {
         val root = rootfs()
         assertTrue(GitHubGuest.configure(root, token, login, id))

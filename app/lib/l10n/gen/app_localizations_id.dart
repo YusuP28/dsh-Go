@@ -10958,6 +10958,31 @@ class L10nId extends L10n {
       'Keluar akan mematikan ini dan menghapus token dari ponsel ini. Untuk mencabut aplikasi di GitHub, buka Settings › Applications.';
 
   @override
+  String get githubEngineReady => 'Engine sudah masuk sebagai @{login}.';
+
+  @override
+  String get githubEnginePending => 'Menyalin akun ke engine…';
+
+  @override
+  String get githubEngineFailed =>
+      'Akun tidak sampai ke engine. Matikan lalu nyalakan lagi Akses agent untuk mengulang.';
+
+  @override
+  String get githubEngineCheck => 'Periksa akses engine';
+
+  @override
+  String get githubEngineCheckHint => 'Menanyakan akun mana yang dipegang engine.';
+
+  @override
+  String get githubEngineCheckReady => 'Engine memegang akunmu.';
+
+  @override
+  String get githubEngineCheckMissing => 'Engine belum punya akun. Nyalakan Akses agent untuk menulisnya.';
+
+  @override
+  String get githubAgentRestartHint => 'Agent membaca petunjuk GitHub ini saat engine mulai berikutnya.';
+
+  @override
   String get harmonyUnknownResults =>
       'Ada panggilan alat yang tidak pernah mendapat hasil. Bisa jadi sudah dijalankan, bisa jadi tidak. Percakapan ini tidak dapat memanggil alat sampai Anda menanganinya.';
 
