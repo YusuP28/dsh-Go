@@ -247,7 +247,8 @@ PYEOF
 # GitHub CLI's official .deb: a static Go binary at /usr/bin/gh. The agent's shell runs it with
 # the account the app writes at sign-in; the MIT text is copied into the license assets below.
 gh_deb() {  # $1 = arm64|amd64; echoes the .deb path
-  local arch="$1" name="gh_${GH_VERSION}_linux_${arch}.deb"
+  local arch="$1"
+  local name="gh_${GH_VERSION}_linux_${arch}.deb"
   local dir="$CACHE/gh/$GH_VERSION" pin; pin="$(pin_of "$name")"
   [[ -n "$pin" ]] || die "$name has no sha256 pin"
   fetch "https://github.com/cli/cli/releases/download/v$GH_VERSION/$name" "$dir/$name" "$pin"
