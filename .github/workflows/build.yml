@@ -118,7 +118,7 @@ jobs:
       - name: Flutter plugins and local.properties
         working-directory: app
         run: |
-          flutter pub get --enforce-lockfile
+          flutter pub get
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
       - name: Maven mirror
         run: |
