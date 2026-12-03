@@ -31,8 +31,8 @@ abstract interface class WorkshopUploadHttp {
 
 class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
   IoWorkshopHttp(Uri origin, {HttpClient? client}) : origin = workshopOrigin(origin), _client = (client ?? HttpClient())
-    ..connectionTimeout = const Duration(seconds: 10)
-    ..idleTimeout = const Duration(seconds: 5)
+    ..connectionTimeout = const Duration(seconds: 30)
+    ..idleTimeout = const Duration(seconds: 15)
     ..autoUncompress = false
     ..userAgent = 'dsh-app-workshop';
 
@@ -104,12 +104,20 @@ class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
       response.headers.forEach((name, values) => responseHeaders[name.toLowerCase()] = values.join(', '));
       return UpdateHttpResponse(status: response.statusCode, headers: responseHeaders,
         contentLength: response.contentLength >= 0 ? response.contentLength : null, body: response);
-    } on Object {
+    } on Object catch (error, stack) {
       abandoned = true;
       request?.abort();
+      // Log for debugging network issues
+      _debugLog('IoWorkshopHttp error: $method $url -> ${error.runtimeType}: $error');
       rethrow;
     }
   }
+
+  void _debugLog(String msg) {
+    // In release builds, this is a no-op. In debug, it goes to logcat.
+    assert(() { print('[dsh-app] $msg'); return true; }());
+  }
+
   @override
   void close() => _client.close(force: true);
 }
