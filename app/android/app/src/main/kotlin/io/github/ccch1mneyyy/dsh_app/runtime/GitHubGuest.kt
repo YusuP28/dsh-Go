@@ -5,6 +5,7 @@ import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption
+import kotlin.io.path.readText
 
 /**
  * The app's GitHub account, handed to the local engine's `git` and `gh`.
@@ -74,14 +75,14 @@ object GitHubGuest {
         val login = try {
             val hosts = File(root, HOSTS).toPath()
             if (Files.isRegularFile(hosts, NOFOLLOW_LINKS)) {
-                USER_LINE.find(Files.readString(hosts))?.groupValues?.get(1)
+                USER_LINE.find(hosts.readText())?.groupValues?.get(1)
             } else null
         } catch (_: Exception) {
             null
         }
         val credentials = try {
             val file = File(root, CREDENTIALS).toPath()
-            Files.isRegularFile(file, NOFOLLOW_LINKS) && Files.readString(file).contains("github.com")
+            Files.isRegularFile(file, NOFOLLOW_LINKS) && file.readText().contains("github.com")
         } catch (_: Exception) {
             false
         }
