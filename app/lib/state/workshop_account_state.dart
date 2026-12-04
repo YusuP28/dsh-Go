@@ -216,6 +216,76 @@ class WorkshopAccountController extends Notifier<WorkshopAccountState> {
     if (ref.mounted) state = _signedOut;
   }
 
+  /// Submits a manually entered device code and polls for the token.
+  /// Used when the automatic device-code request fails (network error).
+  Future<void> submitManualCode(String manualCode) async {
+    if (state.phase != WorkshopAccountPhase.signedOut && state.phase != WorkshopAccountPhase.awaitingCode) return;
+    final attempt = ++_attempt;
+    state = _signedOut;
+    final github = ref.read(workshopGitHubProvider);
+    final wait = ref.read(workshopAccountWaitProvider);
+    final store = _store;
+    try {
+      final client = await ref.read(workshopClientProvider.future);
+      final clientId = (await client.capabilities()).account.clientId;
+      if (!_live(attempt)) return;
+      if (clientId == null) workshopInvalid('workshop_account_unconfigured');
+      // Poll using the manually provided device code.
+      var interval = 5;
+      while (true) {
+        await wait(Duration(seconds: interval));
+        if (!_live(attempt)) return;
+        final poll = await github.pollToken(clientId, GitHubDeviceCode(
+          deviceCode: manualCode,
+          userCode: '',
+          verificationUri: Uri.parse('https://github.com/login/device'),
+          expiresIn: const Duration(minutes: 10),
+          interval: Duration(seconds: interval),
+        ));
+        if (!_live(attempt)) return;
+        switch (poll.status) {
+          case GitHubPollStatus.pending:
+            continue;
+          case GitHubPollStatus.slowDown:
+            interval += 5;
+            continue;
+          case GitHubPollStatus.expired || GitHubPollStatus.denied:
+            state = WorkshopAccountState(phase: WorkshopAccountPhase.signedOut,
+              error: poll.status == GitHubPollStatus.expired ? WorkshopAccountError.expired : WorkshopAccountError.denied);
+            return;
+          case GitHubPollStatus.token:
+            final token = poll.token!;
+            final user = await github.user(token);
+            if (!_live(attempt)) return;
+            await _inOrder(() async {
+              try {
+                await store.write(storageKey, jsonEncode({'token': token, 'id': user.id, 'login': user.login}));
+              } on Object {
+                // Still signed in for this run; the next start asks again.
+              }
+              if (!_live(attempt)) {
+                try {
+                  await store.delete(storageKey);
+                } on Object {
+                  // Restored next start; the person can sign out from there.
+                }
+              }
+            });
+            if (!_live(attempt)) return;
+            state = WorkshopAccountState(phase: WorkshopAccountPhase.signedIn, id: user.id, login: user.login,
+              credential: WorkshopAccountCredential(token));
+            return;
+        }
+      }
+    } on Object catch (error) {
+      if (!_live(attempt)) return;
+      final code = error is WorkshopException ? error.code : null;
+      state = WorkshopAccountState(phase: WorkshopAccountPhase.signedOut,
+        error: code == 'workshop_account_unconfigured' || code == 'workshop_unconfigured'
+            ? WorkshopAccountError.unconfigured : WorkshopAccountError.network);
+    }
+  }
+
   /// The Worker answered account_auth_invalid: GitHub no longer accepts this
   /// token (revoked, or the App's access removed), so ask for a new sign-in.
   Future<void> markInvalid() async {
