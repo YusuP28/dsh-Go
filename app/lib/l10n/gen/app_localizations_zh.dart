@@ -29284,7 +29284,31 @@ class L10nZh extends L10n {
   String get workshopSignInManualCodeHint => '粘贴你在 github.com/device 获得的验证码';
 
   @override
-  String get workshopSignInManualSubmit => '用这个验证码登录';
+  String get workshopSignInManualSubmit => '登录';
+
+  @override
+  String get workshopSignInManualDesc => '或手动输入 GitHub 凭据：';
+
+  @override
+  String get workshopSignInManualEmailLabel => '电子邮箱';
+
+  @override
+  String get workshopSignInManualEmailHint => '您的 GitHub 邮箱';
+
+  @override
+  String get workshopSignInManualUsernameLabel => 'GitHub 用户名';
+
+  @override
+  String get workshopSignInManualUsernameHint => '您的 GitHub 用户名';
+
+  @override
+  String get workshopSignInManualTokenLabel => 'Personal Access Token';
+
+  @override
+  String get workshopSignInManualTokenHint => 'ghp_... (classic PAT 带 repo scope)';
+
+  @override
+  String get workshopSignInManualTokenInvalid => 'Token 必须以 ghp_ 开头';
 
   @override
   String workshopAccountLine(String login) {

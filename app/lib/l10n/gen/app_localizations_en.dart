@@ -30897,7 +30897,31 @@ class L10nEn extends L10n {
   String get workshopSignInManualCodeHint => 'Paste the code you got from github.com/device';
 
   @override
-  String get workshopSignInManualSubmit => 'Sign in with this code';
+  String get workshopSignInManualSubmit => 'Sign in';
+
+  @override
+  String get workshopSignInManualDesc => 'Or enter your GitHub credentials manually:';
+
+  @override
+  String get workshopSignInManualEmailLabel => 'Email';
+
+  @override
+  String get workshopSignInManualEmailHint => 'Your GitHub email';
+
+  @override
+  String get workshopSignInManualUsernameLabel => 'GitHub username';
+
+  @override
+  String get workshopSignInManualUsernameHint => 'Your GitHub username';
+
+  @override
+  String get workshopSignInManualTokenLabel => 'Personal Access Token';
+
+  @override
+  String get workshopSignInManualTokenHint => 'ghp_... (classic PAT with repo scope)';
+
+  @override
+  String get workshopSignInManualTokenInvalid => 'Token must start with ghp_';
 
   @override
   String workshopAccountLine(String login) {

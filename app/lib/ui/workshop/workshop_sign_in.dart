@@ -81,8 +81,24 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
     final code = account.userCode, uri = account.verificationUri;
     final error = account.error;
 
-    // Manual code input controller (used when network fails)
-    final manualCodeController = TextEditingController();
+    // Manual GitHub credentials controllers (used when network fails)
+    final emailController = TextEditingController();
+    final usernameController = TextEditingController();
+    final tokenController = TextEditingController();
+
+    Future<void> submitManual() async {
+      final email = emailController.text.trim();
+      final username = usernameController.text.trim();
+      final token = tokenController.text.trim();
+      if (email.isEmpty || username.isEmpty || token.isEmpty) return;
+      if (!token.startsWith('ghp_')) {
+        if (mounted) {
+          showBriefNotice(context, context.l10n.workshopSignInManualTokenInvalid);
+        }
+        return;
+      }
+      await _account.submitManualCredentials(email, username, token);
+    }
 
     Widget quiet(String text) => Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -145,34 +161,55 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger),
         ),
-        // Manual code input for network errors (paste code from browser)
+        // Manual GitHub credentials input for network errors
         if (error == WorkshopAccountError.network) ...[
           const SizedBox(height: 16),
+          Text(
+            l10n.workshopSignInManualDesc,
+            style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
+          ),
+          const SizedBox(height: 8),
           TextField(
-            controller: manualCodeController,
+            controller: emailController,
             decoration: InputDecoration(
-              labelText: l10n.workshopSignInManualCodeLabel,
-              hintText: l10n.workshopSignInManualCodeHint,
+              labelText: l10n.workshopSignInManualEmailLabel,
+              hintText: l10n.workshopSignInManualEmailHint,
               border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.paste),
+              prefixIcon: const Icon(Icons.email),
+            ),
+            textInputAction: TextInputAction.next,
+            keyboardType: TextInputType.emailAddress,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: usernameController,
+            decoration: InputDecoration(
+              labelText: l10n.workshopSignInManualUsernameLabel,
+              hintText: l10n.workshopSignInManualUsernameHint,
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.person),
+            ),
+            textInputAction: TextInputAction.next,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: tokenController,
+            decoration: InputDecoration(
+              labelText: l10n.workshopSignInManualTokenLabel,
+              hintText: l10n.workshopSignInManualTokenHint,
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.vpn_key),
             ),
             textInputAction: TextInputAction.done,
+            obscureText: true,
             onSubmitted: (value) async {
-              final c = value.trim();
-              if (c.isNotEmpty) {
-                await _account.submitManualCode(c);
-              }
+              await submitManual();
             },
           ),
           const SizedBox(height: 12),
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: () async {
-              final c = manualCodeController.text.trim();
-              if (c.isNotEmpty) {
-                await _account.submitManualCode(c);
-              }
-            },
+            onPressed: submitManual,
             child: Text(l10n.workshopSignInManualSubmit),
           ),
         ],

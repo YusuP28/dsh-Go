@@ -53511,8 +53511,56 @@ abstract class L10n {
   /// No description provided for @workshopSignInManualSubmit.
   ///
   /// In zh, this message translates to:
-  /// **'用这个验证码登录'**
+  /// **'登录'**
   String get workshopSignInManualSubmit;
+
+  /// No description provided for @workshopSignInManualDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'或手动输入 GitHub 凭据：'**
+  String get workshopSignInManualDesc;
+
+  /// No description provided for @workshopSignInManualEmailLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'电子邮箱'**
+  String get workshopSignInManualEmailLabel;
+
+  /// No description provided for @workshopSignInManualEmailHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'您的 GitHub 邮箱'**
+  String get workshopSignInManualEmailHint;
+
+  /// No description provided for @workshopSignInManualUsernameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub 用户名'**
+  String get workshopSignInManualUsernameLabel;
+
+  /// No description provided for @workshopSignInManualUsernameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'您的 GitHub 用户名'**
+  String get workshopSignInManualUsernameHint;
+
+  /// No description provided for @workshopSignInManualTokenLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'Personal Access Token'**
+  String get workshopSignInManualTokenLabel;
+
+  /// No description provided for @workshopSignInManualTokenHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'ghp_... (classic PAT 带 repo scope)'**
+  String get workshopSignInManualTokenHint;
+
+  /// No description provided for @workshopSignInManualTokenInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'Token 必须以 ghp_ 开头'**
+  String get workshopSignInManualTokenInvalid;
 
   /// No description provided for @workshopAccountLine.
   ///
