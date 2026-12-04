@@ -81,6 +81,9 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
     final code = account.userCode, uri = account.verificationUri;
     final error = account.error;
 
+    // Manual code input controller (used when network fails)
+    final manualCodeController = TextEditingController();
+
     Widget quiet(String text) => Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -142,6 +145,37 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger),
         ),
+        // Manual code input for network errors (paste code from browser)
+        if (error == WorkshopAccountError.network) ...[
+          const SizedBox(height: 16),
+          TextField(
+            controller: manualCodeController,
+            decoration: InputDecoration(
+              labelText: l10n.workshopSignInManualCodeLabel,
+              hintText: l10n.workshopSignInManualCodeHint,
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.paste),
+            ),
+            textInputAction: TextInputAction.done,
+            onSubmitted: (value) async {
+              final c = value.trim();
+              if (c.isNotEmpty) {
+                await _account.submitManualCode(c);
+              }
+            },
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            onPressed: () async {
+              final c = manualCodeController.text.trim();
+              if (c.isNotEmpty) {
+                await _account.submitManualCode(c);
+              }
+            },
+            child: Text(l10n.workshopSignInManualSubmit),
+          ),
+        ],
         // A deployment without a GitHub app won't have one on a second try.
         if (error != WorkshopAccountError.unconfigured) ...[
           const SizedBox(height: 16),

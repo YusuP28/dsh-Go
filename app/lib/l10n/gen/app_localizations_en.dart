@@ -30891,6 +30891,15 @@ class L10nEn extends L10n {
   String get workshopSignInAgain => 'Get a new code';
 
   @override
+  String get workshopSignInManualCodeLabel => 'Device code from GitHub';
+
+  @override
+  String get workshopSignInManualCodeHint => 'Paste the code you got from github.com/device';
+
+  @override
+  String get workshopSignInManualSubmit => 'Sign in with this code';
+
+  @override
   String workshopAccountLine(String login) {
     return 'GitHub account $login';
   }

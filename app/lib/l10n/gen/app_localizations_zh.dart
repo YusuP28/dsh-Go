@@ -29278,6 +29278,15 @@ class L10nZh extends L10n {
   String get workshopSignInAgain => '重新获取验证码';
 
   @override
+  String get workshopSignInManualCodeLabel => 'GitHub 设备验证码';
+
+  @override
+  String get workshopSignInManualCodeHint => '粘贴你在 github.com/device 获得的验证码';
+
+  @override
+  String get workshopSignInManualSubmit => '用这个验证码登录';
+
+  @override
   String workshopAccountLine(String login) {
     return 'GitHub 账号 $login';
   }
