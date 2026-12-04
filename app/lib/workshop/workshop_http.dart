@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:developer';
+import 'dart:developer' as dev;
 import 'dart:io';
 
 import '../update/update_http.dart';
@@ -109,7 +109,7 @@ class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
       abandoned = true;
       request?.abort();
       // Log for debugging network issues (works in release too)
-      developer.log('IoWorkshopHttp error: $method $url -> ${error.runtimeType}: $error',
+      dev.log('IoWorkshopHttp error: $method $url -> ${error.runtimeType}: $error',
         name: 'dsh-app', error: error, stackTrace: stack);
       rethrow;
     }
