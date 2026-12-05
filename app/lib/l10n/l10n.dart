@@ -60,7 +60,7 @@ abstract final class AppLocale {
         'zh' => zhCN,
         'en' => en,
         'id' => id,
-        _ => zhCN,
+        _ => id,
       };
     }
     for (final l in system ?? const <Locale>[]) {
@@ -68,7 +68,7 @@ abstract final class AppLocale {
       if (l.languageCode == 'en') return en;
       if (l.languageCode == 'id') return id;
     }
-    return (system == null || system.isEmpty) ? zhCN : en;
+    return (system == null || system.isEmpty) ? id : en;
   }
 }
 
