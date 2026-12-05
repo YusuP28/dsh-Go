@@ -16717,6 +16717,162 @@ abstract class L10n {
   /// **'搜索预设…'**
   String get engineProviderPresetSearchHint;
 
+  /// No description provided for @engineComboTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合模型'**
+  String get engineComboTitle;
+
+  /// No description provided for @engineComboDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。'**
+  String get engineComboDescription;
+
+  /// No description provided for @engineComboCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建组合'**
+  String get engineComboCreate;
+
+  /// No description provided for @engineComboEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑组合'**
+  String get engineComboEdit;
+
+  /// No description provided for @engineComboDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除组合'**
+  String get engineComboDelete;
+
+  /// No description provided for @engineComboName.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合名称'**
+  String get engineComboName;
+
+  /// No description provided for @engineComboNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'如 coding-combo'**
+  String get engineComboNameHint;
+
+  /// No description provided for @engineComboMembers.
+  ///
+  /// In zh, this message translates to:
+  /// **'成员（按优先级）'**
+  String get engineComboMembers;
+
+  /// No description provided for @engineComboAddMember.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加成员'**
+  String get engineComboAddMember;
+
+  /// No description provided for @engineComboMemberPreset.
+  ///
+  /// In zh, this message translates to:
+  /// **'预设'**
+  String get engineComboMemberPreset;
+
+  /// No description provided for @engineComboMemberEnabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'启用'**
+  String get engineComboMemberEnabled;
+
+  /// No description provided for @engineComboCooldown.
+  ///
+  /// In zh, this message translates to:
+  /// **'冷却时间（秒）'**
+  String get engineComboCooldown;
+
+  /// No description provided for @engineComboCooldownHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'失败后跳过该成员的时长'**
+  String get engineComboCooldownHint;
+
+  /// No description provided for @engineComboNoMembers.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无成员，请至少添加一个预设。'**
+  String get engineComboNoMembers;
+
+  /// No description provided for @engineComboDeleteConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除此组合？使用它的会话需要另选模型。'**
+  String get engineComboDeleteConfirm;
+
+  /// No description provided for @engineComboEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无组合，新建一个以开始使用。'**
+  String get engineComboEmpty;
+
+  /// No description provided for @engineComboResolvedAs.
+  ///
+  /// In zh, this message translates to:
+  /// **'解析为 {preset}'**
+  String get engineComboResolvedAs;
+
+  /// No description provided for @engineComboMemberHealthy.
+  ///
+  /// In zh, this message translates to:
+  /// **'正常'**
+  String get engineComboMemberHealthy;
+
+  /// No description provided for @engineComboMemberCooldown.
+  ///
+  /// In zh, this message translates to:
+  /// **'冷却中（{seconds}s）'**
+  String engineComboMemberCooldown(String seconds);
+
+  /// No description provided for @engineComboMemberDisabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已禁用'**
+  String get engineComboMemberDisabled;
+
+  /// No description provided for @engineComboMemberError.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误：{error}'**
+  String engineComboMemberError(String error);
+
+  /// No description provided for @engineComboFallbackNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'已回退到 {preset}，因 {previous} 失败'**
+  String get engineComboFallbackNotice;
+
+  /// No description provided for @engineComboAllFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'所有成员均失败。最后错误：{error}'**
+  String get engineComboAllFailed;
+
+  /// No description provided for @engineComboManage.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理组合'**
+  String get engineComboManage;
+
+  /// No description provided for @engineComboNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'未找到组合'**
+  String get engineComboNotFound;
+
+  /// No description provided for @engineComboGone.
+  ///
+  /// In zh, this message translates to:
+  /// **'此组合已不存在'**
+  String get engineComboGone;
+
   /// No description provided for @featuresCordisSubtitle.
   ///
   /// In zh, this message translates to:

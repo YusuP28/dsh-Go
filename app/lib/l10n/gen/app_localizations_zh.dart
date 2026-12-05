@@ -9003,6 +9003,88 @@ class L10nZh extends L10n {
   String get engineProviderPresetSearchHint => '搜索预设…';
 
   @override
+  String get engineComboTitle => '组合模型';
+
+  @override
+  String get engineComboDescription => '组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。';
+
+  @override
+  String get engineComboCreate => '新建组合';
+
+  @override
+  String get engineComboEdit => '编辑组合';
+
+  @override
+  String get engineComboDelete => '删除组合';
+
+  @override
+  String get engineComboName => '组合名称';
+
+  @override
+  String get engineComboNameHint => '如 coding-combo';
+
+  @override
+  String get engineComboMembers => '成员（按优先级）';
+
+  @override
+  String get engineComboAddMember => '添加成员';
+
+  @override
+  String get engineComboMemberPreset => '预设';
+
+  @override
+  String get engineComboMemberEnabled => '启用';
+
+  @override
+  String get engineComboCooldown => '冷却时间（秒）';
+
+  @override
+  String get engineComboCooldownHint => '失败后跳过该成员的时长';
+
+  @override
+  String get engineComboNoMembers => '暂无成员，请至少添加一个预设。';
+
+  @override
+  String get engineComboDeleteConfirm => '删除此组合？使用它的会话需要另选模型。';
+
+  @override
+  String get engineComboEmpty => '暂无组合，新建一个以开始使用。';
+
+  @override
+  String get engineComboResolvedAs => '解析为 {preset}';
+
+  @override
+  String get engineComboMemberHealthy => '正常';
+
+  @override
+  String engineComboMemberCooldown(String seconds) {
+    return '冷却中（${seconds}s）';
+  }
+
+  @override
+  String get engineComboMemberDisabled => '已禁用';
+
+  @override
+  String engineComboMemberError(String error) {
+    return '错误：$error';
+  }
+
+  @override
+  String get engineComboFallbackNotice => '已回退到 {preset}，因 {previous} 失败';
+
+  @override
+  String get engineComboAllFailed => '所有成员均失败。最后错误：{error}';
+
+  @override
+  String get engineComboManage => '管理组合';
+
+  @override
+  String get engineComboNotFound => '未找到组合';
+
+  @override
+  String get engineComboGone => '此组合已不存在';
+
+  @override
   String get featuresCordisSubtitle => '动态插件 · 引擎重启后清空';
 
   @override
