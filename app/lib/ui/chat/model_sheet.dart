@@ -553,21 +553,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         for (final c in combos)
           if (c.enabledMemberCount > 0)
             ModelInfo(
+              provider: 'combo',
               id: c.id,
               name: c.displayName,
-              provider: 'combo',
-              contextWindow: 0,
-              maxOutput: 0,
-              input: const ['text'],
               efforts: const [],
               defaultEffort: null,
             ),
       ];
       if (comboModels.isNotEmpty) {
         groups.insert(0, ProviderGroup(
-          id: 'combo',
-          name: l10n.engineComboTitle,
-          models: comboModels,
+          'combo',
+          l10n.engineComboTitle,
+          comboModels,
         ));
       }
       if (groups.isEmpty) {

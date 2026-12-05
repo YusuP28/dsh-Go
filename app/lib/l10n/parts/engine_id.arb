@@ -795,5 +795,7 @@
   "engineComboMemberError": "Error: {error}",
   "engineComboFallbackNotice": "Beralih ke {preset} setelah {previous} gagal",
   "engineComboAllFailed": "Semua anggota combo gagal. Error terakhir: {error}",
-  "engineComboManage": "Kelola combo"
+  "engineComboManage": "Kelola combo",
+  "engineComboNotFound": "Combo tidak ditemukan",
+  "engineComboGone": "Combo ini sudah tidak ada"
 }

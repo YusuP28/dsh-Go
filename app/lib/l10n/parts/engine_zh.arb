@@ -795,5 +795,7 @@
   "engineComboMemberError": "错误：{error}",
   "engineComboFallbackNotice": "已回退到 {preset}，因 {previous} 失败",
   "engineComboAllFailed": "所有成员均失败。最后错误：{error}",
-  "engineComboManage": "管理组合"
+  "engineComboManage": "管理组合",
+  "engineComboNotFound": "未找到组合",
+  "engineComboGone": "此组合已不存在"
 }
