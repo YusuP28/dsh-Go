@@ -446,8 +446,22 @@
   "engineComboResolvedAs": "Resolved as {preset}",
   "engineComboMemberHealthy": "Healthy",
   "engineComboMemberCooldown": "Cooldown ({seconds}s)",
+  "@engineComboMemberCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboMemberDisabled": "Disabled",
   "engineComboMemberError": "Error: {error}",
+  "@engineComboMemberError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboFallbackNotice": "Fell back to {preset} after {previous} failed",
   "engineComboAllFailed": "All combo members failed. Last error: {error}",
   "engineComboManage": "Manage combos",
