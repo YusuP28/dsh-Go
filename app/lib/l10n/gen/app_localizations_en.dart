@@ -9535,6 +9535,89 @@ class L10nEn extends L10n {
   String get engineProviderPresetSearchHint => 'Search presets…';
 
   @override
+  String get engineComboTitle => 'Combos';
+
+  @override
+  String get engineComboDescription =>
+      'A combo is a virtual model that tries multiple presets in order. If the first hits a limit or error, it automatically falls back to the next.';
+
+  @override
+  String get engineComboCreate => 'Create combo';
+
+  @override
+  String get engineComboEdit => 'Edit combo';
+
+  @override
+  String get engineComboDelete => 'Delete combo';
+
+  @override
+  String get engineComboName => 'Combo name';
+
+  @override
+  String get engineComboNameHint => 'e.g. coding-combo';
+
+  @override
+  String get engineComboMembers => 'Members (in priority order)';
+
+  @override
+  String get engineComboAddMember => 'Add member';
+
+  @override
+  String get engineComboMemberPreset => 'Preset';
+
+  @override
+  String get engineComboMemberEnabled => 'Enabled';
+
+  @override
+  String get engineComboCooldown => 'Cooldown (seconds)';
+
+  @override
+  String get engineComboCooldownHint => 'How long to skip a member after it fails';
+
+  @override
+  String get engineComboNoMembers => 'No members yet. Add at least one preset.';
+
+  @override
+  String get engineComboDeleteConfirm => 'Delete this combo? Chats using it will need another model.';
+
+  @override
+  String get engineComboEmpty => 'No combos yet. Create one to get started.';
+
+  @override
+  String get engineComboResolvedAs => 'Resolved as {preset}';
+
+  @override
+  String get engineComboMemberHealthy => 'Healthy';
+
+  @override
+  String engineComboMemberCooldown(String seconds) {
+    return 'Cooldown (${seconds}s)';
+  }
+
+  @override
+  String get engineComboMemberDisabled => 'Disabled';
+
+  @override
+  String engineComboMemberError(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get engineComboFallbackNotice => 'Fell back to {preset} after {previous} failed';
+
+  @override
+  String get engineComboAllFailed => 'All combo members failed. Last error: {error}';
+
+  @override
+  String get engineComboManage => 'Manage combos';
+
+  @override
+  String get engineComboNotFound => 'Combo not found';
+
+  @override
+  String get engineComboGone => 'This combo no longer exists';
+
+  @override
   String get featuresCordisSubtitle => 'Dynamic plugins · Cleared when the engine restarts';
 
   @override
