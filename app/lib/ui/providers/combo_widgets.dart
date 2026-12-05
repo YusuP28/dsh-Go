@@ -3,6 +3,7 @@
 // See THIRD_PARTY_NOTICES.md.
 // Combo widgets: list rows, form fields, and detail page.
 
+import 'package:dsh_client/dsh_client.dart' show AgentPresetInfo;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -695,47 +696,48 @@ class _PresetPickerSheet extends ConsumerWidget {
     final presetsAsync = ref.watch(agentPresetsProvider);
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(l10n.engineComboMemberPreset, style: Theme.of(context).textTheme.titleMedium),
-          ),
-          presetsAsync.when(
-            loading: () => const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-            error: (e, _) => Padding(
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.5,
+        child: Column(
+          children: [
+            Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('$e', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(l10n.engineComboMemberPreset, style: Theme.of(context).textTheme.titleMedium),
             ),
-            data: (presets) {
-              if (presets.isEmpty) {
-                return Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Center(child: Text(l10n.engineComboNoMembers)),
-                );
-              }
-              return Flexible(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: presets.length,
-                  separatorBuilder: (_, __) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final p = presets[index];
-                    return ListTile(
-                      title: Text(p.name ?? p.id),
-                      subtitle: p.broken != null ? Text('⚠ ${p.broken}', style: TextStyle(color: Theme.of(context).colorScheme.error)) : Text(p.description ?? p.id),
-                      onTap: () => onSelected(p.id),
-                    );
-                  },
+            const Divider(height: 1),
+            Expanded(
+              child: presetsAsync.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text('$e', style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 ),
-              );
-            },
-          ),
-        ],
+                data: (presets) {
+                  final list = presets ?? const <AgentPresetInfo>[];
+                  if (list.isEmpty) {
+                    return Center(child: Text(l10n.engineComboNoMembers));
+                  }
+                  return ListView.separated(
+                    itemCount: list.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (context, index) {
+                      final p = list[index];
+                      return ListTile(
+                        title: Text(p.name ?? p.id),
+                        subtitle: p.broken != null
+                            ? Text('⚠ ${p.broken}', style: TextStyle(color: Theme.of(context).colorScheme.error))
+                            : Text(p.description ?? p.id),
+                        // A preset that failed to load cannot be selected.
+                        onTap: p.broken == null ? () => onSelected(p.id) : null,
+                        enabled: p.broken == null,
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
