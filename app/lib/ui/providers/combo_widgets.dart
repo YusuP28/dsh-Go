@@ -26,13 +26,13 @@ class ComboMemberHealthView {
       final seconds = state.cooldownUntil!.difference(DateTime.now()).inSeconds;
       return ComboMemberHealthView(
         StatusTone.warn,
-        appL10n.engineComboMemberCooldown(seconds.toString()),
+        appL10n.engineComboMemberCooldown(seconds: seconds.toString()),
       );
     }
     if (state.lastError != null) {
       return ComboMemberHealthView(
         StatusTone.error,
-        appL10n.engineComboMemberError(state.lastError!),
+        appL10n.engineComboMemberError(error: state.lastError!),
       );
     }
     return ComboMemberHealthView(StatusTone.ok, appL10n.engineComboMemberHealthy);
@@ -165,10 +165,16 @@ class ComboDetailPage extends ConsumerWidget {
           _MembersList(combo: combo),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: FilledButton.tonal.icon(
-              icon: const Icon(AppIcons.add),
-              label: Text(l10n.engineComboAddMember),
+            child: FilledButton.tonal(
               onPressed: () => _showAddMemberSheet(context, ref, combo),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(AppIcons.add, size: 18),
+                  const SizedBox(width: 8),
+                  Text(l10n.engineComboAddMember),
+                ],
+              ),
             ),
           ),
         ],
@@ -384,7 +390,6 @@ class _MemberTile extends StatelessWidget {
       case StatusTone.warn:
         return theme.colorScheme.secondary;
       case StatusTone.error:
-      case StatusTone.danger:
         return theme.colorScheme.error;
       case StatusTone.idle:
       case StatusTone.busy:

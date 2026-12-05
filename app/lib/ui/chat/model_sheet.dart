@@ -52,8 +52,8 @@ String modelShortName(ModelSelection? selection, ModelCatalog? catalog, {CombosS
       final enabledMembers = combo.enabledMembers;
       if (enabledMembers.isNotEmpty) {
         final resolved = enabledMembers.first;
-        final preset = catalog?.presets.firstWhere((p) => p.id == resolved.presetId, orElse: () => null);
-        final resolvedName = preset?.name ?? resolved.presetId;
+        // Can't access AgentPresetInfo synchronously; use presetId as name
+        final resolvedName = resolved.presetId;
         return '${combo.displayName} → $resolvedName';
       }
     }
@@ -628,6 +628,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final efforts = selected?.efforts ?? const <ReasoningEffort>[];
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
+    // Hide effort selector for combo models (no efforts)
+    final showEffort = selected != null && selected.provider != 'combo' && efforts.length >= 2;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -663,8 +665,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         ),
         // Fades out first, then the height folds away (and the reverse on the
         // way in), so nothing below jumps.
-        // Hide effort selector for combo models (no efforts)
-        final showEffort = selected != null && selected.provider != 'combo' && efforts.length >= 2;
         SmoothSize(
           duration: AppMotion.of(context, AppMotion.collapse),
           curve: AppMotion.collapseCurve,

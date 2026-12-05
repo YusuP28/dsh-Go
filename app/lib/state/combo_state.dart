@@ -179,7 +179,7 @@ final cachedCombosProvider = Provider<List<CachedCombo>>((ref) {
             enabledMemberCount: c.enabledMembers.length,
           ))
       .toList();
-}
+});
 
 /// Whether combos are supported (always true for local storage).
 final combosSupportedProvider = Provider<bool>((ref) => true);
