@@ -26,13 +26,13 @@ class ComboMemberHealthView {
       final seconds = state.cooldownUntil!.difference(DateTime.now()).inSeconds;
       return ComboMemberHealthView(
         StatusTone.warn,
-        appL10n.engineComboMemberCooldown(seconds: seconds.toString()),
+        appL10n.engineComboMemberCooldown(seconds.toString()),
       );
     }
     if (state.lastError != null) {
       return ComboMemberHealthView(
         StatusTone.error,
-        appL10n.engineComboMemberError(error: state.lastError!),
+        appL10n.engineComboMemberError(state.lastError!),
       );
     }
     return ComboMemberHealthView(StatusTone.ok, appL10n.engineComboMemberHealthy);
