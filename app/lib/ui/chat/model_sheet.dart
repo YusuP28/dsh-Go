@@ -13,6 +13,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/combo_state.dart';
 import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
@@ -42,8 +43,22 @@ String shortModelName(String raw) {
 }
 
 /// 胶囊上的模型短名;没有选择时是「选择模型」。
-String modelShortName(ModelSelection? selection, ModelCatalog? catalog) {
+String modelShortName(ModelSelection? selection, ModelCatalog? catalog, {CombosSnapshot? combos}) {
   if (selection == null) return appL10n.viewModelSelect;
+  // Combo models have provider 'combo' - show combo name with resolved member if available
+  if (selection.provider == 'combo' && combos != null) {
+    final combo = findCombo(combos, selection.model);
+    if (combo != null) {
+      final enabledMembers = combo.enabledMembers;
+      if (enabledMembers.isNotEmpty) {
+        final resolved = enabledMembers.first;
+        final preset = catalog?.presets.firstWhere((p) => p.id == resolved.presetId, orElse: () => null);
+        final resolvedName = preset?.name ?? resolved.presetId;
+        return '${combo.displayName} → $resolvedName';
+      }
+    }
+    return combo?.displayName ?? selection.model;
+  }
   return shortModelName(findModel(catalog, selection)?.name ?? selection.model);
 }
 
@@ -73,9 +88,11 @@ class ComposerModelPill extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
+    final combos = ref.watch(combosProvider).value;
     final effective = selection ?? catalog?.defaultSelection;
-    final effort = effective?.reasoningEffort;
-    final name = modelShortName(effective, catalog);
+    final isCombo = effective?.provider == 'combo';
+    final effort = isCombo ? null : effective?.reasoningEffort;
+    final name = modelShortName(effective, catalog, combos: combos);
     void open() => showModelSheet(context, current: effective, onSelected: onSelected);
     return Semantics(
       button: true,
@@ -142,9 +159,11 @@ class ModelChip extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final catalog = ref.watch(currentModelCatalogProvider);
+    final combos = ref.watch(combosProvider).value;
     final effective = selection ?? catalog?.defaultSelection;
-    final effort = effective?.reasoningEffort;
-    final label = modelShortName(effective, catalog);
+    final isCombo = effective?.provider == 'combo';
+    final effort = isCombo ? null : effective?.reasoningEffort;
+    final label = modelShortName(effective, catalog, combos: combos);
     final quick = AppMotion.of(context, AppMotion.quick);
     final em = MediaQuery.textScalerOf(context).scale(13);
     final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
@@ -454,14 +473,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   void _pickModel(ModelInfo model) {
     final view = ref.read(modelListViewProvider);
     if (!_active || view.readOnly) return;
-    final available = findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
-    if (available == null || !identical(available, model)) return;
+    // Combo models have provider 'combo' and no efforts
+    final isCombo = model.provider == 'combo';
+    final available = isCombo
+        ? null // Combo models aren't in the catalog, skip validation
+        : findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
+    if (!isCombo && (available == null || !identical(available, model))) return;
     final keep = _selection?.reasoningEffort;
     final supported = model.efforts.any((e) => e.id == keep);
     final next = ModelSelection(
       provider: model.provider,
       model: model.id,
-      reasoningEffort: supported ? keep : startingEffort(model),
+      reasoningEffort: isCombo ? null : (supported ? keep : startingEffort(model)),
     );
     setState(() {
       _selection = next;
@@ -475,6 +498,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     if (!_active || view.readOnly) return;
     final current = _selection;
     if (current == null) return;
+    // Combo models don't have efforts
+    if (current.provider == 'combo') return;
     final available = findModel(view.value, current);
     if (available == null || !available.efforts.any((entry) => entry.id == effort)) return;
     final next = ModelSelection(provider: current.provider, model: current.model, reasoningEffort: effort);
@@ -494,6 +519,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final catalogAsync = ref.watch(modelCatalogProvider);
     final view = ref.watch(modelListViewProvider);
     final catalog = view.value;
+    final combos = ref.watch(cachedCombosProvider);
     final active = identical(_scope, ref.watch(modelSelectionScopeProvider));
 
     final Widget body;
@@ -522,6 +548,28 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         for (final group in catalog.groups)
           if (group.models.isNotEmpty) group,
       ];
+      // Add combos as a virtual group
+      final comboModels = <ModelInfo>[
+        for (final c in combos)
+          if (c.enabledMemberCount > 0)
+            ModelInfo(
+              id: c.id,
+              name: c.displayName,
+              provider: 'combo',
+              contextWindow: 0,
+              maxOutput: 0,
+              input: const ['text'],
+              efforts: const [],
+              defaultEffort: null,
+            ),
+      ];
+      if (comboModels.isNotEmpty) {
+        groups.insert(0, ProviderGroup(
+          id: 'combo',
+          name: l10n.engineComboTitle,
+          models: comboModels,
+        ));
+      }
       if (groups.isEmpty) {
         body = _EmptyCatalog(
           // A failing provider counts: something is set up, just not working.
@@ -618,6 +666,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         ),
         // Fades out first, then the height folds away (and the reverse on the
         // way in), so nothing below jumps.
+        // Hide effort selector for combo models (no efforts)
+        final showEffort = selected != null && selected.provider != 'combo' && efforts.length >= 2;
         SmoothSize(
           duration: AppMotion.of(context, AppMotion.collapse),
           curve: AppMotion.collapseCurve,
@@ -626,9 +676,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             duration: quick,
             layoutBuilder: (current, previous) =>
                 Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-            child: efforts.length < 2
-                ? const SizedBox(key: ValueKey('none'), width: double.infinity)
-                : Column(
+            child: showEffort
+                ? Column(
                     key: const ValueKey('effort'),
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
@@ -654,7 +703,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         ),
                       ),
                     ],
-                  ),
+                  )
+                : const SizedBox(key: ValueKey('none'), width: double.infinity),
           ),
         ),
       ],
