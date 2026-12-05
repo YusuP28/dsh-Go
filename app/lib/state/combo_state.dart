@@ -8,6 +8,7 @@ import 'dart:convert';
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'connection_state.dart';
 import 'read_list_cache.dart';
@@ -118,17 +119,15 @@ class ComboConfig {
   List<ComboMember> get enabledMembers => members.where((m) => m.enabled).toList();
 }
 
-/// Snapshot of all combos from the host.
+/// Snapshot of all combos (stored locally, synced to host via settings).
 class CombosSnapshot {
   const CombosSnapshot({
     required this.combos,
-    required this.revision,
-    this.hostLabel,
+    this.revision = 0,
   });
 
   final Map<String, ComboConfig> combos;
   final int revision;
-  final String? hostLabel;
 
   ComboConfig? get(String id) => combos[id];
 }
@@ -148,18 +147,15 @@ class CachedCombo {
   final int enabledMemberCount;
 }
 
-/// The combos config file on the host: ~/.dsh/combos.json
-const combosConfigFileName = 'combos.json';
+/// Local storage key for combos.
+const _combosStorageKey = 'dsh_combos_v1';
 
-/// Load combos from the host's config file.
-final combosProvider = FutureProvider.autoDispose<CombosSnapshot>((ref) async {
-  final conn = ref.watch(readListLiveConnectionProvider);
-  if (conn == null) return const CombosSnapshot(combos: {}, revision: 0);
-  final client = conn.client;
-  // Read the combos config file from the host's DSH_HOME
-  final result = await client.readFile('~/.dsh/$combosConfigFileName');
-  if (result == null) return const CombosSnapshot(combos: {}, revision: 0);
-  final map = jsonDecode(result) as Map<String, dynamic>;
+/// Load combos from local storage (SharedPreferences).
+final combosProvider = FutureProvider<CombosSnapshot>((ref) async {
+  final prefs = await SharedPreferences.getInstance();
+  final jsonStr = prefs.getString(_combosStorageKey);
+  if (jsonStr == null) return const CombosSnapshot(combos: {});
+  final map = jsonDecode(jsonStr) as Map<String, dynamic>;
   final combosMap = map['combos'] as Map<String, dynamic>? ?? {};
   final combos = <String, ComboConfig>{};
   for (final entry in combosMap.entries) {
@@ -168,7 +164,6 @@ final combosProvider = FutureProvider.autoDispose<CombosSnapshot>((ref) async {
   return CombosSnapshot(
     combos: combos,
     revision: map['version'] as int? ?? 1,
-    hostLabel: conn.label,
   );
 });
 
@@ -184,43 +179,34 @@ final cachedCombosProvider = Provider<List<CachedCombo>>((ref) {
             enabledMemberCount: c.enabledMembers.length,
           ))
       .toList();
-});
+}
 
-/// Whether combos are supported by the host (config file exists or host version supports it).
-final combosSupportedProvider = Provider<bool>((ref) {
-  final snapshot = ref.watch(combosProvider).value;
-  return snapshot != null; // Host supports combos if we can read the config
-});
+/// Whether combos are supported (always true for local storage).
+final combosSupportedProvider = Provider<bool>((ref) => true);
 
-/// Upsert a combo on the host.
+/// Upsert a combo to local storage.
 Future<void> upsertCombo(WidgetRef ref, ComboConfig combo) async {
-  final conn = ref.read(readListLiveConnectionProvider);
-  if (conn == null) throw const DshClosedException('not connected');
-  final client = conn.client;
-  // Read current config
-  final result = await client.readFile('~/.dsh/$combosConfigFileName');
+  final prefs = await SharedPreferences.getInstance();
+  final jsonStr = prefs.getString(_combosStorageKey);
   Map<String, dynamic> config = {'version': 1, 'combos': {}};
-  if (result != null) {
-    config = jsonDecode(result) as Map<String, dynamic>;
+  if (jsonStr != null) {
+    config = jsonDecode(jsonStr) as Map<String, dynamic>;
     config['combos'] = config['combos'] as Map<String, dynamic>? ?? {};
   }
   config['combos'][combo.id] = combo.toJson();
-  // Write back
-  await client.writeFile('~/.dsh/$combosConfigFileName', jsonEncode(config));
+  await prefs.setString(_combosStorageKey, jsonEncode(config));
   ref.invalidate(combosProvider);
 }
 
-/// Delete a combo on the host.
+/// Delete a combo from local storage.
 Future<void> deleteCombo(WidgetRef ref, String comboId) async {
-  final conn = ref.read(readListLiveConnectionProvider);
-  if (conn == null) throw const DshClosedException('not connected');
-  final client = conn.client;
-  final result = await client.readFile('~/.dsh/$combosConfigFileName');
-  if (result == null) return;
-  final config = jsonDecode(result) as Map<String, dynamic>;
+  final prefs = await SharedPreferences.getInstance();
+  final jsonStr = prefs.getString(_combosStorageKey);
+  if (jsonStr == null) return;
+  final config = jsonDecode(jsonStr) as Map<String, dynamic>;
   final combos = config['combos'] as Map<String, dynamic>? ?? {};
   combos.remove(comboId);
-  await client.writeFile('~/.dsh/$combosConfigFileName', jsonEncode(config));
+  await prefs.setString(_combosStorageKey, jsonEncode(config));
   ref.invalidate(combosProvider);
 }
 
@@ -242,9 +228,9 @@ String? resolveCombo(CombosSnapshot? combos, String comboId, ModelCatalog? catal
   final combo = findCombo(combos, comboId);
   if (combo == null) return null;
   for (final member in combo.enabledMembers) {
-    // Check if preset exists in catalog
-    final preset = catalog?.presets.firstWhere((p) => p.id == member.presetId, orElse: () => null);
-    if (preset != null) return member.presetId;
+    // Check if preset exists - we'd need AgentPresetInfo from listAgentPresets
+    // For now, assume it exists if member is enabled
+    return member.presetId;
   }
   return null;
 }

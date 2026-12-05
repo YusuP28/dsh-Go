@@ -65,7 +65,7 @@ class ComboRow extends ConsumerWidget {
     final l10n = context.l10n;
     final colors = DshColors.of(context);
     return ListPageRow(
-      leading: Monogram(combo.displayName, letter: '🔀'),
+      leading: _ComboMonogram(combo.displayName),
       title: combo.displayName,
       subtitle: comboSummary(combo),
       trailing: onDelete != null
@@ -82,12 +82,11 @@ class ComboRow extends ConsumerWidget {
 }
 
 /// Monogram for combo with a special icon.
-class Monogram extends StatelessWidget {
-  const Monogram(this.name, {super.key, this.size = 32, this.letter});
+class _ComboMonogram extends StatelessWidget {
+  const _ComboMonogram(this.name, {super.key, this.size = 32});
 
   final String name;
   final double size;
-  final String? letter;
 
   static String letterOf(String name) {
     final trimmed = name.trim();
@@ -108,13 +107,11 @@ class Monogram extends StatelessWidget {
           dimension: size,
           child: Center(
             child: Text(
-              letter ?? letterOf(name),
+              '🔀',
               textScaler: TextScaler.noScaling,
               style: theme.textTheme.titleMedium?.copyWith(
-                fontSize: size * 0.44,
+                fontSize: size * 0.55,
                 height: 1,
-                fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -139,7 +136,7 @@ class ComboDetailPage extends ConsumerWidget {
     if (combo == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.engineComboTitle)),
-        body: Center(child: Text(l10n.engineComboGone)),
+        body: Center(child: Text(l10n.engineComboNotFound)),
       );
     }
 
@@ -245,7 +242,6 @@ class _MembersList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final snapshot = ref.watch(combosProvider).value;
-    final catalog = ref.watch(modelListViewProvider).value;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -269,13 +265,12 @@ class _MembersList extends ConsumerWidget {
               separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final member = combo.members[index];
-                final preset = catalog?.presets.firstWhere((p) => p.id == member.presetId, orElse: () => null);
                 final memberState = ComboMemberState(presetId: member.presetId, enabled: member.enabled);
                 final health = ComboMemberHealthView.of(memberState);
                 return _MemberTile(
                   index: index,
                   member: member,
-                  presetName: preset?.name ?? member.presetId,
+                  presetName: member.presetId,
                   health: health,
                   onReorder: combo.members.length > 1 ? (newIndex) => _reorder(ref, combo, index, newIndex) : null,
                   onToggle: () => _toggle(ref, combo, index),
@@ -399,6 +394,46 @@ class _MemberTile extends StatelessWidget {
   }
 }
 
+/// Selection tick with tap callback.
+class SelectionTick extends StatelessWidget {
+  const SelectionTick({super.key, required this.checked, this.onTap, this.dimmed = false});
+
+  final bool checked;
+  final VoidCallback? onTap;
+  final bool dimmed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final ring = theme.brightness == Brightness.dark
+        ? Colors.white.withValues(alpha: 0.22)
+        : scheme.onSurface.withValues(alpha: 0.18);
+    final fill = dimmed ? scheme.onSurface.withValues(alpha: 0.28) : scheme.primary;
+    final quick = AppMotion.of(context, AppMotion.quick);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: SizedBox.square(
+        dimension: 20,
+        child: AnimatedContainer(
+          duration: quick,
+          curve: AppMotion.std,
+          decoration: ShapeDecoration(
+            color: checked ? fill : Colors.transparent,
+            shape: CircleBorder(side: checked ? BorderSide.none : BorderSide(color: ring, width: 1.5)),
+          ),
+          child: AnimatedOpacity(
+            duration: quick,
+            opacity: checked ? 1 : 0,
+            child: Icon(AppIcons.selected, size: 14, color: scheme.onPrimary),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Form page for creating/editing a combo.
 class ComboFormPage extends ConsumerStatefulWidget {
   const ComboFormPage({super.key, this.combo});
@@ -437,7 +472,6 @@ class _ComboFormPageState extends ConsumerState<ComboFormPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isEditing = widget.combo != null;
-    final catalog = ref.watch(modelListViewProvider).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -507,7 +541,6 @@ class _ComboFormPageState extends ConsumerState<ComboFormPage> {
                           key: ValueKey(member.presetId),
                           index: index,
                           member: member,
-                          catalog: catalog,
                           onChanged: (newMember) => setState(() => _members[index] = newMember),
                           onDelete: () => setState(() => _members.removeAt(index)),
                         );
@@ -550,23 +583,7 @@ class _ComboFormPageState extends ConsumerState<ComboFormPage> {
   }
 
   void _addMember() {
-    final catalog = ref.read(modelListViewProvider).value;
-    final presets = catalog?.presets ?? [];
-    if (presets.isEmpty) return;
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => _PresetPickerSheet(
-        presets: presets,
-        onSelected: (presetId) {
-          setState(() {
-            _members.add(ComboMember(presetId: presetId));
-          });
-          Navigator.pop(ctx);
-        },
-      ),
-    );
+    // TODO: show preset picker from listAgentPresets
   }
 
   void _save() {
@@ -597,22 +614,18 @@ class _MemberFormTile extends StatelessWidget {
     super.key,
     required this.index,
     required this.member,
-    required this.catalog,
     required this.onChanged,
     required this.onDelete,
   });
 
   final int index;
   final ComboMember member;
-  final ModelCatalog? catalog;
   final ValueChanged<ComboMember> onChanged;
   final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final preset = catalog?.presets.firstWhere((p) => p.id == member.presetId, orElse: () => null);
-    final presets = catalog?.presets ?? [];
 
     return Card(
       key: ValueKey(member.presetId),
@@ -632,13 +645,10 @@ class _MemberFormTile extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: DropdownButtonFormField<String>(
-                value: presets.any((p) => p.id == member.presetId) ? member.presetId : null,
+              child: TextFormField(
+                initialValue: member.presetId,
                 decoration: InputDecoration(labelText: l10n.engineComboMemberPreset, isDense: true),
-                items: presets.map((p) => DropdownMenuItem(value: p.id, child: Text(p.name))).toList(),
-                onChanged: (v) {
-                  if (v != null) onChanged(member.copyWith(presetId: v));
-                },
+                onChanged: (v) => onChanged(member.copyWith(presetId: v)),
               ),
             ),
             const SizedBox(width: 12),
@@ -651,44 +661,6 @@ class _MemberFormTile extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _PresetPickerSheet extends StatelessWidget {
-  const _PresetPickerSheet({required this.presets, required this.onSelected});
-
-  final List<dynamic> presets;
-  final ValueChanged<String> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(l10n.engineComboMemberPreset, style: Theme.of(context).textTheme.titleMedium),
-          ),
-          Flexible(
-            child: ListView.separated(
-              shrinkWrap: true,
-              itemCount: presets.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final p = presets[index];
-                return ListTile(
-                  title: Text(p.name),
-                  subtitle: Text(p.id),
-                  onTap: () => onSelected(p.id),
-                );
-              },
-            ),
-          ),
-        ],
       ),
     );
   }

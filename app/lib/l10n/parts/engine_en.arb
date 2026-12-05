@@ -450,5 +450,7 @@
   "engineComboMemberError": "Error: {error}",
   "engineComboFallbackNotice": "Fell back to {preset} after {previous} failed",
   "engineComboAllFailed": "All combo members failed. Last error: {error}",
-  "engineComboManage": "Manage combos"
+  "engineComboManage": "Manage combos",
+  "engineComboNotFound": "Combo not found",
+  "engineComboGone": "This combo no longer exists"
 }

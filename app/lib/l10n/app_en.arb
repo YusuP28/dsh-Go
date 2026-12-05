@@ -2770,6 +2770,8 @@
   "engineComboFallbackNotice": "Fell back to {preset} after {previous} failed",
   "engineComboAllFailed": "All combo members failed. Last error: {error}",
   "engineComboManage": "Manage combos",
+  "engineComboNotFound": "Combo not found",
+  "engineComboGone": "This combo no longer exists",
   "featuresCordisSubtitle": "Dynamic plugins · Cleared when the engine restarts",
   "featuresCordisUnavailable": "Cordis isn’t available here",
   "featuresCordisRemoteUnavailable": "Unavailable over DSH Remote",
