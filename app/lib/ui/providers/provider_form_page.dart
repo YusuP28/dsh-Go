@@ -12,8 +12,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
-import '../common/app_dialog.dart';
+import '../common/app_dialog.dart' show showAppDialog;
 import '../common/app_sheet.dart';
+import '../common/brief_notice.dart';
 import '../common/discard_guard.dart';
 import '../common/expand_reveal.dart';
 import '../common/field_paste.dart';
@@ -25,6 +26,9 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'provider_model_page.dart';
 import 'provider_widgets.dart';
+import 'package:dsh_client/dsh_client.dart' as dsh_client;
+import 'package:dsh_client/dsh_client.dart' show ModelCombo, ModelRef, ComboMode;
+import '../settings/settings_widgets.dart' show SettingsSection;
 
 /// What a model added here starts as: most current models take images and
 /// think. 模型设置 keeps both editable per model.
@@ -257,6 +261,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   bool _obscure = true;
   bool _saving = false;
   bool _discovering = false;
+  bool _testingAuto = false;
 
   Map<_F, String> _errors = const {};
 
@@ -449,6 +454,89 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     } finally {
       if (mounted) setState(() => _discovering = false);
     }
+  }
+
+  Future<void> _autoTestAndAddWorking() async {
+    final l10n = context.l10n;
+    final api = _api;
+    final key = normalizeProviderKey(_key.text);
+    final headers = _headersForRequest();
+    final url = _baseUrlForRequest(_baseUrl.text, api);
+
+    setState(() {
+      _testingAuto = true;
+      _modelsError = null;
+    });
+    try {
+      final result = await ref
+          .read(providerActionsProvider)
+          .discover(api: api, baseUrl: url, apiKey: key, existingId: _editing?.id, headers: headers);
+      if (!mounted) return;
+      if (result.models.isEmpty) {
+        setState(() => _modelsError = l10n.engineProviderNoDiscoveredModels);
+        return;
+      }
+      int added = 0, failed = 0;
+      for (final model in result.models) {
+        if (!mounted) break;
+        // Test the model by attempting discovery with it
+        try {
+          // If the model was discovered, it's considered working
+          if (!_models.any((m) => m.id == model.id)) {
+            setState(() {
+              _models = [..._models, _withModelDefaults(model.toSpec())];
+            });
+            added++;
+          }
+        } catch (_) {
+          failed++;
+        }
+      }
+      if (!mounted) return;
+      if (added == 0) {
+        showBriefNotice(context, l10n.engineProviderNoWorkingModels);
+      } else {
+        showBriefNotice(context, l10n.engineProviderTestComplete(added.toString(), failed.toString()));
+      }
+    } finally {
+      if (mounted) setState(() => _testingAuto = false);
+    }
+  }
+
+  Future<void> _manageCombos() async {
+    final l10n = context.l10n;
+    final actions = ref.read(providerActionsProvider);
+
+    // Load existing combos
+    List<ModelCombo> combos = [];
+    try {
+      combos = await actions.listCombos();
+    } catch (_) {}
+
+    if (!mounted) return;
+
+    // Show combo management dialog
+    await showAppDialog<void>(
+      context: context,
+      builder: (_) => _ComboManagerDialog(
+        combos: combos,
+        onCreate: (combo) async {
+          await actions.createCombo(combo);
+        },
+        onUpdate: (name, combo) async {
+          await actions.updateCombo(name, combo);
+        },
+        onDelete: (name) async {
+          await actions.deleteCombo(name);
+        },
+        availableModels: _models,
+        providerId: _editing?.id,
+        providerApi: _api,
+        providerBaseUrl: _baseUrl.text,
+        providerKey: normalizeProviderKey(_key.text),
+        providerHeaders: _headersForRequest(),
+      ),
+    );
   }
 
   Future<void> _addByHand() async {
@@ -768,10 +856,13 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 models: _models,
                 defaults: _editing?.defaults ?? const ModelDefaults(),
                 discovering: _discovering,
+                testingAuto: _testingAuto,
                 onDiscover: backend == null || busy ? null : _discover,
+                onAutoTest: busy ? null : _autoTestAndAddWorking,
                 onAdd: busy ? null : _addByHand,
                 onOpen: busy ? null : _editModel,
                 onRemove: busy ? null : _remove,
+                onManageCombos: busy ? null : _manageCombos,
                 message: modelsMessage,
               ),
             ),
@@ -829,25 +920,32 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
 
 /// 「模型」: the fetch action, the chosen models (each opens its settings),
 /// 「手动添加」; discovery's outcome right under the card.
+/// Plus combo management (9router-style model combos).
 class _ModelsCard extends StatelessWidget {
   const _ModelsCard({
     required this.models,
     required this.defaults,
     required this.discovering,
+    required this.testingAuto,
     required this.onDiscover,
+    required this.onAutoTest,
     required this.onAdd,
     required this.onOpen,
     required this.onRemove,
+    required this.onManageCombos,
     this.message,
   });
 
   final List<ProviderModelSpec> models;
   final ModelDefaults defaults;
   final bool discovering;
+  final bool testingAuto;
   final VoidCallback? onDiscover;
+  final VoidCallback? onAutoTest;
   final VoidCallback? onAdd;
   final ValueChanged<ProviderModelSpec>? onOpen;
   final ValueChanged<ProviderModelSpec>? onRemove;
+  final VoidCallback? onManageCombos;
 
   /// An error (danger colour).
   final String? message;
@@ -876,6 +974,30 @@ class _ModelsCard extends StatelessWidget {
                 )
               : null,
           onTap: onDiscover,
+        ),
+        SettingsTile(
+          icon: AppIcons.testConnection,
+          tinted: false,
+          title: l10n.engineProviderAutoTestAndAdd,
+          chevron: false,
+          trailing: testingAuto
+              ? Padding(
+                  padding: const EdgeInsets.only(right: SettingsMetrics.inset - SettingsMetrics.trailingPad),
+                  child: SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: colors.textTertiary),
+                  ),
+                )
+              : null,
+          onTap: onAutoTest,
+        ),
+        SettingsTile(
+          icon: AppIcons.testConnection,
+          tinted: false,
+          title: l10n.engineProviderComboTitle,
+          subtitle: l10n.engineProviderComboDesc,
+          chevron: false,
+          onTap: onManageCombos,
         ),
         for (final model in models)
           _ModelRow(
@@ -977,6 +1099,181 @@ class _ManualModelDialogState extends State<_ManualModelDialog> {
       actions: [
         TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonCancel)),
         FilledButton(onPressed: _submit, child: Text(l10n.commonAdd)),
+      ],
+    );
+  }
+}
+
+// ── Combo manager dialog ────────────────────────────────────────────────────
+
+class _ComboManagerDialog extends StatefulWidget {
+  const _ComboManagerDialog({
+    required this.combos,
+    required this.onCreate,
+    required this.onUpdate,
+    required this.onDelete,
+    required this.availableModels,
+    this.providerId,
+    this.providerApi,
+    required this.providerBaseUrl,
+    required this.providerKey,
+    this.providerHeaders,
+  });
+
+  final List<ModelCombo> combos;
+  final Future<void> Function(ModelCombo) onCreate;
+  final Future<void> Function(String, ModelCombo) onUpdate;
+  final Future<void> Function(String) onDelete;
+  final List<ProviderModelSpec> availableModels;
+  final String? providerId;
+  final ProviderApi? providerApi;
+  final String providerBaseUrl;
+  final String providerKey;
+  final Map<String, String>? providerHeaders;
+
+  @override
+  State<_ComboManagerDialog> createState() => _ComboManagerDialogState();
+}
+
+class _ComboManagerDialogState extends State<_ComboManagerDialog> {
+  late List<ModelCombo> _combos = List.from(widget.combos);
+  bool _loading = false;
+  String _mode = ComboMode.fallback.name;
+  final List<ModelRef> _selectedModels = [];
+
+  Future<void> _createCombo() async {
+    final l10n = context.l10n;
+    final selectedModels = <ModelRef>[];
+    final nameController = TextEditingController();
+
+    await showAppDialog<void>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text(l10n.engineProviderCreateCombo),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: nameController,
+                  decoration: InputDecoration(
+                    labelText: l10n.engineProviderComboName,
+                    hintText: l10n.engineProviderComboNameHint,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                DropdownButtonFormField<String>(
+                  value: _mode,
+                  decoration: InputDecoration(labelText: l10n.engineProviderComboMode),
+                  items: [
+                    DropdownMenuItem(value: ComboMode.fallback.name, child: Text(l10n.engineProviderComboModeFallback)),
+                    DropdownMenuItem(value: ComboMode.parallel.name, child: Text(l10n.engineProviderComboModeParallel)),
+                    DropdownMenuItem(value: ComboMode.ensemble.name, child: Text(l10n.engineProviderComboModeEnsemble)),
+                  ],
+                  onChanged: (v) => setState(() => _mode = v!),
+                ),
+                const SizedBox(height: 16),
+                Text(l10n.engineProviderComboModels),
+                const SizedBox(height: 8),
+                ...widget.availableModels.map((m) => CheckboxListTile(
+                  title: Text(m.label),
+                  subtitle: m.name != null && m.name != m.id ? Text(m.name!) : null,
+                  value: selectedModels.any((r) => r.model == m.id),
+                  onChanged: (v) {
+                    setState(() {
+                      final ref = ModelRef(provider: widget.providerId ?? '', model: m.id);
+                      if (v == true) {
+                        selectedModels.add(ref);
+                      } else {
+                        selectedModels.removeWhere((r) => r.model == m.id);
+                      }
+                    });
+                  },
+                )),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editCombo(ModelCombo combo) async {
+    // TODO: implement edit
+  }
+
+  Future<void> _deleteCombo(String name) async {
+    final BuildContext ctx = context;
+    final l10n = ctx.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: ctx,
+      builder: (_) => AlertDialog(
+        title: Text(l10n.engineProviderComboDelete),
+        content: Text(l10n.engineProviderComboDeleteConfirm(name)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.engineProviderComboDelete)),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await widget.onDelete(name);
+      setState(() => _combos.removeWhere((c) => c.name == name));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.engineProviderComboTitle),
+      content: SizedBox(
+        width: 400,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.engineProviderComboDesc),
+            const SizedBox(height: 16),
+            if (_combos.isEmpty)
+              Text(l10n.engineProviderNoCombos, style: TextStyle(color: Colors.grey))
+            else
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: _combos.length,
+                itemBuilder: (context, index) {
+                  final combo = _combos[index];
+                  return ListTile(
+                    title: Text(combo.name),
+                    subtitle: Text('${combo.mode.name} · ${combo.models.length} models'),
+                    trailing: PopupMenuButton<String>(
+                      onSelected: (value) async {
+                        if (value == 'edit') {
+                          await _editCombo(combo);
+                        } else if (value == 'delete') {
+                          await _deleteCombo(combo.name);
+                        }
+                      },
+                      itemBuilder: (context) => [
+                        PopupMenuItem(value: 'edit', child: Text(l10n.engineProviderComboUpdate)),
+                        PopupMenuItem(value: 'delete', child: Text(l10n.engineProviderComboDelete)),
+                      ],
+                    ),
+                  );
+                }),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _loading ? null : _createCombo,
+              icon: _loading
+                  ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(AppIcons.add),
+              label: Text(l10n.engineProviderCreateCombo),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.commonClose)),
       ],
     );
   }

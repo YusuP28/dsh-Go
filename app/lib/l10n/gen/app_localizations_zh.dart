@@ -8493,6 +8493,56 @@ class L10nZh extends L10n {
   String get engineProviderAddManually => '手动添加';
 
   @override
+  String get engineProviderComboTitle => '模型组合';
+
+  @override
+  String get engineProviderComboDesc => '将多个模型组合为单个回退/集成/并行组';
+
+  @override
+  String get engineProviderCreateCombo => '创建组合';
+
+  @override
+  String get engineProviderComboName => '组合名称';
+
+  @override
+  String get engineProviderComboMode => '组合模式';
+
+  @override
+  String get engineProviderComboModeFallback => '回退链';
+
+  @override
+  String get engineProviderComboModeParallel => '并行（首个成功）';
+
+  @override
+  String get engineProviderComboModeEnsemble => '集成（合并回答）';
+
+  @override
+  String get engineProviderComboModels => '组合中的模型';
+
+  @override
+  String get engineProviderComboAddModel => '向组合添加模型';
+
+  @override
+  String get engineProviderComboCreate => '创建组合';
+
+  @override
+  String get engineProviderComboUpdate => '更新组合';
+
+  @override
+  String get engineProviderComboDelete => '删除组合';
+
+  @override
+  String get engineProviderComboNameHint => '如 fallback-chain, ensemble-group';
+
+  @override
+  String get engineProviderNoCombos => '暂无组合。创建一个以组合模型。';
+
+  @override
+  String engineProviderComboDeleteConfirm(String name) {
+    return '删除组合 \"$name\"？';
+  }
+
+  @override
   String get engineProviderManualModel => '手动添加模型';
 
   @override
@@ -8782,6 +8832,23 @@ class L10nZh extends L10n {
   String engineProviderCandidateCount(int count) {
     return '共 $count 个';
   }
+
+  @override
+  String get engineProviderTestAndAddWorking => '自动测试并添加可用';
+
+  @override
+  String get engineProviderTestingModels => '正在测试模型…';
+
+  @override
+  String engineProviderTestComplete(String added, String failed) {
+    return '测试完成：$added 个已添加，$failed 个失败';
+  }
+
+  @override
+  String get engineProviderNoWorkingModels => '未找到可用模型';
+
+  @override
+  String get engineProviderAutoTestAndAdd => '自动测试并添加可用';
 
   @override
   String engineProviderAddModels(int count) {

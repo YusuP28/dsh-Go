@@ -305,6 +305,29 @@
   "engineProviderFetchingModels": "Fetching models",
   "engineProviderFetchModels": "Fetch models",
   "engineProviderAddManually": "Add manually",
+  "engineProviderComboTitle": "Model Combos",
+  "engineProviderComboDesc": "Combine multiple models into a single fallback/ensemble/parallel group",
+  "engineProviderCreateCombo": "Create combo",
+  "engineProviderComboName": "Combo name",
+  "engineProviderComboMode": "Combo mode",
+  "engineProviderComboModeFallback": "Fallback chain",
+  "engineProviderComboModeParallel": "Parallel (first success)",
+  "engineProviderComboModeEnsemble": "Ensemble (merge responses)",
+  "engineProviderComboModels": "Models in combo",
+  "engineProviderComboAddModel": "Add model to combo",
+  "engineProviderComboCreate": "Create combo",
+  "engineProviderComboUpdate": "Update combo",
+  "engineProviderComboDelete": "Delete combo",
+  "engineProviderComboNameHint": "e.g. fallback-chain, ensemble-group",
+  "engineProviderComboDeleteConfirm": "Delete combo \"{name}\"?",
+  "@engineProviderComboDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoCombos": "No combos yet. Create one to combine models.",
   "engineProviderManualModel": "Add model manually",
   "engineProviderModelId": "Model ID",
   "engineProviderSelectModels": "Select models",
@@ -382,6 +405,21 @@
   "engineProviderCompletedUrl": "Completed as {url}",
   "engineProviderSaveFailed": "Couldn’t save: {error}",
   "engineProviderCandidateCount": "{count, plural, =1{1 total} other{{count} total}}",
+  "engineProviderTestAndAddWorking": "Auto test & add working",
+  "engineProviderTestingModels": "Testing models…",
+  "engineProviderTestComplete": "Test complete: {added} added, {failed} failed",
+  "@engineProviderTestComplete": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoWorkingModels": "No working models found",
+  "engineProviderAutoTestAndAdd": "Auto test & add working",
   "engineProviderAddModels": "{count, plural, =1{Add 1 model} other{Add {count} models}}",
   "engineProviderModels": "{count, plural, =1{1 model} other{{count} models}}",
   "engineProvidersSummary": "{total, plural, =1{1 provider} other{{total} providers}} · {ready} ready",

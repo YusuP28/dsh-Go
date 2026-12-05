@@ -699,6 +699,18 @@ class ProviderActions {
     final models = await _backend.discover(provider: provider.id, baseUrl: provider.baseUrl, api: provider.api);
     return models.length;
   }
+
+  /// List all model combos.
+  Future<List<ModelCombo>> listCombos() async => _backend.listCombos();
+
+  /// Create a new model combo.
+  Future<ModelCombo> createCombo(ModelCombo combo) async => _backend.createCombo(combo);
+
+  /// Update an existing model combo.
+  Future<ModelCombo> updateCombo(String name, ModelCombo combo) async => _backend.updateCombo(name, combo);
+
+  /// Delete a model combo.
+  Future<void> deleteCombo(String name) async => _backend.deleteCombo(name);
 }
 
 final providerActionsProvider = Provider<ProviderActions>(ProviderActions.new);

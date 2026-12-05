@@ -2172,7 +2172,14 @@ class ChatController extends Notifier<ChatState> {
         reasoningEffort: selection.reasoningEffort,
       );
       if (!current()) return false;
-      _model = result.selected;
+      // Handle both ModelSelection and ModelCombo from the host
+      final ModelSelection selectedModel = switch (result.selected) {
+        ModelSelection s => s,
+        ModelCombo c => c.models.isNotEmpty
+            ? ModelSelection(provider: c.models.first.provider, model: c.models.first.model)
+            : ModelSelection(provider: '', model: ''),
+      };
+      _model = selectedModel;
       switch (result.defaultSave?.status) {
         case ModelDefaultSaveStatus.failed:
           _defaultModelSaveFailed = true;
@@ -2181,7 +2188,7 @@ class ChatController extends Notifier<ChatState> {
         case ModelDefaultSaveStatus.unknown || null:
           break;
       }
-      state = state.copyWith(model: result.selected, defaultModelSaveFailed: _defaultModelSaveFailed);
+      state = state.copyWith(model: selectedModel, defaultModelSaveFailed: _defaultModelSaveFailed);
       // Old hosts do not acknowledge persistence; a fresh catalog is still
       // useful, but is never presented as proof that the default was saved.
       ref.invalidate(modelCatalogProvider);

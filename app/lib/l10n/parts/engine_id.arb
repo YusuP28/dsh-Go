@@ -305,6 +305,29 @@
   "engineProviderFetchingModels": "Mengambil model",
   "engineProviderFetchModels": "Ambil model",
   "engineProviderAddManually": "Tambah manual",
+  "engineProviderComboTitle": "Kombinasi Model",
+  "engineProviderComboDesc": "Gabungkan beberapa model jadi satu grup fallback/ensemble/paralel",
+  "engineProviderCreateCombo": "Buat combo",
+  "engineProviderComboName": "Nama combo",
+  "engineProviderComboMode": "Mode combo",
+  "engineProviderComboModeFallback": "Rantai fallback",
+  "engineProviderComboModeParallel": "Paralel (sukses pertama)",
+  "engineProviderComboModeEnsemble": "Ensemble (gabung jawaban)",
+  "engineProviderComboModels": "Model dalam combo",
+  "engineProviderComboAddModel": "Tambah model ke combo",
+  "engineProviderComboCreate": "Buat combo",
+  "engineProviderComboUpdate": "Perbarui combo",
+  "engineProviderComboDelete": "Hapus combo",
+  "engineProviderComboNameHint": "mis. fallback-chain, ensemble-group",
+  "engineProviderComboDeleteConfirm": "Hapus combo \"{name}\"?",
+  "@engineProviderComboDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoCombos": "Belum ada combo. Buat satu untuk gabungkan model.",
   "engineProviderManualModel": "Tambah model manual",
   "engineProviderModelId": "ID model",
   "engineProviderSelectModels": "Pilih model",
@@ -588,6 +611,21 @@
     }
   },
   "engineProviderCandidateCount": "{count, plural, =1{1 secara total} other{{count} secara total}}",
+  "engineProviderTestAndAddWorking": "Uji otomatis & tambah yang berfungsi",
+  "engineProviderTestingModels": "Menguji model…",
+  "engineProviderTestComplete": "Uji selesai: {added} ditambah, {failed} gagal",
+  "@engineProviderTestComplete": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoWorkingModels": "Tidak ditemukan model yang berfungsi",
+  "engineProviderAutoTestAndAdd": "Uji otomatis & tambah yang berfungsi",
   "@engineProviderCandidateCount": {
     "placeholders": {
       "count": {
