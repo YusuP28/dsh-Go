@@ -15901,6 +15901,102 @@ abstract class L10n {
   /// **'手动添加'**
   String get engineProviderAddManually;
 
+  /// No description provided for @engineProviderComboTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型组合'**
+  String get engineProviderComboTitle;
+
+  /// No description provided for @engineProviderComboDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'将多个模型组合为单个回退/集成/并行组'**
+  String get engineProviderComboDesc;
+
+  /// No description provided for @engineProviderCreateCombo.
+  ///
+  /// In zh, this message translates to:
+  /// **'创建组合'**
+  String get engineProviderCreateCombo;
+
+  /// No description provided for @engineProviderComboName.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合名称'**
+  String get engineProviderComboName;
+
+  /// No description provided for @engineProviderComboMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合模式'**
+  String get engineProviderComboMode;
+
+  /// No description provided for @engineProviderComboModeFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'回退链'**
+  String get engineProviderComboModeFallback;
+
+  /// No description provided for @engineProviderComboModeParallel.
+  ///
+  /// In zh, this message translates to:
+  /// **'并行（首个成功）'**
+  String get engineProviderComboModeParallel;
+
+  /// No description provided for @engineProviderComboModeEnsemble.
+  ///
+  /// In zh, this message translates to:
+  /// **'集成（合并回答）'**
+  String get engineProviderComboModeEnsemble;
+
+  /// No description provided for @engineProviderComboModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'组合中的模型'**
+  String get engineProviderComboModels;
+
+  /// No description provided for @engineProviderComboAddModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'向组合添加模型'**
+  String get engineProviderComboAddModel;
+
+  /// No description provided for @engineProviderComboCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'创建组合'**
+  String get engineProviderComboCreate;
+
+  /// No description provided for @engineProviderComboUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'更新组合'**
+  String get engineProviderComboUpdate;
+
+  /// No description provided for @engineProviderComboDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除组合'**
+  String get engineProviderComboDelete;
+
+  /// No description provided for @engineProviderComboNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'如 fallback-chain, ensemble-group'**
+  String get engineProviderComboNameHint;
+
+  /// No description provided for @engineProviderNoCombos.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无组合。创建一个以组合模型。'**
+  String get engineProviderNoCombos;
+
+  /// No description provided for @engineProviderComboDeleteConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除组合 \"{name}\"？'**
+  String engineProviderComboDeleteConfirm(String name);
+
   /// No description provided for @engineProviderManualModel.
   ///
   /// In zh, this message translates to:
@@ -16362,6 +16458,36 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'共 {count} 个'**
   String engineProviderCandidateCount(int count);
+
+  /// No description provided for @engineProviderTestAndAddWorking.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动测试并添加可用'**
+  String get engineProviderTestAndAddWorking;
+
+  /// No description provided for @engineProviderTestingModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在测试模型…'**
+  String get engineProviderTestingModels;
+
+  /// No description provided for @engineProviderTestComplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试完成：{added} 个已添加，{failed} 个失败'**
+  String engineProviderTestComplete(String added, String failed);
+
+  /// No description provided for @engineProviderNoWorkingModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'未找到可用模型'**
+  String get engineProviderNoWorkingModels;
+
+  /// No description provided for @engineProviderAutoTestAndAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动测试并添加可用'**
+  String get engineProviderAutoTestAndAdd;
 
   /// No description provided for @engineProviderAddModels.
   ///

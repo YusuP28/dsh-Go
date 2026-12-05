@@ -9046,6 +9046,56 @@ class L10nId extends L10n {
   String get engineProviderAddManually => 'Tambah manual';
 
   @override
+  String get engineProviderComboTitle => 'Kombinasi Model';
+
+  @override
+  String get engineProviderComboDesc => 'Gabungkan beberapa model jadi satu grup fallback/ensemble/paralel';
+
+  @override
+  String get engineProviderCreateCombo => 'Buat combo';
+
+  @override
+  String get engineProviderComboName => 'Nama combo';
+
+  @override
+  String get engineProviderComboMode => 'Mode combo';
+
+  @override
+  String get engineProviderComboModeFallback => 'Rantai fallback';
+
+  @override
+  String get engineProviderComboModeParallel => 'Paralel (sukses pertama)';
+
+  @override
+  String get engineProviderComboModeEnsemble => 'Ensemble (gabung jawaban)';
+
+  @override
+  String get engineProviderComboModels => 'Model dalam combo';
+
+  @override
+  String get engineProviderComboAddModel => 'Tambah model ke combo';
+
+  @override
+  String get engineProviderComboCreate => 'Buat combo';
+
+  @override
+  String get engineProviderComboUpdate => 'Perbarui combo';
+
+  @override
+  String get engineProviderComboDelete => 'Hapus combo';
+
+  @override
+  String get engineProviderComboNameHint => 'mis. fallback-chain, ensemble-group';
+
+  @override
+  String get engineProviderNoCombos => 'Belum ada combo. Buat satu untuk gabungkan model.';
+
+  @override
+  String engineProviderComboDeleteConfirm(String name) {
+    return 'Hapus combo \"$name\"?';
+  }
+
+  @override
   String get engineProviderManualModel => 'Tambah model manual';
 
   @override
@@ -9363,6 +9413,23 @@ class L10nId extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get engineProviderTestAndAddWorking => 'Uji otomatis & tambah yang berfungsi';
+
+  @override
+  String get engineProviderTestingModels => 'Menguji model…';
+
+  @override
+  String engineProviderTestComplete(String added, String failed) {
+    return 'Uji selesai: $added ditambah, $failed gagal';
+  }
+
+  @override
+  String get engineProviderNoWorkingModels => 'Tidak ditemukan model yang berfungsi';
+
+  @override
+  String get engineProviderAutoTestAndAdd => 'Uji otomatis & tambah yang berfungsi';
 
   @override
   String engineProviderAddModels(int count) {

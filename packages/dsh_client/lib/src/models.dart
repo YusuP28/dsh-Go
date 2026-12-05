@@ -471,8 +471,113 @@ List<TimedChunk> expandCompactStream(Object? records) {
 // Sessions, workspaces, models, credentials
 // =============================================================================
 
-class ModelSelection {
-  const ModelSelection({required this.provider, required this.model, this.reasoningEffort});
+/// Mode for combining multiple models in a combo.
+enum ComboMode {
+  /// Try models in order; on failure, fall back to the next one.
+  fallback,
+
+  /// Send to all models in parallel; use the first successful response.
+  parallel,
+
+  /// Send to all models; combine/merge their responses.
+  ensemble,
+}
+
+/// A reference to a model (provider + model ID) for use in combos.
+class ModelRef {
+  const ModelRef({required this.provider, required this.model});
+
+  factory ModelRef.fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final provider = asString(map['provider']);
+    final model = asString(map['model']);
+    if (provider == null || model == null) return null;
+    return ModelRef(provider: provider, model: model);
+  }
+
+  final String provider;
+  final String model;
+
+  Map<String, Object?> toJson() => {
+    'provider': provider,
+    'model': model,
+  };
+
+  @override
+  String toString() => '$provider/$model';
+
+  @override
+  bool operator ==(Object other) =>
+      other is ModelRef && other.provider == provider && other.model == model;
+
+  @override
+  int get hashCode => Object.hash(provider, model);
+}
+
+/// A combination of multiple models from the same or different providers.
+class ModelCombo {
+  const ModelCombo({
+    required this.name,
+    required this.mode,
+    required this.models,
+  });
+
+  factory ModelCombo.fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final name = asString(map['name']);
+    final mode = switch (asString(map['mode'])) {
+      'fallback' => ComboMode.fallback,
+      'parallel' => ComboMode.parallel,
+      'ensemble' => ComboMode.ensemble,
+      _ => ComboMode.fallback,
+    };
+    final models = (map['models'] as List? ?? [])
+        .map((e) => ModelRef.fromJson(e))
+        .whereType<ModelRef>()
+        .toList();
+    if (name == null || name.isEmpty || models.isEmpty) return null;
+    return ModelCombo(name: name, mode: mode, models: models);
+  }
+
+  final String name;
+  final ComboMode mode;
+  final List<ModelRef> models;
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'mode': mode.name,
+    'models': [for (final m in models) m.toJson()],
+  };
+
+  @override
+  String toString() => 'Combo($name: ${models.map((m) => m.toString()).join(", ")})';
+}
+
+/// Represents either a single model or a combo of models.
+sealed class ModelSelector {
+  const ModelSelector();
+
+  factory ModelSelector.fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    if (map.containsKey('combo')) {
+      return ModelCombo.fromJson(map['combo']);
+    }
+    return ModelSelection.fromJson(json);
+  }
+
+  Map<String, Object?> toJson();
+}
+
+/// Single model selection (provider + model).
+class ModelSelection extends ModelSelector {
+  const ModelSelection({
+    required this.provider,
+    required this.model,
+    this.reasoningEffort,
+  });
 
   static ModelSelection? fromJson(Object? json) {
     final map = asMap(json);
@@ -480,13 +585,18 @@ class ModelSelection {
     final provider = asString(map['provider']);
     final model = asString(map['model']);
     if (provider == null || model == null) return null;
-    return ModelSelection(provider: provider, model: model, reasoningEffort: asString(map['reasoningEffort']));
+    return ModelSelection(
+      provider: provider,
+      model: model,
+      reasoningEffort: asString(map['reasoningEffort']),
+    );
   }
 
   final String provider;
   final String model;
   final String? reasoningEffort;
 
+  @override
   Map<String, Object?> toJson() => {
     'provider': provider,
     'model': model,
@@ -519,10 +629,12 @@ class ModelDefaultSave {
   final String? code;
 }
 
+/// Result of a model selection (single model or combo).
 class ModelSelectionResult {
   const ModelSelectionResult({required this.selected, this.defaultSave});
 
-  final ModelSelection selected;
+  /// The selected model or combo.
+  final ModelSelector selected;
 
   /// Null for older hosts that do not acknowledge default persistence.
   final ModelDefaultSave? defaultSave;

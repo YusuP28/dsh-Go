@@ -8994,6 +8994,56 @@ class L10nEn extends L10n {
   String get engineProviderAddManually => 'Add manually';
 
   @override
+  String get engineProviderComboTitle => 'Model Combos';
+
+  @override
+  String get engineProviderComboDesc => 'Combine multiple models into a single fallback/ensemble/parallel group';
+
+  @override
+  String get engineProviderCreateCombo => 'Create combo';
+
+  @override
+  String get engineProviderComboName => 'Combo name';
+
+  @override
+  String get engineProviderComboMode => 'Combo mode';
+
+  @override
+  String get engineProviderComboModeFallback => 'Fallback chain';
+
+  @override
+  String get engineProviderComboModeParallel => 'Parallel (first success)';
+
+  @override
+  String get engineProviderComboModeEnsemble => 'Ensemble (merge responses)';
+
+  @override
+  String get engineProviderComboModels => 'Models in combo';
+
+  @override
+  String get engineProviderComboAddModel => 'Add model to combo';
+
+  @override
+  String get engineProviderComboCreate => 'Create combo';
+
+  @override
+  String get engineProviderComboUpdate => 'Update combo';
+
+  @override
+  String get engineProviderComboDelete => 'Delete combo';
+
+  @override
+  String get engineProviderComboNameHint => 'e.g. fallback-chain, ensemble-group';
+
+  @override
+  String get engineProviderNoCombos => 'No combos yet. Create one to combine models.';
+
+  @override
+  String engineProviderComboDeleteConfirm(String name) {
+    return 'Delete combo \"$name\"?';
+  }
+
+  @override
   String get engineProviderManualModel => 'Add model manually';
 
   @override
@@ -9306,6 +9356,23 @@ class L10nEn extends L10n {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count total', one: '1 total');
     return '$_temp0';
   }
+
+  @override
+  String get engineProviderTestAndAddWorking => 'Auto test & add working';
+
+  @override
+  String get engineProviderTestingModels => 'Testing models…';
+
+  @override
+  String engineProviderTestComplete(String added, String failed) {
+    return 'Test complete: $added added, $failed failed';
+  }
+
+  @override
+  String get engineProviderNoWorkingModels => 'No working models found';
+
+  @override
+  String get engineProviderAutoTestAndAdd => 'Auto test & add working';
 
   @override
   String engineProviderAddModels(int count) {
