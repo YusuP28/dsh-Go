@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/combo_state.dart';
+import '../../state/features_state.dart';
 import '../common/app_dialog.dart';
 import '../common/list_page_row.dart';
 import '../common/status_chip.dart';
@@ -497,6 +498,7 @@ class _ComboFormPageState extends ConsumerState<ComboFormPage> {
               padding: const EdgeInsets.all(16),
               child: TextFormField(
                 controller: _nameController,
+                keyboardType: TextInputType.text,
                 decoration: InputDecoration(
                   labelText: l10n.engineComboName,
                   hintText: l10n.engineComboNameHint,
@@ -588,7 +590,16 @@ class _ComboFormPageState extends ConsumerState<ComboFormPage> {
   }
 
   void _addMember() {
-    // TODO: show preset picker from listAgentPresets
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => _PresetPickerSheet(onSelected: (presetId) {
+        setState(() {
+          _members.add(ComboMember(presetId: presetId));
+        });
+        Navigator.pop(ctx);
+      }),
+    );
   }
 
   void _save() {
@@ -652,6 +663,7 @@ class _MemberFormTile extends StatelessWidget {
             Expanded(
               child: TextFormField(
                 initialValue: member.presetId,
+                keyboardType: TextInputType.text,
                 decoration: InputDecoration(labelText: l10n.engineComboMemberPreset, isDense: true),
                 onChanged: (v) => onChanged(member.copyWith(presetId: v)),
               ),
@@ -666,6 +678,64 @@ class _MemberFormTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Bottom sheet for picking an agent preset to add as combo member.
+class _PresetPickerSheet extends ConsumerWidget {
+  const _PresetPickerSheet({required this.onSelected});
+
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final presetsAsync = ref.watch(agentPresetsProvider);
+
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(l10n.engineComboMemberPreset, style: Theme.of(context).textTheme.titleMedium),
+          ),
+          presetsAsync.when(
+            loading: () => const Padding(
+              padding: EdgeInsets.all(32),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+            error: (e, _) => Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text('$e', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ),
+            data: (presets) {
+              if (presets.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Center(child: Text(l10n.engineComboNoMembers)),
+                );
+              }
+              return Flexible(
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: presets.length,
+                  separatorBuilder: (_, __) => const Divider(height: 1),
+                  itemBuilder: (context, index) {
+                    final p = presets[index];
+                    return ListTile(
+                      title: Text(p.name ?? p.id),
+                      subtitle: p.broken != null ? Text('⚠ ${p.broken}', style: TextStyle(color: Theme.of(context).colorScheme.error)) : Text(p.description ?? p.id),
+                      onTap: () => onSelected(p.id),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
