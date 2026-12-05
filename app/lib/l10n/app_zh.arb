@@ -5318,8 +5318,22 @@
   "engineComboResolvedAs": "解析为 {preset}",
   "engineComboMemberHealthy": "正常",
   "engineComboMemberCooldown": "冷却中（{seconds}s）",
+  "@engineComboMemberCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboMemberDisabled": "已禁用",
   "engineComboMemberError": "错误：{error}",
+  "@engineComboMemberError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboFallbackNotice": "已回退到 {preset}，因 {previous} 失败",
   "engineComboAllFailed": "所有成员均失败。最后错误：{error}",
   "engineComboManage": "管理组合",

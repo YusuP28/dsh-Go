@@ -791,8 +791,22 @@
   "engineComboResolvedAs": "Terpilih sebagai {preset}",
   "engineComboMemberHealthy": "Sehat",
   "engineComboMemberCooldown": "Cooldown ({seconds}ds)",
+  "@engineComboMemberCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboMemberDisabled": "Nonaktif",
   "engineComboMemberError": "Error: {error}",
+  "@engineComboMemberError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboFallbackNotice": "Beralih ke {preset} setelah {previous} gagal",
   "engineComboAllFailed": "Semua anggota combo gagal. Error terakhir: {error}",
   "engineComboManage": "Kelola combo",
