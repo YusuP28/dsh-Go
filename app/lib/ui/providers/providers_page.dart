@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/account_state.dart';
 import '../../state/connection_state.dart';
+import '../../state/combo_state.dart';
 import '../../state/models_state.dart';
 import '../../state/providers_state.dart';
 import '../../state/read_list_cache.dart';
@@ -26,6 +27,7 @@ import '../settings/index/spots.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'combo_widgets.dart';
 import 'new_chat_defaults_card.dart';
 import 'provider_detail_page.dart';
 import 'provider_form_page.dart';
@@ -116,6 +118,7 @@ class ProvidersPage extends ConsumerWidget {
               }
             },
           ),
+        _ComboCard(),
       ],
     );
   }
@@ -419,6 +422,83 @@ class _ProviderRow extends StatelessWidget {
         onTap: onTap,
       ),
     );
+  }
+}
+
+class _ComboCard extends ConsumerWidget {
+  const _ComboCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final cached = ref.watch(cachedCombosProvider);
+    final supported = ref.watch(combosSupportedProvider);
+    final writable = supported; // TODO: check host writable
+
+    if (!supported) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 24),
+        child: FeatureMessage(
+          icon: AppIcons.unsupported,
+          title: l10n.engineComboTitle,
+          body: l10n.engineSettingsVersionRequired,
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 24),
+        ListPageCard(
+          title: l10n.engineComboTitle,
+          children: [
+            for (final (i, c) in cached.indexed)
+              FadeSlideIn(
+                key: ValueKey(c.id),
+                index: i,
+                child: ComboRow(
+                  combo: c,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => ComboDetailPage(comboId: c.id)),
+                  ),
+                  onDelete: writable ? () => _deleteCombo(context, ref, c.id) : null,
+                ),
+              ),
+            ListPageRow(
+              icon: AppIcons.add,
+              iconColor: writable ? Theme.of(context).colorScheme.primary : null,
+              spot: Spots.addProvider,
+              subtitle: cached.isEmpty ? l10n.engineComboEmpty : null,
+              chevron: false,
+              onTap: writable ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ComboFormPage())) : null,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Future<void> _deleteCombo(BuildContext context, WidgetRef ref, String comboId) async {
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.engineComboDelete),
+        content: Text(l10n.engineComboDeleteConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            child: Text(l10n.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await deleteCombo(ref, comboId);
+    }
   }
 }
 
