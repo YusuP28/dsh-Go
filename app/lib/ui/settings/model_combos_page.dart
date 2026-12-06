@@ -214,7 +214,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
       builder: (_) => _ComboEditorSheet(
         existingNames: {for (final combo in existing) combo.name},
         onSave: (combo) => _save([...existing, combo]),
-        pickModel: _pickModel,
+        pickModels: _pickModels,
       ),
     );
   }
@@ -237,7 +237,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
           list[index] = next;
           return _save(list);
         },
-        pickModel: _pickModel,
+        pickModels: _pickModels,
       ),
     );
   }
@@ -303,6 +303,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
       ),
     );
     return result ?? [];
+  }
 
   @override
   Widget build(BuildContext context) {
