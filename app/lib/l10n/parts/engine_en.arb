@@ -560,12 +560,32 @@
   "engineComboTest": "Test combo",
   "engineComboTesting": "Testing…",
   "engineComboTestResults": "Test results for {name}",
+  "@engineComboTestResults": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
   "engineComboTestOk": "OK",
   "engineComboTestFailed": "Failed",
   "engineComboTestLatency": "{ms} ms",
+  "@engineComboTestLatency": {
+    "placeholders": {
+      "ms": { "type": "int" }
+    }
+  },
   "engineComboTestNoResults": "No results",
   "engineComboTestErrorCode": "Code: {code}",
+  "@engineComboTestErrorCode": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
   "engineComboTestErrorMessage": "{message}",
+  "@engineComboTestErrorMessage": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
   "engineComboAddSelected": "Add selected ({count})",
   "@engineComboAddSelected": {
     "placeholders": {

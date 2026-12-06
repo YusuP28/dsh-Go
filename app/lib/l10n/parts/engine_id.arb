@@ -891,12 +891,32 @@
   "engineComboTest": "Uji combo",
   "engineComboTesting": "Menguji…",
   "engineComboTestResults": "Hasil uji untuk {name}",
+  "@engineComboTestResults": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
   "engineComboTestOk": "OK",
   "engineComboTestFailed": "Gagal",
   "engineComboTestLatency": "{ms} ms",
+  "@engineComboTestLatency": {
+    "placeholders": {
+      "ms": { "type": "int" }
+    }
+  },
   "engineComboTestNoResults": "Tidak ada hasil",
   "engineComboTestErrorCode": "Kode: {code}",
+  "@engineComboTestErrorCode": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
   "engineComboTestErrorMessage": "{message}",
+  "@engineComboTestErrorMessage": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
   "engineComboAddSelected": "Tambah terpilih ({count})",
   "@engineComboAddSelected": {
     "placeholders": {

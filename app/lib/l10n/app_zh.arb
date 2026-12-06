@@ -5542,12 +5542,40 @@
   "engineComboTest": "测试组合",
   "engineComboTesting": "测试中…",
   "engineComboTestResults": "{name} 的测试结果",
+  "@engineComboTestResults": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboTestOk": "成功",
   "engineComboTestFailed": "失败",
   "engineComboTestLatency": "{ms} 毫秒",
+  "@engineComboTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
   "engineComboTestNoResults": "无结果",
   "engineComboTestErrorCode": "错误码：{code}",
+  "@engineComboTestErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboTestErrorMessage": "{message}",
+  "@engineComboTestErrorMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "engineComboAddSelected": "添加选中 ({count})",
   "@engineComboAddSelected": {
     "placeholders": {
