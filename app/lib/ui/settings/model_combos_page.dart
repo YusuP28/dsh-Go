@@ -527,7 +527,9 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                       const SizedBox(height: 12),
                       DropdownButtonFormField<ComboStrategy>(
                         initialValue: _strategy,
-                        enabled: !_saving,
+                        onChanged: _saving ? null : (value) {
+                          if (value != null) setState(() => _strategy = value);
+                        },
                         decoration: InputDecoration(
                           labelText: l10n.engineComboStrategy,
                           helperText: l10n.engineComboStrategyHint,
@@ -538,9 +540,6 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                           DropdownMenuItem(value: ComboStrategy.random, child: Text('Random')),
                           DropdownMenuItem(value: ComboStrategy.fastest, child: Text('Fastest first')),
                         ],
-                        onChanged: (value) {
-                          if (value != null) setState(() => _strategy = value);
-                        },
                       ),
                       const SizedBox(height: 12),
                       TextField(
@@ -689,7 +688,7 @@ class _ModelMultiPicker extends ConsumerStatefulWidget {
   const _ModelMultiPicker({required this.groups, required this.l10n});
 
   final List<(ProviderGroup, List<ModelInfo>)> groups;
-  final AppLocalizations l10n;
+  final L10n l10n;
 
   @override
   ConsumerState<_ModelMultiPicker> createState() => _ModelMultiPickerState();
