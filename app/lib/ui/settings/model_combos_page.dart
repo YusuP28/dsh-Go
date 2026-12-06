@@ -742,8 +742,8 @@ class _ModelMultiPickerState extends ConsumerState<_ModelMultiPicker> {
                   ),
                 ),
                 for (final model in models) ...[
-                  final ref = ModelRef(provider: group.id, model: model.id),
-                  final selected = _selectedSet.contains(ref),
+                  final ref = ModelRef(provider: group.id, model: model.id);
+                  final selected = _selectedSet.contains(ref);
                   CheckboxListTile(
                     key: ValueKey(ref),
                     contentPadding: const EdgeInsets.symmetric(horizontal: kSheetGutter),

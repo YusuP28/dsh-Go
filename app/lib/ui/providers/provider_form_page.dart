@@ -487,7 +487,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
             baseUrl: baseUrl,
             modelId: model.id,
             apiKey: key,
-            headers: headers,
+            headers: headers ?? {},
           );
           if (probeResult.ok) {
             setState(() {

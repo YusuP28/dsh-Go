@@ -420,6 +420,11 @@
   "engineProviderAutoTestAndAdd": "Auto test & add working",
   "engineProviderAddModels": "{count, plural, =1{Add 1 model} other{Add {count} models}}",
   "engineProviderModels": "{count, plural, =1{1 model} other{{count} models}}",
+  "@engineProviderModels": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "engineProvidersSummary": "{total, plural, =1{1 provider} other{{total} providers}} · {ready} ready",
   "engineProvidersAccount": "Account · {name}",
   "engineProvidersSignedInAccount": "Signed in · {account}",

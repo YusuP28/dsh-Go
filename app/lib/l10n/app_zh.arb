@@ -5552,6 +5552,13 @@
   "engineComboMultiSelectHint": "点击选择模型，然后点击添加",
   "engineComboMultiSelectEmpty": "无可用模型",
   "engineProviderModels": "{count, plural, =1{1 个模型} other{{count} 个模型}}",
+  "@engineProviderModels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "engineProviderAutoTestAndAdd": "测试并添加可用模型",
   "engineProviderAutoTestAndAddHint": "向每个发现的模型发送微小请求，仅保留有响应的模型",
   "engineProviderAutoTestProgress": "正在测试 {done}/{total}…",
