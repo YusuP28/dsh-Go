@@ -713,15 +713,16 @@ class _ModelMultiPickerState extends ConsumerState<_ModelMultiPicker> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = widget.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SheetTitleBar(widget.l10n.engineComboSelectModel),
+        SheetTitleBar(l10n.engineComboSelectModel),
         Padding(
           padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
           child: Text(
-            widget.l10n.engineComboMultiSelectHint,
+            l10n.engineComboMultiSelectHint,
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
         ),
@@ -762,7 +763,7 @@ class _ModelMultiPickerState extends ConsumerState<_ModelMultiPicker> {
             padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 12),
             child: FilledButton(
               onPressed: _selected.isEmpty ? null : () => Navigator.pop(context, _selected),
-              child: Text(widget.l10n.engineComboAddSelected(_selected.length)),
+              child: Text(l10n.engineComboAddSelected(_selected.length)),
             ),
           ),
         ),
