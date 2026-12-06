@@ -5277,17 +5277,8 @@
     }
   },
   "engineProviderNoWorkingModels": "未找到可用模型",
-  "engineProviderAutoTestAndAdd": "自动测试并添加可用",
   "engineProviderAddModels": "添加 {count} 个模型",
   "@engineProviderAddModels": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderModels": "{count} 个模型",
-  "@engineProviderModels": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -5455,6 +5446,12 @@
   "engineProviderPresetNone": "手动",
   "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。",
   "engineProviderPresetSearchHint": "搜索预设…",
+  "engineProviderSaveAsPreset": "保存为预设",
+  "engineProviderDeletePreset": "删除预设",
+  "engineProviderPresetNameRequired": "请输入预设名称。",
+  "engineProviderPresetSaved": "预设 '{name}' 已保存。",
+  "engineProviderDeletePresetConfirm": "删除预设 '{preset}'？",
+  "engineProviderPresetDeleted": "预设已删除。",
   "engineComboTitle": "组合模型",
   "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
   "engineComboCreate": "新建组合",
@@ -5522,6 +5519,52 @@
   "engineComboSelectModel": "选择模型",
   "engineComboMoveUp": "上移",
   "engineComboMoveDown": "下移",
+  "engineComboStrategy": "策略",
+  "engineComboStrategyFallback": "回退链（顺序）",
+  "engineComboStrategyRoundRobin": "轮询",
+  "engineComboStrategyRandom": "随机",
+  "engineComboStrategyFastest": "最快优先",
+  "engineComboStrategyHint": "所有成员正常时的排序方式",
+  "engineComboTest": "测试组合",
+  "engineComboTesting": "测试中…",
+  "engineComboTestResults": "{name} 的测试结果",
+  "engineComboTestOk": "成功",
+  "engineComboTestFailed": "失败",
+  "engineComboTestLatency": "{ms} 毫秒",
+  "engineComboTestNoResults": "无结果",
+  "engineComboTestErrorCode": "错误码：{code}",
+  "engineComboTestErrorMessage": "{message}",
+  "engineComboAddSelected": "添加选中 ({count})",
+  "engineComboMultiSelectHint": "点击选择模型，然后点击添加",
+  "engineComboMultiSelectEmpty": "无可用模型",
+  "engineProviderModels": "{count, plural, =1{1 个模型} other{{count} 个模型}}",
+  "engineProviderAutoTestAndAdd": "测试并添加可用模型",
+  "engineProviderAutoTestAndAddHint": "向每个发现的模型发送微小请求，仅保留有响应的模型",
+  "engineProviderAutoTestProgress": "正在测试 {done}/{total}…",
+  "@engineProviderAutoTestProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderAutoTestDone": "已添加 {added} 个可用模型，{failed} 个失败",
+  "@engineProviderAutoTestDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "engineProviderAutoTestNoWorking": "没有模型响应。请检查 API Key 和基础 URL。",
+  "engineProviderAutoTestRunning": "正在测试中…",
+  "engineProviderAutoTestConfirm": "这会向每个模型发送真实请求并可能消耗额度。是否继续？",
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
   "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",
