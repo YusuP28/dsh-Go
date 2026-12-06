@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
+import '../../state/provider_response.dart';
 import '../../state/user_provider_presets.dart';
 import '../common/app_dialog.dart' show showAppDialog;
 import '../common/app_sheet.dart';
@@ -504,7 +505,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
       if (added == 0) {
         showBriefNotice(context, l10n.engineProviderAutoTestNoWorking);
       } else {
-        showBriefNotice(context, l10n.engineProviderAutoTestDone(added.toString(), failed.toString()));
+        showBriefNotice(context, l10n.engineProviderAutoTestDone(added, failed));
       }
     } finally {
       if (mounted) setState(() => _testingAuto = false);

@@ -805,6 +805,16 @@
   "engineProviderPresetSaved": "预设 '{name}' 已保存。",
   "engineProviderDeletePresetConfirm": "删除预设 '{preset}'？",
   "engineProviderPresetDeleted": "预设已删除。",
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": { "type": "String" }
+    }
+  },
   "engineComboTitle": "组合模型",
   "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
   "engineComboCreate": "新建组合",

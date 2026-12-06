@@ -805,6 +805,16 @@
   "engineProviderPresetSaved": "Preset '{name}' disimpan.",
   "engineProviderDeletePresetConfirm": "Hapus preset '{preset}'?",
   "engineProviderPresetDeleted": "Preset dihapus.",
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": { "type": "String" }
+    }
+  },
   "engineComboTitle": "Combo",
   "engineComboDescription": "Combo adalah model virtual yang mencoba beberapa model secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.",
   "engineComboCreate": "Buat combo",

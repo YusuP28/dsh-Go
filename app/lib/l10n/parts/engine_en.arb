@@ -469,6 +469,16 @@
   "engineProviderPresetSaved": "Preset '{name}' saved.",
   "engineProviderDeletePresetConfirm": "Delete preset '{preset}'?",
   "engineProviderPresetDeleted": "Preset deleted.",
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": { "type": "String" }
+    }
+  },
   "engineComboTitle": "Combos",
   "engineComboDescription": "A combo is a virtual model that tries several models in order. If one hits a limit or error, it automatically falls back to the next.",
   "engineComboCreate": "Create combo",

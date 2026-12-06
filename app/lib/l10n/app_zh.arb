@@ -5450,7 +5450,21 @@
   "engineProviderDeletePreset": "删除预设",
   "engineProviderPresetNameRequired": "请输入预设名称。",
   "engineProviderPresetSaved": "预设 '{name}' 已保存。",
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "engineProviderDeletePresetConfirm": "删除预设 '{preset}'？",
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
   "engineProviderPresetDeleted": "预设已删除。",
   "engineComboTitle": "组合模型",
   "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
