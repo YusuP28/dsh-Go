@@ -629,36 +629,6 @@ extension ProvidersApi on DshClient {
     return [for (final m in asListOrEmpty(value)) ?DiscoveredModel.fromJson(m)];
   }
 
-  /// `llm/listCombos`: list all model combos.
-  Future<List<ModelCombo>> listCombos({String settingsNs = piAiSettingsNs}) async {
-    final value = await rpc.call('llm/listCombos', {'settingsNs': settingsNs});
-    return [for (final m in asListOrEmpty(value)) ?ModelCombo.fromJson(m)];
-  }
-
-  /// `llm/createCombo`: create a new model combo.
-  Future<ModelCombo> createCombo(ModelCombo combo, {String settingsNs = piAiSettingsNs}) async {
-    final value = await rpc.call('llm/createCombo', {
-      'settingsNs': settingsNs,
-      'combo': combo.toJson(),
-    });
-    return ModelCombo.fromJson(value)!;
-  }
-
-  /// `llm/updateCombo`: update an existing model combo.
-  Future<ModelCombo> updateCombo(String name, ModelCombo combo, {String settingsNs = piAiSettingsNs}) async {
-    final value = await rpc.call('llm/updateCombo', {
-      'settingsNs': settingsNs,
-      'name': name,
-      'combo': combo.toJson(),
-    });
-    return ModelCombo.fromJson(value)!;
-  }
-
-  /// `llm/deleteCombo`: delete a model combo.
-  Future<void> deleteCombo(String name, {String settingsNs = piAiSettingsNs}) async {
-    await rpc.call('llm/deleteCombo', {'settingsNs': settingsNs, 'name': name});
-  }
-
   /// `llm/listConfigurableProviders`: every declared provider, registered or
   /// dormant, with configuration diagnostics.
   Future<List<ConfigurableProvider>> listConfigurableProviders() async {

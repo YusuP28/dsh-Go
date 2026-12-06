@@ -487,7 +487,7 @@ enum ComboMode {
 class ModelRef {
   const ModelRef({required this.provider, required this.model});
 
-  factory ModelRef.fromJson(Object? json) {
+  static ModelRef? fromJson(Object? json) {
     final map = asMap(json);
     if (map == null) return null;
     final provider = asString(map['provider']);
@@ -521,9 +521,10 @@ class ModelCombo {
     required this.name,
     required this.mode,
     required this.models,
+    this.cooldownSeconds = 60,
   });
 
-  factory ModelCombo.fromJson(Object? json) {
+  static ModelCombo? fromJson(Object? json) {
     final map = asMap(json);
     if (map == null) return null;
     final name = asString(map['name']);
@@ -538,41 +539,30 @@ class ModelCombo {
         .whereType<ModelRef>()
         .toList();
     if (name == null || name.isEmpty || models.isEmpty) return null;
-    return ModelCombo(name: name, mode: mode, models: models);
+    final cooldown = (asInt(map['cooldownSeconds']) ?? 60).clamp(0, 3600);
+    return ModelCombo(name: name, mode: mode, models: models, cooldownSeconds: cooldown);
   }
 
   final String name;
   final ComboMode mode;
   final List<ModelRef> models;
 
+  /// How long a member that failed is skipped, in seconds. 0 disables it.
+  final int cooldownSeconds;
+
   Map<String, Object?> toJson() => {
     'name': name,
     'mode': mode.name,
     'models': [for (final m in models) m.toJson()],
+    'cooldownSeconds': cooldownSeconds,
   };
 
   @override
   String toString() => 'Combo($name: ${models.map((m) => m.toString()).join(", ")})';
 }
 
-/// Represents either a single model or a combo of models.
-sealed class ModelSelector {
-  const ModelSelector();
-
-  factory ModelSelector.fromJson(Object? json) {
-    final map = asMap(json);
-    if (map == null) return null;
-    if (map.containsKey('combo')) {
-      return ModelCombo.fromJson(map['combo']);
-    }
-    return ModelSelection.fromJson(json);
-  }
-
-  Map<String, Object?> toJson();
-}
-
 /// Single model selection (provider + model).
-class ModelSelection extends ModelSelector {
+class ModelSelection {
   const ModelSelection({
     required this.provider,
     required this.model,
@@ -596,7 +586,6 @@ class ModelSelection extends ModelSelector {
   final String model;
   final String? reasoningEffort;
 
-  @override
   Map<String, Object?> toJson() => {
     'provider': provider,
     'model': model,
@@ -633,8 +622,8 @@ class ModelDefaultSave {
 class ModelSelectionResult {
   const ModelSelectionResult({required this.selected, this.defaultSave});
 
-  /// The selected model or combo.
-  final ModelSelector selected;
+  /// The selected model.
+  final ModelSelection selected;
 
   /// Null for older hosts that do not acknowledge default persistence.
   final ModelDefaultSave? defaultSave;
