@@ -43,6 +43,18 @@ function createAdapter(ctx) {
       return {id: provider, name: 'Combo'};
     },
 
+    // dsh-llm calls this while registering every adapter. The combo has no
+    // retry policy of its own; each member keeps its provider's defaults.
+    providerRetryPolicy() {},
+
+    // Images are forwarded to the member that streams. These are the
+    // LlmAdapter defaults, so a combo selected with an image does not fail
+    // before a member has a chance to handle it.
+    imageRequestPricing() {},
+    imageRequestTarget(_provider, _model, image) {
+      return {width: image.width, height: image.height, maxBytes: image.bytes};
+    },
+
     listModels(provider) {
       const store = readStore();
       return store.combos.map((combo) => ({

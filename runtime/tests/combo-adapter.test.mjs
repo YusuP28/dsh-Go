@@ -74,6 +74,30 @@ function adapterFor(routes, { contexts = {}, calls = [] } = {}) {
   return { adapter, calls };
 }
 
+test('registers the adapter surface the engine calls', () => {
+  // dsh-llm's prepareRoutes() calls providerRetryPolicy() while registering,
+  // and image requests read the two pricing/target hooks synchronously. A
+  // plain object missing any of them makes the whole combo plugin fail to load.
+  let adapter;
+  const image = { width: 640, height: 480, bytes: 4096 };
+  apply({
+    llm: {
+      registerAdapter(providers, value) {
+        assert.deepEqual(providers, ['combo']);
+        assert.equal(value.providerRetryPolicy('combo'), undefined);
+        assert.equal(value.imageRequestPricing('combo', 'utama'), undefined);
+        assert.deepEqual(value.imageRequestTarget('combo', 'utama', image), {
+          width: 640,
+          height: 480,
+          maxBytes: 4096,
+        });
+        adapter = value;
+      },
+    },
+  });
+  assert.equal(typeof adapter.listModels, 'function');
+});
+
 test('store round-trips and keeps the revision', () => {
   const path = join(home, 'roundtrip.json');
   const saved = writeStore({ ...emptyStore(), combos: [combo('utama', [ref('a', 'x'), ref('b', 'y')])] }, path);
