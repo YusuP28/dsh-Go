@@ -567,6 +567,11 @@
   "engineComboTestErrorCode": "Code: {code}",
   "engineComboTestErrorMessage": "{message}",
   "engineComboAddSelected": "Add selected ({count})",
+  "@engineComboAddSelected": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "engineComboMultiSelectHint": "Tap to select models, then press Add",
   "engineComboMultiSelectEmpty": "No models available",
   "engineProviderAutoTestAndAddHint": "Send a tiny request to each discovered model and keep only the ones that respond",

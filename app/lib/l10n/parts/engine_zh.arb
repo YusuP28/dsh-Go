@@ -898,6 +898,11 @@
   "engineComboTestErrorCode": "错误码：{code}",
   "engineComboTestErrorMessage": "{message}",
   "engineComboAddSelected": "添加选中 ({count})",
+  "@engineComboAddSelected": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "engineComboMultiSelectHint": "点击选择模型，然后点击添加",
   "engineComboMultiSelectEmpty": "无可用模型",
   "engineProviderModels": "{count, plural, =1{1 个模型} other{{count} 个模型}}",

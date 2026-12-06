@@ -898,6 +898,11 @@
   "engineComboTestErrorCode": "Kode: {code}",
   "engineComboTestErrorMessage": "{message}",
   "engineComboAddSelected": "Tambah terpilih ({count})",
+  "@engineComboAddSelected": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "engineComboMultiSelectHint": "Tekan untuk memilih model, lalu tekan Tambah",
   "engineComboMultiSelectEmpty": "Tidak ada model tersedia",
   "engineProviderModels": "{count, plural, =1{1 model} other{{count} model}}",

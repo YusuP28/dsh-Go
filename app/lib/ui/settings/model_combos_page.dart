@@ -288,7 +288,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
       return [];
     }
     if (!context.mounted) return [];
-    return showAppSheet<List<ModelRef>>(
+    final result = await showAppSheet<List<ModelRef>>(
       context,
       isScrollControlled: true,
       builder: (sheet) => SafeArea(
@@ -301,8 +301,8 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
           ),
         ),
       ),
-    ) ?? [];
-  }
+    );
+    return result ?? [];
 
   @override
   Widget build(BuildContext context) {
@@ -741,13 +741,11 @@ class _ModelMultiPickerState extends ConsumerState<_ModelMultiPicker> {
                   ),
                 ),
                 for (final model in models) ...[
-                  final ref = ModelRef(provider: group.id, model: model.id);
-                  final selected = _selectedSet.contains(ref);
                   CheckboxListTile(
-                    key: ValueKey(ref),
+                    key: ValueKey(ModelRef(provider: group.id, model: model.id)),
                     contentPadding: const EdgeInsets.symmetric(horizontal: kSheetGutter),
-                    value: selected,
-                    onChanged: (_) => _toggle(ref),
+                    value: _selectedSet.contains(ModelRef(provider: group.id, model: model.id)),
+                    onChanged: (_) => _toggle(ModelRef(provider: group.id, model: model.id)),
                     title: Text(model.name),
                     subtitle: model.name == model.id ? null : Text(model.id),
                     controlAffinity: ListTileControlAffinity.leading,
