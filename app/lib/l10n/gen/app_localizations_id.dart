@@ -1728,6 +1728,117 @@ class L10nId extends L10n {
   String get activityToolListSeparator => ', ';
 
   @override
+  String get activityTipTapTrace => 'Ketuk pil ini untuk melihat jejak giliran';
+
+  @override
+  String get activityTipHoldSpeed => 'Tahan pil ini untuk melihat kecepatan langsung';
+
+  @override
+  String get activityTipSteer => 'Kirim saat berjalan untuk mengarahkan secara langsung';
+
+  @override
+  String get activityTipSendModes => 'Tahan Kirim untuk mengantrekan atau menginterupsi';
+
+  @override
+  String get activityTipSlash => 'Ketik / untuk membuka perintah garis miring';
+
+  @override
+  String get activityTipMention => 'Ketik @ untuk merujuk file atau obrolan';
+
+  @override
+  String get activityTipCompact => 'Kirim /compact untuk membebaskan konteks';
+
+  @override
+  String get activityTipPlan => 'Kirim /plan untuk mengaktifkan mode rencana';
+
+  @override
+  String get activityTipGoal => 'Kirim /goal untuk menetapkan tujuan jangka panjang';
+
+  @override
+  String get activityTipExport => 'Kirim /export untuk menyimpan obrolan sebagai ZIP';
+
+  @override
+  String get activityTipSwipePanel => 'Geser ke kiri untuk info obrolan & panel';
+
+  @override
+  String get activityTipHoldSettings => 'Tahan ikon Pengaturan untuk mencari';
+
+  @override
+  String get activityTipFork => 'Tahan balasan untuk mencabang atau mencoba ulang';
+
+  @override
+  String get activityTipEditResend => 'Tahan pesan Anda untuk mengedit & mengirim ulang';
+
+  @override
+  String get activityTipVoiceCall => 'Ketuk + untuk panggilan suara yang bisa diinterupsi';
+
+  @override
+  String get activityTipReadAloud => 'Ketuk Bacakan di bawah balasan mana pun';
+
+  @override
+  String get activityTipShareReplay => 'Tautan yang dibagikan dapat diputar ulang & dilanjutkan';
+
+  @override
+  String get activityTipArchiveRestore => 'Temukan obrolan yang diarsipkan lewat pencarian';
+
+  @override
+  String get activityTipWebMode => 'Beralih ke DSH Web lengkap kapan saja';
+
+  @override
+  String get activityTipRemoteHosts => 'Hubungkan PC lewat Remote atau SSH';
+
+  @override
+  String get activityTipAllFeatures => 'Gunakan tombol hub untuk semua alat';
+
+  @override
+  String get activityTipPetDrag => 'Seret pet, atau tahan untuk menggantinya';
+
+  @override
+  String get activityTipCompanionPat => 'Elus pendamping Anda (tanpa token)';
+
+  @override
+  String get activityTipTavern => 'Impor kartu karakter di Tavern';
+
+  @override
+  String get activityTipWorkshop => 'Ambil tema & pet di Workshop';
+
+  @override
+  String get activityTipSchedules => 'Gunakan Jadwal untuk proses berulang';
+
+  @override
+  String get activityTipAndroidFloatPet => 'Apungkan pet di atas aplikasi untuk notifikasi';
+
+  @override
+  String get activityTipAndroidSnapAsk => 'Tahan pet mengambang untuk menjepret & bertanya';
+
+  @override
+  String get activityTipAndroidPetJump => 'Ketuk dua kali pet mengambang untuk membalas';
+
+  @override
+  String get activityTipAndroidPhoneControl => 'Kontrol Ponsel memungkinkan AI mengetuk untuk Anda';
+
+  @override
+  String get activityTipIosLiveActivity => 'Lacak proses di Dynamic Island';
+
+  @override
+  String get activityTipIosPetPip => 'Gunakan PiP Pet saat berpindah aplikasi';
+
+  @override
+  String get activityTipIosLinux => 'Tambahkan Alpine Linux di Engine Lokal';
+
+  @override
+  String get activityTipIosPhoneControl => 'Kontrol Ponsel memakai tautan dev lokal';
+
+  @override
+  String get activityTipOhosSystemActions => 'Tindakan Sistem membuka aplikasi untuk Anda';
+
+  @override
+  String get activityTipOhosLinux => 'Aktifkan Linux di Pengaturan untuk CLI';
+
+  @override
+  String get activityTipOhosWidget => 'Sematkan kartu Pendamping ke layar utama';
+
+  @override
   String get androidShellTitle => 'Android Shell';
 
   @override
@@ -4866,6 +4977,12 @@ class L10nId extends L10n {
   String get chatRegenerate => 'Buat ulang';
 
   @override
+  String get chatPreviousReplyVersion => 'Versi balasan sebelumnya';
+
+  @override
+  String get chatNextReplyVersion => 'Versi balasan berikutnya';
+
+  @override
   String get chatBranchFromHere => 'Cabang dari sini';
 
   @override
@@ -5936,6 +6053,24 @@ class L10nId extends L10n {
 
   @override
   String get companionModeFullHint => 'DSH di host, dengan alat dan kontrol ponsel';
+
+  @override
+  String get companionModelTitle => 'Modelnya';
+
+  @override
+  String get companionModelFullHint => 'Model untuk obrolannya; komentar layar dan memorinya juga memakainya';
+
+  @override
+  String get companionModelFlash => 'DeepSeek Flash';
+
+  @override
+  String get companionModelFlashHint => 'Cepat dan murah';
+
+  @override
+  String get companionModelPro => 'DeepSeek V4 Pro';
+
+  @override
+  String get companionModelProHint => 'Lebih pintar, sedikit lebih lambat dan lebih mahal';
 
   @override
   String get companionLightNoKey =>
@@ -7787,11 +7922,42 @@ class L10nId extends L10n {
       'Dia menonton layar bersama Anda dan menyapa saat ada yang menarik perhatiannya; layarnya sendiri tidak disimpan, hanya beberapa komentar terakhirnya';
 
   @override
+  String get companionScreenSwitch => 'Biarkan dia menonton bersama Anda';
+
+  @override
   String get companionScreenNeedsAccess =>
       'Aktifkan dulu layanan aksesibilitas kontrol ponsel, atau biarkan dia merekam layar';
 
   @override
   String get companionScreenAllowProjection => 'Izinkan perekaman layar';
+
+  @override
+  String get companionScreenOpenAccessibility => 'Aktifkan aksesibilitas (disarankan)';
+
+  @override
+  String get companionScreenOpenAccessibilityHint => 'Membaca layar lebih baik dan bisa melihat gambar';
+
+  @override
+  String companionScreenMuted(String time) {
+    return 'Senyap sampai $time';
+  }
+
+  @override
+  String get companionScreenUnmute => 'Lanjutkan sekarang';
+
+  @override
+  String get companionScreenStatusOff => 'Mati';
+
+  @override
+  String companionScreenStatusWatching(String frequency) {
+    return 'Menonton · $frequency';
+  }
+
+  @override
+  String get companionScreenStatusBlind => 'Tidak bisa melihat layar — ketuk untuk mengizinkan';
+
+  @override
+  String get companionScreenStatusAway => 'Aktifkan “Tetap bersamaku” dulu';
 
   @override
   String get companionScreenVision => 'Izinkan gambar layar';
@@ -7806,6 +7972,16 @@ class L10nId extends L10n {
 
   @override
   String get companionScreenVisionModel => 'Model untuk gambar layar';
+
+  @override
+  String get companionScreenMemory => 'Ingat apa yang Anda tonton bersama';
+
+  @override
+  String get companionScreenMemoryHint =>
+      'Apa yang Anda lihat bersama, apa yang dia katakan, dan bagaimana Anda menjawab menjadi memori bersama dan buku hariannya';
+
+  @override
+  String get companionScreenMemoryNotSaved => 'Pilihan ini tidak tersimpan dan bisa kembali setelah mulai ulang';
 
   @override
   String get companionScreenVisionChoose => 'Pilih model yang menerima gambar';
@@ -7855,11 +8031,25 @@ class L10nId extends L10n {
   String get companionScreenPerHourNone => 'Tanpa batas';
 
   @override
+  String companionScreenPerHourCount(int count) {
+    return '$count';
+  }
+
+  @override
   String get companionScreenUsageAccess => 'Beritahu dia aplikasi apa yang Anda pakai';
+
+  @override
+  String get companionScreenUsageAccessHint =>
+      'Perekaman layar memerlukan ini untuk mengetahui aplikasi yang sedang Anda buka';
 
   @override
   String companionScreenCost(String amount) {
     return 'Sekitar ¥$amount hari ini';
+  }
+
+  @override
+  String companionScreenCostAtLeast(String amount) {
+    return 'Setidaknya ¥$amount hari ini';
   }
 
   @override
@@ -8035,6 +8225,104 @@ class L10nId extends L10n {
   String companionRosterRemoveConfirm(String name) {
     return 'Hapus “$name” dari ponsel ini? File-nya dihapus; memori dan pengingat tetap ada.';
   }
+
+  @override
+  String get companionMemoryPaused => 'Dia tidak bisa menyimpan memori baru sendiri saat ini';
+
+  @override
+  String get companionMemoryPausedKey => 'Mode ringan memerlukan kunci model di ponsel ini dulu';
+
+  @override
+  String get companionMemoryPausedModel => 'Obrolannya belum punya model';
+
+  @override
+  String get companionMemoryPausedTools => 'Model ini tidak bisa memakai alat memori—coba yang lain';
+
+  @override
+  String get companionMemoryPausedHost =>
+      'Tidak dapat menjangkau host; setelah kembali, dia akan menyusul saat Anda bicara lagi';
+
+  @override
+  String get companionFloatSetup => 'Buka ruangnya untuk menyelesaikan pengaturannya.';
+
+  @override
+  String get companionFloatNotReady => 'Dia belum siap—buka ruangnya.';
+
+  @override
+  String get companionFloatCheckTurn => 'Itu tidak berhasil—buka ruangnya untuk melihat giliran ini.';
+
+  @override
+  String get companionFloatFailed => 'Giliran ini tidak selesai. Buka ruangnya untuk melihat di mana berhentinya.';
+
+  @override
+  String get companionScreenVisionFailed =>
+      'Gambar gagal beberapa kali: pandangan yang gagal kembali ke teks, dan gambar dicoba lagi lain kali';
+
+  @override
+  String get companionAppearanceTitle => 'Tampilan ruangan';
+
+  @override
+  String get companionAppearanceSubtitle => 'Warna aksen, kecerahan, dan latar';
+
+  @override
+  String get companionAppearanceTheme => 'Warna aksen';
+
+  @override
+  String get companionAppearanceFollowApp => 'Ikuti aplikasi';
+
+  @override
+  String get companionAppearanceBrightness => 'Kecerahan';
+
+  @override
+  String get companionAppearanceBackdrop => 'Latar ruangan';
+
+  @override
+  String get companionBackdropTheme => 'Cahaya ambien';
+
+  @override
+  String get companionBackdropWater => 'Pemandangan laut';
+
+  @override
+  String get companionBackdropScene => 'Adegan pilihan';
+
+  @override
+  String get companionBackdropImage => 'Gambar khusus';
+
+  @override
+  String get companionSceneAurora => 'Malam aurora';
+
+  @override
+  String get companionSceneSunset => 'Senja hangat';
+
+  @override
+  String get companionSceneForest => 'Pinus berkabut';
+
+  @override
+  String get companionSceneSakura => 'Bulan sakura';
+
+  @override
+  String get companionBackdropPickImage => 'Pilih gambar';
+
+  @override
+  String get companionBackdropChangeImage => 'Ganti gambar';
+
+  @override
+  String get companionBackdropClearImage => 'Hapus gambar';
+
+  @override
+  String get companionBackdropBlur => 'Blur latar';
+
+  @override
+  String get companionBackdropDim => 'Lapisan latar';
+
+  @override
+  String get companionBackdropImageFailed => 'Tidak bisa memuat gambar itu. Coba file lain.';
+
+  @override
+  String get companionAppearanceReset => 'Atur ulang default';
+
+  @override
+  String get companionSpeechPullHint => 'Tarik ke bawah untuk riwayat';
 
   @override
   String get automaticDiagnosticsRecover => 'Pulihkan catatan lokal';
@@ -11058,6 +11346,10 @@ class L10nId extends L10n {
   @override
   String get feelSoundsHint =>
       'Suara singkat saat mengirim, balasan selesai atau dihentikan, ada yang menunggu persetujuan, pertanyaan, error, sakelar, tekan lama, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap';
+
+  @override
+  String get feelSoundsHintIos =>
+      'Bunyi pendek saat Anda mengirim, saat balasan selesai atau Anda menghentikannya, saat sesuatu menunggu persetujuan Anda, untuk pertanyaan, kesalahan, peralihan, tekan lama, suara, dan pergantian mode. Bunyi mengikuti volume dering dan tetap senyap dalam mode senyap';
 
   @override
   String get feelLaunchSound => 'Suara pembuka';
@@ -15656,6 +15948,19 @@ class L10nId extends L10n {
   String get phoneSelfCheckTitle => 'Periksa kontrol ponsel';
 
   @override
+  String get phoneOperatorModelTitle => 'Kontrol ponsel cepat';
+
+  @override
+  String get phoneOperatorModelHint =>
+      'Pilih model cepat untuk memutuskan setiap langkah ponsel (pemikiran terendah) saat model obrolan Anda menetapkan tujuan.\n\nJika model obrolan Anda sudah cepat, membiarkan ini mati lebih cepat.';
+
+  @override
+  String get phoneOperatorModelOff => 'Mati';
+
+  @override
+  String get phoneOperatorModelOffDetail => 'Model obrolan mengoperasikan ponselnya sendiri';
+
+  @override
   String get phoneSelfCheckTechnicalDetails => 'Detail teknis';
 
   @override
@@ -15667,6 +15972,14 @@ class L10nId extends L10n {
 
   @override
   String get phoneSelfCheckPartial => 'Pemeriksaan sebagian — hanya item yang teramati yang punya hasil';
+
+  @override
+  String get phoneTraceSelfCheckScope =>
+      'Membaca layar saat ini secara lokal 3 kali dan memverifikasi setiap rekaman waktu yang tersimpan dengan membacanya kembali (tanpa memanggil model). Tidak bergantung pada pemeriksaan mandiri latar belakang di atas.';
+
+  @override
+  String get phoneTraceSelfCheckTiming =>
+      'T membentang dari awal batch hingga pembacaan benar-benar selesai (tidak termasuk simpan/baca ulang); Σ adalah jumlah dari 3 interval baca; R = T − Σ.\n\nPemeriksaan jumlah hanya lulus jika interval lengkap, berurutan, dan R ≥ 0. Terukur 0 ms tetap nol; nilai bukan nol diperiksa terpisah.';
 
   @override
   String get phoneSelfCheckScope =>
@@ -15856,6 +16169,13 @@ class L10nId extends L10n {
       'Catatan penyelesaian tugas tidak dapat disimpan atau dibaca. Coba lagi; ini tidak berarti sumber daya latar belakang sudah dilepaskan.';
 
   @override
+  String get phoneInterruptionCorrupt =>
+      'Tindakan sebelumnya mungkin sudah dijalankan. Membangun ulang hanya memperbaiki rekaman yang rusak ini dan tidak memutar ulang apa pun.';
+
+  @override
+  String get phoneInterruptionRebuild => 'Bangun ulang rekaman';
+
+  @override
   String phoneInterruptionHint(int count) {
     return '$count tugas terputus atau gagal menyimpan penyelesaian. Aksi mungkin sudah berlaku. Periksa dulu. Mengakui hanya menandakan Anda melihat pemberitahuan ini; tidak melanjutkan aksi atau membuktikan sumber daya latar belakang dilepaskan.';
   }
@@ -15871,6 +16191,13 @@ class L10nId extends L10n {
 
   @override
   String get phoneLocalOcrTitle => 'Pengenalan teks';
+
+  @override
+  String get phoneAutoDismissTitle => 'Tutup pop-up secara otomatis';
+
+  @override
+  String get phoneAutoDismissSummary =>
+      'Mengetuk otomatis tombol seperti “Lewati”, “Nanti saja”, atau “Mengerti” saat menunggu halaman—tanpa memanggil model.';
 
   @override
   String get phoneLocalOcrUnknown => 'Pengaturan ini tidak dapat dibaca. Segarkan dan coba lagi.';
@@ -16110,6 +16437,51 @@ class L10nId extends L10n {
   String get phoneSkillsTitle => 'Keterampilan ponsel';
 
   @override
+  String get phoneSkillImport => 'Impor keterampilan ponsel';
+
+  @override
+  String get phoneSkillImportHint => 'Pilih file .md UTF-8';
+
+  @override
+  String get phoneSkillImportPreview => 'Pratinjau impor';
+
+  @override
+  String get phoneSkillImportPreviewHint => 'Ini yang akan disimpan. Mengimpor tidak menjalankan tugas ponsel.';
+
+  @override
+  String get phoneSkillImportConfirm => 'Impor keterampilan';
+
+  @override
+  String get phoneSkillImportDone => 'Keterampilan ponsel diimpor';
+
+  @override
+  String get phoneSkillImportExtension => 'Pilih file .md.';
+
+  @override
+  String get phoneSkillImportEncoding => 'File bukan teks UTF-8 yang valid.';
+
+  @override
+  String get phoneSkillImportFileTooLarge => 'File terlalu besar. Batasnya 96 KiB.';
+
+  @override
+  String get phoneSkillImportTextTooLong => 'Teks keterampilan terlalu panjang. Batasnya 32.768 unit kode UTF-16.';
+
+  @override
+  String get phoneSkillImportReadFailed => 'Tidak bisa membaca file. Pilih file lagi.';
+
+  @override
+  String get phoneSkillImportInvalid =>
+      'Ini bukan keterampilan ponsel yang valid. Periksa metadata dan format isi keterampilan.';
+
+  @override
+  String get phoneSkillImportDuplicate =>
+      'Keterampilan dengan nama ini sudah ada dan tidak ditimpa. Ubah nama keterampilan di file lalu impor lagi.';
+
+  @override
+  String get phoneSkillImportCheckList =>
+      'Ada masalah saat menyimpan. Periksa daftar dulu untuk melihat apakah keterampilan sudah diimpor.';
+
+  @override
   String get phoneSkillsSummaryNone => 'Hal yang berhasil dilakukan DSH menjadi keterampilan di sini';
 
   @override
@@ -16333,6 +16705,242 @@ class L10nId extends L10n {
 
   @override
   String get searchKwPhoneSkills => 'keterampilan,pelajari,kebiasaan,cara melakukan,keterampilan tersimpan';
+
+  @override
+  String get phoneSkillScriptTitle => 'Skrip pemutaran ulang';
+
+  @override
+  String phoneSkillScriptStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count langkah', one: '1 langkah');
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneSkillScriptParameters => 'Parameter';
+
+  @override
+  String get phoneSkillScriptStepsTitle => 'Langkah';
+
+  @override
+  String phoneSkillScriptParamFrom(String label) {
+    return 'Dari kolom “$label”';
+  }
+
+  @override
+  String get phoneSkillScriptNote =>
+      'Skrip ini dipelajari dari tugas yang Anda selesaikan. Pemutaran ulang menjalankan langkah-langkah berurutan di ponsel dan menyerahkan ke model pada langkah pertama yang tidak cocok.';
+
+  @override
+  String get phoneSkillScriptRelearn =>
+      'Aplikasi telah diperbarui sejak itu. Skrip akan dipelajari ulang saat pemutaran ulang berikutnya keluar jalur.';
+
+  @override
+  String phoneSkillStepOpen(String app) {
+    return 'Buka $app';
+  }
+
+  @override
+  String phoneSkillStepTap(String target) {
+    return 'Ketuk $target';
+  }
+
+  @override
+  String phoneSkillStepLongPress(String target) {
+    return 'Tekan lama $target';
+  }
+
+  @override
+  String phoneSkillStepType(String target, String text) {
+    return 'Ketik $text ke $target';
+  }
+
+  @override
+  String phoneSkillStepTypeFocused(String text) {
+    return 'Ketik $text';
+  }
+
+  @override
+  String get phoneSkillStepSubmit => ' dan kirim';
+
+  @override
+  String phoneSkillStepScroll(String dir) {
+    return 'Gulir $dir';
+  }
+
+  @override
+  String phoneSkillStepKey(String key) {
+    return 'Tekan $key';
+  }
+
+  @override
+  String phoneSkillStepWait(String condition) {
+    return 'Tunggu sampai $condition';
+  }
+
+  @override
+  String phoneSkillStepCollect(String target) {
+    return 'Kumpulkan item di $target';
+  }
+
+  @override
+  String phoneSkillStepCollectUntil(String target, String until) {
+    return 'Kumpulkan item di $target sampai $until muncul';
+  }
+
+  @override
+  String get phoneSkillStepRead => 'Baca layar';
+
+  @override
+  String get phoneSkillStepOptional => ' (jika ada)';
+
+  @override
+  String phoneSkillStepExpect(String condition) {
+    return 'Lalu: $condition';
+  }
+
+  @override
+  String phoneSkillConditionExists(String target) {
+    return '$target muncul';
+  }
+
+  @override
+  String phoneSkillConditionGone(String target) {
+    return '$target hilang';
+  }
+
+  @override
+  String phoneSkillConditionApp(String app) {
+    return '$app terbuka';
+  }
+
+  @override
+  String get phoneSkillConditionChanged => 'layar berubah';
+
+  @override
+  String phoneSkillConditionTextEquals(String target, String text) {
+    return '$target menampilkan $text';
+  }
+
+  @override
+  String get phoneSkillConditionOr => ' atau ';
+
+  @override
+  String get phoneSkillConditionAnd => ' dan ';
+
+  @override
+  String phoneSkillQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get phoneSkillTargetAny => 'sebuah kontrol';
+
+  @override
+  String get phoneSkillTargetFocused => 'kolom yang sedang difokus';
+
+  @override
+  String phoneSkillTargetWithin(String target, String container) {
+    return '$target di $container';
+  }
+
+  @override
+  String phoneSkillTargetIndex(String target, int n) {
+    return '$target #$n';
+  }
+
+  @override
+  String get phoneSkillRoleButton => 'tombol';
+
+  @override
+  String get phoneSkillRoleInput => 'kolom teks';
+
+  @override
+  String get phoneSkillRoleList => 'daftar';
+
+  @override
+  String get phoneSkillRoleTab => 'tab';
+
+  @override
+  String get phoneSkillRoleSwitch => 'sakelar';
+
+  @override
+  String get phoneSkillRoleCheckbox => 'kotak centang';
+
+  @override
+  String get phoneSkillRoleImage => 'gambar';
+
+  @override
+  String get phoneSkillRoleLink => 'tautan';
+
+  @override
+  String get phoneSkillDirUp => 'ke atas';
+
+  @override
+  String get phoneSkillDirDown => 'ke bawah';
+
+  @override
+  String get phoneSkillDirLeft => 'ke kiri';
+
+  @override
+  String get phoneSkillDirRight => 'ke kanan';
+
+  @override
+  String get phoneSkillKeyBack => 'Kembali';
+
+  @override
+  String get phoneSkillKeyHome => 'Beranda';
+
+  @override
+  String get phoneSkillKeyEnter => 'Enter';
+
+  @override
+  String phoneSkillConditionGroup(String text) {
+    return '($text)';
+  }
+
+  @override
+  String phoneSkillStepPageCap(int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: ', hingga $pages halaman',
+      one: ', hingga 1 halaman',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phoneSkillStepScrollIn(String target, String dir) {
+    return 'Gulir $dir di $target';
+  }
+
+  @override
+  String get phoneSkillScriptRemove => 'Hentikan pemutaran ulang';
+
+  @override
+  String get phoneSkillScriptRemoveTitle => 'Hentikan pemutaran ulang keterampilan ini?';
+
+  @override
+  String get phoneSkillScriptRemoveBody =>
+      'Skrip dihapus dan keterampilan tetap ada; model akan melakukannya langkah demi langkah. Untuk mengembalikannya, gunakan Pulihkan versi sebelumnya di halaman keterampilan.';
+
+  @override
+  String get phoneSkillScriptRemoveConfirm => 'Hentikan pemutaran ulang';
+
+  @override
+  String get phoneSkillScriptRemoved => 'Model sekarang akan melakukannya langkah demi langkah';
+
+  @override
+  String get phoneSkillScriptRenameTitle => 'Nama parameter';
+
+  @override
+  String get phoneSkillScriptRenameHint => 'Model memberikan nilai dengan nama ini saat memutar ulang';
+
+  @override
+  String get phoneSkillScriptRenamed => 'Nama diubah';
+
+  @override
+  String get phoneSkillScriptGone => 'Keterampilan ini tidak lagi memiliki skrip pemutaran ulang.';
 
   @override
   String get phoneModeTitle => 'Cara DSH mengonfirmasi';
@@ -17014,6 +17622,10 @@ class L10nId extends L10n {
 
   @override
   String get pluginsAfterRestart => 'Berlaku setelah mulai ulang';
+
+  @override
+  String get pluginsPhoneSkillNotCarried =>
+      'File diimpor. Keterampilan ponsel tidak ikut terbawa; ponsel ini harus mempelajarinya lagi';
 
   @override
   String get pluginsSettingsChanged => 'Pengaturan baru saja berubah';
@@ -22656,6 +23268,13 @@ class L10nId extends L10n {
 
   @override
   String get speechCallCueHint => 'Dering halus saat balasan agak lama mulai';
+
+  @override
+  String get speechCallBackground => 'Tetap panggilan di latar belakang';
+
+  @override
+  String get speechCallBackgroundHint =>
+      'Tetap bicara saat berpindah aplikasi atau mengunci layar; berakhir jika dimatikan atau dibatasi oleh sistem';
 
   @override
   String get speechLiveSection => 'Subtitle langsung';
@@ -30368,6 +30987,51 @@ class L10nId extends L10n {
   String get viewUiDialectNote => 'Ditampilkan di DSH Web';
 
   @override
+  String get viewShowSource => 'Lihat sumber';
+
+  @override
+  String get viewShowRendered => 'Lihat hasil render';
+
+  @override
+  String get viewPageClosed => 'Halaman ditutup';
+
+  @override
+  String get viewPreviewBackdrop => 'Ganti latar';
+
+  @override
+  String get viewAudioUnsupported => 'Tidak bisa memutar audio ini langsung di perangkat ini';
+
+  @override
+  String viewZipSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file', one: '1 file');
+    return '$_temp0 · $size tidak terkompresi';
+  }
+
+  @override
+  String get viewZipFilter => 'Saring file';
+
+  @override
+  String get viewZipNoMatch => 'Tidak ada file yang cocok';
+
+  @override
+  String get viewZipEmpty => 'Arsip ini kosong';
+
+  @override
+  String get viewZipUnreadable => 'Tidak bisa membaca isi arsip ini';
+
+  @override
+  String get viewZipEncrypted => 'Terenkripsi';
+
+  @override
+  String get viewAudioBack => 'Mundur 15 detik';
+
+  @override
+  String get viewAudioForward => 'Maju 15 detik';
+
+  @override
+  String get viewPlaybackSpeed => 'Kecepatan pemutaran';
+
+  @override
   String get voiceSettingsTitle => 'Suara';
 
   @override
@@ -30717,6 +31381,15 @@ class L10nId extends L10n {
 
   @override
   String get wallpaperPreview => 'Pratinjau';
+
+  @override
+  String get wallpaperPreviewPaused => 'Pratinjau · Gerakan dijeda';
+
+  @override
+  String get wallpaperPreviewReducedMotion => 'Pratinjau · Bingkai pertama (gerakan dikurangi)';
+
+  @override
+  String get wallpaperPreviewLightweight => 'Pratinjau · Bingkai pertama (mode Ringan)';
 
   @override
   String get wallpaperFooter =>

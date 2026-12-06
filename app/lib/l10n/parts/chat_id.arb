@@ -606,7 +606,7 @@
   },
   "chatToolNeedsApproval": "Perlu persetujuan untuk dijalankan",
   "chatCommand": "Perintah",
-  "chatToolLineRange": "\u00a0·\u00a0Baris\u00a0{first}\u2060–\u2060{last}",
+  "chatToolLineRange": " · Baris {first}⁠–⁠{last}",
   "@chatToolLineRange": {
     "placeholders": {
       "first": {
@@ -772,5 +772,7 @@
       }
     }
   },
-  "chatHeaderJobs": "{count, plural, =1{1 pekerjaan latar belakang} other{{count} pekerjaan latar belakang}}"
+  "chatHeaderJobs": "{count, plural, =1{1 pekerjaan latar belakang} other{{count} pekerjaan latar belakang}}",
+  "chatPreviousReplyVersion": "Versi balasan sebelumnya",
+  "chatNextReplyVersion": "Versi balasan berikutnya"
 }

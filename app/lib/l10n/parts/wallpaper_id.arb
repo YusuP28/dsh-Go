@@ -35,5 +35,8 @@
   "wallpaperSampleAnswer": "Ya. Sabtu sore cerah dengan angin sepoi-sepoi dan ombak kurang dari setengah meter, hari terbaik pekan ini.",
   "wallpaperSampleNote": "Suhu turun cepat menjelang malam, jadi bawa jaket tipis.",
   "wallpaperSampleTool": "Memeriksa 3 sumber cuaca",
-  "searchKwWallpaper": "latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis,wallpaper video,mp4,suara wallpaper"
+  "searchKwWallpaper": "latar belakang,gambar latar belakang,latar belakang obrolan,latar belakang kustom,latar,buram,foto,animasi,gif,wallpaper dinamis,wallpaper video,mp4,suara wallpaper",
+  "wallpaperPreviewPaused": "Pratinjau · Gerakan dijeda",
+  "wallpaperPreviewReducedMotion": "Pratinjau · Bingkai pertama (gerakan dikurangi)",
+  "wallpaperPreviewLightweight": "Pratinjau · Bingkai pertama (mode Ringan)"
 }

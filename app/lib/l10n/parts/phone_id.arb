@@ -927,5 +927,15 @@
   "phoneIosServiceHint": "Mulai sesuai permintaan setelah persetujuan dan berhenti saat tugas selesai, menutup indikator “Otomatisasi Berjalan” sistem.",
   "phoneIosSetupHint": "Biarkan LocalDevVPN tetap tersambung. Pada penggunaan pertama, izinkan kontrol selama 30 menit.",
   "phoneIosReturnHint": "Kembali ke percakapan ini saat tugas selesai, lalu hentikan layanan kontrol ponsel.",
-  "phoneIosNeedsSetup": "Runner belum siap. Periksa engine lokal dan penyiapan pengembang."
+  "phoneIosNeedsSetup": "Runner belum siap. Periksa engine lokal dan penyiapan pengembang.",
+  "phoneOperatorModelTitle": "Kontrol ponsel cepat",
+  "phoneOperatorModelHint": "Pilih model cepat untuk memutuskan setiap langkah ponsel (pemikiran terendah) saat model obrolan Anda menetapkan tujuan.\n\nJika model obrolan Anda sudah cepat, membiarkan ini mati lebih cepat.",
+  "phoneOperatorModelOff": "Mati",
+  "phoneOperatorModelOffDetail": "Model obrolan mengoperasikan ponselnya sendiri",
+  "phoneTraceSelfCheckScope": "Membaca layar saat ini secara lokal 3 kali dan memverifikasi setiap rekaman waktu yang tersimpan dengan membacanya kembali (tanpa memanggil model). Tidak bergantung pada pemeriksaan mandiri latar belakang di atas.",
+  "phoneTraceSelfCheckTiming": "T membentang dari awal batch hingga pembacaan benar-benar selesai (tidak termasuk simpan/baca ulang); Σ adalah jumlah dari 3 interval baca; R = T − Σ.\n\nPemeriksaan jumlah hanya lulus jika interval lengkap, berurutan, dan R ≥ 0. Terukur 0 ms tetap nol; nilai bukan nol diperiksa terpisah.",
+  "phoneInterruptionCorrupt": "Tindakan sebelumnya mungkin sudah dijalankan. Membangun ulang hanya memperbaiki rekaman yang rusak ini dan tidak memutar ulang apa pun.",
+  "phoneInterruptionRebuild": "Bangun ulang rekaman",
+  "phoneAutoDismissTitle": "Tutup pop-up secara otomatis",
+  "phoneAutoDismissSummary": "Mengetuk otomatis tombol seperti “Lewati”, “Nanti saja”, atau “Mengerti” saat menunggu halaman—tanpa memanggil model."
 }
