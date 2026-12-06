@@ -69,6 +69,7 @@ const _pages = {
   'page:phoneUnlocks',
 };
 const _rows = {
+  'github-agent',
   'phone-a11y-restore',
   'phone-confirm',
   'phone-auto-collapse',

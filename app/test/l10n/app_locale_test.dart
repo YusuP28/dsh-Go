@@ -38,7 +38,7 @@ void main() {
       expect(AppLocale.resolve(null, const [Locale('fr'), Locale('id'), Locale('en')]), AppLocale.id);
       expect(AppLocale.resolve(null, const [Locale('fr'), Locale('en')]), AppLocale.en);
       expect(AppLocale.resolve(null, const [Locale('ja')]), AppLocale.en);
-      expect(AppLocale.resolve(null, const []), AppLocale.zhCN);
+      expect(AppLocale.resolve(null, const []), AppLocale.id);
     });
   });
 

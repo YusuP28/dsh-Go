@@ -17,6 +17,7 @@ import '../../state/account_state.dart' show accountBrowserProvider;
 import '../../state/workshop_account_state.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
+import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
 Future<void> showWorkshopSignInSheet(BuildContext context) => showGitHubSignInSheet(
@@ -175,7 +176,7 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
               labelText: l10n.workshopSignInManualEmailLabel,
               hintText: l10n.workshopSignInManualEmailHint,
               border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.email),
+              prefixIcon: const Icon(AppIcons.mail),
             ),
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.emailAddress,
@@ -187,7 +188,7 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
               labelText: l10n.workshopSignInManualUsernameLabel,
               hintText: l10n.workshopSignInManualUsernameHint,
               border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.person),
+              prefixIcon: const Icon(AppIcons.profile),
             ),
             textInputAction: TextInputAction.next,
           ),
@@ -198,7 +199,7 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
               labelText: l10n.workshopSignInManualTokenLabel,
               hintText: l10n.workshopSignInManualTokenHint,
               border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.vpn_key),
+              prefixIcon: const Icon(AppIcons.apiKey),
             ),
             textInputAction: TextInputAction.done,
             obscureText: true,
