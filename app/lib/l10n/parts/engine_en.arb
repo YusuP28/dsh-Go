@@ -463,6 +463,12 @@
   "engineProviderPresetNone": "Manual",
   "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself.",
   "engineProviderPresetSearchHint": "Search presets…",
+  "engineProviderSaveAsPreset": "Save as preset",
+  "engineProviderDeletePreset": "Delete preset",
+  "engineProviderPresetNameRequired": "Enter a preset name.",
+  "engineProviderPresetSaved": "Preset '{name}' saved.",
+  "engineProviderDeletePresetConfirm": "Delete preset '{preset}'?",
+  "engineProviderPresetDeleted": "Preset deleted.",
   "engineComboTitle": "Combos",
   "engineComboDescription": "A combo is a virtual model that tries several models in order. If one hits a limit or error, it automatically falls back to the next.",
   "engineComboCreate": "Create combo",
@@ -529,5 +535,41 @@
   },
   "engineComboSelectModel": "Pick a model",
   "engineComboMoveUp": "Move up",
-  "engineComboMoveDown": "Move down"
+  "engineComboMoveDown": "Move down",
+  "engineComboStrategy": "Strategy",
+  "engineComboStrategyFallback": "Fallback (sequential)",
+  "engineComboStrategyRoundRobin": "Round-robin",
+  "engineComboStrategyRandom": "Random",
+  "engineComboStrategyFastest": "Fastest first",
+  "engineComboStrategyHint": "How to order members when all are healthy",
+  "engineComboTest": "Test combo",
+  "engineComboTesting": "Testing…",
+  "engineComboTestResults": "Test results for {name}",
+  "engineComboTestOk": "OK",
+  "engineComboTestFailed": "Failed",
+  "engineComboTestLatency": "{ms} ms",
+  "engineComboTestNoResults": "No results",
+  "engineComboTestErrorCode": "Code: {code}",
+  "engineComboTestErrorMessage": "{message}",
+  "engineComboAddSelected": "Add selected ({count})",
+  "engineComboMultiSelectHint": "Tap to select models, then press Add",
+  "engineComboMultiSelectEmpty": "No models available",
+  "engineProviderAutoTestAndAddHint": "Send a tiny request to each discovered model and keep only the ones that respond",
+  "engineProviderAutoTestProgress": "Testing {done} of {total}…",
+  "engineProviderAutoTestDone": "Added {added} working models, {failed} failed",
+  "engineProviderAutoTestNoWorking": "No models responded. Check your API key and base URL.",
+  "engineProviderAutoTestRunning": "Already testing…",
+  "engineProviderAutoTestConfirm": "This will send a real request to each model and may use quota. Continue?",
+  "@engineProviderAutoTestProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "@engineProviderAutoTestDone": {
+    "placeholders": {
+      "added": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  }
 }

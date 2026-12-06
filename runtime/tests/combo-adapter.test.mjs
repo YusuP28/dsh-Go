@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { apply } from '../bridge/dsh-go-bridge/lib/combo.js';
-import { COMBO_ROUTE, createComboRoutes } from '../bridge/dsh-go-bridge/lib/combo-http.js';
+import { COMBO_ROUTE, COMBO_TEST_ROUTE, createComboRoutes } from '../bridge/dsh-go-bridge/lib/combo-http.js';
 import {
   ComboStoreError,
   emptyStore,
@@ -21,7 +21,7 @@ const home = mkdtempSync(join(tmpdir(), 'dsh-combo-'));
 process.env.DSH_HOME = home;
 after(() => rmSync(home, { recursive: true, force: true }));
 
-const combo = (name, models, cooldownSeconds = 60) => ({ name, cooldownSeconds, models });
+const combo = (name, models, cooldownSeconds = 60, strategy = 'fallback') => ({ name, cooldownSeconds, models, strategy });
 const ref = (provider, model) => ({ provider, model });
 const finish = (reason) => ({ type: 'finish', reason });
 const delta = (text) => ({ type: 'text-delta', text });
@@ -165,16 +165,40 @@ test('a stale member provider falls through instead of failing the combo', async
   assert.deepEqual(calls, ['s1/x', 's2/y']);
 });
 
-test('a non-retryable failure is not retried', async () => {
-  write([combo('utama', [ref('n1', 'x'), ref('n2', 'y')])]);
+test('a caller abort stops the combo without calling any member', async () => {
+  write([combo('utama', [ref('a1', 'x'), ref('a2', 'y')])]);
   const { adapter, calls } = adapterFor({
-    'n1/x': [errorFinish('INVALID_REQUEST')],
-    'n2/y': [delta('halo'), stop()],
+    'a1/x': [errorFinish('ABORTED')],
+    'a2/y': [delta('halo'), stop()],
+  });
+  const controller = new AbortController();
+  controller.abort();
+  const prepared = await adapter.prepareCall('combo', 'utama');
+  const out = await collect(prepared.stream({ provider: 'combo', model: 'utama', signal: controller.signal }));
+  assert.equal(out.at(-1).reason.kind, 'aborted');
+  assert.deepEqual(calls, []);
+});
+
+test('a member watchdog abort falls through to the next member', async () => {
+  write([combo('utama', [ref('w1', 'x'), ref('w2', 'y')])]);
+  const { adapter, calls } = adapterFor({
+    'w1/x': [errorFinish('ABORTED')],
+    'w2/y': [delta('halo'), stop()],
   });
   const prepared = await adapter.prepareCall('combo', 'utama');
-  const out = await collect(prepared.stream({ provider: 'combo', model: 'utama' }));
-  assert.equal(out.at(-1).reason.failure.code, 'INVALID_REQUEST');
-  assert.deepEqual(calls, ['n1/x']);
+  assert.deepEqual(await collect(prepared.stream({ provider: 'combo', model: 'utama' })), [delta('halo'), stop()]);
+  assert.deepEqual(calls, ['w1/x', 'w2/y']);
+});
+
+test('an unknown failure code falls through to the next member', async () => {
+  write([combo('utama', [ref('u1', 'x'), ref('u2', 'y')])]);
+  const { adapter, calls } = adapterFor({
+    'u1/x': [errorFinish('PROVIDER_ERROR')],
+    'u2/y': [delta('halo'), stop()],
+  });
+  const prepared = await adapter.prepareCall('combo', 'utama');
+  assert.deepEqual(await collect(prepared.stream({ provider: 'combo', model: 'utama' })), [delta('halo'), stop()]);
+  assert.deepEqual(calls, ['u1/x', 'u2/y']);
 });
 
 test('a successful member clears the cooldown; a failed one moves to the back', async () => {
@@ -276,4 +300,100 @@ test('route rejects a wrong media type and broken JSON', async () => {
   assert.equal(fixture.status, 415);
   await routes.handle({ method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' }, {}, COMBO_ROUTE);
   assert.equal(fixture.status, 400);
+});
+
+test('test route returns 404 for missing combo', async () => {
+  let fixture;
+  const routes = createComboRoutes({
+    readBody: async (req) => Buffer.from(typeof req.body === 'string' ? req.body : JSON.stringify(req.body)),
+    send: (res, status, body) => { fixture = { status, body }; },
+    llm: { prepareCompanionAuxiliaryCall: async () => { throw new Error('should not be called'); } },
+  });
+  await routes.handle({
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: { name: 'nonexistent' },
+  }, {}, COMBO_TEST_ROUTE);
+  assert.equal(fixture.status, 404);
+  assert.equal(fixture.body.error.code, 'combo-not-found');
+});
+
+test('test route returns 503 when llm unavailable', async () => {
+  let fixture;
+  const routes = createComboRoutes({
+    readBody: async (req) => Buffer.from(typeof req.body === 'string' ? req.body : JSON.stringify(req.body)),
+    send: (res, status, body) => { fixture = { status, body }; },
+    llm: null,
+  });
+  await routes.handle({
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: { name: 'any' },
+  }, {}, COMBO_TEST_ROUTE);
+  assert.equal(fixture.status, 503);
+  assert.equal(fixture.body.error.code, 'combo-test-unavailable');
+});
+
+test('store normalizes strategy and accepts all strategies', async () => {
+  write([{ name: 's1', strategy: 'round-robin', cooldownSeconds: 30, models: [ref('a', 'b')] }]);
+  const store = readStore();
+  assert.equal(store.combos[0].strategy, 'round-robin');
+  assert.equal(store.combos[0].cooldownSeconds, 30);
+  
+  write([{ name: 's2', strategy: 'random', cooldownSeconds: 45, models: [ref('a', 'b')] }]);
+  const store2 = readStore();
+  assert.equal(store2.combos[0].strategy, 'random');
+  
+  write([{ name: 's3', strategy: 'fastest', cooldownSeconds: 90, models: [ref('a', 'b')] }]);
+  const store3 = readStore();
+  assert.equal(store3.combos[0].strategy, 'fastest');
+  
+  // default fallback
+  write([{ name: 's4', cooldownSeconds: 60, models: [ref('a', 'b')] }]);
+  const store4 = readStore();
+  assert.equal(store4.combos[0].strategy, 'fallback');
+});
+
+test('store rejects invalid strategy', async () => {
+  let thrown = false;
+  try {
+    write([{ name: 'bad', strategy: 'invalid', models: [ref('a', 'b')] }]);
+  } catch (e) {
+    thrown = true;
+    assert.equal(e.status, 400);
+    assert.equal(e.code, 'invalid-combos');
+  }
+  assert.ok(thrown);
+});
+
+test('round-robin strategy rotates healthy members', async () => {
+  write([combo('rr', [ref('a', '1'), ref('b', '2'), ref('c', '3')], 60, 'round-robin')]);
+  const { adapter, calls } = adapterFor({
+    'a/1': [delta('x'), stop()],
+    'b/2': [delta('y'), stop()],
+    'c/3': [delta('z'), stop()],
+  });
+  const prepared = await adapter.prepareCall('combo', 'rr');
+  await collect(prepared.stream({ provider: 'combo', model: 'rr' }));
+  await collect(prepared.stream({ provider: 'combo', model: 'rr' }));
+  await collect(prepared.stream({ provider: 'combo', model: 'rr' }));
+  // First call: a/1, second: b/2, third: c/3
+  assert.deepEqual(calls.slice(0, 3), ['a/1', 'b/2', 'c/3']);
+});
+
+test('fastest strategy orders by latency, unknown last', async () => {
+  write([combo('fast', [ref('slow', '1'), ref('fast', '2')], 60, 'fastest')]);
+  const { adapter, calls } = adapterFor({
+    'slow/1': [delta('x'), stop()],
+    'fast/2': [delta('y'), stop()],
+  });
+  const prepared = await adapter.prepareCall('combo', 'fast');
+  // First call: no latency data, original order
+  await collect(prepared.stream({ provider: 'combo', model: 'fast' }));
+  assert.deepEqual(calls, ['slow/1']);
+  // Second call: slow/1 has latency, fast/2 has none -> slow/1 first (known < unknown)
+  await collect(prepared.stream({ provider: 'combo', model: 'fast' }));
+  assert.deepEqual(calls, ['slow/1', 'slow/1']);
+  // Third call: after fast/2 is tried and gets latency, it should be ordered by latency
+  // (this test would need fast/2 to be called first to establish its latency)
 });

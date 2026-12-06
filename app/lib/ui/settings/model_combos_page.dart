@@ -105,6 +105,107 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
     }
   }
 
+  Future<void> _testCombo(ModelCombo combo) async {
+    final client = _client;
+    final l10n = context.l10n;
+    if (client == null) return;
+    if (!mounted) return;
+    // Show a loading dialog while testing
+    showAppDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialog) => AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const QuietSpinner(),
+            const SizedBox(height: 16),
+            Text(l10n.engineComboTesting),
+          ],
+        ),
+      ),
+    );
+    try {
+      final result = await client.testCombo(combo.name);
+      if (!mounted) return;
+      Navigator.pop(context); // dismiss loading dialog
+      await _showTestResults(result);
+    } on DshRemoteException catch (error) {
+      if (!mounted) return;
+      Navigator.pop(context); // dismiss loading dialog
+      showBriefNotice(context, '${l10n.engineComboTest}: ${error.message}');
+    } catch (error) {
+      if (!mounted) return;
+      Navigator.pop(context); // dismiss loading dialog
+      showBriefNotice(context, '${l10n.engineComboTest}: $error');
+    }
+  }
+
+  Future<void> _showTestResults(ComboTestResult result) async {
+    final l10n = context.l10n;
+    await showAppSheet<void>(
+      context,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        top: false,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetTitleBar(l10n.engineComboTestResults(result.name)),
+              Flexible(
+                child: result.results.isEmpty
+                    ? Center(child: Text(l10n.engineComboTestNoResults))
+                    : ListView.builder(
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.only(bottom: 12),
+                        itemCount: result.results.length,
+                        itemBuilder: (_, i) {
+                          final r = result.results[i];
+                          final theme = Theme.of(context);
+                          final colors = theme.colorScheme;
+                          return ListTile(
+                            leading: CircleAvatar(
+                              radius: 14,
+                              backgroundColor: r.ok ? colors.primaryContainer : colors.errorContainer,
+                              child: Icon(
+                                r.ok ? Icons.check_rounded : Icons.close_rounded,
+                                size: 18,
+                                color: r.ok ? colors.onPrimaryContainer : colors.onErrorContainer,
+                              ),
+                            ),
+                            title: Text(r.label),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('${l10n.engineComboTestLatency(r.latencyMs)}  ${r.ok ? l10n.engineComboTestOk : l10n.engineComboTestFailed}'),
+                                if (r.code != null) Text(l10n.engineComboTestErrorCode(r.code!), style: theme.textTheme.bodySmall),
+                                if (r.message != null && r.message != (r.ok ? 'ok' : 'no response'))
+                                  Text(l10n.engineComboTestErrorMessage(r.message!), style: theme.textTheme.bodySmall),
+                                if (r.text != null && r.text!.isNotEmpty)
+                                  Text(r.text!, style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant), maxLines: 2),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 12),
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(l10n.commonCancel),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _create() async {
     final existing = _store?.combos ?? const <ModelCombo>[];
     await showAppSheet<void>(
@@ -160,18 +261,18 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
     if (error != null && mounted) showBriefNotice(context, error);
   }
 
-  Future<ModelRef?> _pickModel(BuildContext context, Set<ModelRef> taken) async {
+  Future<List<ModelRef>> _pickModels(BuildContext context, Set<ModelRef> taken) async {
     final l10n = context.l10n;
     ModelCatalog? catalog;
     try {
       catalog = await ref.read(modelCatalogProvider.future);
     } catch (_) {
       if (context.mounted) showBriefNotice(context, l10n.engineComboReadFailed);
-      return null;
+      return [];
     }
     if (catalog == null) {
       if (context.mounted) showBriefNotice(context, l10n.engineProviderNoModelsForCombo);
-      return null;
+      return [];
     }
     final groups = <(ProviderGroup, List<ModelInfo>)>[];
     for (final group in catalog.groups) {
@@ -183,53 +284,24 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
       if (models.isNotEmpty) groups.add((group, models));
     }
     if (groups.isEmpty) {
-      if (context.mounted) showBriefNotice(context, l10n.engineProviderNoModelsForCombo);
-      return null;
+      if (context.mounted) showBriefNotice(context, l10n.engineComboMultiSelectEmpty);
+      return [];
     }
-    if (!context.mounted) return null;
-    return showAppSheet<ModelRef>(
+    if (!context.mounted) return [];
+    return showAppSheet<List<ModelRef>>(
       context,
       isScrollControlled: true,
       builder: (sheet) => SafeArea(
         top: false,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SheetTitleBar(l10n.engineComboSelectModel),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.only(bottom: 12),
-                  children: [
-                    for (final (group, models) in groups) ...[
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(kSheetGutter, 12, kSheetGutter, 4),
-                        child: Text(
-                          group.name,
-                          style: Theme.of(sheet).textTheme.labelMedium?.copyWith(
-                            color: Theme.of(sheet).colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                      for (final model in models)
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: kSheetGutter),
-                          title: Text(model.name),
-                          subtitle: model.name == model.id ? null : Text(model.id),
-                          onTap: () => Navigator.pop(sheet, ModelRef(provider: group.id, model: model.id)),
-                        ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
+          child: _ModelMultiPicker(
+            groups: groups,
+            l10n: l10n,
           ),
         ),
       ),
-    );
+    ) ?? [];
   }
 
   @override
@@ -290,10 +362,12 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
                     tooltip: l10n.engineComboManage,
                     onSelected: (value) {
                       if (value == 'edit') unawaited(_edit(combo));
+                      if (value == 'test') unawaited(_testCombo(combo));
                       if (value == 'delete') unawaited(_delete(combo));
                     },
                     itemBuilder: (_) => [
                       PopupMenuItem(value: 'edit', child: Text(l10n.engineComboEdit)),
+                      PopupMenuItem(value: 'test', child: Text(l10n.engineComboTest)),
                       PopupMenuItem(value: 'delete', child: Text(l10n.engineComboDelete)),
                     ],
                   ),
@@ -319,7 +393,7 @@ class _ComboEditorSheet extends StatefulWidget {
   const _ComboEditorSheet({
     required this.existingNames,
     required this.onSave,
-    required this.pickModel,
+    required this.pickModels,
     this.initial,
   });
 
@@ -328,7 +402,7 @@ class _ComboEditorSheet extends StatefulWidget {
   /// Other combos' names; the edited combo's own name is excluded.
   final Set<String> existingNames;
   final Future<String?> Function(ModelCombo combo) onSave;
-  final Future<ModelRef?> Function(BuildContext context, Set<ModelRef> taken) pickModel;
+  final Future<List<ModelRef>> Function(BuildContext context, Set<ModelRef> taken) pickModels;
 
   @override
   State<_ComboEditorSheet> createState() => _ComboEditorSheetState();
@@ -338,6 +412,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
   late final TextEditingController _name;
   late final TextEditingController _cooldown;
   late final List<ModelRef> _members;
+  late ComboStrategy _strategy;
   String? _error;
   bool _saving = false;
   bool _picking = false;
@@ -349,6 +424,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
     _name = TextEditingController(text: initial?.name ?? '');
     _cooldown = TextEditingController(text: '${initial?.cooldownSeconds ?? 60}');
     _members = [...?initial?.models];
+    _strategy = initial?.strategy ?? ComboStrategy.fallback;
   }
 
   @override
@@ -358,21 +434,23 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
     super.dispose();
   }
 
-  Future<void> _addMember() async {
+  Future<void> _addMembers() async {
     if (_picking || _saving) return;
     setState(() => _picking = true);
-    final picked = await widget.pickModel(context, _members.toSet());
+    final picked = await widget.pickModels(context, _members.toSet());
     if (!mounted) return;
     setState(() {
       _picking = false;
-      if (picked != null) _members.add(picked);
+      if (picked.isNotEmpty) _members.addAll(picked);
     });
   }
 
-  void _move(int index, int delta) {
-    final target = index + delta;
-    if (target < 0 || target >= _members.length) return;
-    setState(() => _members.insert(target, _members.removeAt(index)));
+  void _reorder(int oldIndex, int newIndex) {
+    if (newIndex > oldIndex) newIndex -= 1;
+    setState(() {
+      final item = _members.removeAt(oldIndex);
+      _members.insert(newIndex, item);
+    });
   }
 
   Future<void> _submit() async {
@@ -398,7 +476,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
     final error = await widget.onSave(
       ModelCombo(
         name: name,
-        mode: ComboMode.fallback,
+        strategy: _strategy,
         models: [..._members],
         cooldownSeconds: seconds,
       ),
@@ -447,6 +525,24 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                         ),
                       ),
                       const SizedBox(height: 12),
+                      DropdownButtonFormField<ComboStrategy>(
+                        initialValue: _strategy,
+                        enabled: !_saving,
+                        decoration: InputDecoration(
+                          labelText: l10n.engineComboStrategy,
+                          helperText: l10n.engineComboStrategyHint,
+                        ),
+                        items: const [
+                          DropdownMenuItem(value: ComboStrategy.fallback, child: Text('Fallback (sequential)')),
+                          DropdownMenuItem(value: ComboStrategy.roundRobin, child: Text('Round-robin')),
+                          DropdownMenuItem(value: ComboStrategy.random, child: Text('Random')),
+                          DropdownMenuItem(value: ComboStrategy.fastest, child: Text('Fastest first')),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) setState(() => _strategy = value);
+                        },
+                      ),
+                      const SizedBox(height: 12),
                       TextField(
                         controller: _cooldown,
                         enabled: !_saving,
@@ -469,24 +565,30 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                           ),
                         )
                       else
-                        for (var i = 0; i < _members.length; i++)
-                          _MemberTile(
+                        ReorderableListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          buildDefaultDragHandles: false,
+                          itemCount: _members.length,
+                          onReorder: _reorder,
+                          itemBuilder: (_, i) => _MemberTile(
+                            key: ValueKey(_members[i]),
                             member: _members[i],
                             index: i,
                             last: i == _members.length - 1,
-                            onMove: (delta) => _move(i, delta),
                             onRemove: () => setState(() => _members.removeAt(i)),
                           ),
+                        ),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
-                        onPressed: _saving || _picking ? null : _addMember,
+                        onPressed: _saving || _picking ? null : _addMembers,
                         icon: _picking
                             ? const SizedBox.square(
                                 dimension: 16,
                                 child: CircularProgressIndicator(strokeWidth: 2),
                               )
                             : const Icon(AppIcons.add),
-                        label: Text(l10n.engineComboAddMember),
+                        label: Text(_picking ? l10n.commonAdd : l10n.engineComboAddMember),
                       ),
                       if (_error case final error?) ...[
                         const SizedBox(height: 12),
@@ -528,45 +630,38 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
 
 class _MemberTile extends StatelessWidget {
   const _MemberTile({
+    super.key,
     required this.member,
     required this.index,
     required this.last,
-    required this.onMove,
     required this.onRemove,
   });
 
   final ModelRef member;
   final int index;
   final bool last;
-  final void Function(int delta) onMove;
   final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: CircleAvatar(
-        radius: 12,
-        child: Text('${index + 1}', style: Theme.of(context).textTheme.labelSmall),
-      ),
-      title: Text(member.model, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(member.provider, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _TinyIcon(
-            icon: AppIcons.keyUp,
-            tooltip: l10n.engineComboMoveUp,
-            onPressed: index == 0 ? null : () => onMove(-1),
-          ),
-          _TinyIcon(
-            icon: AppIcons.keyDown,
-            tooltip: l10n.engineComboMoveDown,
-            onPressed: last ? null : () => onMove(1),
-          ),
-          _TinyIcon(icon: AppIcons.delete, tooltip: l10n.commonDelete, onPressed: onRemove),
-        ],
+    return ReorderableDragStartListener(
+      index: index,
+      child: ListTile(
+        key: ValueKey(member),
+        contentPadding: EdgeInsets.zero,
+        leading: CircleAvatar(
+          radius: 12,
+          child: Text('${index + 1}', style: Theme.of(context).textTheme.labelSmall),
+        ),
+        title: Text(member.model, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text(member.provider, maxLines: 1, overflow: TextOverflow.ellipsis),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _TinyIcon(icon: AppIcons.delete, tooltip: l10n.commonDelete, onPressed: onRemove),
+          ],
+        ),
       ),
     );
   }
@@ -588,4 +683,93 @@ class _TinyIcon extends StatelessWidget {
     padding: EdgeInsets.zero,
     constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
   );
+}
+
+class _ModelMultiPicker extends ConsumerStatefulWidget {
+  const _ModelMultiPicker({required this.groups, required this.l10n});
+
+  final List<(ProviderGroup, List<ModelInfo>)> groups;
+  final AppLocalizations l10n;
+
+  @override
+  ConsumerState<_ModelMultiPicker> createState() => _ModelMultiPickerState();
+}
+
+class _ModelMultiPickerState extends ConsumerState<_ModelMultiPicker> {
+  final List<ModelRef> _selected = [];
+  final Set<ModelRef> _selectedSet = {};
+
+  void _toggle(ModelRef ref) {
+    setState(() {
+      if (_selectedSet.contains(ref)) {
+        _selected.remove(ref);
+        _selectedSet.remove(ref);
+      } else {
+        _selected.add(ref);
+        _selectedSet.add(ref);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetTitleBar(widget.l10n.engineComboSelectModel),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(kSheetGutter, 0, kSheetGutter, 8),
+          child: Text(
+            widget.l10n.engineComboMultiSelectHint,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ),
+        Flexible(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.only(bottom: 12),
+            children: [
+              for (final (group, models) in widget.groups) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(kSheetGutter, 12, kSheetGutter, 4),
+                  child: Text(
+                    group.name,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                for (final model in models) ...[
+                  final ref = ModelRef(provider: group.id, model: model.id),
+                  final selected = _selectedSet.contains(ref),
+                  CheckboxListTile(
+                    key: ValueKey(ref),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: kSheetGutter),
+                    value: selected,
+                    onChanged: (_) => _toggle(ref),
+                    title: Text(model.name),
+                    subtitle: model.name == model.id ? null : Text(model.id),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    dense: true,
+                  ),
+                ],
+              ],
+            ],
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 12),
+            child: FilledButton(
+              onPressed: _selected.isEmpty ? null : () => Navigator.pop(context, _selected),
+              child: Text(widget.l10n.engineComboAddSelected(_selected.length)),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

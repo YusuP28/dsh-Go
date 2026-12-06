@@ -11,7 +11,11 @@ import {COMBO_PROVIDER, findCombo, readStore} from './combo-store.js';
 export const name = 'dsh-llm-combo';
 export const inject = ['llm'];
 
-const RETRYABLE = new Set([
+// A member that fails before visible output falls through to the next one. The
+// engine has many provider-specific error codes, so the combo does not try to
+// enumerate them: any failure is worth another member. Cooldown is applied only
+// to codes that mean the route itself is unavailable for a while.
+const COOLDOWN = new Set([
   'EMPTY_RESPONSE',
   'RATE_LIMIT',
   'SERVER',
@@ -31,6 +35,10 @@ const VISIBLE = new Set(['text-delta', 'reasoning-delta', 'tool-call-delta']);
 
 /** `${provider}/${model}` -> epoch ms until which a failed member is skipped. */
 const cooling = new Map();
+/** `${provider}/${model}` -> EWMA time to first visible delta, in ms. */
+const latency = new Map();
+/** Combo name -> next starting offset for round-robin. */
+const rotation = new Map();
 
 export function apply(ctx) {
   const adapter = createAdapter(ctx);
@@ -128,6 +136,21 @@ function markSucceeded(member) {
   cooling.delete(memberKey(member));
 }
 
+function recordLatency(member, ms) {
+  const key = memberKey(member);
+  const previous = latency.get(key);
+  latency.set(key, previous === undefined ? ms : previous * 0.7 + ms * 0.3);
+}
+
+function shuffled(members) {
+  const out = [...members];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 function finishError(code, message) {
   return {type: 'finish', reason: {kind: 'error', failure: {code, message}}};
 }
@@ -138,12 +161,34 @@ function finishAborted() {
 
 /**
  * Member order: healthy routes first, cooling routes last (a full outage must
- * not make the combo permanently unusable), original order inside each group.
+ * not make the combo permanently unusable). The configured strategy only
+ * reorders the healthy group; original order is the tie-breaker.
  */
 function order(combo, now) {
   const healthy = [];
   const coolingNow = [];
   for (const member of combo.models) (isCooling(member, now) ? coolingNow : healthy).push(member);
+
+  switch (combo.strategy) {
+    case 'round-robin': {
+      if (healthy.length > 1) {
+        const offset = (rotation.get(combo.name) ?? 0) % healthy.length;
+        rotation.set(combo.name, (offset + 1) % healthy.length);
+        healthy.push(...healthy.splice(0, offset));
+      }
+      break;
+    }
+    case 'random':
+      healthy.splice(0, healthy.length, ...shuffled(healthy));
+      break;
+    case 'fastest':
+      healthy.sort((a, b) => (latency.get(memberKey(a)) ?? Number.POSITIVE_INFINITY)
+        - (latency.get(memberKey(b)) ?? Number.POSITIVE_INFINITY));
+      break;
+    default:
+      break;
+  }
+
   return [...healthy, ...coolingNow];
 }
 
@@ -158,6 +203,8 @@ async function* streamCombo(ctx, combo, options) {
     }
 
     let committed = false;
+    let firstVisibleAt;
+    const memberStarted = Date.now();
     const buffered = [];
     let finish;
     let failure;
@@ -176,6 +223,7 @@ async function* streamCombo(ctx, combo, options) {
           break;
         }
         if (VISIBLE.has(chunk.type)) {
+          if (firstVisibleAt === undefined) firstVisibleAt = Date.now();
           if (!committed) {
             committed = true;
             for (const held of buffered) yield held;
@@ -217,6 +265,7 @@ async function* streamCombo(ctx, combo, options) {
 
     if (!failed) {
       if (!committed) for (const held of buffered) yield held;
+      if (firstVisibleAt !== undefined) recordLatency(member, firstVisibleAt - memberStarted);
       markSucceeded(member);
       yield finish;
       return;
@@ -228,12 +277,7 @@ async function* streamCombo(ctx, combo, options) {
       yield failure;
       return;
     }
-    if (!RETRYABLE.has(code)) {
-      yield failure;
-      return;
-    }
-
-    markFailed(member, combo.cooldownSeconds, Date.now());
+    if (COOLDOWN.has(code)) markFailed(member, combo.cooldownSeconds, Date.now());
     lastFailure = failure;
   }
 

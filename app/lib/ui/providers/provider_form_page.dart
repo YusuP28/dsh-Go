@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
+import '../../state/user_provider_presets.dart';
 import '../common/app_dialog.dart' show showAppDialog;
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
@@ -457,9 +458,9 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   Future<void> _autoTestAndAddWorking() async {
     final l10n = context.l10n;
     final api = _api;
+    final baseUrl = _baseUrlForRequest(_baseUrl.text, api);
     final key = normalizeProviderKey(_key.text);
     final headers = _headersForRequest();
-    final url = _baseUrlForRequest(_baseUrl.text, api);
 
     setState(() {
       _testingAuto = true;
@@ -468,23 +469,32 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     try {
       final result = await ref
           .read(providerActionsProvider)
-          .discover(api: api, baseUrl: url, apiKey: key, existingId: _editing?.id, headers: headers);
+          .discover(api: api, baseUrl: baseUrl, apiKey: key, existingId: _editing?.id, headers: headers);
       if (!mounted) return;
       if (result.models.isEmpty) {
         setState(() => _modelsError = l10n.engineProviderNoDiscoveredModels);
         return;
       }
+      final probe = ref.read(providerModelProbeFactoryProvider)();
       int added = 0, failed = 0;
       for (final model in result.models) {
         if (!mounted) break;
-        // Test the model by attempting discovery with it
+        if (_models.any((m) => m.id == model.id)) continue;
         try {
-          // If the model was discovered, it's considered working
-          if (!_models.any((m) => m.id == model.id)) {
+          final probeResult = await probe.test(
+            api: api,
+            baseUrl: baseUrl,
+            modelId: model.id,
+            apiKey: key,
+            headers: headers,
+          );
+          if (probeResult.ok) {
             setState(() {
               _models = [..._models, _withModelDefaults(model.toSpec())];
             });
             added++;
+          } else {
+            failed++;
           }
         } catch (_) {
           failed++;
@@ -492,13 +502,45 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
       }
       if (!mounted) return;
       if (added == 0) {
-        showBriefNotice(context, l10n.engineProviderNoWorkingModels);
+        showBriefNotice(context, l10n.engineProviderAutoTestNoWorking);
       } else {
-        showBriefNotice(context, l10n.engineProviderTestComplete(added.toString(), failed.toString()));
+        showBriefNotice(context, l10n.engineProviderAutoTestDone(added.toString(), failed.toString()));
       }
     } finally {
       if (mounted) setState(() => _testingAuto = false);
     }
+  }
+
+  Future<void> _saveAsPreset() async {
+    final l10n = context.l10n;
+    final name = _name.text.trim();
+    if (name.isEmpty) {
+      showBriefNotice(context, l10n.engineProviderPresetNameRequired);
+      return;
+    }
+    await ref.read(userProviderPresetsProvider.notifier).addOrUpdate(name, _baseUrl.text, _api);
+    if (!mounted) return;
+    showBriefNotice(context, l10n.engineProviderPresetSaved(name));
+  }
+
+  Future<void> _deletePreset() async {
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.engineProviderDeletePreset),
+        content: Text(l10n.engineProviderDeletePresetConfirm(_preset)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonDelete)),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await ref.read(userProviderPresetsProvider.notifier).remove(_preset);
+    setState(() => _preset = 'manual');
+    if (!mounted) return;
+    showBriefNotice(context, l10n.engineProviderPresetDeleted);
   }
 
   Future<void> _manageCombos() async {
@@ -594,11 +636,20 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     final anthropic = _api == ProviderApi.anthropicMessages;
     final busy = _saving || _discovering;
     final modelsMessage = _errors[_F.models] ?? _modelsError;
+
+    // Combine built-in and user presets.
+    final userPresets = ref.watch(userProviderPresetsProvider);
+    final allPresets = <String, ({String name, String baseUrl, ProviderApi api})>{
+      ..._providerPresets,
+      for (final p in userPresets) p.id: (name: p.name, baseUrl: p.baseUrl, api: p.api),
+    };
     // Preset keys with the names shown while searching.
     final presetLabels = <String, String>{
       'manual': l10n.engineProviderPresetNone,
-      for (final entry in _providerPresets.entries) entry.key: entry.value.name,
+      for (final entry in allPresets.entries) entry.key: entry.value.name,
     };
+    // Track which presets are user-defined.
+    final isUserPreset = <String, bool>{for (final p in userPresets) p.id: true};
 
     final page = AppPage.list(
       title: _isEdit ? l10n.engineProviderEdit : l10n.engineProviderAdd,
@@ -635,7 +686,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                                   setState(() {
                                     _preset = value;
                                     if (value == 'manual') return;
-                                    final preset = _providerPresets[value];
+                                    final preset = allPresets[value];
                                     if (preset == null) return;
                                     _name.text = preset.name;
                                     _baseUrl.text = preset.baseUrl;
@@ -657,7 +708,30 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                           },
                         ),
                       ),
-                    FormFieldBlock(
+                      if (widget.existing == null) ...[
+                        const SizedBox(height: 8),
+                        FormFieldBlock(
+                          label: '',
+                          child: Row(
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: busy ? null : _saveAsPreset,
+                                icon: const Icon(AppIcons.save),
+                                label: Text(l10n.engineProviderSaveAsPreset),
+                              ),
+                              const SizedBox(width: 8),
+                              if (_preset != 'manual' && isUserPreset[_preset] == true)
+                                OutlinedButton.icon(
+                                  onPressed: busy ? null : _deletePreset,
+                                  icon: const Icon(AppIcons.delete),
+                                  label: Text(l10n.engineProviderDeletePreset),
+                                  style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      FormFieldBlock(
                       label: l10n.commonName,
                       child: TextField(
                         controller: _name,

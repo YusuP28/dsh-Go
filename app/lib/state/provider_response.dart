@@ -55,16 +55,16 @@ String providerProbeBody(ProviderApi api, String modelId) => jsonEncode(switch (
   ProviderApi.openaiCompletions => {
     'model': modelId,
     'messages': [
-      {'role': 'user', 'content': 'Reply with OK.'},
+      {'role': 'user', 'content': 'What is 1+1? Reply with the number only.'},
     ],
-    'max_tokens': 8,
+    'max_tokens': 16,
   },
-  ProviderApi.openaiResponses => {'model': modelId, 'input': 'Reply with OK.', 'max_output_tokens': 16},
+  ProviderApi.openaiResponses => {'model': modelId, 'input': 'What is 1+1? Reply with the number only.', 'max_output_tokens': 32},
   ProviderApi.anthropicMessages => {
     'model': modelId,
-    'max_tokens': 8,
+    'max_tokens': 16,
     'messages': [
-      {'role': 'user', 'content': 'Reply with OK.'},
+      {'role': 'user', 'content': 'What is 1+1? Reply with the number only.'},
     ],
   },
 });
@@ -127,13 +127,13 @@ class HttpProviderModelProbe implements ProviderModelProbe {
           .timeout(timeout);
       final status = response.statusCode;
       if (status >= 200 && status < 300) {
-        // An HTML challenge or an error object with a 2xx status is not a
-        // usable model answer, even though the transport succeeded.
+        // Parse the response to check if the model actually returned content.
         try {
           final body = jsonDecode(response.body);
-          if (body is Map && body['error'] == null) return ProviderProbeResult.ok(statusCode: status);
+          final text = _extractProbeText(body, api);
+          if (text.isNotEmpty) return ProviderProbeResult.ok(statusCode: status);
         } catch (_) {
-          // Not JSON: fall through to a failed probe.
+          // Not JSON or parsing failed: fall through to a failed probe.
         }
         return ProviderProbeResult.failed(ProviderProbeOutcome.httpError, statusCode: status);
       }
@@ -152,6 +152,65 @@ class HttpProviderModelProbe implements ProviderModelProbe {
       return const ProviderProbeResult.failed(ProviderProbeOutcome.network);
     } catch (_) {
       return const ProviderProbeResult.failed(ProviderProbeOutcome.network);
+    }
+  }
+
+  /// Extract the text content from a probe response.
+  String _extractProbeText(Map body, ProviderApi api) {
+    switch (api) {
+      case ProviderApi.openaiCompletions:
+        final choices = body['choices'];
+        if (choices is List && choices.isNotEmpty) {
+          final msg = choices.first['message'];
+          if (msg is Map) {
+            final content = msg['content'];
+            if (content is String) return content.trim();
+            if (content is List) {
+              return content
+                  .whereType<Map>()
+                  .where((p) => p['type'] == 'text')
+                  .map((p) => p['text'] as String?)
+                  .whereType<String>()
+                  .join()
+                  .trim();
+            }
+          }
+        }
+        return '';
+      case ProviderApi.openaiResponses:
+        final output = body['output'];
+        if (output is List) {
+          for (final item in output) {
+            if (item is Map) {
+              final content = item['content'];
+              if (content is List) {
+                for (final c in content) {
+                  if (c is Map && c['type'] == 'text' && c['text'] is String) {
+                    return (c['text'] as String).trim();
+                  }
+                }
+              }
+              if (item['type'] == 'message' && item['text'] is String) {
+                return (item['text'] as String).trim();
+              }
+            }
+          }
+        }
+        // Also check output_text (some responses)
+        if (body['output_text'] is String) return (body['output_text'] as String).trim();
+        return '';
+      case ProviderApi.anthropicMessages:
+        final content = body['content'];
+        if (content is List) {
+          return content
+              .whereType<Map>()
+              .where((p) => p['type'] == 'text')
+              .map((p) => p['text'] as String?)
+              .whereType<String>()
+              .join()
+              .trim();
+        }
+        return '';
     }
   }
 

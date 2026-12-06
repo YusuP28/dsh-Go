@@ -13,6 +13,7 @@ import 'models.dart';
 import 'session_api.dart';
 
 const dshGoCombosPath = '/dsh-go/v1/combos';
+const dshGoComboTestPath = '/dsh-go/v1/combos/test';
 
 /// The combo document plus the revision a write must match.
 class ComboStore {
@@ -20,6 +21,68 @@ class ComboStore {
 
   final int revision;
   final List<ModelCombo> combos;
+}
+
+/// Result of a single member probe in a combo test.
+class ComboProbeResult {
+  const ComboProbeResult({
+    required this.provider,
+    required this.model,
+    required this.ok,
+    required this.latencyMs,
+    this.code,
+    this.message,
+    this.text,
+  });
+
+  static ComboProbeResult? fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final provider = asString(map['provider']);
+    final model = asString(map['model']);
+    final ok = asBool(map['ok']);
+    final latency = asInt(map['latencyMs']);
+    if (provider == null || model == null || ok == null || latency == null) return null;
+    return ComboProbeResult(
+      provider: provider,
+      model: model,
+      ok: ok,
+      latencyMs: latency,
+      code: asString(map['code']),
+      message: asString(map['message']),
+      text: asString(map['text']),
+    );
+  }
+
+  final String provider;
+  final String model;
+  final bool ok;
+  final int latencyMs;
+  final String? code;
+  final String? message;
+  final String? text;
+
+  String get label => '$provider/$model';
+}
+
+/// Result of a combo test run.
+class ComboTestResult {
+  const ComboTestResult({required this.name, required this.results});
+
+  static ComboTestResult? fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final name = asString(map['name']);
+    if (name == null) return null;
+    final results = (asListOrEmpty(map['results']))
+        .map(ComboProbeResult.fromJson)
+        .whereType<ComboProbeResult>()
+        .toList();
+    return ComboTestResult(name: name, results: results);
+  }
+
+  final String name;
+  final List<ComboProbeResult> results;
 }
 
 extension CombosApi on DshClient {
@@ -69,6 +132,27 @@ extension CombosApi on DshClient {
       combos.add(combo);
     }
     return ComboStore(revision: revision, combos: combos);
+  }
+
+  /// Run a probe test on a combo's members.
+  /// Returns per-member status (ok, latency, error code/message).
+  Future<ComboTestResult> testCombo(
+    String name, {
+    Duration timeout = const Duration(seconds: 120),
+  }) async {
+    if (!canReachDshGo) throw const DshProtocolException('Model combos need an HTTP bridge');
+    final response = await _comboBridge.postJson(dshGoComboTestPath, {'name': name}, timeout: timeout);
+    if (response.statusCode != 200) {
+      final error = asMap(asMap(tryDecodeJson(response.text))?['error']);
+      throw DshRemoteException(
+        asString(error?['code']) ?? 'combo-test/http-${response.statusCode}',
+        asString(error?['message']) ?? '$dshGoComboTestPath: HTTP ${response.statusCode}',
+        {'route': dshGoComboTestPath, 'status': response.statusCode},
+      );
+    }
+    final result = ComboTestResult.fromJson(tryDecodeJson(response.text));
+    if (result == null) throw const DshProtocolException('Combo test: invalid response');
+    return result;
   }
 }
 

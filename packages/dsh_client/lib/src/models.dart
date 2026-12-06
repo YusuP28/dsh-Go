@@ -471,7 +471,23 @@ List<TimedChunk> expandCompactStream(Object? records) {
 // Sessions, workspaces, models, credentials
 // =============================================================================
 
-/// Mode for combining multiple models in a combo.
+/// Strategy for combining multiple models in a combo.
+enum ComboStrategy {
+  /// Try models in order; on failure, fall back to the next one.
+  fallback,
+
+  /// Try healthy models in round-robin order; cooling members last.
+  roundRobin,
+
+  /// Try healthy models in random order; cooling members last.
+  random,
+
+  /// Try healthy models ordered by observed latency (fastest first); unknown last; cooling members last.
+  fastest,
+}
+
+/// Mode for combining multiple models in a combo (legacy, kept for wire compatibility).
+@Deprecated('Use ComboStrategy instead')
 enum ComboMode {
   /// Try models in order; on failure, fall back to the next one.
   fallback,
@@ -519,15 +535,24 @@ class ModelRef {
 class ModelCombo {
   const ModelCombo({
     required this.name,
-    required this.mode,
+    required this.strategy,
     required this.models,
     this.cooldownSeconds = 60,
+    // Legacy field for wire compatibility with older engine versions.
+    this.mode = ComboMode.fallback,
   });
 
   static ModelCombo? fromJson(Object? json) {
     final map = asMap(json);
     if (map == null) return null;
     final name = asString(map['name']);
+    final strategy = switch (asString(map['strategy'])) {
+      'round-robin' => ComboStrategy.roundRobin,
+      'random' => ComboStrategy.random,
+      'fastest' => ComboStrategy.fastest,
+      _ => ComboStrategy.fallback,
+    };
+    // Legacy: also accept 'mode' field.
     final mode = switch (asString(map['mode'])) {
       'fallback' => ComboMode.fallback,
       'parallel' => ComboMode.parallel,
@@ -540,21 +565,40 @@ class ModelCombo {
         .toList();
     if (name == null || name.isEmpty || models.isEmpty) return null;
     final cooldown = (asInt(map['cooldownSeconds']) ?? 60).clamp(0, 3600);
-    return ModelCombo(name: name, mode: mode, models: models, cooldownSeconds: cooldown);
+    return ModelCombo(
+      name: name,
+      strategy: strategy,
+      models: models,
+      cooldownSeconds: cooldown,
+      mode: mode,
+    );
   }
 
   final String name;
-  final ComboMode mode;
+  final ComboStrategy strategy;
   final List<ModelRef> models;
 
   /// How long a member that failed is skipped, in seconds. 0 disables it.
   final int cooldownSeconds;
 
+  /// Legacy mode field (deprecated, kept for wire compatibility).
+  @Deprecated('Use strategy instead')
+  final ComboMode mode;
+
   Map<String, Object?> toJson() => {
     'name': name,
-    'mode': mode.name,
+    'strategy': _strategyWire(strategy),
     'models': [for (final m in models) m.toJson()],
     'cooldownSeconds': cooldownSeconds,
+    // Legacy mode for backward compatibility with older engines.
+    'mode': mode.name,
+  };
+
+  static String _strategyWire(ComboStrategy s) => switch (s) {
+    ComboStrategy.fallback => 'fallback',
+    ComboStrategy.roundRobin => 'round-robin',
+    ComboStrategy.random => 'random',
+    ComboStrategy.fastest => 'fastest',
   };
 
   @override

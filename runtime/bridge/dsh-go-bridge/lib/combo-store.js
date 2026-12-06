@@ -13,6 +13,7 @@ export const MAX_COMBOS = 50;
 export const MAX_MEMBERS = 16;
 export const MAX_COMBO_BODY = 64 * 1024;
 export const MAX_COOLDOWN_SECONDS = 3600;
+export const COMBO_STRATEGIES = new Set(['fallback', 'round-robin', 'random', 'fastest']);
 
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} _.\-]{0,63}$/u;
 const CONTROL = /[\u0000-\u001f\u007f]/;
@@ -68,6 +69,10 @@ function combo(value, index) {
   if (value.mode !== undefined && value.mode !== 'fallback') {
     throw new ComboStoreError('only fallback mode is supported', 400, 'invalid-combos');
   }
+  const strategy = value.strategy === undefined ? 'fallback' : value.strategy;
+  if (!COMBO_STRATEGIES.has(strategy)) {
+    throw new ComboStoreError(`strategy must be one of ${[...COMBO_STRATEGIES].join(', ')}`, 400, 'invalid-combos');
+  }
   const seconds = value.cooldownSeconds === undefined ? 60 : value.cooldownSeconds;
   if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX_COOLDOWN_SECONDS) {
     throw new ComboStoreError(`cooldownSeconds must be an integer 0-${MAX_COOLDOWN_SECONDS}`, 400, 'invalid-combos');
@@ -82,7 +87,7 @@ function combo(value, index) {
     if (seen.has(key)) throw new ComboStoreError(`combos[${index}] repeats ${entry.provider}/${entry.model}`, 400, 'invalid-combos');
     seen.add(key);
   }
-  return {name, cooldownSeconds: seconds, models};
+  return {name, strategy, cooldownSeconds: seconds, models};
 }
 
 /**

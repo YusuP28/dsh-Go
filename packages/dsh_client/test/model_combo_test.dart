@@ -10,7 +10,8 @@ void main() {
       'models': [for (final member in members()) member.toJson()],
     });
     expect(combo, isNotNull);
-    expect(combo!.mode, ComboMode.fallback);
+    expect(combo!.strategy, ComboStrategy.fallback);
+    expect(combo.mode, ComboMode.fallback);
     expect(combo.cooldownSeconds, 60);
   });
 
@@ -24,9 +25,10 @@ void main() {
     expect(cooldown(9999), 3600);
   });
 
-  test('toJson keeps the cooldown for the bridge write', () {
-    final combo = ModelCombo(name: 'utama', mode: ComboMode.fallback, models: members(), cooldownSeconds: 30);
+  test('toJson keeps the cooldown and strategy for the bridge write', () {
+    final combo = ModelCombo(name: 'utama', strategy: ComboStrategy.fallback, models: members(), cooldownSeconds: 30);
     expect(combo.toJson()['cooldownSeconds'], 30);
+    expect(combo.toJson()['strategy'], 'fallback');
     expect(combo.toJson()['mode'], 'fallback');
     expect((combo.toJson()['models'] as List).single, {'provider': 'a', 'model': 'x'});
   });
