@@ -337,6 +337,7 @@ abstract final class AppIcons {
   static const skill = DshGlyphs.bookOpen;
   static const model = DshGlyphs.cpu;
   static const providers = DshGlyphs.sparkle;
+  static const combo = DshGlyphs.stack;
 
   /// 模型列表里的一个模型。
   static const modelItem = DshGlyphs.cpu;

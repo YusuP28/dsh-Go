@@ -9076,12 +9076,6 @@ class L10nId extends L10n {
   String get engineProviderComboAddModel => 'Tambah model ke combo';
 
   @override
-  String get engineProviderComboCreate => 'Buat combo';
-
-  @override
-  String get engineProviderComboUpdate => 'Perbarui combo';
-
-  @override
   String get engineProviderComboDelete => 'Hapus combo';
 
   @override
@@ -9601,7 +9595,7 @@ class L10nId extends L10n {
 
   @override
   String get engineComboDescription =>
-      'Combo adalah model virtual yang mencoba beberapa preset secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.';
+      'Combo adalah model virtual yang mencoba beberapa model secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.';
 
   @override
   String get engineComboCreate => 'Buat combo';
@@ -9637,7 +9631,7 @@ class L10nId extends L10n {
   String get engineComboCooldownHint => 'Berapa lama anggota dilewati setelah gagal';
 
   @override
-  String get engineComboNoMembers => 'Belum ada anggota. Tambahkan minimal satu preset.';
+  String get engineComboNoMembers => 'Belum ada anggota. Tambahkan minimal satu model.';
 
   @override
   String get engineComboDeleteConfirm => 'Hapus combo ini? Obrolan yang pakai butuh model lain.';
@@ -9678,6 +9672,49 @@ class L10nId extends L10n {
 
   @override
   String get engineComboGone => 'Combo ini sudah tidak ada';
+
+  @override
+  String get engineProviderNoModelsForCombo => 'Belum ada model dari provider. Tambah provider dan ambil model dulu.';
+
+  @override
+  String get engineProviderComboCreate => 'Buat combo';
+
+  @override
+  String get engineProviderComboUpdate => 'Ubah combo';
+
+  @override
+  String get engineComboReadFailed => 'Gagal membaca combo';
+
+  @override
+  String engineComboWriteFailed(String error) {
+    return 'Gagal menyimpan combo: $error';
+  }
+
+  @override
+  String get engineComboUnsupported => 'Bridge host ini belum mendukung combo model.';
+
+  @override
+  String get engineComboConflict => 'Perangkat lain menyimpan lebih dulu. Daftar sudah dimuat ulang, coba lagi.';
+
+  @override
+  String get engineComboNameTaken => 'Combo dengan nama ini sudah ada.';
+
+  @override
+  String get engineComboNameRequired => 'Isi nama combo.';
+
+  @override
+  String engineComboCooldownValue(int seconds) {
+    return 'cooldown $seconds dtk';
+  }
+
+  @override
+  String get engineComboSelectModel => 'Pilih model';
+
+  @override
+  String get engineComboMoveUp => 'Naikkan';
+
+  @override
+  String get engineComboMoveDown => 'Turunkan';
 
   @override
   String get featuresCordisSubtitle => 'Plugin dinamis · Dihapus saat engine dimulai ulang';
@@ -11710,6 +11747,9 @@ class L10nId extends L10n {
 
   @override
   String get hubSettingsProviders => 'Model';
+
+  @override
+  String get hubSettingsModelCombos => 'Kombinasi model';
 
   @override
   String get hubSettingsEngineSettings => 'Parameter engine';
@@ -20795,6 +20835,9 @@ class L10nId extends L10n {
 
   @override
   String get searchKwModels => 'penyedia model,penyedia,penyedia,ganti model,OpenRouter,ChatGPT,Claude';
+
+  @override
+  String get searchKwModelCombos => 'combo model,combo,fallback,model gratis,limit';
 
   @override
   String get searchKwEngineParams => 'pengaturan engine,lanjut,parameter,subagen,perintah';

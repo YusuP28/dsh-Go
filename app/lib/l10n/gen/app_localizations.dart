@@ -15961,18 +15961,6 @@ abstract class L10n {
   /// **'向组合添加模型'**
   String get engineProviderComboAddModel;
 
-  /// No description provided for @engineProviderComboCreate.
-  ///
-  /// In zh, this message translates to:
-  /// **'创建组合'**
-  String get engineProviderComboCreate;
-
-  /// No description provided for @engineProviderComboUpdate.
-  ///
-  /// In zh, this message translates to:
-  /// **'更新组合'**
-  String get engineProviderComboUpdate;
-
   /// No description provided for @engineProviderComboDelete.
   ///
   /// In zh, this message translates to:
@@ -16726,7 +16714,7 @@ abstract class L10n {
   /// No description provided for @engineComboDescription.
   ///
   /// In zh, this message translates to:
-  /// **'组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。'**
+  /// **'组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。'**
   String get engineComboDescription;
 
   /// No description provided for @engineComboCreate.
@@ -16798,7 +16786,7 @@ abstract class L10n {
   /// No description provided for @engineComboNoMembers.
   ///
   /// In zh, this message translates to:
-  /// **'暂无成员，请至少添加一个预设。'**
+  /// **'暂无成员，请至少添加一个模型。'**
   String get engineComboNoMembers;
 
   /// No description provided for @engineComboDeleteConfirm.
@@ -16872,6 +16860,84 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'此组合已不存在'**
   String get engineComboGone;
+
+  /// No description provided for @engineProviderNoModelsForCombo.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无来自渠道的模型。请先添加渠道并获取模型。'**
+  String get engineProviderNoModelsForCombo;
+
+  /// No description provided for @engineProviderComboCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建组合'**
+  String get engineProviderComboCreate;
+
+  /// No description provided for @engineProviderComboUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑组合'**
+  String get engineProviderComboUpdate;
+
+  /// No description provided for @engineComboReadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取组合失败'**
+  String get engineComboReadFailed;
+
+  /// No description provided for @engineComboWriteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存组合失败：{error}'**
+  String engineComboWriteFailed(String error);
+
+  /// No description provided for @engineComboUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前主机的桥接还不支持模型组合。'**
+  String get engineComboUnsupported;
+
+  /// No description provided for @engineComboConflict.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他设备先保存了。列表已刷新，请重试。'**
+  String get engineComboConflict;
+
+  /// No description provided for @engineComboNameTaken.
+  ///
+  /// In zh, this message translates to:
+  /// **'已有同名组合。'**
+  String get engineComboNameTaken;
+
+  /// No description provided for @engineComboNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入组合名称。'**
+  String get engineComboNameRequired;
+
+  /// No description provided for @engineComboCooldownValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'{seconds} 秒冷却'**
+  String engineComboCooldownValue(int seconds);
+
+  /// No description provided for @engineComboSelectModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择模型'**
+  String get engineComboSelectModel;
+
+  /// No description provided for @engineComboMoveUp.
+  ///
+  /// In zh, this message translates to:
+  /// **'上移'**
+  String get engineComboMoveUp;
+
+  /// No description provided for @engineComboMoveDown.
+  ///
+  /// In zh, this message translates to:
+  /// **'下移'**
+  String get engineComboMoveDown;
 
   /// No description provided for @featuresCordisSubtitle.
   ///
@@ -20454,6 +20520,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'模型'**
   String get hubSettingsProviders;
+
+  /// No description provided for @hubSettingsModelCombos.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型组合'**
+  String get hubSettingsModelCombos;
 
   /// No description provided for @hubSettingsEngineSettings.
   ///
@@ -36042,6 +36114,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'模型渠道,渠道,供应商,换模型,OpenRouter,ChatGPT,Claude'**
   String get searchKwModels;
+
+  /// No description provided for @searchKwModelCombos.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型组合,组合,回退,免费模型,限流'**
+  String get searchKwModelCombos;
 
   /// No description provided for @searchKwEngineParams.
   ///

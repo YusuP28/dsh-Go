@@ -9024,12 +9024,6 @@ class L10nEn extends L10n {
   String get engineProviderComboAddModel => 'Add model to combo';
 
   @override
-  String get engineProviderComboCreate => 'Create combo';
-
-  @override
-  String get engineProviderComboUpdate => 'Update combo';
-
-  @override
   String get engineProviderComboDelete => 'Delete combo';
 
   @override
@@ -9539,7 +9533,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineComboDescription =>
-      'A combo is a virtual model that tries multiple presets in order. If the first hits a limit or error, it automatically falls back to the next.';
+      'A combo is a virtual model that tries several models in order. If one hits a limit or error, it automatically falls back to the next.';
 
   @override
   String get engineComboCreate => 'Create combo';
@@ -9575,7 +9569,7 @@ class L10nEn extends L10n {
   String get engineComboCooldownHint => 'How long to skip a member after it fails';
 
   @override
-  String get engineComboNoMembers => 'No members yet. Add at least one preset.';
+  String get engineComboNoMembers => 'No members yet. Add at least one model.';
 
   @override
   String get engineComboDeleteConfirm => 'Delete this combo? Chats using it will need another model.';
@@ -9616,6 +9610,49 @@ class L10nEn extends L10n {
 
   @override
   String get engineComboGone => 'This combo no longer exists';
+
+  @override
+  String get engineProviderNoModelsForCombo => 'No models from providers yet. Add providers and fetch models first.';
+
+  @override
+  String get engineProviderComboCreate => 'Create combo';
+
+  @override
+  String get engineProviderComboUpdate => 'Update combo';
+
+  @override
+  String get engineComboReadFailed => 'Couldn\'t read combos';
+
+  @override
+  String engineComboWriteFailed(String error) {
+    return 'Couldn\'t save combos: $error';
+  }
+
+  @override
+  String get engineComboUnsupported => 'This host\'s bridge doesn\'t support model combos yet.';
+
+  @override
+  String get engineComboConflict => 'Someone else saved first. The list was reloaded; try again.';
+
+  @override
+  String get engineComboNameTaken => 'A combo with this name already exists.';
+
+  @override
+  String get engineComboNameRequired => 'Enter a combo name.';
+
+  @override
+  String engineComboCooldownValue(int seconds) {
+    return '${seconds}s cooldown';
+  }
+
+  @override
+  String get engineComboSelectModel => 'Pick a model';
+
+  @override
+  String get engineComboMoveUp => 'Move up';
+
+  @override
+  String get engineComboMoveDown => 'Move down';
 
   @override
   String get featuresCordisSubtitle => 'Dynamic plugins · Cleared when the engine restarts';
@@ -11640,6 +11677,9 @@ class L10nEn extends L10n {
 
   @override
   String get hubSettingsProviders => 'Models';
+
+  @override
+  String get hubSettingsModelCombos => 'Model combos';
 
   @override
   String get hubSettingsEngineSettings => 'Engine parameters';
@@ -20671,6 +20711,9 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwModels => 'model providers,providers,provider,switch model,OpenRouter,ChatGPT,Claude';
+
+  @override
+  String get searchKwModelCombos => 'model combo,combo,fallback,free models,rate limit';
 
   @override
   String get searchKwEngineParams => 'engine settings,advanced,parameters,subagent,commands';

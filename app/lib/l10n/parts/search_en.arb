@@ -23,6 +23,7 @@
   "searchKwSystemAccess": "permissions,grant,overlay,display over other apps,accessibility,background pop-ups,microphone,file access,notification permission,restricted settings",
   "searchKwDiagnostics": "logs,troubleshoot,report,bug,errors",
   "searchKwModels": "model providers,providers,provider,switch model,OpenRouter,ChatGPT,Claude",
+  "searchKwModelCombos": "model combo,combo,fallback,free models,rate limit",
   "searchKwEngineParams": "engine settings,advanced,parameters,subagent,commands",
   "searchKwSubagent": "subagent settings,depth,concurrency,subtasks",
   "searchKwAgentLoop": "loop,parallel,tool calls",

@@ -4842,8 +4842,6 @@
   "engineProviderComboModeEnsemble": "集成（合并回答）",
   "engineProviderComboModels": "组合中的模型",
   "engineProviderComboAddModel": "向组合添加模型",
-  "engineProviderComboCreate": "创建组合",
-  "engineProviderComboUpdate": "更新组合",
   "engineProviderComboDelete": "删除组合",
   "engineProviderComboNameHint": "如 fallback-chain, ensemble-group",
   "engineProviderNoCombos": "暂无组合。创建一个以组合模型。",
@@ -5338,7 +5336,7 @@
   "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。",
   "engineProviderPresetSearchHint": "搜索预设…",
   "engineComboTitle": "组合模型",
-  "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。",
+  "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
   "engineComboCreate": "新建组合",
   "engineComboEdit": "编辑组合",
   "engineComboDelete": "删除组合",
@@ -5350,7 +5348,7 @@
   "engineComboMemberEnabled": "启用",
   "engineComboCooldown": "冷却时间（秒）",
   "engineComboCooldownHint": "失败后跳过该成员的时长",
-  "engineComboNoMembers": "暂无成员，请至少添加一个预设。",
+  "engineComboNoMembers": "暂无成员，请至少添加一个模型。",
   "engineComboDeleteConfirm": "删除此组合？使用它的会话需要另选模型。",
   "engineComboEmpty": "暂无组合，新建一个以开始使用。",
   "engineComboResolvedAs": "解析为 {preset}",
@@ -5377,6 +5375,33 @@
   "engineComboManage": "管理组合",
   "engineComboNotFound": "未找到组合",
   "engineComboGone": "此组合已不存在",
+  "engineProviderNoModelsForCombo": "暂无来自渠道的模型。请先添加渠道并获取模型。",
+  "engineProviderComboCreate": "新建组合",
+  "engineProviderComboUpdate": "编辑组合",
+  "engineComboReadFailed": "读取组合失败",
+  "engineComboWriteFailed": "保存组合失败：{error}",
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboUnsupported": "当前主机的桥接还不支持模型组合。",
+  "engineComboConflict": "其他设备先保存了。列表已刷新，请重试。",
+  "engineComboNameTaken": "已有同名组合。",
+  "engineComboNameRequired": "请输入组合名称。",
+  "engineComboCooldownValue": "{seconds} 秒冷却",
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engineComboSelectModel": "选择模型",
+  "engineComboMoveUp": "上移",
+  "engineComboMoveDown": "下移",
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
   "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",
@@ -6534,6 +6559,7 @@
   "hubSettingsEngineExtensions": "引擎与扩展",
   "hubSettingsEngine": "本机引擎",
   "hubSettingsProviders": "模型",
+  "hubSettingsModelCombos": "模型组合",
   "hubSettingsEngineSettings": "引擎参数",
   "hubSettingsShareConfig": "分享配置",
   "hubSettingsAllFeatures": "全部功能",
@@ -11693,6 +11719,7 @@
   "searchKwSystemAccess": "权限一览,授权,悬浮窗,无障碍,后台弹出界面,麦克风,文件访问,通知权限,受限制的设置,补开权限",
   "searchKwDiagnostics": "日志,排障,诊断包,问题反馈,报错",
   "searchKwModels": "模型渠道,渠道,供应商,换模型,OpenRouter,ChatGPT,Claude",
+  "searchKwModelCombos": "模型组合,组合,回退,免费模型,限流",
   "searchKwEngineParams": "引擎设置,高级,参数,子代理,命令执行",
   "searchKwSubagent": "子代理设置,递归,并发,子任务",
   "searchKwAgentLoop": "循环,并行,工具调用",

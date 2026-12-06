@@ -315,8 +315,6 @@
   "engineProviderComboModeEnsemble": "集成（合并回答）",
   "engineProviderComboModels": "组合中的模型",
   "engineProviderComboAddModel": "向组合添加模型",
-  "engineProviderComboCreate": "创建组合",
-  "engineProviderComboUpdate": "更新组合",
   "engineProviderComboDelete": "删除组合",
   "engineProviderComboNameHint": "如 fallback-chain, ensemble-group",
   "engineProviderNoCombos": "暂无组合。创建一个以组合模型。",
@@ -811,7 +809,7 @@
   "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。",
   "engineProviderPresetSearchHint": "搜索预设…",
   "engineComboTitle": "组合模型",
-  "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。",
+  "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
   "engineComboCreate": "新建组合",
   "engineComboEdit": "编辑组合",
   "engineComboDelete": "删除组合",
@@ -823,7 +821,7 @@
   "engineComboMemberEnabled": "启用",
   "engineComboCooldown": "冷却时间（秒）",
   "engineComboCooldownHint": "失败后跳过该成员的时长",
-  "engineComboNoMembers": "暂无成员，请至少添加一个预设。",
+  "engineComboNoMembers": "暂无成员，请至少添加一个模型。",
   "engineComboDeleteConfirm": "删除此组合？使用它的会话需要另选模型。",
   "engineComboEmpty": "暂无组合，新建一个以开始使用。",
   "engineComboResolvedAs": "解析为 {preset}",
@@ -849,5 +847,32 @@
   "engineComboAllFailed": "所有成员均失败。最后错误：{error}",
   "engineComboManage": "管理组合",
   "engineComboNotFound": "未找到组合",
-  "engineComboGone": "此组合已不存在"
+  "engineComboGone": "此组合已不存在",
+  "engineProviderNoModelsForCombo": "暂无来自渠道的模型。请先添加渠道并获取模型。",
+  "engineProviderComboCreate": "新建组合",
+  "engineProviderComboUpdate": "编辑组合",
+  "engineComboReadFailed": "读取组合失败",
+  "engineComboWriteFailed": "保存组合失败：{error}",
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboUnsupported": "当前主机的桥接还不支持模型组合。",
+  "engineComboConflict": "其他设备先保存了。列表已刷新，请重试。",
+  "engineComboNameTaken": "已有同名组合。",
+  "engineComboNameRequired": "请输入组合名称。",
+  "engineComboCooldownValue": "{seconds} 秒冷却",
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engineComboSelectModel": "选择模型",
+  "engineComboMoveUp": "上移",
+  "engineComboMoveDown": "下移"
 }

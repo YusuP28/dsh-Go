@@ -33,6 +33,7 @@ import '../engine/engine_status.dart';
 import '../engine_settings/engine_settings_hub.dart';
 import '../engine_settings/web_search_page.dart';
 import 'media_settings_page.dart';
+import 'model_combos_page.dart';
 import '../features/feature_catalog.dart' show communityPage;
 import '../features/feature_format.dart' show permissionName;
 import '../features/permission_page.dart';
@@ -153,6 +154,12 @@ class SettingsScreen extends ConsumerWidget {
               tint: SettingsHues.ai,
               spot: SettingsIndex.entry(SettingsPageId.models),
               onTap: () => _push(context, const ProvidersPage()),
+            ),
+            SettingsTile(
+              icon: AppIcons.combo,
+              tint: SettingsHues.ai,
+              spot: SettingsIndex.entry(SettingsPageId.modelCombos),
+              onTap: () => _push(context, const ModelCombosPage()),
             ),
             SettingsTile(
               icon: AppIcons.permissions,

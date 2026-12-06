@@ -23,6 +23,7 @@
   "searchKwSystemAccess": "izin,berikan,overlay,tampil di atas aplikasi lain,aksesibilitas,pop-up latar belakang,mikrofon,akses file,izin notifikasi,pengaturan terbatas",
   "searchKwDiagnostics": "log,memecahkan masalah,laporan,bug,kesalahan",
   "searchKwModels": "penyedia model,penyedia,penyedia,ganti model,OpenRouter,ChatGPT,Claude",
+  "searchKwModelCombos": "combo model,combo,fallback,model gratis,limit",
   "searchKwEngineParams": "pengaturan engine,lanjut,parameter,subagen,perintah",
   "searchKwSubagent": "pengaturan subagen,kedalaman,konkurensi,subtugas",
   "searchKwAgentLoop": "loop,paralel,panggilan alat",

@@ -59,6 +59,7 @@
   "hubSettingsEngineExtensions": "Engine dan ekstensi",
   "hubSettingsEngine": "Engine lokal",
   "hubSettingsProviders": "Model",
+  "hubSettingsModelCombos": "Kombinasi model",
   "hubSettingsEngineSettings": "Parameter engine",
   "hubSettingsShareConfig": "Bagikan konfigurasi",
   "hubSettingsAllFeatures": "Semua fitur",

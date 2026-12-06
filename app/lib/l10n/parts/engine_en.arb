@@ -315,8 +315,6 @@
   "engineProviderComboModeEnsemble": "Ensemble (merge responses)",
   "engineProviderComboModels": "Models in combo",
   "engineProviderComboAddModel": "Add model to combo",
-  "engineProviderComboCreate": "Create combo",
-  "engineProviderComboUpdate": "Update combo",
   "engineProviderComboDelete": "Delete combo",
   "engineProviderComboNameHint": "e.g. fallback-chain, ensemble-group",
   "engineProviderComboDeleteConfirm": "Delete combo \"{name}\"?",
@@ -466,7 +464,7 @@
   "engineProviderPresetHint": "Fills the name and Base URL. Enter the API key yourself.",
   "engineProviderPresetSearchHint": "Search presets…",
   "engineComboTitle": "Combos",
-  "engineComboDescription": "A combo is a virtual model that tries multiple presets in order. If the first hits a limit or error, it automatically falls back to the next.",
+  "engineComboDescription": "A combo is a virtual model that tries several models in order. If one hits a limit or error, it automatically falls back to the next.",
   "engineComboCreate": "Create combo",
   "engineComboEdit": "Edit combo",
   "engineComboDelete": "Delete combo",
@@ -478,7 +476,7 @@
   "engineComboMemberEnabled": "Enabled",
   "engineComboCooldown": "Cooldown (seconds)",
   "engineComboCooldownHint": "How long to skip a member after it fails",
-  "engineComboNoMembers": "No members yet. Add at least one preset.",
+  "engineComboNoMembers": "No members yet. Add at least one model.",
   "engineComboDeleteConfirm": "Delete this combo? Chats using it will need another model.",
   "engineComboEmpty": "No combos yet. Create one to get started.",
   "engineComboResolvedAs": "Resolved as {preset}",
@@ -504,5 +502,32 @@
   "engineComboAllFailed": "All combo members failed. Last error: {error}",
   "engineComboManage": "Manage combos",
   "engineComboNotFound": "Combo not found",
-  "engineComboGone": "This combo no longer exists"
+  "engineComboGone": "This combo no longer exists",
+  "engineProviderNoModelsForCombo": "No models from providers yet. Add providers and fetch models first.",
+  "engineProviderComboCreate": "Create combo",
+  "engineProviderComboUpdate": "Update combo",
+  "engineComboReadFailed": "Couldn't read combos",
+  "engineComboWriteFailed": "Couldn't save combos: {error}",
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboUnsupported": "This host's bridge doesn't support model combos yet.",
+  "engineComboConflict": "Someone else saved first. The list was reloaded; try again.",
+  "engineComboNameTaken": "A combo with this name already exists.",
+  "engineComboNameRequired": "Enter a combo name.",
+  "engineComboCooldownValue": "{seconds}s cooldown",
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engineComboSelectModel": "Pick a model",
+  "engineComboMoveUp": "Move up",
+  "engineComboMoveDown": "Move down"
 }

@@ -315,8 +315,6 @@
   "engineProviderComboModeEnsemble": "Ensemble (gabung jawaban)",
   "engineProviderComboModels": "Model dalam combo",
   "engineProviderComboAddModel": "Tambah model ke combo",
-  "engineProviderComboCreate": "Buat combo",
-  "engineProviderComboUpdate": "Perbarui combo",
   "engineProviderComboDelete": "Hapus combo",
   "engineProviderComboNameHint": "mis. fallback-chain, ensemble-group",
   "engineProviderComboDeleteConfirm": "Hapus combo \"{name}\"?",
@@ -811,7 +809,7 @@
   "engineProviderPresetHint": "Mengisi nama dan Base URL. API key tetap diisi sendiri.",
   "engineProviderPresetSearchHint": "Cari preset…",
   "engineComboTitle": "Combo",
-  "engineComboDescription": "Combo adalah model virtual yang mencoba beberapa preset secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.",
+  "engineComboDescription": "Combo adalah model virtual yang mencoba beberapa model secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.",
   "engineComboCreate": "Buat combo",
   "engineComboEdit": "Ubah combo",
   "engineComboDelete": "Hapus combo",
@@ -823,7 +821,7 @@
   "engineComboMemberEnabled": "Aktif",
   "engineComboCooldown": "Cooldown (detik)",
   "engineComboCooldownHint": "Berapa lama anggota dilewati setelah gagal",
-  "engineComboNoMembers": "Belum ada anggota. Tambahkan minimal satu preset.",
+  "engineComboNoMembers": "Belum ada anggota. Tambahkan minimal satu model.",
   "engineComboDeleteConfirm": "Hapus combo ini? Obrolan yang pakai butuh model lain.",
   "engineComboEmpty": "Belum ada combo. Buat satu untuk memulai.",
   "engineComboResolvedAs": "Terpilih sebagai {preset}",
@@ -849,5 +847,32 @@
   "engineComboAllFailed": "Semua anggota combo gagal. Error terakhir: {error}",
   "engineComboManage": "Kelola combo",
   "engineComboNotFound": "Combo tidak ditemukan",
-  "engineComboGone": "Combo ini sudah tidak ada"
+  "engineComboGone": "Combo ini sudah tidak ada",
+  "engineProviderNoModelsForCombo": "Belum ada model dari provider. Tambah provider dan ambil model dulu.",
+  "engineProviderComboCreate": "Buat combo",
+  "engineProviderComboUpdate": "Ubah combo",
+  "engineComboReadFailed": "Gagal membaca combo",
+  "engineComboWriteFailed": "Gagal menyimpan combo: {error}",
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboUnsupported": "Bridge host ini belum mendukung combo model.",
+  "engineComboConflict": "Perangkat lain menyimpan lebih dulu. Daftar sudah dimuat ulang, coba lagi.",
+  "engineComboNameTaken": "Combo dengan nama ini sudah ada.",
+  "engineComboNameRequired": "Isi nama combo.",
+  "engineComboCooldownValue": "cooldown {seconds} dtk",
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engineComboSelectModel": "Pilih model",
+  "engineComboMoveUp": "Naikkan",
+  "engineComboMoveDown": "Turunkan"
 }

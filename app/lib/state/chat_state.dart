@@ -2172,13 +2172,7 @@ class ChatController extends Notifier<ChatState> {
         reasoningEffort: selection.reasoningEffort,
       );
       if (!current()) return false;
-      // Handle both ModelSelection and ModelCombo from the host
-      final ModelSelection selectedModel = switch (result.selected) {
-        ModelSelection s => s,
-        ModelCombo c => c.models.isNotEmpty
-            ? ModelSelection(provider: c.models.first.provider, model: c.models.first.model)
-            : ModelSelection(provider: '', model: ''),
-      };
+      final selectedModel = result.selected;
       _model = selectedModel;
       switch (result.defaultSave?.status) {
         case ModelDefaultSaveStatus.failed:

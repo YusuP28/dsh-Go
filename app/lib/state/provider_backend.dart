@@ -70,18 +70,6 @@ abstract class ProviderBackend {
     String? apiKey,
     Map<String, String>? headers,
   });
-
-  /// List all model combos.
-  Future<List<ModelCombo>> listCombos();
-
-  /// Create a new model combo.
-  Future<ModelCombo> createCombo(ModelCombo combo);
-
-  /// Update an existing combo.
-  Future<ModelCombo> updateCombo(String name, ModelCombo combo);
-
-  /// Delete a model combo.
-  Future<void> deleteCombo(String name);
 }
 
 class ClientProviderBackend implements ProviderBackend {
@@ -180,16 +168,4 @@ class ClientProviderBackend implements ProviderBackend {
     String? apiKey,
     Map<String, String>? headers,
   }) => client.discoverModels(provider: provider, baseUrl: baseUrl, api: api, apiKey: apiKey, headers: headers);
-
-  @override
-  Future<List<ModelCombo>> listCombos() => client.listCombos();
-
-  @override
-  Future<ModelCombo> createCombo(ModelCombo combo) => client.createCombo(combo);
-
-  @override
-  Future<ModelCombo> updateCombo(String name, ModelCombo combo) => client.updateCombo(name, combo);
-
-  @override
-  Future<void> deleteCombo(String name) => client.deleteCombo(name);
 }

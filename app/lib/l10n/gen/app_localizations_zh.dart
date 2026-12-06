@@ -8523,12 +8523,6 @@ class L10nZh extends L10n {
   String get engineProviderComboAddModel => '向组合添加模型';
 
   @override
-  String get engineProviderComboCreate => '创建组合';
-
-  @override
-  String get engineProviderComboUpdate => '更新组合';
-
-  @override
   String get engineProviderComboDelete => '删除组合';
 
   @override
@@ -9006,7 +9000,7 @@ class L10nZh extends L10n {
   String get engineComboTitle => '组合模型';
 
   @override
-  String get engineComboDescription => '组合模型是一个虚拟模型，按顺序尝试多个预设。若首个遇到限额或错误，自动切换到下一个。';
+  String get engineComboDescription => '组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。';
 
   @override
   String get engineComboCreate => '新建组合';
@@ -9042,7 +9036,7 @@ class L10nZh extends L10n {
   String get engineComboCooldownHint => '失败后跳过该成员的时长';
 
   @override
-  String get engineComboNoMembers => '暂无成员，请至少添加一个预设。';
+  String get engineComboNoMembers => '暂无成员，请至少添加一个模型。';
 
   @override
   String get engineComboDeleteConfirm => '删除此组合？使用它的会话需要另选模型。';
@@ -9083,6 +9077,49 @@ class L10nZh extends L10n {
 
   @override
   String get engineComboGone => '此组合已不存在';
+
+  @override
+  String get engineProviderNoModelsForCombo => '暂无来自渠道的模型。请先添加渠道并获取模型。';
+
+  @override
+  String get engineProviderComboCreate => '新建组合';
+
+  @override
+  String get engineProviderComboUpdate => '编辑组合';
+
+  @override
+  String get engineComboReadFailed => '读取组合失败';
+
+  @override
+  String engineComboWriteFailed(String error) {
+    return '保存组合失败：$error';
+  }
+
+  @override
+  String get engineComboUnsupported => '当前主机的桥接还不支持模型组合。';
+
+  @override
+  String get engineComboConflict => '其他设备先保存了。列表已刷新，请重试。';
+
+  @override
+  String get engineComboNameTaken => '已有同名组合。';
+
+  @override
+  String get engineComboNameRequired => '请输入组合名称。';
+
+  @override
+  String engineComboCooldownValue(int seconds) {
+    return '$seconds 秒冷却';
+  }
+
+  @override
+  String get engineComboSelectModel => '选择模型';
+
+  @override
+  String get engineComboMoveUp => '上移';
+
+  @override
+  String get engineComboMoveDown => '下移';
 
   @override
   String get featuresCordisSubtitle => '动态插件 · 引擎重启后清空';
@@ -11012,6 +11049,9 @@ class L10nZh extends L10n {
 
   @override
   String get hubSettingsProviders => '模型';
+
+  @override
+  String get hubSettingsModelCombos => '模型组合';
 
   @override
   String get hubSettingsEngineSettings => '引擎参数';
@@ -19604,6 +19644,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwModels => '模型渠道,渠道,供应商,换模型,OpenRouter,ChatGPT,Claude';
+
+  @override
+  String get searchKwModelCombos => '模型组合,组合,回退,免费模型,限流';
 
   @override
   String get searchKwEngineParams => '引擎设置,高级,参数,子代理,命令执行';

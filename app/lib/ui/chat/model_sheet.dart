@@ -13,7 +13,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../state/combo_state.dart';
 import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
@@ -43,22 +42,8 @@ String shortModelName(String raw) {
 }
 
 /// 胶囊上的模型短名;没有选择时是「选择模型」。
-String modelShortName(ModelSelection? selection, ModelCatalog? catalog, {CombosSnapshot? combos}) {
+String modelShortName(ModelSelection? selection, ModelCatalog? catalog) {
   if (selection == null) return appL10n.viewModelSelect;
-  // Combo models have provider 'combo' - show combo name with resolved member if available
-  if (selection.provider == 'combo' && combos != null) {
-    final combo = findCombo(combos, selection.model);
-    if (combo != null) {
-      final enabledMembers = combo.enabledMembers;
-      if (enabledMembers.isNotEmpty) {
-        final resolved = enabledMembers.first;
-        // Can't access AgentPresetInfo synchronously; use presetId as name
-        final resolvedName = resolved.presetId;
-        return '${combo.displayName} → $resolvedName';
-      }
-    }
-    return combo?.displayName ?? selection.model;
-  }
   return shortModelName(findModel(catalog, selection)?.name ?? selection.model);
 }
 
@@ -88,11 +73,10 @@ class ComposerModelPill extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
-    final combos = ref.watch(combosProvider).value;
     final effective = selection ?? catalog?.defaultSelection;
     final isCombo = effective?.provider == 'combo';
     final effort = isCombo ? null : effective?.reasoningEffort;
-    final name = modelShortName(effective, catalog, combos: combos);
+    final name = modelShortName(effective, catalog);
     void open() => showModelSheet(context, current: effective, onSelected: onSelected);
     return Semantics(
       button: true,
@@ -159,11 +143,10 @@ class ModelChip extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final catalog = ref.watch(currentModelCatalogProvider);
-    final combos = ref.watch(combosProvider).value;
     final effective = selection ?? catalog?.defaultSelection;
     final isCombo = effective?.provider == 'combo';
     final effort = isCombo ? null : effective?.reasoningEffort;
-    final label = modelShortName(effective, catalog, combos: combos);
+    final label = modelShortName(effective, catalog);
     final quick = AppMotion.of(context, AppMotion.quick);
     final em = MediaQuery.textScalerOf(context).scale(13);
     final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
@@ -519,7 +502,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final catalogAsync = ref.watch(modelCatalogProvider);
     final view = ref.watch(modelListViewProvider);
     final catalog = view.value;
-    final combos = ref.watch(cachedCombosProvider);
     final active = identical(_scope, ref.watch(modelSelectionScopeProvider));
 
     final Widget body;
@@ -548,25 +530,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
         for (final group in catalog.groups)
           if (group.models.isNotEmpty) group,
       ];
-      // Add combos as a virtual group
-      final comboModels = <ModelInfo>[
-        for (final c in combos)
-          if (c.enabledMemberCount > 0)
-            ModelInfo(
-              provider: 'combo',
-              id: c.id,
-              name: c.displayName,
-              efforts: const [],
-              defaultEffort: null,
-            ),
-      ];
-      if (comboModels.isNotEmpty) {
-        groups.insert(0, ProviderGroup(
-          'combo',
-          l10n.engineComboTitle,
-          comboModels,
-        ));
-      }
       if (groups.isEmpty) {
         body = _EmptyCatalog(
           // A failing provider counts: something is set up, just not working.
@@ -686,7 +649,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         child: SegmentedPill<String>(
                           height: 40,
                           segments: [for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name))],
-                          selected: _selection?.reasoningEffort ?? selected?.defaultEffort ?? efforts.first.id,
+                          selected: _selection?.reasoningEffort ?? selected.defaultEffort ?? efforts.first.id,
                           onChanged: readOnly
                               ? null
                               : (effort) {
