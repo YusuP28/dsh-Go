@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="Lisensi AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://forum.dshtui.com"><img alt="Forum" src="https://img.shields.io/badge/forum-forum.dshtui.com-4B67B4?style=flat-square&labelColor=2B3245"></a>
+  <a href="https://forum.chimneys.ai"><img alt="Forum" src="https://img.shields.io/badge/forum-forum.chimneys.ai-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://qm.qq.com/q/OEy2RqZnqY"><img alt="Grup QQ 1132118290" src="https://img.shields.io/badge/QQ%20group-1132118290-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
 </p>
 
@@ -44,10 +44,10 @@
 <a id="download"></a>
 <h3 align="center">Unduh DSH Go</h3>
 
-<p align="center">Dapatkan APK terbaru dari GitHub Releases atau halaman unduh di go.dshtui.com. Sebagian besar ponsel membutuhkan paket arm64.</p>
+<p align="center">Dapatkan APK terbaru dari GitHub Releases atau halaman unduh di go.chimneys.ai. Sebagian besar ponsel membutuhkan paket arm64.</p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Unduh dari GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.dshtui.com/download"><img alt="Unduh dari go.dshtui.com" src="https://img.shields.io/badge/go.dshtui.com-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Unduh dari GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Unduh dari go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
@@ -186,7 +186,7 @@ Kemampuan bergantung pada host dan koneksi. DSHarness Remote saat ini hanya mene
 
 Pemasangan memerlukan Android 8.0 (API 26) atau lebih baru. Paket **arm64** di halaman Releases ditujukan untuk ponsel Android 64-bit pada umumnya; paket x64 untuk perangkat x86_64 dan emulator ada di "Build lain" di akhir catatan rilis. Repo ini tidak menyediakan build ARM 32-bit.
 
-1. Unduh APK sesuai arsitektur perangkat dari [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) atau [halaman unduh](https://go.dshtui.com/download), lalu ikuti petunjuk Android untuk mengizinkan sumber pemasangan tersebut.
+1. Unduh APK sesuai arsitektur perangkat dari [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) atau [halaman unduh](https://go.chimneys.ai/download), lalu ikuti petunjuk Android untuk mengizinkan sumber pemasangan tersebut.
 2. Saat pertama kali dibuka, pilih runtime di perangkat atau host remote.
 3. Konfigurasikan model dan kredensialnya untuk host yang dipilih, lalu mulai percakapan. Beberapa penyedia remote harus dikonfigurasi langsung di host.
 
@@ -315,7 +315,7 @@ Laporkan masalah keamanan lewat [SECURITY.id.md](SECURITY.id.md). Jangan cantumk
 
 ## Komunitas
 
-- **Forum**: [forum.dshtui.com](https://forum.dshtui.com)
+- **Forum**: [forum.chimneys.ai](https://forum.chimneys.ai)
 - **Grup QQ**: `1132118290` ([gabung](https://qm.qq.com/q/OEy2RqZnqY))
 - **Grup WeChat**: pindai kode di bawah; jika kedaluwarsa, gabung grup QQ
 <!-- Telegram: tautan menyusul, tambahkan baris di sini -->
@@ -330,7 +330,7 @@ Laporkan masalah keamanan lewat [SECURITY.id.md](SECURITY.id.md). Jangan cantumk
 
 ## Tautan teman
 
-- **[DSH-TUI](https://dshtui.com/)**: antarmuka terminal interaktif untuk DeepSeek Harness oleh penulis yang sama, versi desktop pendamping DSH Go, dengan paus piksel, status langsung, dan perjalanan waktu ([GitHub](https://github.com/ccch1mneyyy/dsh-TUI)).
+- **[DSH-TUI](https://tui.chimneys.ai/)**: antarmuka terminal interaktif untuk DeepSeek Harness oleh penulis yang sama, versi desktop pendamping DSH Go, dengan paus piksel, status langsung, dan perjalanan waktu ([GitHub](https://github.com/ccch1mneyyy/dsh-TUI)).
 
 ## Cakupan lisensi dan redistribusi
 

@@ -1383,5 +1383,19 @@
   "viewUiDialectKindMap": "Peta",
   "viewUiDialectKindOther": "Bagian ini",
   "viewUiDialectInvalid": "Blok ini tampil di DSH Web",
-  "viewUiDialectNote": "Ditampilkan di DSH Web"
+  "viewUiDialectNote": "Ditampilkan di DSH Web",
+  "viewShowSource": "Lihat sumber",
+  "viewShowRendered": "Lihat hasil render",
+  "viewPageClosed": "Halaman ditutup",
+  "viewPreviewBackdrop": "Ganti latar",
+  "viewAudioUnsupported": "Tidak bisa memutar audio ini langsung di perangkat ini",
+  "viewZipSummary": "{count, plural, =1{1 file} other{{count} file}} · {size} tidak terkompresi",
+  "viewZipFilter": "Saring file",
+  "viewZipNoMatch": "Tidak ada file yang cocok",
+  "viewZipEmpty": "Arsip ini kosong",
+  "viewZipUnreadable": "Tidak bisa membaca isi arsip ini",
+  "viewZipEncrypted": "Terenkripsi",
+  "viewAudioBack": "Mundur 15 detik",
+  "viewAudioForward": "Maju 15 detik",
+  "viewPlaybackSpeed": "Kecepatan pemutaran"
 }

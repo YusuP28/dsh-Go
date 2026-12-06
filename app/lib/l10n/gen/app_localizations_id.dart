@@ -13,7 +13,8 @@ class L10nId extends L10n {
   String get a11yRestoreTitle => 'Pulihkan aksesibilitas secara otomatis';
 
   @override
-  String get searchKwA11yRestore => 'aksesibilitas,pulihkan,sambung ulang,pemulihan otomatis,izin,ADB,Shizuku,Sui,root';
+  String get searchKwA11yRestore =>
+      'aksesibilitas,pulihkan,sambung ulang,pemulihan otomatis,izin,ADB,Shizuku,Sui,root';
 
   @override
   String get a11yRestoreNeedsGrant => 'Perlu otorisasi';
@@ -23,7 +24,8 @@ class L10nId extends L10n {
       'Setelah diotorisasi, aksesibilitas akan diaktifkan kembali jika dinonaktifkan di pengaturan sistem. Untuk menghentikan kontrol ponsel, nonaktifkan di DSH Go.';
 
   @override
-  String get a11yRestoreForceStop => 'Setelah dihentikan paksa, buka kembali DSH Go untuk memulihkan layanan.';
+  String get a11yRestoreForceStop =>
+      'Setelah dihentikan paksa, buka kembali DSH Go untuk memulihkan layanan.';
 
   @override
   String get a11yRestoreGrant => 'Otorisasi dan aktifkan';
@@ -32,13 +34,15 @@ class L10nId extends L10n {
   String get a11yRestoreGrantShizuku => 'Beri izin dengan Shizuku';
 
   @override
-  String get a11yRestoreGrantShizukuPermission => 'Otorisasi Shizuku, lalu beri izin';
+  String get a11yRestoreGrantShizukuPermission =>
+      'Otorisasi Shizuku, lalu beri izin';
 
   @override
   String get a11yRestoreGrantAdb => 'Beri izin dengan ADB langsung';
 
   @override
-  String get a11yRestoreRootNote => 'Menggunakan koneksi root yang telah diotorisasi hanya untuk izin ini.';
+  String get a11yRestoreRootNote =>
+      'Menggunakan koneksi root yang telah diotorisasi hanya untuk izin ini.';
 
   @override
   String get a11yRestoreSetup => 'Siapkan Shizuku atau debugging nirkabel';
@@ -50,7 +54,8 @@ class L10nId extends L10n {
   String get a11yRestoreWaitingSui => 'Izinkan permintaan di Sui';
 
   @override
-  String get a11yRestoreComputer => 'Atau hubungkan ke komputer dan jalankan sekali:';
+  String get a11yRestoreComputer =>
+      'Atau hubungkan ke komputer dan jalankan sekali:';
 
   @override
   String get a11yRestoreCopy => 'Salin perintah';
@@ -62,7 +67,8 @@ class L10nId extends L10n {
   String get accessPickTitle => 'Apa yang ingin dibantu DSH Go?';
 
   @override
-  String get accessPickMessage => 'Pilih yang diinginkan, lalu aktifkan satu per satu';
+  String get accessPickMessage =>
+      'Pilih yang diinginkan, lalu aktifkan satu per satu';
 
   @override
   String get accessPickConfirm => 'Aktifkan yang dipilih';
@@ -80,13 +86,15 @@ class L10nId extends L10n {
   String get accessFeaturePet => 'Peliharaan di atas aplikasi lain';
 
   @override
-  String get accessFeaturePetNeeds => 'Memerlukan tampilan di atas aplikasi lain';
+  String get accessFeaturePetNeeds =>
+      'Memerlukan tampilan di atas aplikasi lain';
 
   @override
   String get accessFeaturePhone => 'Kontrol ponsel';
 
   @override
-  String get accessFeaturePhoneNeeds => 'Memerlukan aksesibilitas dan notifikasi';
+  String get accessFeaturePhoneNeeds =>
+      'Memerlukan aksesibilitas dan notifikasi';
 
   @override
   String get accessFeatureBackground => 'Tetap berjalan di latar belakang';
@@ -113,10 +121,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get accessVoiceMetered => 'Anda menggunakan data seluler; unduhan akan memakainya';
+  String get accessVoiceMetered =>
+      'Anda menggunakan data seluler; unduhan akan memakainya';
 
   @override
-  String get accessFilesRiskBody => 'AI dapat membaca dan mengubah foto, unduhan, dan dokumen Anda.';
+  String get accessFilesRiskBody =>
+      'AI dapat membaca dan mengubah foto, unduhan, dan dokumen Anda.';
 
   @override
   String accessStepCount(int index, int total) {
@@ -162,28 +172,33 @@ class L10nId extends L10n {
   String get accessStorageTitle => 'Izinkan akses file';
 
   @override
-  String get accessStorageWhy => 'Memungkinkan AI membaca dan menulis foto, unduhan, dan dokumen';
+  String get accessStorageWhy =>
+      'Memungkinkan AI membaca dan menulis foto, unduhan, dan dokumen';
 
   @override
   String get accessNotifyTitle => 'Izinkan notifikasi';
 
   @override
-  String get accessNotifyWhy => 'Memberi tahu saat tugas selesai atau memerlukan Anda';
+  String get accessNotifyWhy =>
+      'Memberi tahu saat tugas selesai atau memerlukan Anda';
 
   @override
   String get accessBatteryTitle => 'Izinkan berjalan di latar belakang';
 
   @override
-  String get accessBatteryWhy => 'Tugas tetap berjalan saat Anda berpindah aplikasi';
+  String get accessBatteryWhy =>
+      'Tugas tetap berjalan saat Anda berpindah aplikasi';
 
   @override
-  String get accessVendorBackgroundWhy => 'Mencegah sistem menghentikan tugas di latar belakang';
+  String get accessVendorBackgroundWhy =>
+      'Mencegah sistem menghentikan tugas di latar belakang';
 
   @override
   String get accessAutostartTitle => 'Izinkan mulai otomatis';
 
   @override
-  String get accessAutostartWhy => 'Memungkinkan DSH Go kembali setelah sistem membersihkannya';
+  String get accessAutostartWhy =>
+      'Memungkinkan DSH Go kembali setelah sistem membersihkannya';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -199,13 +214,15 @@ class L10nId extends L10n {
   String get accessA11yTitle => 'Aktifkan aksesibilitas';
 
   @override
-  String get accessA11yWhy => 'Kontrol ponsel membaca layar dan mengetuk melaluinya';
+  String get accessA11yWhy =>
+      'Kontrol ponsel membaca layar dan mengetuk melaluinya';
 
   @override
   String get accessPopupTitle => 'Izinkan popup di latar belakang';
 
   @override
-  String get accessPopupWhy => 'Membawa Anda kembali ke DSH Go setelah kontrol ponsel selesai';
+  String get accessPopupWhy =>
+      'Membawa Anda kembali ke DSH Go setelah kontrol ponsel selesai';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -221,13 +238,15 @@ class L10nId extends L10n {
   String get accessOverlayTitle => 'Izinkan tampil di atas aplikasi lain';
 
   @override
-  String get accessOverlayWhy => 'Memungkinkan peliharaan Anda muncul di atas aplikasi lain';
+  String get accessOverlayWhy =>
+      'Memungkinkan peliharaan Anda muncul di atas aplikasi lain';
 
   @override
   String get accessOverlayGreyed => 'Tombolnya abu-abu?';
 
   @override
-  String get accessRestrictedTitle => 'Izinkan pengaturan terbatas terlebih dahulu';
+  String get accessRestrictedTitle =>
+      'Izinkan pengaturan terbatas terlebih dahulu';
 
   @override
   String get accessRestrictedTap =>
@@ -242,7 +261,8 @@ class L10nId extends L10n {
       'Di info aplikasi, buka “Pengaturan lanjutan” dan aktifkan “Izinkan pengaturan terbatas”';
 
   @override
-  String get accessRestrictedBack => 'Kembali ke Aksesibilitas, aktifkan “Kontrol Ponsel DSH”';
+  String get accessRestrictedBack =>
+      'Kembali ke Aksesibilitas, aktifkan “Kontrol Ponsel DSH”';
 
   @override
   String get accessRestrictedHelp => 'Lihat caranya';
@@ -280,7 +300,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get accessSummaryMessage => 'Aktifkan sisanya kapan saja di Pengaturan › Umum › Izin sistem';
+  String get accessSummaryMessage =>
+      'Aktifkan sisanya kapan saja di Pengaturan › Umum › Izin sistem';
 
   @override
   String get accessFinishFailed => 'Gagal menyelesaikan penyiapan';
@@ -477,7 +498,8 @@ class L10nId extends L10n {
   String get activityThinkingCloser => 'Biar kupikirkan sampai tuntas';
 
   @override
-  String get activityThinkingThirtySeconds => 'Tiga puluh detik lagi, masih terus';
+  String get activityThinkingThirtySeconds =>
+      'Tiga puluh detik lagi, masih terus';
 
   @override
   String get activityThinkingSoon => 'Sabar, hampir sampai';
@@ -1104,7 +1126,8 @@ class L10nId extends L10n {
   String get activitySecretShow => 'Tampilkan kunci';
 
   @override
-  String get activitySlashNoMatch => 'Tidak ada perintah yang cocok. Kirim sebagai pesan';
+  String get activitySlashNoMatch =>
+      'Tidak ada perintah yang cocok. Kirim sebagai pesan';
 
   @override
   String get activitySlashCommands => 'Perintah';
@@ -1125,7 +1148,8 @@ class L10nId extends L10n {
   String get activityStepTitle => 'Detail langkah';
 
   @override
-  String get activityStepMissing => 'Langkah ini tidak ada dalam riwayat yang dimuat';
+  String get activityStepMissing =>
+      'Langkah ini tidak ada dalam riwayat yang dimuat';
 
   @override
   String get activityStepQuestion => 'Pertanyaan';
@@ -1260,7 +1284,8 @@ class L10nId extends L10n {
   String get activityTraceOutputLimit => 'Batas keluaran tercapai';
 
   @override
-  String get activityTraceEngineRestarted => 'Terputus karena engine dimulai ulang';
+  String get activityTraceEngineRestarted =>
+      'Terputus karena engine dimulai ulang';
 
   @override
   String get activityTraceBlocked => 'Diblokir';
@@ -1272,10 +1297,12 @@ class L10nId extends L10n {
   String get activityTraceWaiting => 'Menunggu Anda';
 
   @override
-  String get activityTraceNoSteps => 'Tidak ada langkah berwaktu di putaran ini';
+  String get activityTraceNoSteps =>
+      'Tidak ada langkah berwaktu di putaran ini';
 
   @override
-  String get activityUsageInputIncludesCache => 'Input sudah termasuk cache hit';
+  String get activityUsageInputIncludesCache =>
+      'Input sudah termasuk cache hit';
 
   @override
   String get activityCacheHit => 'Cache hit';
@@ -1312,7 +1339,8 @@ class L10nId extends L10n {
   String get activityUsageCumulativeInput => 'Total input';
 
   @override
-  String get activityUsageContextFull => 'Konteks hampir penuh. Kirim /compact untuk memadatkannya';
+  String get activityUsageContextFull =>
+      'Konteks hampir penuh. Kirim /compact untuk memadatkannya';
 
   @override
   String get activitySpanZero => '0 detik';
@@ -1465,7 +1493,11 @@ class L10nId extends L10n {
   }
 
   @override
-  String activityTraceSpanSemantics(String title, String detail, String duration) {
+  String activityTraceSpanSemantics(
+    String title,
+    String detail,
+    String duration,
+  ) {
     return '$title $detail, durasi $duration';
   }
 
@@ -1496,7 +1528,12 @@ class L10nId extends L10n {
 
   @override
   String activityStepRetryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kali', one: '1 kali');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kali',
+      one: '1 kali',
+    );
     return '$_temp0';
   }
 
@@ -1579,7 +1616,12 @@ class L10nId extends L10n {
 
   @override
   String activityRunningItems(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'dari $count butir', one: 'dari 1 butir');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dari $count butir',
+      one: 'dari 1 butir',
+    );
     return '$_temp0';
   }
 
@@ -1590,7 +1632,12 @@ class L10nId extends L10n {
 
   @override
   String activityDiffFileCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file', one: '1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
     return '$_temp0';
   }
 
@@ -1628,7 +1675,12 @@ class L10nId extends L10n {
 
   @override
   String activityDiffEditCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Diubah $count kali', one: 'Diubah 1 kali');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diubah $count kali',
+      one: 'Diubah 1 kali',
+    );
     return '$_temp0';
   }
 
@@ -1673,25 +1725,31 @@ class L10nId extends L10n {
   String get activityQuotaRefresh => 'Segarkan penggunaan';
 
   @override
-  String get activityQuotaPermissionDenied => 'Langganan ini tidak memiliki izin mengakses penggunaan.';
+  String get activityQuotaPermissionDenied =>
+      'Langganan ini tidak memiliki izin mengakses penggunaan.';
 
   @override
-  String get activityQuotaAuthError => 'Masa masuk habis atau akses ditolak. Periksa masuk langganan Anda.';
+  String get activityQuotaAuthError =>
+      'Masa masuk habis atau akses ditolak. Periksa masuk langganan Anda.';
 
   @override
-  String get activityQuotaNetworkError => 'Kesalahan jaringan. Coba lagi nanti.';
+  String get activityQuotaNetworkError =>
+      'Kesalahan jaringan. Coba lagi nanti.';
 
   @override
-  String get activityQuotaRateLimited => 'Terlalu banyak permintaan. Coba lagi nanti.';
+  String get activityQuotaRateLimited =>
+      'Terlalu banyak permintaan. Coba lagi nanti.';
 
   @override
   String get activityQuotaLoading => 'Memuat penggunaan langganan…';
 
   @override
-  String get activityQuotaUnavailable => 'Penggunaan langganan tidak dapat dimuat saat ini. Coba lagi nanti.';
+  String get activityQuotaUnavailable =>
+      'Penggunaan langganan tidak dapat dimuat saat ini. Coba lagi nanti.';
 
   @override
-  String get activityQuotaUnsupported => 'Host ini tidak mendukung penggunaan langganan';
+  String get activityQuotaUnsupported =>
+      'Host ini tidak mendukung penggunaan langganan';
 
   @override
   String get activityQuotaSignedOut => 'Langganan telah keluar';
@@ -1728,10 +1786,140 @@ class L10nId extends L10n {
   String get activityToolListSeparator => ', ';
 
   @override
+  String get activityTipTapTrace => 'Ketuk pil ini untuk melihat jejak giliran';
+
+  @override
+  String get activityTipHoldSpeed =>
+      'Tahan pil ini untuk melihat kecepatan langsung';
+
+  @override
+  String get activityTipSteer =>
+      'Kirim saat berjalan untuk mengarahkan secara langsung';
+
+  @override
+  String get activityTipSendModes =>
+      'Tahan Kirim untuk mengantrekan atau menginterupsi';
+
+  @override
+  String get activityTipSlash => 'Ketik / untuk membuka perintah garis miring';
+
+  @override
+  String get activityTipMention => 'Ketik @ untuk merujuk file atau obrolan';
+
+  @override
+  String get activityTipCompact => 'Kirim /compact untuk membebaskan konteks';
+
+  @override
+  String get activityTipPlan => 'Kirim /plan untuk mengaktifkan mode rencana';
+
+  @override
+  String get activityTipGoal =>
+      'Kirim /goal untuk menetapkan tujuan jangka panjang';
+
+  @override
+  String get activityTipExport =>
+      'Kirim /export untuk menyimpan obrolan sebagai ZIP';
+
+  @override
+  String get activityTipSwipePanel =>
+      'Geser ke kiri untuk info obrolan & panel';
+
+  @override
+  String get activityTipHoldSettings => 'Tahan ikon Pengaturan untuk mencari';
+
+  @override
+  String get activityTipFork =>
+      'Tahan balasan untuk mencabang atau mencoba ulang';
+
+  @override
+  String get activityTipEditResend =>
+      'Tahan pesan Anda untuk mengedit & mengirim ulang';
+
+  @override
+  String get activityTipVoiceCall =>
+      'Ketuk + untuk panggilan suara yang bisa diinterupsi';
+
+  @override
+  String get activityTipReadAloud => 'Ketuk Bacakan di bawah balasan mana pun';
+
+  @override
+  String get activityTipShareReplay =>
+      'Tautan yang dibagikan dapat diputar ulang & dilanjutkan';
+
+  @override
+  String get activityTipArchiveRestore =>
+      'Temukan obrolan yang diarsipkan lewat pencarian';
+
+  @override
+  String get activityTipWebMode => 'Beralih ke DSH Web lengkap kapan saja';
+
+  @override
+  String get activityTipRemoteHosts => 'Hubungkan PC lewat Remote atau SSH';
+
+  @override
+  String get activityTipAllFeatures => 'Gunakan tombol hub untuk semua alat';
+
+  @override
+  String get activityTipPetDrag => 'Seret pet, atau tahan untuk menggantinya';
+
+  @override
+  String get activityTipCompanionPat => 'Elus pendamping Anda (tanpa token)';
+
+  @override
+  String get activityTipTavern => 'Impor kartu karakter di Tavern';
+
+  @override
+  String get activityTipWorkshop => 'Ambil tema & pet di Workshop';
+
+  @override
+  String get activityTipSchedules => 'Gunakan Jadwal untuk proses berulang';
+
+  @override
+  String get activityTipAndroidFloatPet =>
+      'Apungkan pet di atas aplikasi untuk notifikasi';
+
+  @override
+  String get activityTipAndroidSnapAsk =>
+      'Tahan pet mengambang untuk menjepret & bertanya';
+
+  @override
+  String get activityTipAndroidPetJump =>
+      'Ketuk dua kali pet mengambang untuk membalas';
+
+  @override
+  String get activityTipAndroidPhoneControl =>
+      'Kontrol Ponsel memungkinkan AI mengetuk untuk Anda';
+
+  @override
+  String get activityTipIosLiveActivity => 'Lacak proses di Dynamic Island';
+
+  @override
+  String get activityTipIosPetPip => 'Gunakan PiP Pet saat berpindah aplikasi';
+
+  @override
+  String get activityTipIosLinux => 'Tambahkan Alpine Linux di Engine Lokal';
+
+  @override
+  String get activityTipIosPhoneControl =>
+      'Kontrol Ponsel memakai tautan dev lokal';
+
+  @override
+  String get activityTipOhosSystemActions =>
+      'Tindakan Sistem membuka aplikasi untuk Anda';
+
+  @override
+  String get activityTipOhosLinux => 'Aktifkan Linux di Pengaturan untuk CLI';
+
+  @override
+  String get activityTipOhosWidget =>
+      'Sematkan kartu Pendamping ke layar utama';
+
+  @override
   String get androidShellTitle => 'Android Shell';
 
   @override
-  String get androidShellEntryHint => 'Kanal perintah sistem terpisah, nonaktif secara bawaan';
+  String get androidShellEntryHint =>
+      'Kanal perintah sistem terpisah, nonaktif secara bawaan';
 
   @override
   String get androidShellSubtitle =>
@@ -1749,7 +1937,8 @@ class L10nId extends L10n {
       'Setiap perintah memerlukan konfirmasi dan dapat mengubah pengaturan serta file sistem.';
 
   @override
-  String get androidShellMasterOff => 'Aktifkan kontrol ponsel di halaman sebelumnya terlebih dahulu.';
+  String get androidShellMasterOff =>
+      'Aktifkan kontrol ponsel di halaman sebelumnya terlebih dahulu.';
 
   @override
   String get androidShellRiskTitle => 'Izinkan perintah sistem Android?';
@@ -1872,29 +2061,36 @@ class L10nId extends L10n {
   String get androidShellErrorDisabled => 'Android Shell nonaktif.';
 
   @override
-  String get androidShellErrorNotConnected => 'Kanal yang dipilih belum terhubung.';
+  String get androidShellErrorNotConnected =>
+      'Kanal yang dipilih belum terhubung.';
 
   @override
-  String get androidShellErrorShizukuMissing => 'Pasang Shizuku terlebih dahulu.';
+  String get androidShellErrorShizukuMissing =>
+      'Pasang Shizuku terlebih dahulu.';
 
   @override
-  String get androidShellErrorShizukuStopped => 'Jalankan Shizuku, lalu segarkan status.';
+  String get androidShellErrorShizukuStopped =>
+      'Jalankan Shizuku, lalu segarkan status.';
 
   @override
-  String get androidShellErrorPermissionRequired => 'Diperlukan izin eksplisit di Shizuku.';
+  String get androidShellErrorPermissionRequired =>
+      'Diperlukan izin eksplisit di Shizuku.';
 
   @override
-  String get androidShellErrorAdbNotPaired => 'Pasangkan ponsel ini dengan debugging nirkabel, lalu hubungkan ADB.';
+  String get androidShellErrorAdbNotPaired =>
+      'Pasangkan ponsel ini dengan debugging nirkabel, lalu hubungkan ADB.';
 
   @override
   String get androidShellErrorConnectFailed =>
       'Koneksi gagal. Periksa kanal yang dipilih dan port koneksi debugging nirkabel saat ini, lalu coba lagi.';
 
   @override
-  String get androidShellErrorIdentityChanged => 'Identitas kanal berubah. Hentikan, lalu izinkan atau hubungkan lagi.';
+  String get androidShellErrorIdentityChanged =>
+      'Identitas kanal berubah. Hentikan, lalu izinkan atau hubungkan lagi.';
 
   @override
-  String get androidShellErrorHelperStartFailed => 'Pembantu Android Shell gagal dimulai. Perintah tidak dijalankan.';
+  String get androidShellErrorHelperStartFailed =>
+      'Pembantu Android Shell gagal dimulai. Perintah tidak dijalankan.';
 
   @override
   String get androidShellErrorBusy =>
@@ -1919,7 +2115,8 @@ class L10nId extends L10n {
       'Pembersihan saat penghentian belum selesai. Coba hentikan lagi sebelum menjalankan perintah baru.';
 
   @override
-  String get androidShellErrorLocked => 'Ponsel terkunci. Buka kunci lalu coba lagi.';
+  String get androidShellErrorLocked =>
+      'Ponsel terkunci. Buka kunci lalu coba lagi.';
 
   @override
   String get androidShellErrorConfirmationUnavailable =>
@@ -1930,27 +2127,32 @@ class L10nId extends L10n {
       'Kanal terputus. Verifikasi hasilnya terlebih dahulu; jangan pernah mengulang otomatis perintah yang sudah dikirim. Hubungkan kembali jika perlu.';
 
   @override
-  String get androidShellErrorProtocolMismatch => 'Modul native tidak mendukung protokol Shell ini. Perbarui aplikasi.';
+  String get androidShellErrorProtocolMismatch =>
+      'Modul native tidak mendukung protokol Shell ini. Perbarui aplikasi.';
 
   @override
-  String get androidShellErrorNativeUnavailable => 'Modul native Android Shell tidak tersedia di build ini.';
+  String get androidShellErrorNativeUnavailable =>
+      'Modul native Android Shell tidak tersedia di build ini.';
 
   @override
   String get androidShellErrorInvalidResponse =>
       'Tidak ada status native yang valid diterima. Segarkan atau perbarui aplikasi.';
 
   @override
-  String get androidShellErrorStopped => 'Putaran ini sudah berakhir atau dijeda. Aktifkan lagi lalu coba lagi.';
+  String get androidShellErrorStopped =>
+      'Putaran ini sudah berakhir atau dijeda. Aktifkan lagi lalu coba lagi.';
 
   @override
-  String get androidShellErrorStopFailed => 'Penghentian belum dikonfirmasi. Segarkan status lalu coba hentikan lagi.';
+  String get androidShellErrorStopFailed =>
+      'Penghentian belum dikonfirmasi. Segarkan status lalu coba hentikan lagi.';
 
   @override
   String get androidShellErrorUnknown =>
       'Hasilnya tidak dapat dikonfirmasi. Verifikasi terlebih dahulu; jangan pernah mengulang otomatis perintah yang sudah dikirim.';
 
   @override
-  String get androidBackgroundProtectionTitle => 'Perlindungan latar belakang ditingkatkan';
+  String get androidBackgroundProtectionTitle =>
+      'Perlindungan latar belakang ditingkatkan';
 
   @override
   String get androidBackgroundProtectionAudioHint =>
@@ -1980,7 +2182,8 @@ class L10nId extends L10n {
       'Memutar audio senyap di latar belakang selama tugas berjalan, sehingga menggunakan lebih banyak baterai. Tidak mengambil alih perekaman, panggilan, atau pemutaran ucapan.';
 
   @override
-  String get backgroundProtectionLocation => 'Perlindungan lokasi latar belakang';
+  String get backgroundProtectionLocation =>
+      'Perlindungan lokasi latar belakang';
 
   @override
   String get backgroundProtectionLocationHint =>
@@ -2004,16 +2207,20 @@ class L10nId extends L10n {
       'Aktif, tetapi sedang tidak berjalan. Perlindungan hanya dicoba saat tugas lokal berjalan di latar belakang.';
 
   @override
-  String get backgroundProtectionAudioActive => 'Perlindungan audio senyap sedang berjalan';
+  String get backgroundProtectionAudioActive =>
+      'Perlindungan audio senyap sedang berjalan';
 
   @override
-  String get backgroundProtectionLocationActive => 'Perlindungan lokasi latar belakang sedang berjalan';
+  String get backgroundProtectionLocationActive =>
+      'Perlindungan lokasi latar belakang sedang berjalan';
 
   @override
-  String get backgroundProtectionBothActive => 'Perlindungan audio senyap dan lokasi latar belakang sedang berjalan';
+  String get backgroundProtectionBothActive =>
+      'Perlindungan audio senyap dan lokasi latar belakang sedang berjalan';
 
   @override
-  String get backgroundProtectionTaskActive => 'Perlindungan tugas berkelanjutan sistem sedang berjalan';
+  String get backgroundProtectionTaskActive =>
+      'Perlindungan tugas berkelanjutan sistem sedang berjalan';
 
   @override
   String get backgroundProtectionLocationRestricted =>
@@ -2036,14 +2243,16 @@ class L10nId extends L10n {
       'Perlindungan sementara tidak tersedia. Kembali ke aplikasi dan coba lagi; biarkan tugas panjang di latar depan atau gunakan host jarak jauh.';
 
   @override
-  String get backgroundProtectionCleanup => 'Perlindungan latar belakang sebelumnya masih dilepaskan.';
+  String get backgroundProtectionCleanup =>
+      'Perlindungan latar belakang sebelumnya masih dilepaskan.';
 
   @override
   String get backgroundProtectionUpdateFailed =>
       'Gagal memperbarui perlindungan latar belakang. Periksa status saat ini dan coba lagi.';
 
   @override
-  String get remoteBackgroundProtectionTitle => 'Perlindungan koneksi jarak jauh';
+  String get remoteBackgroundProtectionTitle =>
+      'Perlindungan koneksi jarak jauh';
 
   @override
   String get remoteBackgroundAudioHint =>
@@ -2054,7 +2263,8 @@ class L10nId extends L10n {
       'Hanya menggunakan lokasi perkiraan dan memerlukan akses latar belakang. Koordinat tidak disimpan atau dikirim. Dapat menggunakan lebih banyak baterai.';
 
   @override
-  String get remoteBackgroundLocationPermission => 'Izinkan akses lokasi latar belakang, lalu aktifkan opsi ini.';
+  String get remoteBackgroundLocationPermission =>
+      'Izinkan akses lokasi latar belakang, lalu aktifkan opsi ini.';
 
   @override
   String get botsFolderGone => 'Folder ini sudah tidak ada';
@@ -2067,7 +2277,12 @@ class L10nId extends L10n {
 
   @override
   String botsFolderCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count folder', one: '1 folder');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folder',
+      one: '1 folder',
+    );
     return '$_temp0';
   }
 
@@ -2087,7 +2302,8 @@ class L10nId extends L10n {
   String get botsFolderCurrent => 'Direktori saat ini';
 
   @override
-  String get botsFolderUnavailable => 'Koneksi atau folder berubah. Buka ulang untuk melanjutkan.';
+  String get botsFolderUnavailable =>
+      'Koneksi atau folder berubah. Buka ulang untuk melanjutkan.';
 
   @override
   String get botsFolderNoChoices => 'Tidak ada folder lain di host.';
@@ -2101,7 +2317,12 @@ class L10nId extends L10n {
 
   @override
   String botsChildCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count agen anak', one: '1 agen anak');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agen anak',
+      one: '1 agen anak',
+    );
     return '$_temp0';
   }
 
@@ -2110,19 +2331,34 @@ class L10nId extends L10n {
 
   @override
   String botsSubagentCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count subagen', one: '1 subagen');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subagen',
+      one: '1 subagen',
+    );
     return '$_temp0';
   }
 
   @override
   String botsRunningCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count berjalan', one: '1 berjalan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count berjalan',
+      one: '1 berjalan',
+    );
     return '$_temp0';
   }
 
   @override
   String botsFailedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count gagal', one: '1 gagal');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gagal',
+      one: '1 gagal',
+    );
     return '$_temp0';
   }
 
@@ -2158,8 +2394,18 @@ class L10nId extends L10n {
 
   @override
   String botsSubagentRunningCount(int count, int running) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count subagen', one: '1 subagen');
-    String _temp1 = intl.Intl.pluralLogic(running, locale: localeName, other: '$running berjalan', one: '1 berjalan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subagen',
+      one: '1 subagen',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      running,
+      locale: localeName,
+      other: '$running berjalan',
+      one: '1 berjalan',
+    );
     return '$_temp0, $_temp1';
   }
 
@@ -2182,7 +2428,8 @@ class L10nId extends L10n {
   String get botsTeamNotEnabled => 'Tim agen nonaktif';
 
   @override
-  String get botsTeamDescription => 'Agen bekerja sama dalam papan tugas bersama';
+  String get botsTeamDescription =>
+      'Agen bekerja sama dalam papan tugas bersama';
 
   @override
   String get botsTeamEnabling => 'Mengaktifkan…';
@@ -2264,7 +2511,8 @@ class L10nId extends L10n {
   String get botsNoMemberMessages => 'Belum ada pesan antaranggota';
 
   @override
-  String get botsMessagesIncomplete => 'Sebagian pesan anggota gagal dimuat · Coba lagi';
+  String get botsMessagesIncomplete =>
+      'Sebagian pesan anggota gagal dimuat · Coba lagi';
 
   @override
   String botsDateTime(String date, String time) {
@@ -2347,7 +2595,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get botsDeleteBotBody => 'Obrolannya tetap ada. Memori Bot dipindahkan ke arsip.';
+  String get botsDeleteBotBody =>
+      'Obrolannya tetap ada. Memori Bot dipindahkan ke arsip.';
 
   @override
   String get botsTokensToday => 'Token 24 jam';
@@ -2386,7 +2635,8 @@ class L10nId extends L10n {
   String get botsUsage => 'Penggunaan';
 
   @override
-  String get botsUsageScanning => 'Masih menghitung obrolan lama. Total akan terisi.';
+  String get botsUsageScanning =>
+      'Masih menghitung obrolan lama. Total akan terisi.';
 
   @override
   String get botsUsageRefresh => 'Segarkan';
@@ -2603,14 +2853,20 @@ class L10nId extends L10n {
   String get botsRelayUnavailable => 'Bot tidak tersedia lewat Relay';
 
   @override
-  String get botsUseSsh => 'Hubungkan ke komputer ini lewat SSH untuk memakai Bot';
+  String get botsUseSsh =>
+      'Hubungkan ke komputer ini lewat SSH untuk memakai Bot';
 
   @override
   String get botsTeamLoadFailed => 'Tim Bot gagal dimuat';
 
   @override
   String botsBotCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count Bot', one: '1 Bot');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bot',
+      one: '1 Bot',
+    );
     return '$_temp0';
   }
 
@@ -2635,7 +2891,8 @@ class L10nId extends L10n {
   String get botsNewGroup => 'Grup baru';
 
   @override
-  String get botsDuplicateCreated => 'Tersalin. Bot akan muncul di daftar sebentar lagi.';
+  String get botsDuplicateCreated =>
+      'Tersalin. Bot akan muncul di daftar sebentar lagi.';
 
   @override
   String get botsDuplicate => 'Duplikat Bot';
@@ -2687,7 +2944,12 @@ class L10nId extends L10n {
 
   @override
   String botsMemberCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count anggota', one: '1 anggota');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anggota',
+      one: '1 anggota',
+    );
     return '$_temp0';
   }
 
@@ -2701,7 +2963,8 @@ class L10nId extends L10n {
   String get botsUpdateForPhone => 'Perbarui untuk memakainya di ponsel';
 
   @override
-  String get botsInstallDescription => 'Bot yang selalu aktif, masing-masing dengan memori dan perannya sendiri';
+  String get botsInstallDescription =>
+      'Bot yang selalu aktif, masing-masing dengan memori dan perannya sendiri';
 
   @override
   String botsInstallOnHost(String host) {
@@ -2733,7 +2996,12 @@ class L10nId extends L10n {
 
   @override
   String botsMemoryCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Memori · $count', one: 'Memori · 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Memori · $count',
+      one: 'Memori · 1',
+    );
     return '$_temp0';
   }
 
@@ -2762,7 +3030,8 @@ class L10nId extends L10n {
   String get botsRoleHint => 'Apa tugasnya, dalam satu kalimat';
 
   @override
-  String get botsNewInstructionsHint => 'Cara bekerja dan hal yang perlu diingat';
+  String get botsNewInstructionsHint =>
+      'Cara bekerja dan hal yang perlu diingat';
 
   @override
   String get botsAppearance => 'Tampilan';
@@ -2796,7 +3065,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get botsTextCompletenessUnknown => 'Tidak dapat dipastikan ini teks lengkapnya';
+  String get botsTextCompletenessUnknown =>
+      'Tidak dapat dipastikan ini teks lengkapnya';
 
   @override
   String get botsRoomGone => 'Obrolan grup ini sudah tidak ada';
@@ -2839,7 +3109,8 @@ class L10nId extends L10n {
   String get botsRemoveMember => 'Keluarkan dari grup';
 
   @override
-  String get botsDeleteRoomBody => 'Catatan grup tetap ada. Memori grup dipindahkan ke arsip.';
+  String get botsDeleteRoomBody =>
+      'Catatan grup tetap ada. Memori grup dipindahkan ke arsip.';
 
   @override
   String botsNamedAdmin(String name) {
@@ -2848,13 +3119,23 @@ class L10nId extends L10n {
 
   @override
   String botsRoomWorkingCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bekerja', one: '1 bekerja');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bekerja',
+      one: '1 bekerja',
+    );
     return '$_temp0';
   }
 
   @override
   String botsMembersCountTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Anggota · $count', one: 'Anggota · 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Anggota · $count',
+      one: 'Anggota · 1',
+    );
     return '$_temp0';
   }
 
@@ -3059,7 +3340,8 @@ class L10nId extends L10n {
   String get botsChatNotFound => 'Obrolan tidak ditemukan';
 
   @override
-  String get botsBrowseUnsupported => 'Koneksi ini tidak mendukung penjelajahan file';
+  String get botsBrowseUnsupported =>
+      'Koneksi ini tidak mendukung penjelajahan file';
 
   @override
   String get botsWorkspace => 'Ruang kerja';
@@ -3075,7 +3357,12 @@ class L10nId extends L10n {
 
   @override
   String botsFileCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file', one: '1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
     return '$_temp0';
   }
 
@@ -3132,13 +3419,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get botsPetOverlayNoPack => 'Undang satu karakter di Ruang Teman terlebih dahulu';
+  String get botsPetOverlayNoPack =>
+      'Undang satu karakter di Ruang Teman terlebih dahulu';
 
   @override
-  String get botsPetOverlayPackBroken => 'Paket karakter tidak lengkap. Impor lagi di Ruang Teman';
+  String get botsPetOverlayPackBroken =>
+      'Paket karakter tidak lengkap. Impor lagi di Ruang Teman';
 
   @override
-  String get botsPetOverlayUnavailable => 'Ponsel ini tidak dapat menampilkan teman Anda saat ini';
+  String get botsPetOverlayUnavailable =>
+      'Ponsel ini tidak dapat menampilkan teman Anda saat ini';
 
   @override
   String get botsPetOverlayCompanionHint =>
@@ -3148,7 +3438,8 @@ class L10nId extends L10n {
   String get botsPetOverlayLoading => 'Mengeluarkan teman Anda…';
 
   @override
-  String get botsPetOverlayFallback => 'Teman Anda tidak keluar. Peliharaan piksel menggantikannya';
+  String get botsPetOverlayFallback =>
+      'Teman Anda tidak keluar. Peliharaan piksel menggantikannya';
 
   @override
   String get botsPetOverlayFraming => 'Pengambilan gambar';
@@ -3160,7 +3451,8 @@ class L10nId extends L10n {
   String get botsPetOverlayFramingHalf => 'Setengah tubuh';
 
   @override
-  String get botsPetOverlayFramingHint => 'Mengubah pengambilan gambar memuat ulang karakter';
+  String get botsPetOverlayFramingHint =>
+      'Mengubah pengambilan gambar memuat ulang karakter';
 
   @override
   String get botsPetSwitchDisabled => 'Sakelar dinonaktifkan';
@@ -3212,7 +3504,8 @@ class L10nId extends L10n {
   String get botsPetMake => 'Buat peliharaan dengan AI';
 
   @override
-  String get botsPetMakeSubtitle => 'Ubah GIF, stiker atau tema menjadi paket peliharaan';
+  String get botsPetMakeSubtitle =>
+      'Ubah GIF, stiker atau tema menjadi paket peliharaan';
 
   @override
   String botsPetImportDone(String name) {
@@ -3225,7 +3518,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get botsPetCodexBody => 'Sebagian besar terbawa apa adanya. Beberapa hal berbeda:';
+  String get botsPetCodexBody =>
+      'Sebagian besar terbawa apa adanya. Beberapa hal berbeda:';
 
   @override
   String get botsPetCodexOk => 'Mengerti';
@@ -3235,10 +3529,12 @@ class L10nId extends L10n {
       'Gerakan berulang sampai status berubah, bukan kembali ke keadaan diam setelah beberapa putaran seperti di Codex';
 
   @override
-  String get botsPetCodexRoamLeft => 'Berjalan ke kiri memakai cerminan dari deretan berjalan ke kanan';
+  String get botsPetCodexRoamLeft =>
+      'Berjalan ke kiri memakai cerminan dari deretan berjalan ke kanan';
 
   @override
-  String get botsPetCodexDrag => 'Saat diseret selalu memakai deretan menghadap kanan';
+  String get botsPetCodexDrag =>
+      'Saat diseret selalu memakai deretan menghadap kanan';
 
   @override
   String get botsPetCodexSleep => 'Saat tidur menampilkan bingkai diam pertama';
@@ -3250,13 +3546,16 @@ class L10nId extends L10n {
   String get botsPetCodexWebp => 'Lembar WebP dikonversi ke PNG';
 
   @override
-  String get botsPetCodexCustomTracks => 'Deretan gerakan kustom tidak terikat pada status tertentu';
+  String get botsPetCodexCustomTracks =>
+      'Deretan gerakan kustom tidak terikat pada status tertentu';
 
   @override
-  String get botsPetCodexFps => 'Kecepatan bingkai dibulatkan ke milidetik bulat';
+  String get botsPetCodexFps =>
+      'Kecepatan bingkai dibulatkan ke milidetik bulat';
 
   @override
-  String get botsPetCodexOneShot => 'Ke mana gerakan sekali putar kembali ditentukan DSH';
+  String get botsPetCodexOneShot =>
+      'Ke mana gerakan sekali putar kembali ditentukan DSH';
 
   @override
   String get botsPetCodexMissingAuthor => 'Paket tidak menyebut penulis';
@@ -3386,10 +3685,12 @@ class L10nId extends L10n {
   String get botsTerminalCloseBody => 'Proses di dalamnya akan berhenti';
 
   @override
-  String get botsTerminalUnsupported => 'Terminal tidak tersedia pada koneksi ini';
+  String get botsTerminalUnsupported =>
+      'Terminal tidak tersedia pada koneksi ini';
 
   @override
-  String get botsTerminalSupportedHosts => 'Tersedia di ponsel ini, host SSH atau komputer jarak jauh';
+  String get botsTerminalSupportedHosts =>
+      'Tersedia di ponsel ini, host SSH atau komputer jarak jauh';
 
   @override
   String get botsTerminalOpening => 'Membuka terminal…';
@@ -3592,13 +3893,15 @@ class L10nId extends L10n {
   }
 
   @override
-  String get botsRelayLimitInvalid => 'Masukkan bilangan bulat dari 1 sampai 200.';
+  String get botsRelayLimitInvalid =>
+      'Masukkan bilangan bulat dari 1 sampai 200.';
 
   @override
   String get botsRelayLimitRestore => 'Pulihkan bawaan';
 
   @override
-  String get botsRelayLimitConnectionChanged => 'Koneksi berubah. Tutup lembar ini lalu buka lagi.';
+  String get botsRelayLimitConnectionChanged =>
+      'Koneksi berubah. Tutup lembar ini lalu buka lagi.';
 
   @override
   String get botsMobileUnsupportedTitle => 'DS Bot belum ada di ponsel';
@@ -3607,10 +3910,12 @@ class L10nId extends L10n {
   String get botsMobileApiRequired => 'Untuk sementara pakai di DSH Web';
 
   @override
-  String get botsMobileApiMissing => 'Belum ada di ponsel. Pakai di DSH Web untuk sementara';
+  String get botsMobileApiMissing =>
+      'Belum ada di ponsel. Pakai di DSH Web untuk sementara';
 
   @override
-  String get botsCreationConnectionChanged => 'Koneksi berubah. Buka lagi formulir ini untuk membuat di host saat ini.';
+  String get botsCreationConnectionChanged =>
+      'Koneksi berubah. Buka lagi formulir ini untuk membuat di host saat ini.';
 
   @override
   String get brandXiaomi => 'Xiaomi / Redmi';
@@ -3700,7 +4005,8 @@ class L10nId extends L10n {
   String get catalogSubagents => 'Subagen';
 
   @override
-  String get catalogSubagentsSummary => 'Asal-usul dan status; ketuk untuk membuka obrolan';
+  String get catalogSubagentsSummary =>
+      'Asal-usul dan status; ketuk untuk membuka obrolan';
 
   @override
   String get catalogReference => 'File dan obrolan referensi';
@@ -3742,7 +4048,8 @@ class L10nId extends L10n {
   String get catalogSubagentSettings => 'Pengaturan subagen';
 
   @override
-  String get catalogSubagentSettingsSummary => 'Kedalaman, paralelisme, dan model';
+  String get catalogSubagentSettingsSummary =>
+      'Kedalaman, paralelisme, dan model';
 
   @override
   String get catalogAgentLoop => 'Loop agen';
@@ -3787,7 +4094,8 @@ class L10nId extends L10n {
   String get catalogCotTranslation => 'Terjemahkan proses berpikir';
 
   @override
-  String get catalogCotTranslationSummary => 'Buka proses berpikir, lalu ketuk “Terjemahkan”';
+  String get catalogCotTranslationSummary =>
+      'Buka proses berpikir, lalu ketuk “Terjemahkan”';
 
   @override
   String get catalogVoiceInput => 'Input suara';
@@ -3802,7 +4110,8 @@ class L10nId extends L10n {
   String get catalogForum => 'Forum';
 
   @override
-  String get catalogForumSummary => 'Bertanya, berbagi, dan bertemu pengguna lain';
+  String get catalogForumSummary =>
+      'Bertanya, berbagi, dan bertemu pengguna lain';
 
   @override
   String get catalogCommunity => 'Komunitas';
@@ -3817,7 +4126,8 @@ class L10nId extends L10n {
   String get catalogShareProfile => 'Bagikan konfigurasi';
 
   @override
-  String get catalogShareProfileSummary => 'Plugin, pengaturan, dan keterampilan';
+  String get catalogShareProfileSummary =>
+      'Plugin, pengaturan, dan keterampilan';
 
   @override
   String get catalogHostsSettingsSection => 'Host dan pengaturan';
@@ -3832,7 +4142,8 @@ class L10nId extends L10n {
   String get catalogNotifications => 'Notifikasi';
 
   @override
-  String get catalogNotificationsSummary => 'Pemberitahuan selesai dan persetujuan';
+  String get catalogNotificationsSummary =>
+      'Pemberitahuan selesai dan persetujuan';
 
   @override
   String get catalogWorkspaces => 'Ruang kerja';
@@ -3859,7 +4170,8 @@ class L10nId extends L10n {
   String get catalogPhoneControl => 'Kontrol ponsel';
 
   @override
-  String get catalogPhoneControlSummary => 'Lihat layar ponsel dan ketuk untuk Anda';
+  String get catalogPhoneControlSummary =>
+      'Lihat layar ponsel dan ketuk untuk Anda';
 
   @override
   String get catalogEngine => 'Engine lokal';
@@ -3898,7 +4210,8 @@ class L10nId extends L10n {
   String get catalogOpenChat => 'Obrolan yang sedang dibuka';
 
   @override
-  String get catalogOpenOrCreateChat => 'Buka atau mulai obrolan terlebih dahulu';
+  String get catalogOpenOrCreateChat =>
+      'Buka atau mulai obrolan terlebih dahulu';
 
   @override
   String get catalogCordisHostClient => 'Backend dan antarmuka';
@@ -3916,7 +4229,8 @@ class L10nId extends L10n {
   String get catalogCordisStopFailed => 'Gagal menghentikan';
 
   @override
-  String get catalogCordisRemoveOne => 'Tindakan ini menghentikan dan menghapusnya.';
+  String get catalogCordisRemoveOne =>
+      'Tindakan ini menghentikan dan menghapusnya.';
 
   @override
   String get catalogCordisRemove => 'Hapus';
@@ -3952,7 +4266,8 @@ class L10nId extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       versions,
       locale: localeName,
-      other: 'Tindakan ini menghentikannya dan menghapus semua $versions versi.',
+      other:
+          'Tindakan ini menghentikannya dan menghapus semua $versions versi.',
       one: 'Tindakan ini menghentikannya dan menghapus 1 versi.',
     );
     return '$_temp0';
@@ -3960,7 +4275,12 @@ class L10nId extends L10n {
 
   @override
   String catalogCordisVersionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count versi', one: '1 versi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versi',
+      one: '1 versi',
+    );
     return '$_temp0';
   }
 
@@ -3974,13 +4294,16 @@ class L10nId extends L10n {
   String get diagnosticsForAi => 'Izinkan AI membaca diagnostik';
 
   @override
-  String get diagnosticsForAiHint => 'Tulis snapshot di lokasi yang bisa dibaca engine';
+  String get diagnosticsForAiHint =>
+      'Tulis snapshot di lokasi yang bisa dibaca engine';
 
   @override
-  String get diagnosticsForAiDone => 'Sudah ditulis. Minta AI memeriksa diagnostik.';
+  String get diagnosticsForAiDone =>
+      'Sudah ditulis. Minta AI memeriksa diagnostik.';
 
   @override
-  String get diagnosticsForAiFailed => 'Tidak ditulis: runtime lokal belum terpasang';
+  String get diagnosticsForAiFailed =>
+      'Tidak ditulis: runtime lokal belum terpasang';
 
   @override
   String get chatBackgroundTaskNotice => 'Notifikasi tugas latar belakang';
@@ -4025,7 +4348,8 @@ class L10nId extends L10n {
   String get chatSteerNextStep => 'Sisipkan · berlaku langkah berikutnya';
 
   @override
-  String get chatQueuedAfterTurn => 'Dalam antrean · dikirim setelah putaran ini';
+  String get chatQueuedAfterTurn =>
+      'Dalam antrean · dikirim setelah putaran ini';
 
   @override
   String get chatSteering => 'Menyisipkan pesan';
@@ -4052,7 +4376,8 @@ class L10nId extends L10n {
   String get chatContinuedInNewChat => 'Dilanjutkan di obrolan baru';
 
   @override
-  String get chatReadOriginalImageFailed => 'Gagal membaca gambar asli. Coba lagi.';
+  String get chatReadOriginalImageFailed =>
+      'Gagal membaca gambar asli. Coba lagi.';
 
   @override
   String get chatRegenerateFailed => 'Gagal membuat ulang jawaban';
@@ -4061,7 +4386,8 @@ class L10nId extends L10n {
   String get chatRegeneratedInNewChat => 'Jawaban dibuat ulang di obrolan baru';
 
   @override
-  String get chatOpenedInNewChatReattach => 'Dibuka di obrolan baru. Tambahkan lagi lampirannya.';
+  String get chatOpenedInNewChatReattach =>
+      'Dibuka di obrolan baru. Tambahkan lagi lampirannya.';
 
   @override
   String get chatOpenedInNewChat => 'Dibuka di obrolan baru';
@@ -4115,13 +4441,15 @@ class L10nId extends L10n {
   String get chatSteer => 'Sisipkan';
 
   @override
-  String get chatSteerHint => 'AI melihatnya pada langkah berikutnya tanpa menyela';
+  String get chatSteerHint =>
+      'AI melihatnya pada langkah berikutnya tanpa menyela';
 
   @override
   String get chatInterruptAndSend => 'Hentikan lalu kirim';
 
   @override
-  String get chatInterruptHint => 'Hentikan tugas saat ini dan tangani pesan ini dulu';
+  String get chatInterruptHint =>
+      'Hentikan tugas saat ini dan tangani pesan ini dulu';
 
   @override
   String get chatQueue => 'Antre';
@@ -4147,7 +4475,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get chatAttachmentPermission => 'Izin ditolak. Aktifkan di pengaturan sistem.';
+  String get chatAttachmentPermission =>
+      'Izin ditolak. Aktifkan di pengaturan sistem.';
 
   @override
   String get chatOpenAttachmentFailed => 'Gagal membuka lampiran';
@@ -4207,7 +4536,8 @@ class L10nId extends L10n {
   String get chatConnectToSend => 'Hubungkan ke engine untuk mengirim';
 
   @override
-  String get chatGeneratingSteerHint => 'Menghasilkan · ketik untuk menyisipkan';
+  String get chatGeneratingSteerHint =>
+      'Menghasilkan · ketik untuk menyisipkan';
 
   @override
   String get chatComposerHint => 'Kirim pesan ke DSH…';
@@ -4349,31 +4679,56 @@ class L10nId extends L10n {
 
   @override
   String chatMentionAgeMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count menit', one: '1 menit');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count menit',
+      one: '1 menit',
+    );
     return '$_temp0';
   }
 
   @override
   String chatMentionAgeHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jam', one: '1 jam');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jam',
+      one: '1 jam',
+    );
     return '$_temp0';
   }
 
   @override
   String chatMentionAgeDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hari', one: '1 hari');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+      one: '1 hari',
+    );
     return '$_temp0';
   }
 
   @override
   String chatMentionAgeMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bulan', one: '1 bulan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulan',
+      one: '1 bulan',
+    );
     return '$_temp0';
   }
 
   @override
   String chatMentionAgeYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tahun', one: '1 tahun');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tahun',
+      one: '1 tahun',
+    );
     return '$_temp0';
   }
 
@@ -4453,19 +4808,23 @@ class L10nId extends L10n {
   String get chatVoicePermissionOff => 'Akses mikrofon nonaktif';
 
   @override
-  String get chatVoicePermissionNeeded => 'Input suara memerlukan akses mikrofon';
+  String get chatVoicePermissionNeeded =>
+      'Input suara memerlukan akses mikrofon';
 
   @override
-  String get chatVoiceUnavailable => 'Pengenalan suara tidak tersedia di ponsel ini';
+  String get chatVoiceUnavailable =>
+      'Pengenalan suara tidak tersedia di ponsel ini';
 
   @override
   String get chatVoiceNotHeard => 'Tidak terdengar jelas. Coba lagi.';
 
   @override
-  String get chatVoiceTranscriptionFailed => 'Gagal mengubah rekaman ini jadi teks';
+  String get chatVoiceTranscriptionFailed =>
+      'Gagal mengubah rekaman ini jadi teks';
 
   @override
-  String get chatVoiceNetworkFailed => 'Gagal mengubah jadi teks. Periksa koneksi.';
+  String get chatVoiceNetworkFailed =>
+      'Gagal mengubah jadi teks. Periksa koneksi.';
 
   @override
   String get chatVoiceLanguageUnsupported => 'Bahasa ini belum didukung';
@@ -4595,7 +4954,12 @@ class L10nId extends L10n {
 
   @override
   String chatAllFiles(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Semua $count file', one: '1 file total');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Semua $count file',
+      one: '1 file total',
+    );
     return '$_temp0';
   }
 
@@ -4637,7 +5001,8 @@ class L10nId extends L10n {
   String get chatAlreadyInDownloads => 'Sudah ada di Unduhan ponsel ini';
 
   @override
-  String get chatArtifactCopyPathOnly => 'Koneksi ini tidak dapat membaca file. Kamu hanya bisa menyalin path-nya.';
+  String get chatArtifactCopyPathOnly =>
+      'Koneksi ini tidak dapat membaca file. Kamu hanya bisa menyalin path-nya.';
 
   @override
   String get chatReplying => 'Membalas';
@@ -4692,7 +5057,12 @@ class L10nId extends L10n {
 
   @override
   String chatMoreFiles(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file lagi', one: '1 file lagi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file lagi',
+      one: '1 file lagi',
+    );
     return '$_temp0';
   }
 
@@ -4741,10 +5111,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get chatCommandUnknownPermission => 'Tidak ada preset izin seperti itu';
+  String get chatCommandUnknownPermission =>
+      'Tidak ada preset izin seperti itu';
 
   @override
-  String get chatCommandFeedbackRequired => 'Tambahkan masukan sebelum mengirim';
+  String get chatCommandFeedbackRequired =>
+      'Tambahkan masukan sebelum mengirim';
 
   @override
   String get chatCommandFeedbackSubmitted => 'Masukan terkirim';
@@ -4756,10 +5128,12 @@ class L10nId extends L10n {
   String get chatCommandCompactionCancelled => 'Pemadatan dibatalkan';
 
   @override
-  String get chatCommandCompactionBusy => 'Sedang sibuk. Coba padatkan lagi nanti.';
+  String get chatCommandCompactionBusy =>
+      'Sedang sibuk. Coba padatkan lagi nanti.';
 
   @override
-  String get chatCommandCompactedSaveFailed => 'Sudah dipadatkan, tetapi gagal disimpan';
+  String get chatCommandCompactedSaveFailed =>
+      'Sudah dipadatkan, tetapi gagal disimpan';
 
   @override
   String get chatCommandCompactUsage => '/compact tidak menerima argumen';
@@ -4771,7 +5145,8 @@ class L10nId extends L10n {
   String get chatCommandCompactionFailed => 'Gagal memadatkan. Coba lagi.';
 
   @override
-  String get chatCommandCompactionIncomplete => 'Pemadatan belum selesai. Periksa obrolannya.';
+  String get chatCommandCompactionIncomplete =>
+      'Pemadatan belum selesai. Periksa obrolannya.';
 
   @override
   String get chatCommandPlanEnabled => 'Mode rencana aktif';
@@ -4783,7 +5158,8 @@ class L10nId extends L10n {
   String get chatCommandPlanDisabled => 'Mode rencana nonaktif';
 
   @override
-  String get chatCommandPlanDisabling => 'Mode rencana berakhir langkah berikutnya';
+  String get chatCommandPlanDisabling =>
+      'Mode rencana berakhir langkah berikutnya';
 
   @override
   String get chatCommandPlanCancelled => 'Masuk ke mode rencana dibatalkan';
@@ -4792,13 +5168,15 @@ class L10nId extends L10n {
   String get chatCommandPlanInactive => 'Mode rencana sedang nonaktif';
 
   @override
-  String get chatCommandPlanNoAttachments => 'Tidak dapat melampirkan file saat keluar dari mode rencana';
+  String get chatCommandPlanNoAttachments =>
+      'Tidak dapat melampirkan file saat keluar dari mode rencana';
 
   @override
   String get chatCommandNoGoal => 'Belum ada tujuan';
 
   @override
-  String get chatCommandGoalRequired => 'Tambahkan tujuan baru sebelum mengirim';
+  String get chatCommandGoalRequired =>
+      'Tambahkan tujuan baru sebelum mengirim';
 
   @override
   String get chatCommandGoalAttachments => 'Kirim lampiran bersama tujuan';
@@ -4807,7 +5185,8 @@ class L10nId extends L10n {
   String get chatCommandGoalCleared => 'Tujuan dihapus';
 
   @override
-  String get chatCommandGoalInvalid => 'Tidak dapat melakukan itu sekarang. Periksa tujuannya.';
+  String get chatCommandGoalInvalid =>
+      'Tidak dapat melakukan itu sekarang. Periksa tujuannya.';
 
   @override
   String get chatCommandGoalExists => 'Tujuan sudah ada. Edit atau hapus dulu.';
@@ -4831,7 +5210,13 @@ class L10nId extends L10n {
   String get chatCommandGoalBlocked => 'Perlu perhatian';
 
   @override
-  String chatCommandGoalSummary(String title, String objective, String status, int rounds, int max) {
+  String chatCommandGoalSummary(
+    String title,
+    String objective,
+    String status,
+    int rounds,
+    int max,
+  ) {
     return '$title\n$objective\n$status · Putaran $rounds/$max';
   }
 
@@ -4839,7 +5224,8 @@ class L10nId extends L10n {
   String get chatCommandFailed => 'Perintah gagal';
 
   @override
-  String get chatImageStorageDenied => 'Gagal menyimpan. Akses penyimpanan nonaktif.';
+  String get chatImageStorageDenied =>
+      'Gagal menyimpan. Akses penyimpanan nonaktif.';
 
   @override
   String get chatImageCannotSave => 'Gambar ini tidak dapat disimpan';
@@ -4866,16 +5252,24 @@ class L10nId extends L10n {
   String get chatRegenerate => 'Buat ulang';
 
   @override
+  String get chatPreviousReplyVersion => 'Versi balasan sebelumnya';
+
+  @override
+  String get chatNextReplyVersion => 'Versi balasan berikutnya';
+
+  @override
   String get chatBranchFromHere => 'Cabang dari sini';
 
   @override
   String get chatEditAndResend => 'Edit lalu kirim ulang';
 
   @override
-  String get chatRegenerateHint => 'Buat ulang di obrolan baru. Obrolan asli tetap apa adanya.';
+  String get chatRegenerateHint =>
+      'Buat ulang di obrolan baru. Obrolan asli tetap apa adanya.';
 
   @override
-  String get chatBranchHint => 'Lanjutkan di obrolan baru. Obrolan asli tetap apa adanya.';
+  String get chatBranchHint =>
+      'Lanjutkan di obrolan baru. Obrolan asli tetap apa adanya.';
 
   @override
   String get chatEditResendHint =>
@@ -4924,7 +5318,8 @@ class L10nId extends L10n {
   String get chatTurnBlocked => 'Putaran ini diblokir';
 
   @override
-  String get chatTurnEngineRestarted => 'Engine restarted dan menghentikan putaran ini';
+  String get chatTurnEngineRestarted =>
+      'Engine restarted dan menghentikan putaran ini';
 
   @override
   String get chatSignInAgain => 'Masuk lagi';
@@ -5054,7 +5449,12 @@ class L10nId extends L10n {
 
   @override
   String chatOutputSummary(int count, String lines, String chars) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$lines baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$lines baris',
+      one: '1 baris',
+    );
     return '$_temp0 · $chars karakter';
   }
 
@@ -5089,10 +5489,12 @@ class L10nId extends L10n {
   String get chatErrRateLimit => 'Terlalu banyak permintaan. Coba lagi nanti.';
 
   @override
-  String get chatErrContextLength => 'Obrolan terlalu panjang. Jika /compact gagal, coba obrolan atau model baru.';
+  String get chatErrContextLength =>
+      'Obrolan terlalu panjang. Jika /compact gagal, coba obrolan atau model baru.';
 
   @override
-  String get chatErrModelUnavailable => 'Layanan model sementara tidak tersedia';
+  String get chatErrModelUnavailable =>
+      'Layanan model sementara tidak tersedia';
 
   @override
   String get chatErrModelTimeout => 'Respons model waktu habis';
@@ -5104,7 +5506,8 @@ class L10nId extends L10n {
   String get chatErrModelEmpty => 'Model tidak mengembalikan isi';
 
   @override
-  String get chatErrEngineOutdated => 'Model ini memerlukan engine yang lebih baru';
+  String get chatErrEngineOutdated =>
+      'Model ini memerlukan engine yang lebih baru';
 
   @override
   String get chatErrModelUnsupported => 'Model ini tidak tersedia';
@@ -5117,7 +5520,12 @@ class L10nId extends L10n {
 
   @override
   String chatTurnSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count langkah', one: '1 langkah');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+      one: '1 langkah',
+    );
     return '$_temp0';
   }
 
@@ -5139,7 +5547,12 @@ class L10nId extends L10n {
 
   @override
   String chatTurnMessages(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pesan', one: '1 pesan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pesan',
+      one: '1 pesan',
+    );
     return '$_temp0';
   }
 
@@ -5406,7 +5819,12 @@ class L10nId extends L10n {
 
   @override
   String commonItemCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
@@ -5447,7 +5865,8 @@ class L10nId extends L10n {
       'Pilihan sesi di host berubah. Periksa sesi saat ini sebelum mengirim lagi.';
 
   @override
-  String get companionLocalDisconnected => 'Engine di perangkat tidak terhubung. Periksa apakah engine berjalan.';
+  String get companionLocalDisconnected =>
+      'Engine di perangkat tidak terhubung. Periksa apakah engine berjalan.';
 
   @override
   String get companionLocalUnavailable =>
@@ -5458,7 +5877,8 @@ class L10nId extends L10n {
       'Engine di perangkat tidak dapat menggunakan model yang sebelumnya dipilih pendamping ini. Periksa pengaturan modelnya.';
 
   @override
-  String get companionContinuedOnPhone => 'Host belum menerima pesan ini. Putaran ini akan memakai mode ringan.';
+  String get companionContinuedOnPhone =>
+      'Host belum menerima pesan ini. Putaran ini akan memakai mode ringan.';
 
   @override
   String get companionLogOnDevice => 'Riwayat di perangkat';
@@ -5507,7 +5927,8 @@ class L10nId extends L10n {
       'Pemilih asisten tidak tersedia. Cari asisten digital default di Pengaturan Android.';
 
   @override
-  String get companionAssistantSharePage => 'Sertakan teks halaman saat dibangunkan';
+  String get companionAssistantSharePage =>
+      'Sertakan teks halaman saat dibangunkan';
 
   @override
   String get companionAssistantSharePageHint =>
@@ -5537,7 +5958,8 @@ class L10nId extends L10n {
   String get companionSend => 'Kirim';
 
   @override
-  String get companionNotConnected => 'Saya tidak bisa menjangkau engine saat ini. Katakan lagi sebentar lagi?';
+  String get companionNotConnected =>
+      'Saya tidak bisa menjangkau engine saat ini. Katakan lagi sebentar lagi?';
 
   @override
   String get companionSendFailed => 'Pesan itu tidak sampai. Ulangi lagi?';
@@ -5571,7 +5993,12 @@ class L10nId extends L10n {
 
   @override
   String companionLogSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count langkah', one: '1 langkah');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+      one: '1 langkah',
+    );
     return '$_temp0';
   }
 
@@ -5647,10 +6074,12 @@ class L10nId extends L10n {
       'Pendamping Anda tidak berhasil dimuat tadi. Coba lagi dulu; jika masih gagal, impor ulang pak asetnya.';
 
   @override
-  String get companionPackBroken => 'File ini tidak dapat dibuka. Mungkin bukan pak aset, atau sudah rusak.';
+  String get companionPackBroken =>
+      'File ini tidak dapat dibuka. Mungkin bukan pak aset, atau sudah rusak.';
 
   @override
-  String get companionPackRuntimeMismatch => 'Runtime dalam pak ini tidak cocok dengan versi aplikasi ini.';
+  String get companionPackRuntimeMismatch =>
+      'Runtime dalam pak ini tidak cocok dengan versi aplikasi ini.';
 
   @override
   String get companionPackNoRuntime =>
@@ -5661,13 +6090,15 @@ class L10nId extends L10n {
       'Tidak ada model Live2D (.model3.json) dalam pak. Zip seluruh folder model lalu coba lagi.';
 
   @override
-  String get companionPackUnsafe => 'Pak ini berisi file atau jalur yang tidak diizinkan, jadi tidak diimpor.';
+  String get companionPackUnsafe =>
+      'Pak ini berisi file atau jalur yang tidak diizinkan, jadi tidak diimpor.';
 
   @override
   String get companionPackTooLarge => 'Pak aset ini terlalu besar.';
 
   @override
-  String get companionPackStorage => 'Gagal menulis file. Periksa ruang kosong di ponsel Anda.';
+  String get companionPackStorage =>
+      'Gagal menulis file. Periksa ruang kosong di ponsel Anda.';
 
   @override
   String companionGreetFirst(String name) {
@@ -5681,7 +6112,8 @@ class L10nId extends L10n {
   String get companionGreetNoon => 'Sudah siang. Sudah makan?';
 
   @override
-  String get companionGreetAfternoon => 'Selamat sore. Tadi saya sedang melamun.';
+  String get companionGreetAfternoon =>
+      'Selamat sore. Tadi saya sedang melamun.';
 
   @override
   String get companionGreetEvening => 'Selamat malam. Bagaimana hari Anda?';
@@ -5690,13 +6122,15 @@ class L10nId extends L10n {
   String get companionGreetLate => 'Masih begadang segini?';
 
   @override
-  String get companionGreetLong => 'Sudah lama sekali! Saya kira Anda lupa pada saya.';
+  String get companionGreetLong =>
+      'Sudah lama sekali! Saya kira Anda lupa pada saya.';
 
   @override
   String get companionGreetBack => 'Hm? Kembali lagi.';
 
   @override
-  String get companionWake => 'Mm... saya tidak sedang tidur. Cuma memejamkan mata.';
+  String get companionWake =>
+      'Mm... saya tidak sedang tidur. Cuma memejamkan mata.';
 
   @override
   String get companionPat1 => 'Hehe... boleh sedikit lagi.';
@@ -5750,10 +6184,12 @@ class L10nId extends L10n {
   String get companionTease1 => 'Berhenti, saya jadi pusing.';
 
   @override
-  String get companionTease2 => 'Satu tusukan lagi dan saya akan mengabaikan Anda!';
+  String get companionTease2 =>
+      'Satu tusukan lagi dan saya akan mengabaikan Anda!';
 
   @override
-  String get companionTease3 => 'Tidak ada hal lain yang lebih penting untuk dilakukan?';
+  String get companionTease3 =>
+      'Tidak ada hal lain yang lebih penting untuk dilakukan?';
 
   @override
   String get companionShake1 => 'Wah, berhenti menggoyang!';
@@ -5762,7 +6198,8 @@ class L10nId extends L10n {
   String get companionShake2 => 'Saya pusing… airnya tumpah ke mana-mana.';
 
   @override
-  String get companionShake3 => 'Teruskan dan saya akan mulai membuat gelembung!';
+  String get companionShake3 =>
+      'Teruskan dan saya akan mulai membuat gelembung!';
 
   @override
   String get companionShakeDizzy => 'Kepala saya berputar…';
@@ -5795,7 +6232,8 @@ class L10nId extends L10n {
   String get companionArriving => 'Dia sedang berenang ke sini…';
 
   @override
-  String get companionPrivacyLine => 'Aset tetap di ponsel ini. Obrolan melewati host saat ini.';
+  String get companionPrivacyLine =>
+      'Aset tetap di ponsel ini. Obrolan melewati host saat ini.';
 
   @override
   String get companionMemoryTitle => 'Yang dia ingat';
@@ -5829,10 +6267,12 @@ class L10nId extends L10n {
   String get companionMemorySearchDownloading => 'Mengunduh…';
 
   @override
-  String get companionMemorySearchFailed => 'Gagal menyiapkan model lokal. Coba unduh lagi.';
+  String get companionMemorySearchFailed =>
+      'Gagal menyiapkan model lokal. Coba unduh lagi.';
 
   @override
-  String get companionMemorySearchUnavailable => 'Pencarian memori lokal tidak tersedia di perangkat ini.';
+  String get companionMemorySearchUnavailable =>
+      'Pencarian memori lokal tidak tersedia di perangkat ini.';
 
   @override
   String companionMemoryScope(String host) {
@@ -5849,7 +6289,8 @@ class L10nId extends L10n {
   String get companionMemorySave => 'Simpan';
 
   @override
-  String get companionMemoryHint => 'Misalnya: saya suka teh tanpa gula dan tidak minum kopi';
+  String get companionMemoryHint =>
+      'Misalnya: saya suka teh tanpa gula dan tidak minum kopi';
 
   @override
   String get companionMemoryForget => 'Lupakan';
@@ -5865,7 +6306,8 @@ class L10nId extends L10n {
       'Dia menangkap sendiri hal yang Anda bicarakan. Jika ada yang ingin Anda ingat-ingatkan, tulis di sini.';
 
   @override
-  String get companionMemoryUnsupported => 'Host ini belum bisa menyimpan memoriya';
+  String get companionMemoryUnsupported =>
+      'Host ini belum bisa menyimpan memoriya';
 
   @override
   String get companionMemoryUnsupportedHint =>
@@ -5878,7 +6320,8 @@ class L10nId extends L10n {
   String get companionMemoryRetry => 'Coba lagi';
 
   @override
-  String get companionMemoryConflict => 'Baru saja diubah di tempat lain, jadi sudah dimuat ulang';
+  String get companionMemoryConflict =>
+      'Baru saja diubah di tempat lain, jadi sudah dimuat ulang';
 
   @override
   String get companionMemoryFull => 'Daftar sudah penuh. Hapus beberapa dulu';
@@ -5920,7 +6363,8 @@ class L10nId extends L10n {
   String get companionRest2 => 'Silakan, saya mendengarkan.';
 
   @override
-  String get companionTouchHintHome => 'Ketuk cangkang, gelembung, dan bantal, atau tarik camilan ke mulutnya';
+  String get companionTouchHintHome =>
+      'Ketuk cangkang, gelembung, dan bantal, atau tarik camilan ke mulutnya';
 
   @override
   String get companionMenuMode => 'Cara dia bicara';
@@ -5929,23 +6373,47 @@ class L10nId extends L10n {
   String get companionModeLight => 'Ringan';
 
   @override
-  String get companionModeLightHint => 'Hanya obrolan. Ponsel yang berbicara dengan model; tanpa engine';
+  String get companionModeLightHint =>
+      'Hanya obrolan. Ponsel yang berbicara dengan model; tanpa engine';
 
   @override
   String get companionModeFull => 'Penuh';
 
   @override
-  String get companionModeFullHint => 'DSH di host, dengan alat dan kontrol ponsel';
+  String get companionModeFullHint =>
+      'DSH di host, dengan alat dan kontrol ponsel';
+
+  @override
+  String get companionModelTitle => 'Modelnya';
+
+  @override
+  String get companionModelFullHint =>
+      'Model untuk obrolannya; komentar layar dan memorinya juga memakainya';
+
+  @override
+  String get companionModelFlash => 'DeepSeek Flash';
+
+  @override
+  String get companionModelFlashHint => 'Cepat dan murah';
+
+  @override
+  String get companionModelPro => 'DeepSeek V4 Pro';
+
+  @override
+  String get companionModelProHint =>
+      'Lebih pintar, sedikit lebih lambat dan lebih mahal';
 
   @override
   String get companionLightNoKey =>
       'Mode ringan memerlukan kunci API DeepSeek. Tambahkan satu di Pengaturan agar kita bisa berbicara.';
 
   @override
-  String get companionLightBadKey => 'Kunci API tampaknya salah, atau sudah tidak berlaku.';
+  String get companionLightBadKey =>
+      'Kunci API tampaknya salah, atau sudah tidak berlaku.';
 
   @override
-  String get companionLightBusy => 'Di sana sedang sibuk. Katakan lagi sebentar?';
+  String get companionLightBusy =>
+      'Di sana sedang sibuk. Katakan lagi sebentar?';
 
   @override
   String get companionNotConnectedTryLight =>
@@ -5960,14 +6428,16 @@ class L10nId extends L10n {
       'Saya belum bisa memulai obrolan ini lewat komputer Anda. Periksa koneksi dan pembaruan, atau beralih ke Ringan di Cara dia bicara.';
 
   @override
-  String get companionMenuRestartLightHint => 'Mulai percakapan baru dan simpan catatan lama';
+  String get companionMenuRestartLightHint =>
+      'Mulai percakapan baru dan simpan catatan lama';
 
   @override
   String get companionMenuRestartLightConfirm =>
       'Mulai percakapan baru. Memori dan catatan obrolan lama tetap disimpan.';
 
   @override
-  String get companionInviteRest => 'Beristirahat di bantal bersamaku sebentar?';
+  String get companionInviteRest =>
+      'Beristirahat di bantal bersamaku sebentar?';
 
   @override
   String get companionInviteAccept => 'Tentu';
@@ -5979,7 +6449,8 @@ class L10nId extends L10n {
   String get companionInviteYes1 => 'Hehe, sebentar saja.';
 
   @override
-  String get companionInviteYes2 => 'Saya akan nyaman di sini. Anda juga santai.';
+  String get companionInviteYes2 =>
+      'Saya akan nyaman di sini. Anda juga santai.';
 
   @override
   String get companionMenuPace => 'Seberapa sering dia menyapa';
@@ -5992,25 +6463,29 @@ class L10nId extends L10n {
   String get companionPaceQuiet => 'Tenang';
 
   @override
-  String get companionPaceQuietHint => 'Tidak pernah tanpa diajak; dia berbicara saat Anda berbicara padanya';
+  String get companionPaceQuietHint =>
+      'Tidak pernah tanpa diajak; dia berbicara saat Anda berbicara padanya';
 
   @override
   String get companionPaceRare => 'Sesekali';
 
   @override
-  String get companionPaceRareHint => 'Maksimal 2 kali sehari, jarak minimal 6 jam';
+  String get companionPaceRareHint =>
+      'Maksimal 2 kali sehari, jarak minimal 6 jam';
 
   @override
   String get companionPaceOften => 'Sering';
 
   @override
-  String get companionPaceOftenHint => 'Maksimal 6 kali sehari, jarak minimal 2 jam';
+  String get companionPaceOftenHint =>
+      'Maksimal 6 kali sehari, jarak minimal 2 jam';
 
   @override
   String get companionPaceChatty => 'Banyak bicara';
 
   @override
-  String get companionPaceChattyHint => 'Maksimal 12 kali sehari, jarak minimal setengah jam';
+  String get companionPaceChattyHint =>
+      'Maksimal 12 kali sehari, jarak minimal setengah jam';
 
   @override
   String get companionSetupBundled => 'Ajak dia pulang';
@@ -6063,13 +6538,16 @@ class L10nId extends L10n {
   String get companionCloser2 => 'Bersama Anda terasa makin mudah.';
 
   @override
-  String get companionCloser3 => 'Teruslah datang, okay? Saya akan merindukan Anda.';
+  String get companionCloser3 =>
+      'Teruslah datang, okay? Saya akan merindukan Anda.';
 
   @override
-  String get companionCloser4 => 'Duduk diam pun terasa menyenangkan dengan Anda di sini.';
+  String get companionCloser4 =>
+      'Duduk diam pun terasa menyenangkan dengan Anda di sini.';
 
   @override
-  String get companionCloser5 => 'Suatu saat, kehadiran Anda jadi bagian dari hari saya.';
+  String get companionCloser5 =>
+      'Suatu saat, kehadiran Anda jadi bagian dari hari saya.';
 
   @override
   String get companionPatClose => 'Saya suka saat Anda tepuk kepala saya.';
@@ -6081,7 +6559,8 @@ class L10nId extends L10n {
   String get companionTaskDoneUntitled => 'Tugas Anda di sana sudah selesai.';
 
   @override
-  String get companionTaskFailedUntitled => 'Tugas Anda di sana tampaknya mengalami kesalahan. Cek dulu?';
+  String get companionTaskFailedUntitled =>
+      'Tugas Anda di sana tampaknya mengalami kesalahan. Cek dulu?';
 
   @override
   String get companionTaskOpen => 'Lihat';
@@ -6093,16 +6572,19 @@ class L10nId extends L10n {
   String get companionAlwaysOn => 'Tinggal bersamaku';
 
   @override
-  String get companionAlwaysOnHint => 'Dia tetap ada saat Anda meninggalkan ruang, dalam notifikasi yang bisa dibalas';
+  String get companionAlwaysOnHint =>
+      'Dia tetap ada saat Anda meninggalkan ruang, dalam notifikasi yang bisa dibalas';
 
   @override
   String get companionAlwaysOnRunning => 'Dia ada bersama Anda di notifikasi';
 
   @override
-  String get companionAlwaysOnNoNotify => 'Notifikasi nonaktif; aktifkan untuk membalasnya di sana';
+  String get companionAlwaysOnNoNotify =>
+      'Notifikasi nonaktif; aktifkan untuk membalasnya di sana';
 
   @override
-  String get companionAlwaysOnFailed => 'Dia tidak bisa tinggal kali ini; coba aktifkan lagi';
+  String get companionAlwaysOnFailed =>
+      'Dia tidak bisa tinggal kali ini; coba aktifkan lagi';
 
   @override
   String get companionSignalsHint =>
@@ -6112,19 +6594,22 @@ class L10nId extends L10n {
   String get companionSignalState => 'Pantau percakapan lain';
 
   @override
-  String get companionSignalStateHint => 'Dia menyadari saat percakapan lain di host ini selesai atau gagal';
+  String get companionSignalStateHint =>
+      'Dia menyadari saat percakapan lain di host ini selesai atau gagal';
 
   @override
   String get companionSignalSpeech => 'Sebutkan saja';
 
   @override
-  String get companionSignalSpeechHint => 'Dia mengucapkan satu kalimat pendek saat Anda sedang diam';
+  String get companionSignalSpeechHint =>
+      'Dia mengucapkan satu kalimat pendek saat Anda sedang diam';
 
   @override
   String get companionSignalVoice => 'Ucapkan dengan suara';
 
   @override
-  String get companionSignalVoiceHint => 'Membacakan kalimat itu keras-keras saat suaranya aktif';
+  String get companionSignalVoiceHint =>
+      'Membacakan kalimat itu keras-keras saat suaranya aktif';
 
   @override
   String get companionSignalNight => 'Pengingat istirahat larut malam';
@@ -6134,7 +6619,8 @@ class L10nId extends L10n {
       'Setelah beberapa saat di ruangnya larut malam, dia mengingatkan sekali dengan lembut';
 
   @override
-  String get companionSignalLateUse => 'Sudah sangat larut dan Anda masih bersamaku... mungkin istirahat sebentar?';
+  String get companionSignalLateUse =>
+      'Sudah sangat larut dan Anda masih bersamaku... mungkin istirahat sebentar?';
 
   @override
   String get companionRecallTitle => 'Ingat semuanya dalam mode penuh';
@@ -6151,22 +6637,28 @@ class L10nId extends L10n {
   String get companionRecallTurnOn => 'Aktifkan';
 
   @override
-  String get companionRecallOn => 'Mulai percakapan baru ini, saya akan mengingat apa yang Anda minta untuk diingat.';
+  String get companionRecallOn =>
+      'Mulai percakapan baru ini, saya akan mengingat apa yang Anda minta untuk diingat.';
 
   @override
-  String get companionRecallBusy => 'Percakapan lain sudah memakai pengingat otomatis. Matikan di sana dulu.';
+  String get companionRecallBusy =>
+      'Percakapan lain sudah memakai pengingat otomatis. Matikan di sana dulu.';
 
   @override
-  String get companionRecallUnsupported => 'Host ini belum bisa mengaktifkan pengingat otomatis';
+  String get companionRecallUnsupported =>
+      'Host ini belum bisa mengaktifkan pengingat otomatis';
 
   @override
-  String get companionRecallFailed => 'Pengingat otomatis tidak berhasil diaktifkan. Coba lagi.';
+  String get companionRecallFailed =>
+      'Pengingat otomatis tidak berhasil diaktifkan. Coba lagi.';
 
   @override
-  String get companionRecallOff => 'Pengingat otomatis nonaktif. Pesan Anda berikutnya memulai percakapan baru.';
+  String get companionRecallOff =>
+      'Pengingat otomatis nonaktif. Pesan Anda berikutnya memulai percakapan baru.';
 
   @override
-  String get companionRecallOffFailed => 'Pengingat otomatis tidak berhasil dimatikan. Coba lagi.';
+  String get companionRecallOffFailed =>
+      'Pengingat otomatis tidak berhasil dimatikan. Coba lagi.';
 
   @override
   String get companionRecallStopped =>
@@ -6176,10 +6668,12 @@ class L10nId extends L10n {
   String get companionMenuVoice => 'Suaranya';
 
   @override
-  String get companionMenuVoiceHint => 'Membacakan kata-katanya dengan suara ponsel sendiri';
+  String get companionMenuVoiceHint =>
+      'Membacakan kata-katanya dengan suara ponsel sendiri';
 
   @override
-  String get companionVoiceHello => 'Hai, ini suaraku. Biarkan aktif kalau Anda suka.';
+  String get companionVoiceHello =>
+      'Hai, ini suaraku. Biarkan aktif kalau Anda suka.';
 
   @override
   String get companionVoiceUnavailable =>
@@ -6192,7 +6686,8 @@ class L10nId extends L10n {
   String get companionVoiceOn => 'Biarkan dia bicara';
 
   @override
-  String get companionVoiceOffHint => 'Saat diaktifkan, dia menyapa dulu memakai suara yang dipilih.';
+  String get companionVoiceOffHint =>
+      'Saat diaktifkan, dia menyapa dulu memakai suara yang dipilih.';
 
   @override
   String get companionVoiceOff => 'Nonaktif';
@@ -6217,7 +6712,8 @@ class L10nId extends L10n {
   String get companionVoiceCustom => 'HTTP kustom';
 
   @override
-  String get companionVoiceCustomHint => 'Lainnya: jelaskan permintaan dan jawabannya';
+  String get companionVoiceCustomHint =>
+      'Lainnya: jelaskan permintaan dan jawabannya';
 
   @override
   String get companionVoiceApi => 'API';
@@ -6226,10 +6722,12 @@ class L10nId extends L10n {
   String get companionVoiceBase => 'Alamat';
 
   @override
-  String get companionVoiceBaseHelper => 'Sampai /v1; aplikasi menambahkan /audio/speech';
+  String get companionVoiceBaseHelper =>
+      'Sampai /v1; aplikasi menambahkan /audio/speech';
 
   @override
-  String get companionVoiceKeyHelper => 'Disimpan di penyimpanan aman ponsel ini';
+  String get companionVoiceKeyHelper =>
+      'Disimpan di penyimpanan aman ponsel ini';
 
   @override
   String get companionVoiceModel => 'Model';
@@ -6238,7 +6736,8 @@ class L10nId extends L10n {
   String get companionVoiceVoice => 'Suara';
 
   @override
-  String get companionVoiceVoiceHelper => 'Nama suara layanan, seperti alloy, atau pembicara di server Anda sendiri';
+  String get companionVoiceVoiceHelper =>
+      'Nama suara layanan, seperti alloy, atau pembicara di server Anda sendiri';
 
   @override
   String get companionVoiceRequest => 'Permintaan';
@@ -6256,7 +6755,8 @@ class L10nId extends L10n {
   String get companionVoiceHeaders => 'Header';
 
   @override
-  String get companionVoiceHeadersHelper => 'Satu per baris; disimpan di penyimpanan aman';
+  String get companionVoiceHeadersHelper =>
+      'Satu per baris; disimpan di penyimpanan aman';
 
   @override
   String get companionVoiceBody => 'Isi';
@@ -6272,7 +6772,8 @@ class L10nId extends L10n {
       'Jika jawabannya JSON: letak audio (base64 atau tautan), misalnya data.audio. Biarkan kosong jika jawabannya berupa audio';
 
   @override
-  String get companionVoicePrivacy => 'Apa yang dia katakan dikirim ke layanan yang Anda masukkan.';
+  String get companionVoicePrivacy =>
+      'Apa yang dia katakan dikirim ke layanan yang Anda masukkan.';
 
   @override
   String get companionVoicePreview => 'Pratinjau';
@@ -6292,10 +6793,12 @@ class L10nId extends L10n {
   String get companionVoiceNotSetUp => 'Isi alamat di atas dulu.';
 
   @override
-  String get companionVoiceFallback => 'Layanan suaranya tidak dapat dijangkau, jadi suara ponsel yang menggantikan';
+  String get companionVoiceFallback =>
+      'Layanan suaranya tidak dapat dijangkau, jadi suara ponsel yang menggantikan';
 
   @override
-  String get companionGreetFirstNameless => 'Hai, sekarang saya tinggal di sini. Senang bertemu Anda.';
+  String get companionGreetFirstNameless =>
+      'Hai, sekarang saya tinggal di sini. Senang bertemu Anda.';
 
   @override
   String companionRenamed(String name) {
@@ -6318,7 +6821,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get companionVoiceVoiceCustomHelper => 'Pilih salah satu, atau ketik ID suara yang diberikan layanan';
+  String get companionVoiceVoiceCustomHelper =>
+      'Pilih salah satu, atau ketik ID suara yang diberikan layanan';
 
   @override
   String get companionVoiceStyle => 'Gaya bicara';
@@ -6369,10 +6873,12 @@ class L10nId extends L10n {
   String get companionCloneReplace => 'Ganti';
 
   @override
-  String get companionCloneTooLarge => 'Rekamannya terlalu besar (maksimal 7 MB). Potong lalu coba lagi.';
+  String get companionCloneTooLarge =>
+      'Rekamannya terlalu besar (maksimal 7 MB). Potong lalu coba lagi.';
 
   @override
-  String get companionCloneNotAudio => 'Hanya rekaman mp3 atau wav yang bisa dipakai.';
+  String get companionCloneNotAudio =>
+      'Hanya rekaman mp3 atau wav yang bisa dipakai.';
 
   @override
   String get companionCloneFailed => 'Rekaman itu tidak dapat dibaca.';
@@ -6384,7 +6890,8 @@ class L10nId extends L10n {
   String get companionPersonaName => 'Nama';
 
   @override
-  String get companionPersonaNameHelper => 'Biarkan kosong untuk memakai nama dari pak';
+  String get companionPersonaNameHelper =>
+      'Biarkan kosong untuk memakai nama dari pak';
 
   @override
   String get companionPersonaCallMe => 'Panggilan untuk Anda';
@@ -6393,7 +6900,8 @@ class L10nId extends L10n {
   String get companionPersonaCallMeHint => 'mis. Sam';
 
   @override
-  String get companionPersonaCallMeHelper => 'Biarkan kosong jika tidak ingin panggilan khusus';
+  String get companionPersonaCallMeHelper =>
+      'Biarkan kosong jika tidak ingin panggilan khusus';
 
   @override
   String get companionPersonaText => 'Kepribadian';
@@ -6420,7 +6928,8 @@ class L10nId extends L10n {
       'Ini semua berasal dari model. Yang diaktifkan ditawarkan ke AI (maksimal 24 ekspresi dan 24 gerakan, sesuai urutan daftar) dan dia pakai dalam balasannya; ketuk nama untuk memberi nama yang lebih jelas, ketuk ▶ untuk mencobanya padanya.';
 
   @override
-  String get companionMovesNone => 'Model ini tidak membawa ekspresi atau gerakan sendiri; dia memakai bawaan.';
+  String get companionMovesNone =>
+      'Model ini tidak membawa ekspresi atau gerakan sendiri; dia memakai bawaan.';
 
   @override
   String get companionMovesRename => 'Ganti nama';
@@ -6458,7 +6967,8 @@ class L10nId extends L10n {
   String get companionAdaptNote => 'Ada yang salah? (opsional)';
 
   @override
-  String get companionAdaptNoteHint => 'Misalnya: tepuk kepala tidak bereaksi, wajahnya jadi gelap saat senang';
+  String get companionAdaptNoteHint =>
+      'Misalnya: tepuk kepala tidak bereaksi, wajahnya jadi gelap saat senang';
 
   @override
   String get companionAdaptRun => 'Biarkan AI yang menyesuaikan';
@@ -6506,10 +7016,12 @@ class L10nId extends L10n {
       'Sebagian memori lama belum dipindahkan. Yang asli tetap disimpan. Anda bisa coba lagi nanti.';
 
   @override
-  String get companionMemoryWaiting => 'Ekstraksi memori sedang menunggu. Kata-kata asli Anda tersimpan di ponsel ini.';
+  String get companionMemoryWaiting =>
+      'Ekstraksi memori sedang menunggu. Kata-kata asli Anda tersimpan di ponsel ini.';
 
   @override
-  String get companionMemoryWidgetPending => 'Baris lama di widget akan segera hilang.';
+  String get companionMemoryWidgetPending =>
+      'Baris lama di widget akan segera hilang.';
 
   @override
   String get companionMemoryConfiguration =>
@@ -6541,17 +7053,20 @@ class L10nId extends L10n {
       'Hapus kata-kata ini dari ponsel dan memori yang hanya didukungnya. Percakapan host lama dan salinan terpisah tetap ada.';
 
   @override
-  String get companionMemoryNoSource => 'Ini ditulis manual, atau sumber aslinya sudah tidak tersedia.';
+  String get companionMemoryNoSource =>
+      'Ini ditulis manual, atau sumber aslinya sudah tidak tersedia.';
 
   @override
   String get companionMemoryCleanupUnknown =>
       'Saya tidak dapat memastikan semua pesan asli yang harus dihapus. Tidak ada yang dihapus.';
 
   @override
-  String get companionMemoryTooLong => 'Terlalu panjang untuk diekstraksi otomatis pada versi ini';
+  String get companionMemoryTooLong =>
+      'Terlalu panjang untuk diekstraksi otomatis pada versi ini';
 
   @override
-  String get companionMemoryNotExtracted => 'Kumpulan ini tidak disimpan sebagai memori';
+  String get companionMemoryNotExtracted =>
+      'Kumpulan ini tidak disimpan sebagai memori';
 
   @override
   String get companionMemoryPending => 'Belum diproses';
@@ -6560,7 +7075,8 @@ class L10nId extends L10n {
   String get companionMemorySourceKept => 'Kata-kata asli disimpan';
 
   @override
-  String get companionMemoryDisplayOnly => 'Catatan lama, disimpan untuk dilihat';
+  String get companionMemoryDisplayOnly =>
+      'Catatan lama, disimpan untuk dilihat';
 
   @override
   String get companionMemoryCancelled => 'Rencana dibatalkan';
@@ -6587,16 +7103,20 @@ class L10nId extends L10n {
   String get companionMemoryForgotten => 'Oke, sudah saya lupakan.';
 
   @override
-  String get companionMemoryNeverDone => 'Oke, saya tidak akan menyebutnya lagi.';
+  String get companionMemoryNeverDone =>
+      'Oke, saya tidak akan menyebutnya lagi.';
 
   @override
-  String get companionMemoryLessDone => 'Oke, saya akan lebih jarang menyebutnya.';
+  String get companionMemoryLessDone =>
+      'Oke, saya akan lebih jarang menyebutnya.';
 
   @override
-  String get companionMemoryNormalDone => 'Tentu, kita bisa membicarakannya kapan pun Anda mau.';
+  String get companionMemoryNormalDone =>
+      'Tentu, kita bisa membicarakannya kapan pun Anda mau.';
 
   @override
-  String get companionMemoryCancelledDone => 'Oke, saya tidak akan menunggu untuk bertanya lagi.';
+  String get companionMemoryCancelledDone =>
+      'Oke, saya tidak akan menunggu untuk bertanya lagi.';
 
   @override
   String get companionMemoryCorrected => 'Oh, saya sempat salah paham.';
@@ -6632,7 +7152,8 @@ class L10nId extends L10n {
   String get companionMemoryUsageWaiting => 'Menunggu catatan penggunaan';
 
   @override
-  String get companionMemoryUsageIncomplete => 'Catatan penggunaan tidak lengkap; yang diketahui tetap disimpan';
+  String get companionMemoryUsageIncomplete =>
+      'Catatan penggunaan tidak lengkap; yang diketahui tetap disimpan';
 
   @override
   String get companionMemoryUsageInput => 'Input tanpa cache';
@@ -6660,13 +7181,15 @@ class L10nId extends L10n {
       'Host ini agak ketinggalan, jadi di sini dia belum bisa mengingat apa yang Anda bicarakan. Perbarui host untuk memperbaikinya.';
 
   @override
-  String get companionMemoryPostponedDone => 'Oke, kita lanjutkan saat Anda punya waktu baru.';
+  String get companionMemoryPostponedDone =>
+      'Oke, kita lanjutkan saat Anda punya waktu baru.';
 
   @override
   String get companionTasksTitle => 'Tugas';
 
   @override
-  String get companionTasksEmpty => 'Anda belum meminta saya melakukan apa pun.';
+  String get companionTasksEmpty =>
+      'Anda belum meminta saya melakukan apa pun.';
 
   @override
   String get companionTasksEarlier => 'Tugas sebelumnya';
@@ -6675,7 +7198,8 @@ class L10nId extends L10n {
   String get companionTaskMissing => 'Saya tidak menemukan yang ini lagi.';
 
   @override
-  String get companionTaskChanged => 'Ini diubah belakangan. Saya memakai yang terbaru.';
+  String get companionTaskChanged =>
+      'Ini diubah belakangan. Saya memakai yang terbaru.';
 
   @override
   String get companionReminderEdit => 'Ubah pengingat';
@@ -6703,34 +7227,41 @@ class L10nId extends L10n {
       'Oke, permintaan pengingatnya sudah saya simpan. Saya belum memastikan sudah terpasang.';
 
   @override
-  String get companionReminderDone => 'Selesai. Saya akan mengingatkan tepat waktu.';
+  String get companionReminderDone =>
+      'Selesai. Saya akan mengingatkan tepat waktu.';
 
   @override
-  String get companionReminderUnknown => 'Saya kurang yakin yang ini berhasil dipasang. Boleh cek alarm sistem Anda?';
+  String get companionReminderUnknown =>
+      'Saya kurang yakin yang ini berhasil dipasang. Boleh cek alarm sistem Anda?';
 
   @override
   String get companionReminderFailed => 'Maaf, saya gagal memasang yang ini.';
 
   @override
-  String get companionReminderCancelled => 'Oke, saya tidak akan mengingatkan Anda tentang ini.';
+  String get companionReminderCancelled =>
+      'Oke, saya tidak akan mengingatkan Anda tentang ini.';
 
   @override
   String get companionReminderTextMissing => 'Apa yang harus saya ingatkan?';
 
   @override
-  String get companionReminderDateMissing => 'Tanggal mana yang harus saya ingatkan?';
+  String get companionReminderDateMissing =>
+      'Tanggal mana yang harus saya ingatkan?';
 
   @override
   String get companionReminderTimeMissing => 'Jam berapa pada hari itu?';
 
   @override
-  String get companionReminderZoneMissing => 'Zona waktu mana yang harus dipakai?';
+  String get companionReminderZoneMissing =>
+      'Zona waktu mana yang harus dipakai?';
 
   @override
-  String get companionReminderGap => 'Waktu itu terlewati pada hari tersebut (daylight saving). Pilih waktu lain?';
+  String get companionReminderGap =>
+      'Waktu itu terlewati pada hari tersebut (daylight saving). Pilih waktu lain?';
 
   @override
-  String get companionReminderOverlap => 'Waktu itu terjadi dua kali pada hari tersebut. Mana yang dimaksud?';
+  String get companionReminderOverlap =>
+      'Waktu itu terjadi dua kali pada hari tersebut. Mana yang dimaksud?';
 
   @override
   String get companionReminderFirst => 'Yang pertama';
@@ -6751,10 +7282,12 @@ class L10nId extends L10n {
       'Sudah terpasang, tetapi grup notifikasi pengingat nonaktif, jadi saya tidak bisa menghubungi Anda saat waktunya. Aktifkan di pengaturan sistem.';
 
   @override
-  String get companionReminderTimePassed => 'Waktu itu sudah lewat, jadi saya tidak mengingatkan terlambat.';
+  String get companionReminderTimePassed =>
+      'Waktu itu sudah lewat, jadi saya tidak mengingatkan terlambat.';
 
   @override
-  String get companionReminderInvalidTime => 'Waktunya kurang jelas. Sebutkan lagi tanggal, jam, dan zona waktunya?';
+  String get companionReminderInvalidTime =>
+      'Waktunya kurang jelas. Sebutkan lagi tanggal, jam, dan zona waktunya?';
 
   @override
   String get companionReminderCancelUnknown =>
@@ -6768,7 +7301,8 @@ class L10nId extends L10n {
       'Sebutkan hari dan jam, misalnya “Ingatkan saya besok 08:00 untuk membawa KTP”.';
 
   @override
-  String get companionReminderSaveFailed => 'Gagal menyimpan. Apa yang Anda tulis masih ada di sini. Coba lagi?';
+  String get companionReminderSaveFailed =>
+      'Gagal menyimpan. Apa yang Anda tulis masih ada di sini. Coba lagi?';
 
   @override
   String get companionReminderSettings => 'Buka pengaturan sistem';
@@ -6777,7 +7311,8 @@ class L10nId extends L10n {
   String get companionReminderCheck => 'Muat ulang';
 
   @override
-  String get companionReminderUnknownNotification => 'Pengingat ini mungkin sudah berbunyi. Saya tidak yakin.';
+  String get companionReminderUnknownNotification =>
+      'Pengingat ini mungkin sudah berbunyi. Saya tidak yakin.';
 
   @override
   String companionReminderUnhandled(String text) {
@@ -6798,32 +7333,39 @@ class L10nId extends L10n {
       'Saya tidak bisa melihat pengingat ponsel Anda saat ini. Cek lagi sebentar?';
 
   @override
-  String get companionReminderPastRegistration => 'Ini sudah dipasang sebelumnya.';
+  String get companionReminderPastRegistration =>
+      'Ini sudah dipasang sebelumnya.';
 
   @override
-  String get companionLookupAccepted => 'Oke, saya akan mencarinya dan meletakkan hasilnya di Tugas.';
+  String get companionLookupAccepted =>
+      'Oke, saya akan mencarinya dan meletakkan hasilnya di Tugas.';
 
   @override
   String get companionLookupSyntax =>
       'Museum atau perpustakaan mana, dan hari kapan? Sebutkan nama lengkap dan tanggalnya.';
 
   @override
-  String get companionLookupDateMissing => 'Tanggal mana yang harus saya cek? Berikan tanggal yang spesifik.';
+  String get companionLookupDateMissing =>
+      'Tanggal mana yang harus saya cek? Berikan tanggal yang spesifik.';
 
   @override
-  String get companionLookupZoneMissing => 'Di zona waktu apa? Sebutkan tanggal dan zona waktu bersamaan.';
+  String get companionLookupZoneMissing =>
+      'Di zona waktu apa? Sebutkan tanggal dan zona waktu bersamaan.';
 
   @override
-  String get companionLookupWhich => 'Pencarian mana yang harus saya hapus? Ketuk di Tugas.';
+  String get companionLookupWhich =>
+      'Pencarian mana yang harus saya hapus? Ketuk di Tugas.';
 
   @override
-  String get companionLookupQueued => 'Saya sedang mencarinya. Tunggu sebentar.';
+  String get companionLookupQueued =>
+      'Saya sedang mencarinya. Tunggu sebentar.';
 
   @override
   String get companionLookupDone => 'Ketemu. Sumber bacaannya ada di bawah.';
 
   @override
-  String get companionLookupPartial => 'Sebagian ketemu, tapi saya masih belum bisa memastikan untuk hari itu.';
+  String get companionLookupPartial =>
+      'Sebagian ketemu, tapi saya masih belum bisa memastikan untuk hari itu.';
 
   @override
   String get companionLookupFailed =>
@@ -6845,13 +7387,16 @@ class L10nId extends L10n {
       'Saya tidak bisa menjangkau sumber mana pun untuk mencari ini sekarang, jadi belum ada jawaban.';
 
   @override
-  String get companionLookupDeadline => 'Waktu yang kita sepakati sudah lewat, jadi saya berhenti di sini.';
+  String get companionLookupDeadline =>
+      'Waktu yang kita sepakati sudah lewat, jadi saya berhenti di sini.';
 
   @override
-  String get companionLookupInputLimit => 'Terlalu banyak yang harus dibaca sekaligus. Ini sumber yang saya baca.';
+  String get companionLookupInputLimit =>
+      'Terlalu banyak yang harus dibaca sekaligus. Ini sumber yang saya baca.';
 
   @override
-  String get companionLookupQueryLong => 'Nama itu agak panjang. Ada nama lebih singkat yang tidak akan tertukar?';
+  String get companionLookupQueryLong =>
+      'Nama itu agak panjang. Ada nama lebih singkat yang tidak akan tertukar?';
 
   @override
   String get companionLookupAnswerIncomplete =>
@@ -6865,7 +7410,8 @@ class L10nId extends L10n {
   String get companionLookupSources => 'Sumber bacaan';
 
   @override
-  String get companionLookupSearchOnly => 'Hanya melihat cuplikan hasil pencarian; halaman tidak dibuka';
+  String get companionLookupSearchOnly =>
+      'Hanya melihat cuplikan hasil pencarian; halaman tidak dibuka';
 
   @override
   String get companionLookupNoTitle => 'Tanpa judul';
@@ -6902,20 +7448,24 @@ class L10nId extends L10n {
       'Catatan hari mana yang harus saya rapikan, dan apakah komputer boleh terus berjalan setelah Anda pergi? Setelah itu Anda bisa memilih foldernya.';
 
   @override
-  String get companionNotesDateMissing => 'Tanggal, zona waktu, atau batas waktunya belum jelas. Sebutkan lagi?';
+  String get companionNotesDateMissing =>
+      'Tanggal, zona waktu, atau batas waktunya belum jelas. Sebutkan lagi?';
 
   @override
-  String get companionNotesConnect => 'Hubungkan dulu komputer yang berisi catatan Anda, lalu pilih foldernya.';
+  String get companionNotesConnect =>
+      'Hubungkan dulu komputer yang berisi catatan Anda, lalu pilih foldernya.';
 
   @override
   String get companionNotesOriginalHost =>
       'Ini ada di komputer yang sebelumnya Anda pakai. Hubungkan ke sana dan saya akan melanjutkannya.';
 
   @override
-  String get companionNotesUnavailable => 'Komputer ini belum bisa mengerjakan ini sekarang.';
+  String get companionNotesUnavailable =>
+      'Komputer ini belum bisa mengerjakan ini sekarang.';
 
   @override
-  String get companionNotesNoDirectory => 'Belum ada folder yang dipilih, jadi saya belum memulai.';
+  String get companionNotesNoDirectory =>
+      'Belum ada folder yang dipilih, jadi saya belum memulai.';
 
   @override
   String get companionNotesChooseDirectory => 'Pilih folder catatan';
@@ -6930,35 +7480,42 @@ class L10nId extends L10n {
   String get companionNotesKeepOutput => 'Folder penyimpanan yang sama';
 
   @override
-  String get companionNotesWhich => 'Mana yang harus saya hapus? Ketuk di Tugas.';
+  String get companionNotesWhich =>
+      'Mana yang harus saya hapus? Ketuk di Tugas.';
 
   @override
   String get companionNotesQueued => 'Baik. Menunggu komputer mengambilnya.';
 
   @override
-  String get companionNotesRunning => 'Komputer sudah menerima tugas ini. Hasilnya belum siap.';
+  String get companionNotesRunning =>
+      'Komputer sudah menerima tugas ini. Hasilnya belum siap.';
 
   @override
-  String get companionNotesDone => 'Selesai. Daftar tugas disimpan sebagai file baru. Ketuk untuk membacanya.';
+  String get companionNotesDone =>
+      'Selesai. Daftar tugas disimpan sebagai file baru. Ketuk untuk membacanya.';
 
   @override
-  String get companionNotesPartial => 'Berhenti di tengah. Anda bisa melihat apa yang sudah ada sejauh ini.';
+  String get companionNotesPartial =>
+      'Berhenti di tengah. Anda bisa melihat apa yang sudah ada sejauh ini.';
 
   @override
   String get companionNotesFailed => 'Yang ini tidak berhasil.';
 
   @override
-  String get companionNotesWaiting => 'Ini belum bisa dilanjutkan. Permintaannya masih ada di sini.';
+  String get companionNotesWaiting =>
+      'Ini belum bisa dilanjutkan. Permintaannya masih ada di sini.';
 
   @override
-  String get companionNotesUnknown => 'Saya kurang yakin apa yang terjadi di komputer sekarang.';
+  String get companionNotesUnknown =>
+      'Saya kurang yakin apa yang terjadi di komputer sekarang.';
 
   @override
   String get companionNotesCancelUnknown =>
       'Permintaan berhenti tersimpan, tetapi saya belum memastikan komputer sudah berhenti. File yang sudah ditulis tetap ada.';
 
   @override
-  String get companionNotesCancelled => 'Oke, saya sudah berhenti. File yang sudah ditulis tetap ada.';
+  String get companionNotesCancelled =>
+      'Oke, saya sudah berhenti. File yang sudah ditulis tetap ada.';
 
   @override
   String get companionNotesPauseUnavailable =>
@@ -6969,13 +7526,16 @@ class L10nId extends L10n {
       'Saya terlewat menyerahkannya ke komputer, dan Anda bilang jangan menunggu sampai daring. Beri tahu saya jika masih ingin dikerjakan.';
 
   @override
-  String get companionNotesDeadline => 'Batas waktu yang disepakati sudah lewat, jadi saya tidak akan melanjutkan.';
+  String get companionNotesDeadline =>
+      'Batas waktu yang disepakati sudah lewat, jadi saya tidak akan melanjutkan.';
 
   @override
-  String get companionNotesOriginalPending => 'Komputer menerima perubahan Anda. Beri waktu sebentar.';
+  String get companionNotesOriginalPending =>
+      'Komputer menerima perubahan Anda. Beri waktu sebentar.';
 
   @override
-  String get companionNotesSaveFailed => 'Gagal terkirim. Masih ada di sini. Coba lagi sebentar?';
+  String get companionNotesSaveFailed =>
+      'Gagal terkirim. Masih ada di sini. Coba lagi sebentar?';
 
   @override
   String get companionNotesModifiedDay =>
@@ -6986,7 +7546,8 @@ class L10nId extends L10n {
       'Tidak ada catatan di folder ini yang diubah hari itu, jadi tidak ada daftar tugas.';
 
   @override
-  String get companionNotesOutputExists => 'Sudah ada file dengan nama itu, jadi saya membiarkannya. Pilih nama baru.';
+  String get companionNotesOutputExists =>
+      'Sudah ada file dengan nama itu, jadi saya membiarkannya. Pilih nama baru.';
 
   @override
   String get companionNotesFileCountLimit =>
@@ -6997,7 +7558,8 @@ class L10nId extends L10n {
       'Satu catatan lebih dari 64 KiB, terlalu panjang bagi saya. Persempit; saya lebih baik tidak membaca setengahnya saja.';
 
   @override
-  String get companionNotesTotalSizeLimit => 'Catatan-catatan ini total lebih dari 256 KiB. Persempit, atau dibagi?';
+  String get companionNotesTotalSizeLimit =>
+      'Catatan-catatan ini total lebih dari 256 KiB. Persempit, atau dibagi?';
 
   @override
   String get companionNotesModelLimit =>
@@ -7014,7 +7576,8 @@ class L10nId extends L10n {
       'Saya akan minta komputer melanjutkan selama Anda tetap di sini. Saat Anda pergi, saya akan memintanya jeda; kita cek progresnya saat Anda kembali.';
 
   @override
-  String get companionNotesForegroundUnknown => 'Progres komputer belum saya konfirmasi. Muat ulang untuk memeriksa.';
+  String get companionNotesForegroundUnknown =>
+      'Progres komputer belum saya konfirmasi. Muat ulang untuk memeriksa.';
 
   @override
   String get companionNotesContinue => 'Lanjut setelah saya pergi';
@@ -7026,19 +7589,23 @@ class L10nId extends L10n {
   String get companionNotesNoQueue => 'Jika komputer luring, jangan tunggu';
 
   @override
-  String get companionNotesApproval => 'Komputer memerlukan persetujuan Anda untuk melanjutkan.';
+  String get companionNotesApproval =>
+      'Komputer memerlukan persetujuan Anda untuk melanjutkan.';
 
   @override
   String get companionNotesOpenFile => 'Baca daftar tugas';
 
   @override
-  String get companionNotesFileMissing => 'Saya tidak menemukan file ini lagi, dan saya tidak membuat ulang.';
+  String get companionNotesFileMissing =>
+      'Saya tidak menemukan file ini lagi, dan saya tidak membuat ulang.';
 
   @override
-  String get companionNotesFileChanged => 'File ini diubah belakangan; sudah bukan yang saya tulis.';
+  String get companionNotesFileChanged =>
+      'File ini diubah belakangan; sudah bukan yang saya tulis.';
 
   @override
-  String get companionNotesFileUnknown => 'Saya tidak bisa membuka file ini sekarang.';
+  String get companionNotesFileUnknown =>
+      'Saya tidak bisa membuka file ini sekarang.';
 
   @override
   String get companionNotesCancel => 'Jangan lakukan';
@@ -7053,7 +7620,8 @@ class L10nId extends L10n {
   String get companionNotesFilename => 'Nama file baru (.md atau .txt)';
 
   @override
-  String get companionNotesDeadlineField => 'Batas waktu baru (biarkan kosong untuk mempertahankan)';
+  String get companionNotesDeadlineField =>
+      'Batas waktu baru (biarkan kosong untuk mempertahankan)';
 
   @override
   String get companionNotesClearDeadline => 'Tanpa batas waktu';
@@ -7104,7 +7672,8 @@ class L10nId extends L10n {
   String get companionNotesResendOriginal => 'Serahkan ke komputer lagi';
 
   @override
-  String get companionNotesResendCancel => 'Beritahu komputer untuk berhenti lagi';
+  String get companionNotesResendCancel =>
+      'Beritahu komputer untuk berhenti lagi';
 
   @override
   String get companionNotesResendAmend => 'Kirim perubahan ke komputer lagi';
@@ -7123,24 +7692,28 @@ class L10nId extends L10n {
       'Saya belum bisa memastikan apakah peta sudah terbuka. Saya tidak akan membukanya lagi otomatis.';
 
   @override
-  String get companionMapCancelled => 'Pembukaan ini dibatalkan. Jika peta sudah terbuka, biarkan tetap terbuka.';
+  String get companionMapCancelled =>
+      'Pembukaan ini dibatalkan. Jika peta sudah terbuka, biarkan tetap terbuka.';
 
   @override
-  String get companionMapUnavailable => 'Peta tidak tersedia saat ini. Anda tetap bisa menyalin alamatnya.';
+  String get companionMapUnavailable =>
+      'Peta tidak tersedia saat ini. Anda tetap bisa menyalin alamatnya.';
 
   @override
   String get companionMapNotHere =>
       'Catatan ini dari sebelumnya. Anda bisa menyalin alamatnya atau membukanya lagi jika diperlukan sekarang.';
 
   @override
-  String get companionMapFailed => 'Peta tidak terbuka. Alamatnya ada di sini untuk disalin.';
+  String get companionMapFailed =>
+      'Peta tidak terbuka. Alamatnya ada di sini untuk disalin.';
 
   @override
   String get companionMapChoiceWaiting =>
       'Layar pemilih aplikasi terbuka. Saya belum bisa memastikan peta mana yang menerima alamat itu.';
 
   @override
-  String get companionMapWaiting => 'Peta belum terbuka kali ini. Alamatnya tersimpan.';
+  String get companionMapWaiting =>
+      'Peta belum terbuka kali ini. Alamatnya tersimpan.';
 
   @override
   String get companionMapQueued => 'Alamat tersimpan. Peta belum terbuka.';
@@ -7150,10 +7723,12 @@ class L10nId extends L10n {
       'Berikan satu alamat lengkap, misalnya: 在地图打开“文华路 18 号东门”. Pilih salah satu jika ada beberapa.';
 
   @override
-  String get companionMapWhich => 'Alamat mana yang ingin Anda ubah atau buka lagi? Anda bisa memilihnya di tugas.';
+  String get companionMapWhich =>
+      'Alamat mana yang ingin Anda ubah atau buka lagi? Anda bisa memilihnya di tugas.';
 
   @override
-  String get companionMapNoTarget => 'Tidak ada peta yang dipilih, jadi tidak ada yang terbuka.';
+  String get companionMapNoTarget =>
+      'Tidak ada peta yang dipilih, jadi tidak ada yang terbuka.';
 
   @override
   String get companionMapSaveFailed =>
@@ -7180,7 +7755,8 @@ class L10nId extends L10n {
   String get companionMapReopenSource => 'Buka alamat ini di peta lagi';
 
   @override
-  String get companionMapCancelSource => 'Batalkan pembukaan alamat ini di peta';
+  String get companionMapCancelSource =>
+      'Batalkan pembukaan alamat ini di peta';
 
   @override
   String get companionFindTitle => 'Cari draf';
@@ -7190,10 +7766,12 @@ class L10nId extends L10n {
       'Katakan folder mana yang dicari di level ini, kapan draf diubah, dan apakah boleh lanjut setelah Anda pergi. Sertakan batas waktu jika ada.';
 
   @override
-  String get companionFindWhich => 'Pencarian mana yang ingin Anda hentikan? Anda bisa memilihnya di tugas.';
+  String get companionFindWhich =>
+      'Pencarian mana yang ingin Anda hentikan? Anda bisa memilihnya di tugas.';
 
   @override
-  String get companionFindConnect => 'Belum ada folder yang dipilih di komputer ini. Hubungkan dan pilih dulu.';
+  String get companionFindConnect =>
+      'Belum ada folder yang dipilih di komputer ini. Hubungkan dan pilih dulu.';
 
   @override
   String get companionFindSavedDirectory => 'Pilih folder yang pernah dipakai';
@@ -7208,7 +7786,8 @@ class L10nId extends L10n {
   String get companionFindEveningSeven => '19:00 malam';
 
   @override
-  String get companionFindDeadlineMissing => 'Batas waktunya belum pasti, jadi pencarian ini belum dimulai.';
+  String get companionFindDeadlineMissing =>
+      'Batas waktunya belum pasti, jadi pencarian ini belum dimulai.';
 
   @override
   String companionFindChooseDirectory(String name) {
@@ -7222,10 +7801,12 @@ class L10nId extends L10n {
   String get companionFindKeepDirectory => 'Pakai folder yang sama';
 
   @override
-  String get companionFindUnavailable => 'Komputer ini belum bisa mencari dan membuka draf Anda.';
+  String get companionFindUnavailable =>
+      'Komputer ini belum bisa mencari dan membuka draf Anda.';
 
   @override
-  String get companionFindNoDirectory => 'Belum ada folder yang dipilih, jadi pencarian ini belum dimulai.';
+  String get companionFindNoDirectory =>
+      'Belum ada folder yang dipilih, jadi pencarian ini belum dimulai.';
 
   @override
   String get companionFindDone => 'Pencarian selesai. Hasilnya di bawah.';
@@ -7235,13 +7816,16 @@ class L10nId extends L10n {
       'Saya tidak bisa menyelesaikan seluruh pencarian. Draf yang ketemu dan bagian yang belum selesai tercantum di bawah.';
 
   @override
-  String get companionFindFailed => 'Pencarian ini tidak bisa diselesaikan. Catatan sebelumnya tetap ada.';
+  String get companionFindFailed =>
+      'Pencarian ini tidak bisa diselesaikan. Catatan sebelumnya tetap ada.';
 
   @override
-  String get companionFindWaiting => 'Pencarian belum bisa dilanjutkan. Anda bisa cek lagi nanti.';
+  String get companionFindWaiting =>
+      'Pencarian belum bisa dilanjutkan. Anda bisa cek lagi nanti.';
 
   @override
-  String get companionFindCancelled => 'Pencarian sudah dihentikan. Hasil sebelumnya tetap ada.';
+  String get companionFindCancelled =>
+      'Pencarian sudah dihentikan. Hasil sebelumnya tetap ada.';
 
   @override
   String get companionFindCancelUnknown =>
@@ -7285,7 +7869,11 @@ class L10nId extends L10n {
   String get companionFindPreviousReport => 'Hasil pencarian sebelumnya';
 
   @override
-  String companionFindCoverage(String entries, String supported, String matches) {
+  String companionFindCoverage(
+    String entries,
+    String supported,
+    String matches,
+  ) {
     return 'Memeriksa $entries entri, termasuk $supported dalam format yang dipilih, dan menemukan $matches draf yang cocok dengan tanggal itu.';
   }
 
@@ -7294,17 +7882,20 @@ class L10nId extends L10n {
       'Nama file di level ini sudah diperiksa. Lihat di bawah file mana yang bisa dibuka. File yang ditambahkan saat pencarian berjalan mungkin tidak ikut tercakup.';
 
   @override
-  String get companionFindEnumerationPartial => 'Beberapa bagian belum dicari tuntas.';
+  String get companionFindEnumerationPartial =>
+      'Beberapa bagian belum dicari tuntas.';
 
   @override
-  String get companionFindEntryLimit => 'Pencarian ini memeriksa maksimal 200 entri. Entri sisanya belum diperiksa.';
+  String get companionFindEntryLimit =>
+      'Pencarian ini memeriksa maksimal 200 entri. Entri sisanya belum diperiksa.';
 
   @override
   String get companionFindCandidateLimit =>
       'Lebih dari 20 draf cocok dengan tanggal itu. 20 pertama tercantum di sini.';
 
   @override
-  String get companionFindEmpty => 'Tidak ada draf dalam format dan tanggal yang dipilih di area yang dicari.';
+  String get companionFindEmpty =>
+      'Tidak ada draf dalam format dan tanggal yang dipilih di area yang dicari.';
 
   @override
   String companionFindGap(String name) {
@@ -7321,13 +7912,15 @@ class L10nId extends L10n {
       'Draf ini bisa dibuka saat itu. Membukanya sekarang akan memeriksa apakah sudah berubah.';
 
   @override
-  String get companionFindWasUnreadable => 'Draf ini tidak bisa dibaca saat itu.';
+  String get companionFindWasUnreadable =>
+      'Draf ini tidak bisa dibaca saat itu.';
 
   @override
   String get companionFindOpenSource => 'Buka yang asli ini';
 
   @override
-  String get companionFindSourceOffline => 'Daftarnya masih ada. Hubungkan ke komputer asli untuk membuka draf.';
+  String get companionFindSourceOffline =>
+      'Daftarnya masih ada. Hubungkan ke komputer asli untuk membuka draf.';
 
   @override
   String get companionFindSourceMissing =>
@@ -7338,7 +7931,8 @@ class L10nId extends L10n {
       'Draf ini sudah diganti atau diubah. Saya tidak bisa memastikan masih draf yang sama.';
 
   @override
-  String get companionFindSourceUnreadable => 'Draf ini tidak bisa dibuka sepenuhnya. Tidak diganti dengan file lain.';
+  String get companionFindSourceUnreadable =>
+      'Draf ini tidak bisa dibuka sepenuhnya. Tidak diganti dengan file lain.';
 
   @override
   String get companionFindSourceUnknown =>
@@ -7370,13 +7964,16 @@ class L10nId extends L10n {
       'Pilih A sebagai draf lebih awal dan B sebagai draf lebih baru, lalu katakan apakah harus menunggu komputer dan lanjut setelah Anda pergi. Sertakan batas waktu jika ada.';
 
   @override
-  String get companionCompareWhich => 'Perbandingan mana yang harus dihentikan? Buka tugas itu lalu pilih Berhenti.';
+  String get companionCompareWhich =>
+      'Perbandingan mana yang harus dihentikan? Buka tugas itu lalu pilih Berhenti.';
 
   @override
-  String get companionCompareDeadlineMissing => 'Batas waktunya belum jelas. Sebutkan tanggal, jam, dan zona waktu.';
+  String get companionCompareDeadlineMissing =>
+      'Batas waktunya belum jelas. Sebutkan tanggal, jam, dan zona waktu.';
 
   @override
-  String get companionCompareUnavailable => 'Komputer ini belum bisa membandingkan dua draf.';
+  String get companionCompareUnavailable =>
+      'Komputer ini belum bisa membandingkan dua draf.';
 
   @override
   String get companionCompareConnect =>
@@ -7387,14 +7984,16 @@ class L10nId extends L10n {
       'Lebih dari satu draf terpilih punya nama ini. Hubungkan ke komputer asli untuk memilih ulang.';
 
   @override
-  String get companionCompareNoInputs => 'Kedua draf asli belum dipilih, jadi perbandingan ini belum dimulai.';
+  String get companionCompareNoInputs =>
+      'Kedua draf asli belum dipilih, jadi perbandingan ini belum dimulai.';
 
   @override
   String get companionCompareOriginalHost =>
       'Kesepakatan dan hasil yang ada tetap disimpan. Hubungkan komputer asli untuk memeriksa lagi.';
 
   @override
-  String get companionCompareSaveFailed => 'Perbandingan belum bisa dikonfirmasi. Cek lagi tugas ini nanti.';
+  String get companionCompareSaveFailed =>
+      'Perbandingan belum bisa dikonfirmasi. Cek lagi tugas ini nanti.';
 
   @override
   String companionCompareSaved(String side) {
@@ -7419,10 +8018,12 @@ class L10nId extends L10n {
   String get companionCompareFilenameMissing => 'Masukkan nama file.';
 
   @override
-  String get companionCompareQueued => 'Kedua draf tersimpan, menunggu komputer.';
+  String get companionCompareQueued =>
+      'Kedua draf tersimpan, menunggu komputer.';
 
   @override
-  String get companionCompareRunning => 'Komputer sudah menerima tugas ini. Hasil perbandingan belum siap.';
+  String get companionCompareRunning =>
+      'Komputer sudah menerima tugas ini. Hasil perbandingan belum siap.';
 
   @override
   String get companionCompareDone => 'Perbandingan kedua draf sudah siap.';
@@ -7432,7 +8033,8 @@ class L10nId extends L10n {
       'Perbandingan ini baru sebagian selesai. Perubahan terverifikasi dan bagian yang tersisa ditampilkan di bawah.';
 
   @override
-  String get companionCompareCancelled => 'Perbandingan lanjutan dihentikan. Hasil perbandingan sebelumnya tetap ada.';
+  String get companionCompareCancelled =>
+      'Perbandingan lanjutan dihentikan. Hasil perbandingan sebelumnya tetap ada.';
 
   @override
   String get companionCompareCancelUnknown =>
@@ -7443,13 +8045,16 @@ class L10nId extends L10n {
       'Perbandingan ini belum bisa dilanjutkan. Pilihan dan kesepakatan asli tetap ada.';
 
   @override
-  String get companionCompareUnknown => 'Progres komputer belum jelas. Perbandingan tidak akan dimulai ulang otomatis.';
+  String get companionCompareUnknown =>
+      'Progres komputer belum jelas. Perbandingan tidak akan dimulai ulang otomatis.';
 
   @override
-  String get companionCompareFailed => 'Perbandingan tidak bisa diselesaikan. Tugas ini tidak mengubah file asli.';
+  String get companionCompareFailed =>
+      'Perbandingan tidak bisa diselesaikan. Tugas ini tidak mengubah file asli.';
 
   @override
-  String get companionCompareDeadline => 'Batas waktu asli sudah lewat. Perbandingan ini tidak akan dijadwalkan ulang.';
+  String get companionCompareDeadline =>
+      'Batas waktu asli sudah lewat. Perbandingan ini tidak akan dijadwalkan ulang.';
 
   @override
   String get companionCompareOriginalPending =>
@@ -7459,7 +8064,8 @@ class L10nId extends L10n {
   String get companionCompareReport => 'Perbandingan ini';
 
   @override
-  String get companionCompareUnfinishedReport => 'Perbandingan yang belum selesai';
+  String get companionCompareUnfinishedReport =>
+      'Perbandingan yang belum selesai';
 
   @override
   String get companionComparePreviousReport => 'Perbandingan sebelumnya';
@@ -7494,7 +8100,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get companionCompareNoExcerpt => 'Tidak ada cuplikan sumber singkat yang bisa ditampilkan di sisi ini.';
+  String get companionCompareNoExcerpt =>
+      'Tidak ada cuplikan sumber singkat yang bisa ditampilkan di sisi ini.';
 
   @override
   String get companionCompareSuggestions => 'Saran latihan';
@@ -7541,10 +8148,16 @@ class L10nId extends L10n {
   String get companionCompareCancel => 'Hentikan perbandingan';
 
   @override
-  String get companionCompareCancelSource => 'Batalkan perbandingan ini dan simpan hasil yang sudah kembali.';
+  String get companionCompareCancelSource =>
+      'Batalkan perbandingan ini dan simpan hasil yang sudah kembali.';
 
   @override
-  String companionCompareAmendSource(String deadline, String exit, String queue, String inputs) {
+  String companionCompareAmendSource(
+    String deadline,
+    String exit,
+    String queue,
+    String inputs,
+  ) {
     return 'Ubah perbandingan ini: $deadline; $exit; $queue; $inputs. Biarkan kedua file asli tidak berubah.';
   }
 
@@ -7566,21 +8179,24 @@ class L10nId extends L10n {
       'Sebutkan empat struk, nama buku kerja baru, dan apakah boleh lanjut setelah Anda pergi. Saya bisa membuat file baru, bukan menimpa yang lama.';
 
   @override
-  String get companionReceiptUnavailable => 'Komputer ini belum bisa menyiapkan tabel struk ini.';
+  String get companionReceiptUnavailable =>
+      'Komputer ini belum bisa menyiapkan tabel struk ini.';
 
   @override
   String get companionReceiptConnect =>
       'Hubungkan komputer asli untuk memilih keempat struk dan folder keluaran. Saya tidak bisa menebak file asli yang belum pernah dipilih.';
 
   @override
-  String get companionReceiptWhich => 'Tabel mana yang harus dihentikan? Buka tugas itu lalu batalkan di sana.';
+  String get companionReceiptWhich =>
+      'Tabel mana yang harus dihentikan? Buka tugas itu lalu batalkan di sana.';
 
   @override
   String get companionReceiptSaveFailed =>
       'Permintaan ini belum berhasil diserahkan. Kata-kata Anda disimpan untuk dicoba lagi.';
 
   @override
-  String get companionReceiptOriginalHost => 'Hubungkan lagi komputer asli untuk melanjutkan atau memeriksa hasilnya.';
+  String get companionReceiptOriginalHost =>
+      'Hubungkan lagi komputer asli untuk melanjutkan atau memeriksa hasilnya.';
 
   @override
   String get companionReceiptNoInputs =>
@@ -7612,30 +8228,36 @@ class L10nId extends L10n {
   }
 
   @override
-  String get companionReceiptSavedOutput => 'Folder yang pernah dipilih mana yang harus menampung buku kerja baru?';
+  String get companionReceiptSavedOutput =>
+      'Folder yang pernah dipilih mana yang harus menampung buku kerja baru?';
 
   @override
-  String get companionReceiptQueued => 'Tersimpan di ponsel; belum diserahkan ke komputer.';
+  String get companionReceiptQueued =>
+      'Tersimpan di ponsel; belum diserahkan ke komputer.';
 
   @override
-  String get companionReceiptRunning => 'Komputer menerima permintaan; buku kerja belum siap.';
+  String get companionReceiptRunning =>
+      'Komputer menerima permintaan; buku kerja belum siap.';
 
   @override
-  String get companionReceiptDone => 'Buku kerja baru siap dan kolom yang diminta sudah diverifikasi.';
+  String get companionReceiptDone =>
+      'Buku kerja baru siap dan kolom yang diminta sudah diverifikasi.';
 
   @override
   String get companionReceiptPartial =>
       'Buku kerja baru siap, dengan kolom yang belum diverifikasi dicatat di dalamnya.';
 
   @override
-  String get companionReceiptCancelled => 'Tidak ada pekerjaan lanjutan. Buku kerja yang sudah ditulis tetap ada.';
+  String get companionReceiptCancelled =>
+      'Tidak ada pekerjaan lanjutan. Buku kerja yang sudah ditulis tetap ada.';
 
   @override
   String get companionReceiptFailed =>
       'Buku kerja baru tidak bisa diserahkan. Hasil pengamatan yang sudah ada tetap tercantum di bawah.';
 
   @override
-  String get companionReceiptWaiting => 'Tugas ini menunggu apa yang dibutuhkan; buku kerja belum siap.';
+  String get companionReceiptWaiting =>
+      'Tugas ini menunggu apa yang dibutuhkan; buku kerja belum siap.';
 
   @override
   String get companionReceiptUnknown =>
@@ -7680,7 +8302,8 @@ class L10nId extends L10n {
   String get companionReceiptUnread => 'File asli ini belum dibaca sepenuhnya.';
 
   @override
-  String get companionReceiptParseFailed => 'Teks tidak bisa diekstraksi sepenuhnya dari file asli ini.';
+  String get companionReceiptParseFailed =>
+      'Teks tidak bisa diekstraksi sepenuhnya dari file asli ini.';
 
   @override
   String get companionReceiptChanged =>
@@ -7701,7 +8324,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get companionReceiptFieldUnknown => 'teks asli tidak menetapkan kolom ini';
+  String get companionReceiptFieldUnknown =>
+      'teks asli tidak menetapkan kolom ini';
 
   @override
   String companionReceiptSourcePosition(String from, String to) {
@@ -7752,22 +8376,28 @@ class L10nId extends L10n {
       'Tidak ada lapisan teks yang bisa dipakai. Kolom dalam gambar tetap belum diverifikasi.';
 
   @override
-  String get companionReceiptPassword => 'File asli memerlukan kata sandi dan tidak bisa dibaca.';
+  String get companionReceiptPassword =>
+      'File asli memerlukan kata sandi dan tidak bisa dibaca.';
 
   @override
-  String get companionReceiptPdfUnavailable => 'Komputer ini belum bisa mengekstrak teks PDF.';
+  String get companionReceiptPdfUnavailable =>
+      'Komputer ini belum bisa mengekstrak teks PDF.';
 
   @override
-  String get companionReceiptLimit => 'File melebihi batas ukuran, halaman, atau teks untuk tugas ini.';
+  String get companionReceiptLimit =>
+      'File melebihi batas ukuran, halaman, atau teks untuk tugas ini.';
 
   @override
-  String get companionReceiptDateUnknown => 'Tanggal lengkap tidak bisa diverifikasi, atau tanggalnya ambigu.';
+  String get companionReceiptDateUnknown =>
+      'Tanggal lengkap tidak bisa diverifikasi, atau tanggalnya ambigu.';
 
   @override
-  String get companionReceiptItemUnknown => 'Keterangan item yang jelas tidak bisa diverifikasi.';
+  String get companionReceiptItemUnknown =>
+      'Keterangan item yang jelas tidak bisa diverifikasi.';
 
   @override
-  String get companionReceiptAmountUnknown => 'Jumlah atau mata uang tidak bisa dipastikan.';
+  String get companionReceiptAmountUnknown =>
+      'Jumlah atau mata uang tidak bisa dipastikan.';
 
   @override
   String get companionReceiptKeepOutput => 'Pakai folder keluaran asli';
@@ -7777,7 +8407,8 @@ class L10nId extends L10n {
       'Buku kerja dari kesepakatan sebelumnya ditemukan; kesepakatan baru belum selesai.';
 
   @override
-  String get companionLegacyConversation => 'Percakapan lama (karakter tidak tercatat)';
+  String get companionLegacyConversation =>
+      'Percakapan lama (karakter tidak tercatat)';
 
   @override
   String get companionScreen => 'Tonton layar bersamaku';
@@ -7787,11 +8418,45 @@ class L10nId extends L10n {
       'Dia menonton layar bersama Anda dan menyapa saat ada yang menarik perhatiannya; layarnya sendiri tidak disimpan, hanya beberapa komentar terakhirnya';
 
   @override
+  String get companionScreenSwitch => 'Biarkan dia menonton bersama Anda';
+
+  @override
   String get companionScreenNeedsAccess =>
       'Aktifkan dulu layanan aksesibilitas kontrol ponsel, atau biarkan dia merekam layar';
 
   @override
   String get companionScreenAllowProjection => 'Izinkan perekaman layar';
+
+  @override
+  String get companionScreenOpenAccessibility =>
+      'Aktifkan aksesibilitas (disarankan)';
+
+  @override
+  String get companionScreenOpenAccessibilityHint =>
+      'Membaca layar lebih baik dan bisa melihat gambar';
+
+  @override
+  String companionScreenMuted(String time) {
+    return 'Senyap sampai $time';
+  }
+
+  @override
+  String get companionScreenUnmute => 'Lanjutkan sekarang';
+
+  @override
+  String get companionScreenStatusOff => 'Mati';
+
+  @override
+  String companionScreenStatusWatching(String frequency) {
+    return 'Menonton · $frequency';
+  }
+
+  @override
+  String get companionScreenStatusBlind =>
+      'Tidak bisa melihat layar — ketuk untuk mengizinkan';
+
+  @override
+  String get companionScreenStatusAway => 'Aktifkan “Tetap bersamaku” dulu';
 
   @override
   String get companionScreenVision => 'Izinkan gambar layar';
@@ -7808,6 +8473,17 @@ class L10nId extends L10n {
   String get companionScreenVisionModel => 'Model untuk gambar layar';
 
   @override
+  String get companionScreenMemory => 'Ingat apa yang Anda tonton bersama';
+
+  @override
+  String get companionScreenMemoryHint =>
+      'Apa yang Anda lihat bersama, apa yang dia katakan, dan bagaimana Anda menjawab menjadi memori bersama dan buku hariannya';
+
+  @override
+  String get companionScreenMemoryNotSaved =>
+      'Pilihan ini tidak tersimpan dan bisa kembali setelah mulai ulang';
+
+  @override
   String get companionScreenVisionChoose => 'Pilih model yang menerima gambar';
 
   @override
@@ -7815,7 +8491,8 @@ class L10nId extends L10n {
       'Model terpilih bisa melihat gambar; gambar hanya dikirim saat pengenalan teks di perangkat aktif, dan tidak pernah disimpan';
 
   @override
-  String get companionScreenVisionChecking => 'Memeriksa model terpilih; untuk sementara teks saja';
+  String get companionScreenVisionChecking =>
+      'Memeriksa model terpilih; untuk sementara teks saja';
 
   @override
   String get companionScreenVisionUnavailable =>
@@ -7834,7 +8511,8 @@ class L10nId extends L10n {
   String get companionScreenNormal => 'Normal';
 
   @override
-  String get companionScreenNormalHint => 'Satu kata saat ada yang menarik perhatiannya';
+  String get companionScreenNormalHint =>
+      'Satu kata saat ada yang menarik perhatiannya';
 
   @override
   String get companionScreenChatty => 'Banyak bicara';
@@ -7846,7 +8524,8 @@ class L10nId extends L10n {
   String get companionScreenLive => 'Langsung';
 
   @override
-  String get companionScreenLiveHint => 'Terus menonton dan bisa menyapa beberapa kali per menit';
+  String get companionScreenLiveHint =>
+      'Terus menonton dan bisa menyapa beberapa kali per menit';
 
   @override
   String get companionScreenPerHour => 'Maksimal kalimat per jam';
@@ -7855,11 +8534,26 @@ class L10nId extends L10n {
   String get companionScreenPerHourNone => 'Tanpa batas';
 
   @override
-  String get companionScreenUsageAccess => 'Beritahu dia aplikasi apa yang Anda pakai';
+  String companionScreenPerHourCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get companionScreenUsageAccess =>
+      'Beritahu dia aplikasi apa yang Anda pakai';
+
+  @override
+  String get companionScreenUsageAccessHint =>
+      'Perekaman layar memerlukan ini untuk mengetahui aplikasi yang sedang Anda buka';
 
   @override
   String companionScreenCost(String amount) {
     return 'Sekitar ¥$amount hari ini';
+  }
+
+  @override
+  String companionScreenCostAtLeast(String amount) {
+    return 'Setidaknya ¥$amount hari ini';
   }
 
   @override
@@ -7870,7 +8564,8 @@ class L10nId extends L10n {
       'Saat aplikasi yang Anda pilih mendapat notifikasi, dia melihatnya dan hanya bicara jika penting';
 
   @override
-  String get companionNoticesNeedsAccess => 'Satu langkah lagi: biarkan DSH Go membaca notifikasi';
+  String get companionNoticesNeedsAccess =>
+      'Satu langkah lagi: biarkan DSH Go membaca notifikasi';
 
   @override
   String get companionNoticesAllow => 'Izinkan';
@@ -7879,7 +8574,8 @@ class L10nId extends L10n {
   String get companionNoticesApps => 'Aplikasi yang dia lihat';
 
   @override
-  String get companionNoticesAppsEmpty => 'Setelah ini aktif, aplikasi yang mengirim notifikasi akan muncul di sini';
+  String get companionNoticesAppsEmpty =>
+      'Setelah ini aktif, aplikasi yang mengirim notifikasi akan muncul di sini';
 
   @override
   String companionNoticesAppCount(int count) {
@@ -7897,7 +8593,12 @@ class L10nId extends L10n {
 
   @override
   String companionNoticesToday(int received, int said) {
-    String _temp0 = intl.Intl.pluralLogic(said, locale: localeName, other: '$said kali', one: 'satu kali');
+    String _temp0 = intl.Intl.pluralLogic(
+      said,
+      locale: localeName,
+      other: '$said kali',
+      one: 'satu kali',
+    );
     return '$received notifikasi masuk hari ini · dia menyapa $_temp0';
   }
 
@@ -7912,7 +8613,8 @@ class L10nId extends L10n {
   String get companionNoticeLevelOff => 'Nonaktif';
 
   @override
-  String get companionNoticeLevelOffHint => 'Dia tidak membaca notifikasi aplikasi ini';
+  String get companionNoticeLevelOffHint =>
+      'Dia tidak membaca notifikasi aplikasi ini';
 
   @override
   String get companionNoticeLevelGlance => 'Sekilas';
@@ -7925,7 +8627,8 @@ class L10nId extends L10n {
   String get companionNoticeLevelRemember => 'Ingat';
 
   @override
-  String get companionNoticeLevelRememberHint => 'Berita yang layak disimpan, ia catat';
+  String get companionNoticeLevelRememberHint =>
+      'Berita yang layak disimpan, ia catat';
 
   @override
   String get companionMemoryAll => 'Semua';
@@ -7937,7 +8640,8 @@ class L10nId extends L10n {
   String get companionMemoryNoticesClear => 'Hapus semua';
 
   @override
-  String get companionMemoryNoticesClearTitle => 'Lupakan apa yang dia lihat di notifikasi?';
+  String get companionMemoryNoticesClearTitle =>
+      'Lupakan apa yang dia lihat di notifikasi?';
 
   @override
   String get companionMemoryNoticesClearBody =>
@@ -8011,7 +8715,8 @@ class L10nId extends L10n {
   String get companionRawKept => 'Oke, kata-kata aslinya tetap ada.';
 
   @override
-  String get companionRawEraseGone => 'Sudah terlambat kali ini; kata-kata aslinya masih ada.';
+  String get companionRawEraseGone =>
+      'Sudah terlambat kali ini; kata-kata aslinya masih ada.';
 
   @override
   String get companionSetupWorkshop => 'Cari di Workshop';
@@ -8037,6 +8742,111 @@ class L10nId extends L10n {
   }
 
   @override
+  String get companionMemoryPaused =>
+      'Dia tidak bisa menyimpan memori baru sendiri saat ini';
+
+  @override
+  String get companionMemoryPausedKey =>
+      'Mode ringan memerlukan kunci model di ponsel ini dulu';
+
+  @override
+  String get companionMemoryPausedModel => 'Obrolannya belum punya model';
+
+  @override
+  String get companionMemoryPausedTools =>
+      'Model ini tidak bisa memakai alat memori—coba yang lain';
+
+  @override
+  String get companionMemoryPausedHost =>
+      'Tidak dapat menjangkau host; setelah kembali, dia akan menyusul saat Anda bicara lagi';
+
+  @override
+  String get companionFloatSetup =>
+      'Buka ruangnya untuk menyelesaikan pengaturannya.';
+
+  @override
+  String get companionFloatNotReady => 'Dia belum siap—buka ruangnya.';
+
+  @override
+  String get companionFloatCheckTurn =>
+      'Itu tidak berhasil—buka ruangnya untuk melihat giliran ini.';
+
+  @override
+  String get companionFloatFailed =>
+      'Giliran ini tidak selesai. Buka ruangnya untuk melihat di mana berhentinya.';
+
+  @override
+  String get companionScreenVisionFailed =>
+      'Gambar gagal beberapa kali: pandangan yang gagal kembali ke teks, dan gambar dicoba lagi lain kali';
+
+  @override
+  String get companionAppearanceTitle => 'Tampilan ruangan';
+
+  @override
+  String get companionAppearanceSubtitle => 'Warna aksen, kecerahan, dan latar';
+
+  @override
+  String get companionAppearanceTheme => 'Warna aksen';
+
+  @override
+  String get companionAppearanceFollowApp => 'Ikuti aplikasi';
+
+  @override
+  String get companionAppearanceBrightness => 'Kecerahan';
+
+  @override
+  String get companionAppearanceBackdrop => 'Latar ruangan';
+
+  @override
+  String get companionBackdropTheme => 'Cahaya ambien';
+
+  @override
+  String get companionBackdropWater => 'Pemandangan laut';
+
+  @override
+  String get companionBackdropScene => 'Adegan pilihan';
+
+  @override
+  String get companionBackdropImage => 'Gambar khusus';
+
+  @override
+  String get companionSceneAurora => 'Malam aurora';
+
+  @override
+  String get companionSceneSunset => 'Senja hangat';
+
+  @override
+  String get companionSceneForest => 'Pinus berkabut';
+
+  @override
+  String get companionSceneSakura => 'Bulan sakura';
+
+  @override
+  String get companionBackdropPickImage => 'Pilih gambar';
+
+  @override
+  String get companionBackdropChangeImage => 'Ganti gambar';
+
+  @override
+  String get companionBackdropClearImage => 'Hapus gambar';
+
+  @override
+  String get companionBackdropBlur => 'Blur latar';
+
+  @override
+  String get companionBackdropDim => 'Lapisan latar';
+
+  @override
+  String get companionBackdropImageFailed =>
+      'Tidak bisa memuat gambar itu. Coba file lain.';
+
+  @override
+  String get companionAppearanceReset => 'Atur ulang default';
+
+  @override
+  String get companionSpeechPullHint => 'Tarik ke bawah untuk riwayat';
+
+  @override
   String get automaticDiagnosticsRecover => 'Pulihkan catatan lokal';
 
   @override
@@ -8051,7 +8861,8 @@ class L10nId extends L10n {
       'Nonaktif secara default. Hanya lokal, di latar depan, dan saat engine siap. Kegagalan versi sama digabungkan selama 24 jam. Menonaktifkan menghentikan permintaan baru; data yang sudah dikirim tidak dapat ditarik kembali.';
 
   @override
-  String get automaticDiagnosticsConsentTitle => 'Aktifkan analisis kegagalan otomatis?';
+  String get automaticDiagnosticsConsentTitle =>
+      'Aktifkan analisis kegagalan otomatis?';
 
   @override
   String get automaticDiagnosticsConsent =>
@@ -8064,25 +8875,30 @@ class L10nId extends L10n {
   String get automaticDiagnosticsOff => 'Nonaktif';
 
   @override
-  String get automaticDiagnosticsWaiting => 'Menunggu koneksi lokal, latar depan, dan engine siap';
+  String get automaticDiagnosticsWaiting =>
+      'Menunggu koneksi lokal, latar depan, dan engine siap';
 
   @override
   String get automaticDiagnosticsReady => 'Aktif; menunggu kegagalan baru';
 
   @override
-  String get automaticDiagnosticsCollecting => 'Mengumpulkan fakta kegagalan terstruktur';
+  String get automaticDiagnosticsCollecting =>
+      'Mengumpulkan fakta kegagalan terstruktur';
 
   @override
-  String get automaticDiagnosticsAnalyzing => 'Menganalisis dalam percakapan terpisah (maksimal 2 menit)';
+  String get automaticDiagnosticsAnalyzing =>
+      'Menganalisis dalam percakapan terpisah (maksimal 2 menit)';
 
   @override
   String get automaticDiagnosticsComplete => 'Analisis selesai';
 
   @override
-  String get automaticDiagnosticsCancelled => 'Dihentikan atau terinterupsi; tidak ada retry otomatis';
+  String get automaticDiagnosticsCancelled =>
+      'Dihentikan atau terinterupsi; tidak ada retry otomatis';
 
   @override
-  String get automaticDiagnosticsFailed => 'Analisis gagal; kegagalan ini tidak akan dicoba ulang otomatis';
+  String get automaticDiagnosticsFailed =>
+      'Analisis gagal; kegagalan ini tidak akan dicoba ulang otomatis';
 
   @override
   String get automaticDiagnosticsStoreFailed =>
@@ -8093,14 +8909,16 @@ class L10nId extends L10n {
       'Permintaan penghentian gagal; periksa percakapan laporan dan hentikan secara manual';
 
   @override
-  String get automaticDiagnosticsViewReport => 'Lihat percakapan analisis terbaru';
+  String get automaticDiagnosticsViewReport =>
+      'Lihat percakapan analisis terbaru';
 
   @override
   String get automaticDiagnosticsReportHint =>
       'Hanya terbuka saat diketuk; tidak pernah mengganggu obrolan Anda saat ini. Laporan mungkin masih berjalan atau terinterupsi.';
 
   @override
-  String get automaticDiagnosticsReportTitle => 'Laporan analisis kegagalan otomatis';
+  String get automaticDiagnosticsReportTitle =>
+      'Laporan analisis kegagalan otomatis';
 
   @override
   String get systemImeTitle => 'Diagnostik metode input sistem';
@@ -8116,7 +8934,8 @@ class L10nId extends L10n {
       'Reproduksi dulu, lalu ekspor. Hanya 120 detik terakhir dari jendela utama aplikasi ini: keyboard yang muncul, tinggi, dan area yang ditutupinya (maksimal 64 entri); tanpa teks yang diketik atau log IME sistem.';
 
   @override
-  String get systemImeOhosUnavailable => 'Jendela utama tidak tersedia saat ini; kembali ke obrolan lalu coba lagi';
+  String get systemImeOhosUnavailable =>
+      'Jendela utama tidak tersedia saat ini; kembali ke obrolan lalu coba lagi';
 
   @override
   String get systemImeCollect => 'Ambil peristiwa terbaru';
@@ -8133,7 +8952,8 @@ class L10nId extends L10n {
   String get systemImeNotCollected => 'Belum diambil';
 
   @override
-  String get systemImeCollecting => 'Menunggu persetujuan atau hasil percobaan ini';
+  String get systemImeCollecting =>
+      'Menunggu persetujuan atau hasil percobaan ini';
 
   @override
   String get systemImeRetained => 'Bukti tersimpan';
@@ -8142,10 +8962,12 @@ class L10nId extends L10n {
   String get systemImeNoEvents => 'Tidak ditemukan peristiwa yang cocok';
 
   @override
-  String get systemImeUnavailable => 'Tidak ada kanal istimewa yang dipilih dan aktif';
+  String get systemImeUnavailable =>
+      'Tidak ada kanal istimewa yang dipilih dan aktif';
 
   @override
-  String get systemImeUnsupported => 'Versi atau kanal ini tidak mendukung pengambilan';
+  String get systemImeUnsupported =>
+      'Versi atau kanal ini tidak mendukung pengambilan';
 
   @override
   String get systemImeDenied => 'Percobaan ini tidak disetujui';
@@ -8160,7 +8982,8 @@ class L10nId extends L10n {
   String get systemImeTimeout => 'Pengambilan waktu habis; coba lagi';
 
   @override
-  String get systemImeLimitExceeded => 'Batas pengambilan terlampaui; tidak ada peristiwa yang disimpan';
+  String get systemImeLimitExceeded =>
+      'Batas pengambilan terlampaui; tidak ada peristiwa yang disimpan';
 
   @override
   String get systemImeFailed => 'Pengambilan gagal atau respons tidak valid';
@@ -8186,7 +9009,8 @@ class L10nId extends L10n {
       'Hanya di memori; dihapus saat restart. Pengambilan baru menggantikan bukti lama. Hanya disertakan dalam diagnostik AI manual atau ekspor ZIP. Menghapus tidak menarik kembali snapshot atau file yang sudah diekspor.';
 
   @override
-  String get engineNewChatDefaultsLast => 'Default obrolan baru (pilihan terakhir)';
+  String get engineNewChatDefaultsLast =>
+      'Default obrolan baru (pilihan terakhir)';
 
   @override
   String get engineNewChatDefaultsFixed => 'Default obrolan baru (tetap)';
@@ -8206,7 +9030,8 @@ class L10nId extends L10n {
       'Engine ini hanya mendukung mengingat pilihan terakhir, bukan default tetap. Engine tidak dapat memastikan apakah default tersimpan saat mengganti model.';
 
   @override
-  String get engineNewChatDefaultsUnsupported => 'Host ini tidak memiliki pengaturan model default yang dapat diubah';
+  String get engineNewChatDefaultsUnsupported =>
+      'Host ini tidak memiliki pengaturan model default yang dapat diubah';
 
   @override
   String get engineNewChatDefaultsSelectionUnavailable =>
@@ -8217,7 +9042,8 @@ class L10nId extends L10n {
       'Pengaturan dasar host menentukan tingkat berpikir yang tidak bisa dihapus di sini untuk model non-berpikir. Perbarui konfigurasi host terlebih dahulu.';
 
   @override
-  String get engineNewChatDefaultsSaving => 'Menyimpan dan mengonfirmasi default…';
+  String get engineNewChatDefaultsSaving =>
+      'Menyimpan dan mengonfirmasi default…';
 
   @override
   String get engineNewChatDefaultsUnconfirmed =>
@@ -8264,10 +9090,12 @@ class L10nId extends L10n {
   String get engineAccountBalance => 'Saldo';
 
   @override
-  String get engineAccountBalanceHint => 'Model akun dikenakan biaya ke saldo Anda';
+  String get engineAccountBalanceHint =>
+      'Model akun dikenakan biaya ke saldo Anda';
 
   @override
-  String get engineAccountBalanceEngineOff => 'Mulai engine untuk melihat saldo';
+  String get engineAccountBalanceEngineOff =>
+      'Mulai engine untuk melihat saldo';
 
   @override
   String get engineAccountTopUp => 'Isi saldo';
@@ -8285,16 +9113,19 @@ class L10nId extends L10n {
   String get engineAccountBalanceUnavailable => 'Saldo belum bisa dimuat';
 
   @override
-  String get engineAccountNoKeyNeeded => 'Tidak perlu kunci API saat sudah masuk';
+  String get engineAccountNoKeyNeeded =>
+      'Tidak perlu kunci API saat sudah masuk';
 
   @override
-  String get engineAccountUnsupported => 'Engine ini tidak mendukung masuk dengan akun';
+  String get engineAccountUnsupported =>
+      'Engine ini tidak mendukung masuk dengan akun';
 
   @override
   String get engineAccountSignInDeepSeek => 'Masuk dengan DeepSeek';
 
   @override
-  String get engineAccountAutoStart => 'Proses masuk akan memulai engine otomatis';
+  String get engineAccountAutoStart =>
+      'Proses masuk akan memulai engine otomatis';
 
   @override
   String get engineAccountReplaceKey => 'Ganti kunci';
@@ -8319,7 +9150,8 @@ class L10nId extends L10n {
   String get engineAccountStartingEngine => 'Memulai engine';
 
   @override
-  String get engineAccountOpenSignInNext => 'Halaman masuk akan terbuka berikutnya';
+  String get engineAccountOpenSignInNext =>
+      'Halaman masuk akan terbuka berikutnya';
 
   @override
   String get engineAccountPreparingSignIn => 'Menyiapkan proses masuk';
@@ -8328,7 +9160,8 @@ class L10nId extends L10n {
   String get engineAccountOpenDeepSeekNext => 'Membuka halaman masuk DeepSeek';
 
   @override
-  String get engineAccountFinishInBrowser => 'Selesaikan proses masuk di browser';
+  String get engineAccountFinishInBrowser =>
+      'Selesaikan proses masuk di browser';
 
   @override
   String get engineAccountReturnToDsh => 'Kembali ke DSH Go setelah masuk';
@@ -8361,13 +9194,16 @@ class L10nId extends L10n {
   String get engineAccountSignedOut => 'Sudah keluar';
 
   @override
-  String get engineAccountUsageFact => 'Penggunaan dikenakan biaya ke saldo akun';
+  String get engineAccountUsageFact =>
+      'Penggunaan dikenakan biaya ke saldo akun';
 
   @override
-  String get engineAccountBrowserFact => 'Masuk lewat browser. DSH tidak pernah melihat kata sandi Anda';
+  String get engineAccountBrowserFact =>
+      'Masuk lewat browser. DSH tidak pernah melihat kata sandi Anda';
 
   @override
-  String get engineAccountCredentialsFact => 'Kredensial masuk tetap di ponsel ini';
+  String get engineAccountCredentialsFact =>
+      'Kredensial masuk tetap di ponsel ini';
 
   @override
   String get engineSubagentTitle => 'Subagen';
@@ -8406,10 +9242,12 @@ class L10nId extends L10n {
   String get engineSettingsPluginStopped => 'Plugin tidak berjalan';
 
   @override
-  String get engineSettingsEnablePlugin => 'Aktifkan untuk mengubah pengaturannya';
+  String get engineSettingsEnablePlugin =>
+      'Aktifkan untuk mengubah pengaturannya';
 
   @override
-  String get engineSettingsNoEditableFields => 'Tidak ada pengaturan yang bisa diubah di sini';
+  String get engineSettingsNoEditableFields =>
+      'Tidak ada pengaturan yang bisa diubah di sini';
 
   @override
   String get engineFieldRestoreDefault => 'Kembalikan ke default';
@@ -8427,7 +9265,8 @@ class L10nId extends L10n {
   String get engineFieldShow => 'Tampilkan';
 
   @override
-  String get engineFieldFromEnvironment => 'Disediakan oleh lingkungan saat mulai';
+  String get engineFieldFromEnvironment =>
+      'Disediakan oleh lingkungan saat mulai';
 
   @override
   String get engineFieldItem => 'item';
@@ -8454,7 +9293,8 @@ class L10nId extends L10n {
   String get engineGeneralMissing => 'Host ini tidak memiliki pengaturan umum';
 
   @override
-  String get engineSettingsVersionRequired => 'Memerlukan DSH 0.2.1 atau lebih baru';
+  String get engineSettingsVersionRequired =>
+      'Memerlukan DSH 0.2.1 atau lebih baru';
 
   @override
   String get engineGeneralWebDisplay => 'Tampilan web';
@@ -8530,13 +9370,15 @@ class L10nId extends L10n {
   String get engineFieldCountUnit => 'item';
 
   @override
-  String get engineSubagentAllowModelChoice => 'Izinkan AI memilih model subagen';
+  String get engineSubagentAllowModelChoice =>
+      'Izinkan AI memilih model subagen';
 
   @override
   String get engineSubagentAllowedModels => 'Model yang tersedia';
 
   @override
-  String get engineAgentMaxParallelCalls => 'Panggilan alat paralel per langkah';
+  String get engineAgentMaxParallelCalls =>
+      'Panggilan alat paralel per langkah';
 
   @override
   String get engineFieldSearchProvider => 'Layanan pencarian';
@@ -8569,7 +9411,8 @@ class L10nId extends L10n {
   String get engineFieldResultsUnit => 'hasil';
 
   @override
-  String get engineSearchSendOriginalQuestion => 'Sertakan pertanyaan asli Anda dalam pencarian';
+  String get engineSearchSendOriginalQuestion =>
+      'Sertakan pertanyaan asli Anda dalam pencarian';
 
   @override
   String get engineChatLogUpload => 'Unggah log obrolan ke DeepSeek';
@@ -8590,7 +9433,8 @@ class L10nId extends L10n {
   String get engineTranslationFollowLanguage => 'Ikuti bahasa antarmuka';
 
   @override
-  String get engineTranslationLanguageHint => 'Masukkan auto atau kode bahasa, seperti zh, en, atau ja';
+  String get engineTranslationLanguageHint =>
+      'Masukkan auto atau kode bahasa, seperti zh, en, atau ja';
 
   @override
   String get enginePluginIndexSources => 'Sumber indeks';
@@ -8812,16 +9656,19 @@ class L10nId extends L10n {
   String get engineFieldConfigured => 'Sudah dikonfigurasi';
 
   @override
-  String get engineSettingsMissing => 'Host ini tidak memiliki pengaturan tersebut';
+  String get engineSettingsMissing =>
+      'Host ini tidak memiliki pengaturan tersebut';
 
   @override
-  String get engineSettingsPluginDisabled => 'Plugin yang diperlukan belum diaktifkan';
+  String get engineSettingsPluginDisabled =>
+      'Plugin yang diperlukan belum diaktifkan';
 
   @override
   String get engineSettingsReadOnly => 'Pengaturan engine bersifat hanya baca';
 
   @override
-  String get engineSubagentSavedUnavailable => 'Tersimpan tetapi saat ini tidak tersedia';
+  String get engineSubagentSavedUnavailable =>
+      'Tersimpan tetapi saat ini tidak tersedia';
 
   @override
   String get engineSubagentKeepOneModel => 'Pertahankan setidaknya satu model';
@@ -8870,7 +9717,8 @@ class L10nId extends L10n {
   String get engineProviderIssues => 'Masalah';
 
   @override
-  String get engineProviderRejectedConfig => 'Engine menolak beberapa pengaturan';
+  String get engineProviderRejectedConfig =>
+      'Engine menolak beberapa pengaturan';
 
   @override
   String get engineProviderConnection => 'Koneksi';
@@ -8896,13 +9744,16 @@ class L10nId extends L10n {
       'Gunakan huruf, angka, atau simbol token HTTP pada nama header; tanpa spasi atau titik dua';
 
   @override
-  String get engineProviderHeaderReserved => 'User-Agent ditetapkan oleh engine; hapus header ini';
+  String get engineProviderHeaderReserved =>
+      'User-Agent ditetapkan oleh engine; hapus header ini';
 
   @override
-  String get engineProviderHeaderLocked => 'Dikelola oleh engine; pengaturan yang ada tetap dipertahankan';
+  String get engineProviderHeaderLocked =>
+      'Dikelola oleh engine; pengaturan yang ada tetap dipertahankan';
 
   @override
-  String get engineProviderHeaderDuplicate => 'Nama header harus unik (tanpa membedakan huruf besar/kecil)';
+  String get engineProviderHeaderDuplicate =>
+      'Nama header harus unik (tanpa membedakan huruf besar/kecil)';
 
   @override
   String get engineProviderHeaderInvalidValue =>
@@ -8918,13 +9769,15 @@ class L10nId extends L10n {
   String get engineProviderNoModels => 'Belum ada model';
 
   @override
-  String get engineProviderWebConfigured => 'Dikonfigurasi di DSH Web. Anda bisa melihat atau menghapusnya di sini';
+  String get engineProviderWebConfigured =>
+      'Dikonfigurasi di DSH Web. Anda bisa melihat atau menghapusnya di sini';
 
   @override
   String get engineProviderDelete => 'Hapus penyedia';
 
   @override
-  String get engineProviderConfigFile => 'Disediakan oleh file konfigurasi engine. Tidak bisa dihapus di sini';
+  String get engineProviderConfigFile =>
+      'Disediakan oleh file konfigurasi engine. Tidak bisa dihapus di sini';
 
   @override
   String get engineProviderTesting => 'Menguji';
@@ -8936,7 +9789,8 @@ class L10nId extends L10n {
   String get engineProviderResponseTitle => 'Uji respons';
 
   @override
-  String get engineProviderResponseTestHint => 'Kirim satu permintaan kecil ke setiap model';
+  String get engineProviderResponseTestHint =>
+      'Kirim satu permintaan kecil ke setiap model';
 
   @override
   String get engineProviderResponseIntro =>
@@ -8972,19 +9826,24 @@ class L10nId extends L10n {
   String get engineProviderResponseTimeout => 'Tidak ada respons · waktu habis';
 
   @override
-  String get engineProviderResponseNetwork => 'Tidak ada respons · jaringan gagal';
+  String get engineProviderResponseNetwork =>
+      'Tidak ada respons · jaringan gagal';
 
   @override
-  String get engineProviderResponseUnauthorized => 'Tidak ada respons · kunci ditolak';
+  String get engineProviderResponseUnauthorized =>
+      'Tidak ada respons · kunci ditolak';
 
   @override
-  String get engineProviderResponsePayment => 'Tidak ada respons · perlu pembayaran';
+  String get engineProviderResponsePayment =>
+      'Tidak ada respons · perlu pembayaran';
 
   @override
-  String get engineProviderResponseNotFound => 'Tidak ada respons · model tidak ditemukan';
+  String get engineProviderResponseNotFound =>
+      'Tidak ada respons · model tidak ditemukan';
 
   @override
-  String get engineProviderResponseRateLimited => 'Tidak ada respons · batas/kuota';
+  String get engineProviderResponseRateLimited =>
+      'Tidak ada respons · batas/kuota';
 
   @override
   String engineProviderResponseHttp(int status) {
@@ -8992,22 +9851,27 @@ class L10nId extends L10n {
   }
 
   @override
-  String get engineProviderResponseNoModels => 'Penyedia ini belum punya model.';
+  String get engineProviderResponseNoModels =>
+      'Penyedia ini belum punya model.';
 
   @override
-  String get engineProviderResponseUnknownProtocol => 'Protokol penyedia tidak dikenal.';
+  String get engineProviderResponseUnknownProtocol =>
+      'Protokol penyedia tidak dikenal.';
 
   @override
-  String get engineProviderResponseKeyHint => 'Isi jika kunci API belum tersimpan di ponsel';
+  String get engineProviderResponseKeyHint =>
+      'Isi jika kunci API belum tersimpan di ponsel';
 
   @override
-  String get engineProviderResponseKeyStored => 'Kosongkan untuk memakai kunci yang tersimpan';
+  String get engineProviderResponseKeyStored =>
+      'Kosongkan untuk memakai kunci yang tersimpan';
 
   @override
   String get engineProviderKeyFirst => 'Masukkan kunci API terlebih dahulu';
 
   @override
-  String get engineProviderNoDiscoveredModels => 'Layanan tidak mencantumkan model apa pun. Tambahkan manual.';
+  String get engineProviderNoDiscoveredModels =>
+      'Layanan tidak mencantumkan model apa pun. Tambahkan manual.';
 
   @override
   String get engineProviderNeedModel => 'Tambahkan setidaknya satu model';
@@ -9028,7 +9892,8 @@ class L10nId extends L10n {
   String get engineProviderCompatibleProtocol => 'Protokol yang kompatibel';
 
   @override
-  String get engineProviderKeepStoredKey => 'Tersimpan. Biarkan kosong untuk mempertahankannya';
+  String get engineProviderKeepStoredKey =>
+      'Tersimpan. Biarkan kosong untuk mempertahankannya';
 
   @override
   String get engineProviderSaving => 'Menyimpan';
@@ -9091,13 +9956,16 @@ class L10nId extends L10n {
   String get engineProvidersNotConnected => 'Belum terhubung ke engine';
 
   @override
-  String get engineProvidersStartEngine => 'Mulai engine untuk menambah penyedia';
+  String get engineProvidersStartEngine =>
+      'Mulai engine untuk menambah penyedia';
 
   @override
-  String get engineProvidersUnsupported => 'Host ini tidak mendukung penyedia kustom';
+  String get engineProvidersUnsupported =>
+      'Host ini tidak mendukung penyedia kustom';
 
   @override
-  String get engineProvidersNotConfiguredHere => 'Belum dikonfigurasi di host ini';
+  String get engineProvidersNotConfiguredHere =>
+      'Belum dikonfigurasi di host ini';
 
   @override
   String get engineProvidersSigningIn => 'Sedang masuk…';
@@ -9118,7 +9986,8 @@ class L10nId extends L10n {
   String get engineSubscriptionUseAnotherAccount => 'Gunakan akun lain';
 
   @override
-  String get engineSubscriptionPlanNotEnabled => 'Izin ini tidak mengizinkan model langganan ChatGPT.';
+  String get engineSubscriptionPlanNotEnabled =>
+      'Izin ini tidak mengizinkan model langganan ChatGPT.';
 
   @override
   String get engineSubscriptionRevocationUnconfirmed =>
@@ -9131,13 +10000,16 @@ class L10nId extends L10n {
   String get engineProvidersCustom => 'Kustom';
 
   @override
-  String get engineProvidersCompatibleHint => 'Layanan yang kompatibel dengan OpenAI dan Anthropic';
+  String get engineProvidersCompatibleHint =>
+      'Layanan yang kompatibel dengan OpenAI dan Anthropic';
 
   @override
-  String get engineProvidersReadOnly => 'Pengaturan engine bersifat hanya baca. Penyedia tidak dapat ditambahkan';
+  String get engineProvidersReadOnly =>
+      'Pengaturan engine bersifat hanya baca. Penyedia tidak dapat ditambahkan';
 
   @override
-  String get engineSubscriptionSignOutBody => 'Model-modelnya akan dihapus dari pemilih model.';
+  String get engineSubscriptionSignOutBody =>
+      'Model-modelnya akan dihapus dari pemilih model.';
 
   @override
   String get engineSubscriptionNoModels => 'Tidak ada model';
@@ -9194,7 +10066,12 @@ class L10nId extends L10n {
 
   @override
   String engineLayerCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tingkat', one: '1 tingkat');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tingkat',
+      one: '1 tingkat',
+    );
     return '$_temp0';
   }
 
@@ -9230,7 +10107,12 @@ class L10nId extends L10n {
 
   @override
   String engineFieldByteCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count byte', one: '1 byte');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count byte',
+      one: '1 byte',
+    );
     return '$_temp0';
   }
 
@@ -9323,7 +10205,12 @@ class L10nId extends L10n {
 
   @override
   String engineProviderModelCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Model · $count', one: 'Model · 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Model · $count',
+      one: 'Model · 1',
+    );
     return '$_temp0';
   }
 
@@ -9377,13 +10264,23 @@ class L10nId extends L10n {
 
   @override
   String engineProviderModels(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count model', one: '1 model');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count model',
+      one: '1 model',
+    );
     return '$_temp0';
   }
 
   @override
   String engineProvidersSummary(int total, int ready) {
-    String _temp0 = intl.Intl.pluralLogic(total, locale: localeName, other: '$total penyedia', one: '1 penyedia');
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total penyedia',
+      one: '1 penyedia',
+    );
     return '$_temp0 · $ready siap';
   }
 
@@ -9419,19 +10316,34 @@ class L10nId extends L10n {
 
   @override
   String engineFieldItemCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
   @override
   String engineFieldUseCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kali', one: '1 kali');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kali',
+      one: '1 kali',
+    );
     return '$_temp0';
   }
 
   @override
   String engineFieldResultCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hasil', one: '1 hasil');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hasil',
+      one: '1 hasil',
+    );
     return '$_temp0';
   }
 
@@ -9506,14 +10418,21 @@ class L10nId extends L10n {
   String get engineFieldEditOnWeb => 'Ubah item ini di web';
 
   @override
-  String get engineSettingsHostChanged => 'Host berubah. Buka ulang pengaturan ini untuk mengubahnya.';
+  String get engineSettingsHostChanged =>
+      'Host berubah. Buka ulang pengaturan ini untuk mengubahnya.';
 
   @override
-  String get engineSecretTargetChanged => 'Kolom ini berubah. Buka ulang untuk mengubahnya.';
+  String get engineSecretTargetChanged =>
+      'Kolom ini berubah. Buka ulang untuk mengubahnya.';
 
   @override
   String engineSettingsGroupCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pengaturan', one: '1 pengaturan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pengaturan',
+      one: '1 pengaturan',
+    );
     return '$_temp0';
   }
 
@@ -9524,19 +10443,22 @@ class L10nId extends L10n {
   String get engineProviderPresetNone => 'Manual';
 
   @override
-  String get engineProviderPresetHint => 'Mengisi nama dan Base URL. API key tetap diisi sendiri.';
+  String get engineProviderPresetHint =>
+      'Mengisi nama dan Base URL. API key tetap diisi sendiri.';
 
   @override
   String get engineProviderPresetSearchHint => 'Cari preset…';
 
   @override
-  String get featuresCordisSubtitle => 'Plugin dinamis · Dihapus saat engine dimulai ulang';
+  String get featuresCordisSubtitle =>
+      'Plugin dinamis · Dihapus saat engine dimulai ulang';
 
   @override
   String get featuresCordisUnavailable => 'Cordis tidak tersedia di sini';
 
   @override
-  String get featuresCordisRemoteUnavailable => 'Tidak tersedia melalui DSH Remote';
+  String get featuresCordisRemoteUnavailable =>
+      'Tidak tersedia melalui DSH Remote';
 
   @override
   String get featuresCordisReadFailed => 'Gagal memuat plugin';
@@ -9589,13 +10511,15 @@ class L10nId extends L10n {
   String get featuresPresetDuplicate => 'Duplikat preset';
 
   @override
-  String get featuresPresetDefaultDeleteHint => 'Jadikan preset lain sebagai default untuk obrolan baru dulu';
+  String get featuresPresetDefaultDeleteHint =>
+      'Jadikan preset lain sebagai default untuk obrolan baru dulu';
 
   @override
   String get featuresAgentPresets => 'Preset agen';
 
   @override
-  String get featuresAgentPresetsSubtitle => 'Alat dan perilaku untuk obrolan baru';
+  String get featuresAgentPresetsSubtitle =>
+      'Alat dan perilaku untuk obrolan baru';
 
   @override
   String get featuresNew => 'Baru';
@@ -9679,7 +10603,8 @@ class L10nId extends L10n {
   String get featuresPermissionFullAccessHint => 'Jalankan tanpa bertanya';
 
   @override
-  String get featuresPermissionAutoReviewHint => 'Model meninjau setiap tindakan dan bertanya jika ragu';
+  String get featuresPermissionAutoReviewHint =>
+      'Model meninjau setiap tindakan dan bertanya jika ragu';
 
   @override
   String get featuresPresetStandard => 'Mode standar';
@@ -9694,16 +10619,20 @@ class L10nId extends L10n {
   String get featuresPresetCreator => 'Mode kreator';
 
   @override
-  String get featuresPresetStandardDescription => 'Kode, file, dan riset untuk sebagian besar tugas';
+  String get featuresPresetStandardDescription =>
+      'Kode, file, dan riset untuk sebagian besar tugas';
 
   @override
-  String get featuresPresetPtcDescription => 'Panggil alat secara batch, lalu saring, analisis, dan rangkum';
+  String get featuresPresetPtcDescription =>
+      'Panggil alat secara batch, lalu saring, analisis, dan rangkum';
 
   @override
-  String get featuresPresetMinimalDescription => 'Hanya terminal dan penampil gambar, untuk pengujian dan perbandingan';
+  String get featuresPresetMinimalDescription =>
+      'Hanya terminal dan penampil gambar, untuk pengujian dan perbandingan';
 
   @override
-  String get featuresPresetCreatorDescription => 'Minta agen menulis plugin untuk menyesuaikan DSH';
+  String get featuresPresetCreatorDescription =>
+      'Minta agen menulis plugin untuk menyesuaikan DSH';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -9728,11 +10657,17 @@ class L10nId extends L10n {
   String get featuresJobsEmpty => 'Tidak ada tugas latar belakang';
 
   @override
-  String get featuresJobsEmptyHint => 'Perintah seperti server pengembangan muncul di sini';
+  String get featuresJobsEmptyHint =>
+      'Perintah seperti server pengembangan muncul di sini';
 
   @override
   String featuresJobsEndedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Berakhir · $count', one: 'Berakhir · 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Berakhir · $count',
+      one: 'Berakhir · 1',
+    );
     return '$_temp0';
   }
 
@@ -9778,7 +10713,8 @@ class L10nId extends L10n {
   String get featuresPermissionAutoTitle => 'Aktifkan tinjauan otomatis?';
 
   @override
-  String get featuresPermissionAutoWarning => 'Model yang memutuskan apakah setiap tindakan diizinkan. Bisa salah.';
+  String get featuresPermissionAutoWarning =>
+      'Model yang memutuskan apakah setiap tindakan diizinkan. Bisa salah.';
 
   @override
   String get featuresSwitchFailed => 'Gagal beralih';
@@ -9794,7 +10730,8 @@ class L10nId extends L10n {
   String get featuresPermissionsReadFailed => 'Gagal memuat izin';
 
   @override
-  String get featuresPermissionCustomHint => 'Memilih preset menggantikan izin kustom Anda';
+  String get featuresPermissionCustomHint =>
+      'Memilih preset menggantikan izin kustom Anda';
 
   @override
   String get featuresModuleInstructions => 'Instruksi ruang kerja';
@@ -9896,7 +10833,8 @@ class L10nId extends L10n {
   String get featuresPresetIdLength => 'Maksimal 40 karakter';
 
   @override
-  String get featuresPresetIdFormat => 'Gunakan huruf kecil, angka, dan tanda hubung';
+  String get featuresPresetIdFormat =>
+      'Gunakan huruf kecil, angka, dan tanda hubung';
 
   @override
   String get featuresPresetIdTaken => 'ID ini sudah dipakai';
@@ -9928,10 +10866,12 @@ class L10nId extends L10n {
   String get featuresPresetDescription => 'Deskripsi';
 
   @override
-  String get featuresPresetDescriptionHint => 'Jelaskan kegunaannya dalam satu kalimat';
+  String get featuresPresetDescriptionHint =>
+      'Jelaskan kegunaannya dalam satu kalimat';
 
   @override
-  String get featuresPresetConfigReadFailed => 'Gagal memuat konfigurasi preset';
+  String get featuresPresetConfigReadFailed =>
+      'Gagal memuat konfigurasi preset';
 
   @override
   String get featuresPresetCreateTitle => 'Preset agen baru';
@@ -9961,7 +10901,8 @@ class L10nId extends L10n {
   String get featuresPresetSystemPrompt => 'Prompt sistem';
 
   @override
-  String get featuresPresetSystemPromptHint => 'Siapa Anda dan bagaimana Anda bekerja';
+  String get featuresPresetSystemPromptHint =>
+      'Siapa Anda dan bagaimana Anda bekerja';
 
   @override
   String get featuresPresetReplaceSystemPrompt => 'Ganti seluruh prompt sistem';
@@ -9994,7 +10935,8 @@ class L10nId extends L10n {
   String get featuresCronRequired => 'Masukkan ekspresi Cron 5 bidang';
 
   @override
-  String get featuresCronWhitespace => 'Tidak boleh ada spasi di awal atau akhir';
+  String get featuresCronWhitespace =>
+      'Tidak boleh ada spasi di awal atau akhir';
 
   @override
   String featuresCronFieldCount(int count) {
@@ -10090,12 +11032,20 @@ class L10nId extends L10n {
   }
 
   @override
-  String featuresCronMonthDaysAndWeekdays(String days, String weekdays, String months) {
+  String featuresCronMonthDaysAndWeekdays(
+    String days,
+    String weekdays,
+    String months,
+  ) {
     return 'Setiap bulan pada $days, jika $weekdays$months';
   }
 
   @override
-  String featuresCronMonthDaysOrWeekdays(String days, String weekdays, String months) {
+  String featuresCronMonthDaysOrWeekdays(
+    String days,
+    String weekdays,
+    String months,
+  ) {
     return 'Setiap bulan pada $days atau $weekdays$months';
   }
 
@@ -10109,7 +11059,12 @@ class L10nId extends L10n {
 
   @override
   String featuresCronEveryMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Setiap $count menit', one: 'Setiap menit');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Setiap $count menit',
+      one: 'Setiap menit',
+    );
     return '$_temp0';
   }
 
@@ -10139,7 +11094,12 @@ class L10nId extends L10n {
 
   @override
   String featuresCronEveryHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Setiap $count jam', one: 'Setiap jam');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Setiap $count jam',
+      one: 'Setiap jam',
+    );
     return '$_temp0';
   }
 
@@ -10188,7 +11148,8 @@ class L10nId extends L10n {
   String get featuresMinimumMinute => 'Minimal 1 menit';
 
   @override
-  String get featuresTimeDoesNotExist => 'Waktu ini tidak ada di zona waktu ini';
+  String get featuresTimeDoesNotExist =>
+      'Waktu ini tidak ada di zona waktu ini';
 
   @override
   String get featuresChooseFutureTime => 'Pilih waktu yang akan datang';
@@ -10250,7 +11211,8 @@ class L10nId extends L10n {
   String get featuresScheduleInstruction => 'Instruksi';
 
   @override
-  String get featuresScheduleInstructionHint => 'Misalnya: Rangkum commit kemarin untuk saya';
+  String get featuresScheduleInstructionHint =>
+      'Misalnya: Rangkum commit kemarin untuk saya';
 
   @override
   String get featuresScheduleRunTime => 'Waktu berjalan';
@@ -10300,13 +11262,16 @@ class L10nId extends L10n {
   String get featuresScheduleNotFound => 'Otomatisasi ini sudah tidak ada';
 
   @override
-  String get featuresScheduleEndedError => 'Otomatisasi ini telah berakhir dan tidak bisa diedit';
+  String get featuresScheduleEndedError =>
+      'Otomatisasi ini telah berakhir dan tidak bisa diedit';
 
   @override
-  String get featuresScheduleConflict => 'Otomatisasi ini baru saja berubah. Kembali lalu coba lagi.';
+  String get featuresScheduleConflict =>
+      'Otomatisasi ini baru saja berubah. Kembali lalu coba lagi.';
 
   @override
-  String get featuresScheduleInvalidPrompt => 'Masukkan nama dan instruksi. Nama maksimal 120 karakter.';
+  String get featuresScheduleInvalidPrompt =>
+      'Masukkan nama dan instruksi. Nama maksimal 120 karakter.';
 
   @override
   String get featuresScheduleInvalidTime => 'Waktu berjalan tidak valid';
@@ -10318,7 +11283,8 @@ class L10nId extends L10n {
   String get featuresScheduleTimeOutOfRange => 'Waktu di luar rentang';
 
   @override
-  String get featuresScheduleSubagentError => 'Obrolan ini tidak bisa menerima otomatisasi';
+  String get featuresScheduleSubagentError =>
+      'Obrolan ini tidak bisa menerima otomatisasi';
 
   @override
   String get featuresEvery => 'Setiap';
@@ -10529,7 +11495,8 @@ class L10nId extends L10n {
   String get featuresSchedulesEmpty => 'Belum ada otomatisasi';
 
   @override
-  String get featuresSchedulesEmptyHint => 'Kirim ke obrolan dan jalankan otomatis pada waktu yang dijadwalkan';
+  String get featuresSchedulesEmptyHint =>
+      'Kirim ke obrolan dan jalankan otomatis pada waktu yang dijadwalkan';
 
   @override
   String get featuresScheduleNewTask => 'Otomatisasi baru';
@@ -10547,14 +11514,20 @@ class L10nId extends L10n {
   String get featuresSchedules => 'Otomatisasi';
 
   @override
-  String get featuresSchedulesSubtitle => 'Dikirim ke obrolan asli pada waktu yang dijadwalkan';
+  String get featuresSchedulesSubtitle =>
+      'Dikirim ke obrolan asli pada waktu yang dijadwalkan';
 
   @override
   String get featuresSchedulesSearch => 'Cari otomatisasi';
 
   @override
   String featuresSchedulesAllCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Semua $count', one: 'Semua 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Semua $count',
+      one: 'Semua 1',
+    );
     return '$_temp0';
   }
 
@@ -10617,7 +11590,8 @@ class L10nId extends L10n {
   String get featuresScheduleHistoryUnavailable => 'Riwayat tidak tersedia';
 
   @override
-  String get featuresScheduleHistoryReadFailed => 'Gagal memuat riwayat berjalan';
+  String get featuresScheduleHistoryReadFailed =>
+      'Gagal memuat riwayat berjalan';
 
   @override
   String get featuresScheduleDelete => 'Hapus otomatisasi';
@@ -10634,13 +11608,16 @@ class L10nId extends L10n {
   String get featuresExportSubtitle => 'ZIP untuk masukan atau cadangan';
 
   @override
-  String get featuresExportUnavailable => 'Tidak bisa mengekspor melalui koneksi ini';
+  String get featuresExportUnavailable =>
+      'Tidak bisa mengekspor melalui koneksi ini';
 
   @override
-  String get featuresExportRemoteHint => 'Log tidak tersedia melalui DSH Remote. Ekspor dari DSH Web di komputer Anda.';
+  String get featuresExportRemoteHint =>
+      'Log tidak tersedia melalui DSH Remote. Ekspor dari DSH Web di komputer Anda.';
 
   @override
-  String get featuresExportShareHint => 'Lampirkan pada masukan atau kirim ke diri sendiri';
+  String get featuresExportShareHint =>
+      'Lampirkan pada masukan atau kirim ke diri sendiri';
 
   @override
   String get featuresExportSaveDownloads => 'Simpan ke Unduhan';
@@ -10649,7 +11626,8 @@ class L10nId extends L10n {
   String get featuresExportDownloadsHint => 'Simpan di Downloads/DSH-Go';
 
   @override
-  String get featuresExportContents => 'Semua catatan dan lampiran dari obrolan ini dan subagennya';
+  String get featuresExportContents =>
+      'Semua catatan dan lampiran dari obrolan ini dan subagennya';
 
   @override
   String get featuresSkillUseHere => 'Pakai di obrolan';
@@ -10667,7 +11645,8 @@ class L10nId extends L10n {
   String get featuresSkillsEmpty => 'Belum ada keterampilan di obrolan ini';
 
   @override
-  String get featuresSkillsEmptyHint => 'Keterampilan di .dsh/skills muncul di sini';
+  String get featuresSkillsEmptyHint =>
+      'Keterampilan di .dsh/skills muncul di sini';
 
   @override
   String get featuresSkillsSourceHint => 'Dari folder skills proyek dan ~/.dsh';
@@ -10696,13 +11675,23 @@ class L10nId extends L10n {
 
   @override
   String featuresArtifactsAllCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Semua $count', one: 'Semua 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Semua $count',
+      one: 'Semua 1',
+    );
     return '$_temp0';
   }
 
   @override
   String featuresArtifactsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file', one: '1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
     return '$_temp0';
   }
 
@@ -10724,7 +11713,8 @@ class L10nId extends L10n {
   String get featuresArtifactsEmpty => 'Belum ada file hasil';
 
   @override
-  String get featuresArtifactsEmptyHint => 'File yang dikirim atau dihasilkan AI muncul di sini';
+  String get featuresArtifactsEmptyHint =>
+      'File yang dikirim atau dihasilkan AI muncul di sini';
 
   @override
   String get featuresListSeparator => ', ';
@@ -10761,31 +11751,56 @@ class L10nId extends L10n {
 
   @override
   String featuresRuleIntervalSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Setiap $count detik', one: 'Setiap detik');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Setiap $count detik',
+      one: 'Setiap detik',
+    );
     return '$_temp0';
   }
 
   @override
   String featuresRuleIntervalMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Setiap $count menit', one: 'Setiap menit');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Setiap $count menit',
+      one: 'Setiap menit',
+    );
     return '$_temp0';
   }
 
   @override
   String featuresRuleIntervalHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Setiap $count jam', one: 'Setiap jam');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Setiap $count jam',
+      one: 'Setiap jam',
+    );
     return '$_temp0';
   }
 
   @override
   String featuresSchedulesActiveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Aktif $count', one: 'Aktif 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aktif $count',
+      one: 'Aktif 1',
+    );
     return '$_temp0';
   }
 
   @override
   String featuresSchedulesEndedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Berakhir $count', one: 'Berakhir 1');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Berakhir $count',
+      one: 'Berakhir 1',
+    );
     return '$_temp0';
   }
 
@@ -10833,7 +11848,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String featuresPresetUpdateRequest(String name, String id, String replacing, String directory) {
+  String featuresPresetUpdateRequest(
+    String name,
+    String id,
+    String replacing,
+    String directory,
+  ) {
     return 'Perbarui preset agen “$name” ($id): Tulis kedua file ini persis apa adanya di ruang kerja. Gunakan plugin_manager untuk menghapus bundle `$replacing`, lalu gunakan install_bundle untuk memasang direktori `$directory`. Hanya lakukan ini.\n\n';
   }
 
@@ -10843,7 +11863,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get featuresPermissionResetHint => 'Default untuk obrolan baru sudah tidak berlaku';
+  String get featuresPermissionResetHint =>
+      'Default untuk obrolan baru sudah tidak berlaku';
 
   @override
   String get featuresPermissionResetDefault => 'Pulihkan default';
@@ -10873,19 +11894,27 @@ class L10nId extends L10n {
       'Suara singkat saat mengirim, balasan selesai atau dihentikan, ada yang menunggu persetujuan, pertanyaan, error, sakelar, tekan lama, suara, dan perpindahan mode. Diam saat ponsel dalam mode senyap';
 
   @override
+  String get feelSoundsHintIos =>
+      'Bunyi pendek saat Anda mengirim, saat balasan selesai atau Anda menghentikannya, saat sesuatu menunggu persetujuan Anda, untuk pertanyaan, kesalahan, peralihan, tekan lama, suara, dan pergantian mode. Bunyi mengikuti volume dering dan tetap senyap dalam mode senyap';
+
+  @override
   String get feelLaunchSound => 'Suara pembuka';
 
   @override
-  String get feelLaunchSoundHint => 'Suara singkat bersama layar pembuka saat aplikasi dibuka';
+  String get feelLaunchSoundHint =>
+      'Suara singkat bersama layar pembuka saat aplikasi dibuka';
 
   @override
-  String get searchKwFeelHaptics => 'getaran,vibrasi,haptic,taktik,umpan balik,sentuhan';
+  String get searchKwFeelHaptics =>
+      'getaran,vibrasi,haptic,taktik,umpan balik,sentuhan';
 
   @override
-  String get searchKwFeelSounds => 'suara,suara antarmuka,efek suara,dering,audio,senyap,sound';
+  String get searchKwFeelSounds =>
+      'suara,suara antarmuka,efek suara,dering,audio,senyap,sound';
 
   @override
-  String get searchKwFeelLaunchSound => 'suara pembuka,suara startup,layar pembuka,dering,launch sound';
+  String get searchKwFeelLaunchSound =>
+      'suara pembuka,suara startup,layar pembuka,dering,launch sound';
 
   @override
   String get fileImageName => 'gambar';
@@ -10900,7 +11929,8 @@ class L10nId extends L10n {
   String get fileUploadToHost => 'Kirim file ke komputer';
 
   @override
-  String get fileUploadToHostHint => 'Ke ruang kerja obrolan ini di komputer, tanpa kompresi';
+  String get fileUploadToHostHint =>
+      'Ke ruang kerja obrolan ini di komputer, tanpa kompresi';
 
   @override
   String fileUploadProgress(int done, int total, String name) {
@@ -10923,7 +11953,8 @@ class L10nId extends L10n {
   String get harmonyUnknownResultsReview => 'Periksa';
 
   @override
-  String get harmonyUnknownResultsTitle => 'Hasil panggilan alat ini tidak diketahui';
+  String get harmonyUnknownResultsTitle =>
+      'Hasil panggilan alat ini tidak diketahui';
 
   @override
   String harmonyUnknownResultsBody(String tools) {
@@ -10934,26 +11965,32 @@ class L10nId extends L10n {
   String get harmonyUnknownResultsContinue => 'Lanjutkan percakapan ini';
 
   @override
-  String get harmonyUnknownResultsChanged => 'Ada yang berubah. Silakan periksa lagi.';
+  String get harmonyUnknownResultsChanged =>
+      'Ada yang berubah. Silakan periksa lagi.';
 
   @override
-  String get harmonyUnknownResultsFailed => 'Hal itu tidak dapat dipastikan. Coba lagi.';
+  String get harmonyUnknownResultsFailed =>
+      'Hal itu tidak dapat dipastikan. Coba lagi.';
 
   @override
   String get harmonyCallsNotRecorded =>
       'Engine lokal tidak dapat mencatat status panggilan alat, jadi panggilan tersebut dijeda. Mulai ulang engine lalu coba lagi.';
 
   @override
-  String get harmonyAccessSubtitle => 'Apa yang dibutuhkan tiap fitur dari HarmonyOS';
+  String get harmonyAccessSubtitle =>
+      'Apa yang dibutuhkan tiap fitur dari HarmonyOS';
 
   @override
-  String get harmonyNotifyWhy => 'Saat app berjalan, memberi tahu Anda saat balasan selesai atau memerlukan Anda';
+  String get harmonyNotifyWhy =>
+      'Saat app berjalan, memberi tahu Anda saat balasan selesai atau memerlukan Anda';
 
   @override
-  String get harmonyKwSystemAccess => 'izin,berikan,mikrofon,izin notifikasi,pemberitahuan balasan,input suara';
+  String get harmonyKwSystemAccess =>
+      'izin,berikan,mikrofon,izin notifikasi,pemberitahuan balasan,input suara';
 
   @override
-  String get harmonyBackgroundSubtitle => 'Obrolan di perangkat berhenti sebentar setelah app meninggalkan layar';
+  String get harmonyBackgroundSubtitle =>
+      'Obrolan di perangkat berhenti sebentar setelah app meninggalkan layar';
 
   @override
   String get harmonyBackgroundAway => 'Saat app meninggalkan layar';
@@ -10975,13 +12012,16 @@ class L10nId extends L10n {
   String get harmonyBackgroundStay => 'Biarkan app tetap di layar';
 
   @override
-  String get harmonyBackgroundUseRemote => 'Atau jalankan di host jarak jauh yang terhubung';
+  String get harmonyBackgroundUseRemote =>
+      'Atau jalankan di host jarak jauh yang terhubung';
 
   @override
-  String get harmonyEngineBackgroundHint => 'Engine di perangkat berhenti sebentar setelah app meninggalkan layar';
+  String get harmonyEngineBackgroundHint =>
+      'Engine di perangkat berhenti sebentar setelah app meninggalkan layar';
 
   @override
-  String get harmonyKwBackground => 'aktivitas latar belakang,biarkan hidup,ditangguhkan,dijeda,dihentikan sistem';
+  String get harmonyKwBackground =>
+      'aktivitas latar belakang,biarkan hidup,ditangguhkan,dijeda,dihentikan sistem';
 
   @override
   String get harmonyPausedInBackground => 'Mungkin berhenti di latar belakang';
@@ -10991,14 +12031,16 @@ class L10nId extends L10n {
       'Pemberitahuan memerlukan app tetap berjalan: sistem menangguhkannya sebentar setelah app meninggalkan layar, dan tidak ada pemberitahuan yang dikirim saat itu';
 
   @override
-  String get harmonyLiveUnavailable => 'Versi ini tidak memiliki notifikasi progres';
+  String get harmonyLiveUnavailable =>
+      'Versi ini tidak memiliki notifikasi progres';
 
   @override
   String get harmonySchedulesLocal =>
       'Tugas di ponsel ini hanya berjalan saat app aktif: tugas tidak akan tepat waktu saat sistem menangguhkan app';
 
   @override
-  String get harmonyPageUnavailable => 'Halaman ini tidak tersedia di versi ini';
+  String get harmonyPageUnavailable =>
+      'Halaman ini tidak tersedia di versi ini';
 
   @override
   String get harmonyNotificationSettingsFailed =>
@@ -11011,7 +12053,8 @@ class L10nId extends L10n {
   String get harmonyCredentialsSection => 'Kunci';
 
   @override
-  String get harmonyCredentialsUnreadable => 'Kunci tersimpan tidak dapat dibaca';
+  String get harmonyCredentialsUnreadable =>
+      'Kunci tersimpan tidak dapat dibaca';
 
   @override
   String get harmonyCredentialsUnreadableHint =>
@@ -11028,7 +12071,8 @@ class L10nId extends L10n {
   String get harmonyCredentialsClearAction => 'Hapus kunci';
 
   @override
-  String get harmonyCredentialsCleared => 'Sudah dihapus. Masukkan lagi atau masuk lagi.';
+  String get harmonyCredentialsCleared =>
+      'Sudah dihapus. Masukkan lagi atau masuk lagi.';
 
   @override
   String get harmonyCredentialsClearFailed => 'Gagal menghapus. Coba lagi.';
@@ -11056,7 +12100,8 @@ class L10nId extends L10n {
       'Daftar host, pengaturan app dan kunci tersimpan tidak terpengaruh. App terbuka kembali dan menyelesaikan reset saat dibuka.';
 
   @override
-  String get harmonyResetReopening => 'Reset tersimpan. App sedang dibuka ulang';
+  String get harmonyResetReopening =>
+      'Reset tersimpan. App sedang dibuka ulang';
 
   @override
   String get harmonyResetCommittedTitle => 'App masih perlu dibuka ulang';
@@ -11080,13 +12125,15 @@ class L10nId extends L10n {
       'Obrolan dan file Anda masih ada. Engine telah berhenti dan akan kembali saat app dibuka ulang.';
 
   @override
-  String get harmonyResetInstalling => 'Runtime sedang dipasang. Coba lagi setelah selesai';
+  String get harmonyResetInstalling =>
+      'Runtime sedang dipasang. Coba lagi setelah selesai';
 
   @override
   String get harmonyResetOlderPendingTitle => 'Sebuah reset sudah menunggu';
 
   @override
-  String get harmonyResetOlderPendingBody => 'Buka ulang app untuk menyelesaikannya. Pilihan ini tidak diterapkan.';
+  String get harmonyResetOlderPendingBody =>
+      'Buka ulang app untuk menyelesaikannya. Pilihan ini tidak diterapkan.';
 
   @override
   String get harmonyReopenApp => 'Buka ulang';
@@ -11109,24 +12156,28 @@ class L10nId extends L10n {
       'App sudah dibuka ulang. Jika obrolan Anda masih ada, reset ini tidak berlaku dan Anda dapat mencoba lagi.';
 
   @override
-  String get harmonyUninstallHint => 'Menghapus runtime yang sudah diekstrak dan data lokal';
+  String get harmonyUninstallHint =>
+      'Menghapus runtime yang sudah diekstrak dan data lokal';
 
   @override
   String get harmonyUninstallBody =>
       'Obrolan, ruang kerja, plugin, pengaturan, konfigurasi antarmuka dan skill di ponsel ini juga dihapus, lalu app terbuka ulang. Salinan runtime di dalam paket app tetap ada; hanya menghapus instalan app yang membebaskannya.';
 
   @override
-  String get harmonyKwEngineUninstall => 'hapus instalan,hapus runtime,hapus data lokal';
+  String get harmonyKwEngineUninstall =>
+      'hapus instalan,hapus runtime,hapus data lokal';
 
   @override
-  String get harmonyUpdateNoticeTitle => 'Lihat halaman rilis untuk cara mendapatkannya';
+  String get harmonyUpdateNoticeTitle =>
+      'Lihat halaman rilis untuk cara mendapatkannya';
 
   @override
   String get harmonyUpdateNoticeText =>
       'HarmonyOS tidak dapat memperbarui dari dalam app, dan halaman rilis mungkin belum memiliki paket HarmonyOS.';
 
   @override
-  String get harmonyUpdateNoticeNoPage => 'Versi ini belum memiliki halaman unduhan. Periksa lagi nanti.';
+  String get harmonyUpdateNoticeNoPage =>
+      'Versi ini belum memiliki halaman unduhan. Periksa lagi nanti.';
 
   @override
   String get harmonyLiveTitle => 'Notifikasi progres';
@@ -11135,32 +12186,39 @@ class L10nId extends L10n {
   String get harmonyLiveSwitch => 'Tampilkan notifikasi progres';
 
   @override
-  String get harmonyLiveSubtitle => 'Menampilkan satu notifikasi status saat percakapan berjalan';
+  String get harmonyLiveSubtitle =>
+      'Menampilkan satu notifikasi status saat percakapan berjalan';
 
   @override
-  String get harmonyLiveFooter => 'Ini notifikasi biasa. Notifikasi berhenti diperbarui saat sistem menangguhkan app.';
+  String get harmonyLiveFooter =>
+      'Ini notifikasi biasa. Notifikasi berhenti diperbarui saat sistem menangguhkan app.';
 
   @override
   String get harmonyLockScreenPrivacy =>
       'Apakah layar kunci menampilkan isi obrolan ditentukan sistem: periksa pengaturan notifikasi layar kunci';
 
   @override
-  String get harmonyLiveBlockedTitle => 'Sistem tidak mengizinkan notifikasi progres';
+  String get harmonyLiveBlockedTitle =>
+      'Sistem tidak mengizinkan notifikasi progres';
 
   @override
-  String get harmonyLiveBlockedText => 'Aktifkan notifikasi untuk DSH Go di pengaturan sistem';
+  String get harmonyLiveBlockedText =>
+      'Aktifkan notifikasi untuk DSH Go di pengaturan sistem';
 
   @override
   String get harmonyAlertsOffTitle => 'Notifikasi pemberitahuan mati';
 
   @override
-  String get harmonyAlertsOffText => 'Anda tidak akan diberi tahu saat balasan selesai atau memerlukan persetujuan';
+  String get harmonyAlertsOffText =>
+      'Anda tidak akan diberi tahu saat balasan selesai atau memerlukan persetujuan';
 
   @override
-  String get harmonyEnableBanner => 'Banner mati secara bawaan. Untuk melihatnya, aktifkan notifikasi banner';
+  String get harmonyEnableBanner =>
+      'Banner mati secara bawaan. Untuk melihatnya, aktifkan notifikasi banner';
 
   @override
-  String get harmonyKwNotifyLive => 'notifikasi progres,progres notifikasi,progres bilah status';
+  String get harmonyKwNotifyLive =>
+      'notifikasi progres,progres notifikasi,progres bilah status';
 
   @override
   String get harmonyTerminalNoPty =>
@@ -11170,46 +12228,54 @@ class L10nId extends L10n {
   String get harmonyTerminalSupportedHosts => 'Tersedia di host SSH';
 
   @override
-  String get harmonyPluginRemoveRefused => 'Engine ini tidak dapat menghapus plugin';
+  String get harmonyPluginRemoveRefused =>
+      'Engine ini tidak dapat menghapus plugin';
 
   @override
   String get harmonyPluginRefusedHint =>
       'Anda dapat menyalakan atau mematikan plugin bawaan, atau menghubungkan komputer untuk mengelola plugin';
 
   @override
-  String get harmonyVoiceLocalLine => 'HarmonyOS di perangkat tidak memiliki model suara';
+  String get harmonyVoiceLocalLine =>
+      'HarmonyOS di perangkat tidak memiliki model suara';
 
   @override
-  String get harmonyPasswordStorageHelp => 'Hanya disimpan di ponsel ini, dienkripsi oleh keystore sistem';
+  String get harmonyPasswordStorageHelp =>
+      'Hanya disimpan di ponsel ini, dienkripsi oleh keystore sistem';
 
   @override
   String get harmonyKeyStorageHelp =>
       'Hanya disimpan di ponsel ini, dienkripsi oleh keystore sistem. Mendukung Ed25519, RSA dan ECDSA.';
 
   @override
-  String get harmonyUsageNotSent => 'Statistik penggunaan untuk sementara tidak dikirim di HarmonyOS';
+  String get harmonyUsageNotSent =>
+      'Statistik penggunaan untuk sementara tidak dikirim di HarmonyOS';
 
   @override
   String get harmonyVoiceSystemHint => 'Memakai pengenalan ucapan sistem';
 
   @override
-  String get harmonyVoiceSystemHintChinese => 'Memakai pengenalan ucapan sistem, hanya bahasa Mandarin';
+  String get harmonyVoiceSystemHintChinese =>
+      'Memakai pengenalan ucapan sistem, hanya bahasa Mandarin';
 
   @override
   String get harmonyVoiceAutoHint =>
       'Memakai DeepSeek saat Anda sudah masuk atau memiliki kunci API, jika tidak memakai pengenalan ucapan sistem';
 
   @override
-  String get harmonyVoiceSystemUnavailable => 'Pengenalan ucapan sistem tidak tersedia';
+  String get harmonyVoiceSystemUnavailable =>
+      'Pengenalan ucapan sistem tidak tersedia';
 
   @override
-  String get harmonyNetworkRelayOnly => 'Versi ini memakai relay, terenkripsi ujung ke ujung di sepanjang jalur.';
+  String get harmonyNetworkRelayOnly =>
+      'Versi ini memakai relay, terenkripsi ujung ke ujung di sepanjang jalur.';
 
   @override
   String get harmonyNetworkFallbackRelayOnly => 'Versi ini hanya memakai relay';
 
   @override
-  String get harmonySetupStay => 'Tetap di halaman ini saat pemasangan berlangsung';
+  String get harmonySetupStay =>
+      'Tetap di halaman ini saat pemasangan berlangsung';
 
   @override
   String get harmonyLaunchEmbedded => 'Di dalam app';
@@ -11266,10 +12332,12 @@ class L10nId extends L10n {
       'Mulai dengan konfigurasi bawaan yang disertakan app, tanpa plugin yang Anda pasang. Obrolan Anda tetap ada, dan konfigurasi sendiri tidak diubah.';
 
   @override
-  String get harmonySafeReopenNote => 'Balasan yang sedang berjalan berhenti, lalu app dibuka ulang.';
+  String get harmonySafeReopenNote =>
+      'Balasan yang sedang berjalan berhenti, lalu app dibuka ulang.';
 
   @override
-  String get harmonyRestoredReopening => 'Konfigurasi baik terakhir dipulihkan. App sedang dibuka ulang';
+  String get harmonyRestoredReopening =>
+      'Konfigurasi baik terakhir dipulihkan. App sedang dibuka ulang';
 
   @override
   String harmonySafeRepairPrompt(String what) {
@@ -11284,10 +12352,12 @@ class L10nId extends L10n {
       'Sistem mengingatkan Anda saat waktunya tiba; engine tidak berjalan untuk itu. Sistem tetap dapat menolak, dan AI diberi tahu';
 
   @override
-  String get harmonyRemindersNoBuild => 'Versi ini tidak memiliki pengingat sistem';
+  String get harmonyRemindersNoBuild =>
+      'Versi ini tidak memiliki pengingat sistem';
 
   @override
-  String get harmonyRemindersNoDevice => 'Perangkat ini tidak memiliki pengingat sistem';
+  String get harmonyRemindersNoDevice =>
+      'Perangkat ini tidak memiliki pengingat sistem';
 
   @override
   String get harmonyReminderSet => 'Pengingat diatur';
@@ -11297,7 +12367,8 @@ class L10nId extends L10n {
       'Sistem tidak menerima pengingat, jadi tidak ada yang diatur. Mungkin sudah mencapai batas, atau versi ini tidak memiliki layanannya.';
 
   @override
-  String get harmonyPluginVoiceUnavailable => 'Perangkat ini tidak dapat mendengarkan Anda';
+  String get harmonyPluginVoiceUnavailable =>
+      'Perangkat ini tidak dapat mendengarkan Anda';
 
   @override
   String get hostDetailsConnectionType => 'Jenis koneksi';
@@ -11325,7 +12396,8 @@ class L10nId extends L10n {
   String get hubSessionChangedFiles => 'File yang diubah';
 
   @override
-  String get hubSessionTrajectoryHint => 'Langkah dan waktu untuk tiap putaran tampil di sini';
+  String get hubSessionTrajectoryHint =>
+      'Langkah dan waktu untuk tiap putaran tampil di sini';
 
   @override
   String get hubSessionLoadEarlier => 'Muat putaran sebelumnya';
@@ -11343,7 +12415,8 @@ class L10nId extends L10n {
   String get hubSessionNoChanges => 'Belum ada file yang diubah';
 
   @override
-  String get hubSessionShellChangesHint => 'File yang diubah dengan perintah shell tidak ditampilkan di sini';
+  String get hubSessionShellChangesHint =>
+      'File yang diubah dengan perintah shell tidak ditampilkan di sini';
 
   @override
   String get hubSessionChanges => 'Perubahan obrolan';
@@ -11356,7 +12429,8 @@ class L10nId extends L10n {
   String get hubSessionNoGoal => 'Belum ada tujuan atau to-do';
 
   @override
-  String get hubSessionGoalHint => 'AI mencantumkan to-do untuk tugas kompleks. Ikuti progresnya di sini';
+  String get hubSessionGoalHint =>
+      'AI mencantumkan to-do untuk tugas kompleks. Ikuti progresnya di sini';
 
   @override
   String get hubSessionGoal => 'Tujuan';
@@ -11368,7 +12442,8 @@ class L10nId extends L10n {
   String get hubSessionPlanSwitching => 'Mengubah mode rencana';
 
   @override
-  String get hubSessionPlanHint => 'AI menyusun rencana dulu, tanpa mengubah file';
+  String get hubSessionPlanHint =>
+      'AI menyusun rencana dulu, tanpa mengubah file';
 
   @override
   String get hubSessionTodos => 'To-do';
@@ -11419,7 +12494,8 @@ class L10nId extends L10n {
   String get hubSettingsFullAccessTitle => 'Aktifkan akses penuh?';
 
   @override
-  String get hubSettingsFullAccessBody => 'AI tidak akan bertanya sebelum menjalankan perintah atau mengubah file.';
+  String get hubSettingsFullAccessBody =>
+      'AI tidak akan bertanya sebelum menjalankan perintah atau mengubah file.';
 
   @override
   String get hubSettingsStorageTitle => 'Izinkan AI mengakses file ponsel?';
@@ -11432,7 +12508,8 @@ class L10nId extends L10n {
       'Akses penyimpanan tidak diberikan. Izinkan “Akses semua file” untuk DSH Go di pengaturan sistem, lalu coba lagi.';
 
   @override
-  String get hubSettingsRestartRequired => 'Berlaku setelah engine dimulai ulang';
+  String get hubSettingsRestartRequired =>
+      'Berlaku setelah engine dimulai ulang';
 
   @override
   String get hubSettingsRestartNow => 'Mulai ulang sekarang';
@@ -11450,19 +12527,22 @@ class L10nId extends L10n {
   String get hubSettingsPhoneFiles => 'Akses file ponsel';
 
   @override
-  String get hubSettingsPhoneFilesHint => 'AI dapat membaca dan menulis penyimpanan ponsel';
+  String get hubSettingsPhoneFilesHint =>
+      'AI dapat membaca dan menulis penyimpanan ponsel';
 
   @override
   String get hubSettingsVisualReplies => 'Balasan visual';
 
   @override
-  String get hubSettingsVisualRepliesHint => 'Grafik, perbandingan dan opsi yang bisa diketuk';
+  String get hubSettingsVisualRepliesHint =>
+      'Grafik, perbandingan dan opsi yang bisa diketuk';
 
   @override
   String get hubSettingsPhoneControl => 'Kontrol ponsel';
 
   @override
-  String get hubSettingsPhoneControlHint => 'Melihat layar Anda dan mengetuk untuk Anda';
+  String get hubSettingsPhoneControlHint =>
+      'Melihat layar Anda dan mengetuk untuk Anda';
 
   @override
   String get hubSettingsPreferences => 'Preferensi pribadi';
@@ -11477,13 +12557,15 @@ class L10nId extends L10n {
   String get hubSettingsCollapseSteps => 'Ciutkan langkah yang selesai';
 
   @override
-  String get hubSettingsCollapseStepsHint => 'Lipat proses berpikir dan panggilan alat menjadi satu baris';
+  String get hubSettingsCollapseStepsHint =>
+      'Lipat proses berpikir dan panggilan alat menjadi satu baris';
 
   @override
   String get hubSettingsWebPhoneLayout => 'Tata letak ponsel untuk Web';
 
   @override
-  String get hubSettingsWebPhoneLayoutHint => 'Sesuaikan DSH Web dengan layar ponsel';
+  String get hubSettingsWebPhoneLayoutHint =>
+      'Sesuaikan DSH Web dengan layar ponsel';
 
   @override
   String get hubSettingsEngineExtensions => 'Engine dan ekstensi';
@@ -11519,13 +12601,15 @@ class L10nId extends L10n {
   String get hubSettingsSigningIn => 'Sedang masuk…';
 
   @override
-  String get hubSettingsInvalidKey => 'Kunci API tidak valid. Saldo tidak dapat diperiksa';
+  String get hubSettingsInvalidKey =>
+      'Kunci API tidak valid. Saldo tidak dapat diperiksa';
 
   @override
   String get hubSettingsNoApiKey => 'Belum ada kunci API';
 
   @override
-  String get hubSettingsApiKeyHint => 'Tambahkan kunci API untuk mulai berobrol';
+  String get hubSettingsApiKeyHint =>
+      'Tambahkan kunci API untuk mulai berobrol';
 
   @override
   String get hubSettingsSignInAccount => 'Masuk ke DeepSeek';
@@ -11600,7 +12684,8 @@ class L10nId extends L10n {
   String get hubPluginComponents => 'Komponen';
 
   @override
-  String get hubPluginSafeModeRemove => 'Tidak dapat menghapus instalan dalam mode Aman';
+  String get hubPluginSafeModeRemove =>
+      'Tidak dapat menghapus instalan dalam mode Aman';
 
   @override
   String get hubPluginRemoveCommand => 'Dapatkan perintah penghapusan';
@@ -11613,7 +12698,12 @@ class L10nId extends L10n {
 
   @override
   String hubSessionTurns(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count putaran', one: '1 putaran');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count putaran',
+      one: '1 putaran',
+    );
     return '$_temp0';
   }
 
@@ -11630,7 +12720,12 @@ class L10nId extends L10n {
 
   @override
   String hubSessionStepCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count langkah', one: '1 langkah');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+      one: '1 langkah',
+    );
     return '$_temp0';
   }
 
@@ -11657,7 +12752,12 @@ class L10nId extends L10n {
 
   @override
   String hubSessionEditCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Diubah $count kali', one: 'Diubah sekali');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diubah $count kali',
+      one: 'Diubah sekali',
+    );
     return '$_temp0';
   }
 
@@ -11748,7 +12848,12 @@ class L10nId extends L10n {
 
   @override
   String hubPluginComponentCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count komponen', one: '1 komponen');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count komponen',
+      one: '1 komponen',
+    );
     return '$_temp0';
   }
 
@@ -11813,10 +12918,12 @@ class L10nId extends L10n {
   String get hubTableTintNone => 'Polos';
 
   @override
-  String get hubTableTintFillHint => 'Baris bergantian, lebih mudah membaca tabel panjang';
+  String get hubTableTintFillHint =>
+      'Baris bergantian, lebih mudah membaca tabel panjang';
 
   @override
-  String get hubTableTintFollowHint => 'Hanya header yang berwarna, isi mengikuti balasan';
+  String get hubTableTintFollowHint =>
+      'Hanya header yang berwarna, isi mengikuti balasan';
 
   @override
   String get hubTableTintNoneHint => 'Hanya garis kota, paling ringan';
@@ -11856,7 +12963,12 @@ class L10nId extends L10n {
 
   @override
   String hubValueHosts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count host', one: '1 host');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count host',
+      one: '1 host',
+    );
     return '$_temp0';
   }
 
@@ -11865,7 +12977,12 @@ class L10nId extends L10n {
 
   @override
   String hubValuePlugins(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugin', one: '1 plugin');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plugin',
+      one: '1 plugin',
+    );
     return '$_temp0';
   }
 
@@ -11902,7 +13019,8 @@ class L10nId extends L10n {
   String get hubQuickPanelItems => 'Apa yang dicantumkan';
 
   @override
-  String get hubQuickPanelItemsNone => 'Tidak ada yang dipilih: geseran ke kiri tidak membukanya';
+  String get hubQuickPanelItemsNone =>
+      'Tidak ada yang dipilih: geseran ke kiri tidak membukanya';
 
   @override
   String get iosSaveToFiles => 'Simpan ke Files';
@@ -11918,7 +13036,8 @@ class L10nId extends L10n {
       'Ekspor seluruh riwayat obrolan ini sebagai ZIP untuk dibagikan atau disimpan ke Files';
 
   @override
-  String get iosEnableBanners => 'Aktifkan Banner di Pengaturan jika tidak muncul';
+  String get iosEnableBanners =>
+      'Aktifkan Banner di Pengaturan jika tidak muncul';
 
   @override
   String get iosNotificationSettingsFailed =>
@@ -12000,13 +13119,16 @@ class L10nId extends L10n {
   String get iosLinuxUninstalling => 'Menghapus instalan…';
 
   @override
-  String get iosLinuxRestartEngine => 'Terpasang. Mulai ulang engine di ponsel ini agar perintah dapat menggunakannya.';
+  String get iosLinuxRestartEngine =>
+      'Terpasang. Mulai ulang engine di ponsel ini agar perintah dapat menggunakannya.';
 
   @override
-  String get iosLinuxErrorNetwork => 'Unduhan gagal. Periksa koneksi lalu coba lagi.';
+  String get iosLinuxErrorNetwork =>
+      'Unduhan gagal. Periksa koneksi lalu coba lagi.';
 
   @override
-  String get iosLinuxErrorDamaged => 'Unduhan tidak lengkap dan sudah dibuang. Coba lagi.';
+  String get iosLinuxErrorDamaged =>
+      'Unduhan tidak lengkap dan sudah dibuang. Coba lagi.';
 
   @override
   String get iosLinuxErrorNoSpace => 'Penyimpanan di ponsel ini tidak cukup.';
@@ -12032,7 +13154,8 @@ class L10nId extends L10n {
   String get iosLinuxResume => 'Aktifkan lagi Linux';
 
   @override
-  String get iosLinuxResumed => 'Sudah diaktifkan. Mulai ulang engine lokal agar perintah dapat menggunakannya.';
+  String get iosLinuxResumed =>
+      'Sudah diaktifkan. Mulai ulang engine lokal agar perintah dapat menggunakannya.';
 
   @override
   String get iosLinuxErrorBusy =>
@@ -12052,19 +13175,23 @@ class L10nId extends L10n {
   String get iosPhoneLinkStepPairing => 'Impor catatan pemasangan';
 
   @override
-  String get iosPhoneLinkPairingHint => 'File pemasangan (.plist) jarak jauh yang dibuat di komputer Mac atau Windows';
+  String get iosPhoneLinkPairingHint =>
+      'File pemasangan (.plist) jarak jauh yang dibuat di komputer Mac atau Windows';
 
   @override
   String get iosPhoneLinkPairingDevice => 'Disimpan di ponsel ini';
 
   @override
-  String get iosPhoneLinkPairingSession => 'Hanya kali ini, dihapus saat aplikasi ditutup';
+  String get iosPhoneLinkPairingSession =>
+      'Hanya kali ini, dihapus saat aplikasi ditutup';
 
   @override
-  String get iosPhoneLinkPairingLocked => 'Catatan tersimpan dapat dibaca setelah ponsel dibuka kuncinya';
+  String get iosPhoneLinkPairingLocked =>
+      'Catatan tersimpan dapat dibaca setelah ponsel dibuka kuncinya';
 
   @override
-  String get iosPhoneLinkPairingUnreadable => 'Catatan tersimpan tidak dapat dibaca. Impor lagi.';
+  String get iosPhoneLinkPairingUnreadable =>
+      'Catatan tersimpan tidak dapat dibaca. Impor lagi.';
 
   @override
   String get iosPhoneLinkImport => 'Impor';
@@ -12073,7 +13200,8 @@ class L10nId extends L10n {
   String get iosPhoneLinkReplace => 'Ganti';
 
   @override
-  String get iosPhoneLinkLegacy => 'File pemasangan dari versi sebelumnya ditemukan';
+  String get iosPhoneLinkLegacy =>
+      'File pemasangan dari versi sebelumnya ditemukan';
 
   @override
   String get iosPhoneLinkLegacyHint =>
@@ -12093,7 +13221,8 @@ class L10nId extends L10n {
   String get iosPhoneLinkStepCheck => 'Periksa koneksi';
 
   @override
-  String get iosPhoneLinkCheckHint => 'Memastikan VPN, pemasangan, dan layanan pengembang semuanya berfungsi';
+  String get iosPhoneLinkCheckHint =>
+      'Memastikan VPN, pemasangan, dan layanan pengembang semuanya berfungsi';
 
   @override
   String get iosPhoneLinkCheck => 'Periksa';
@@ -12161,7 +13290,8 @@ class L10nId extends L10n {
   String get iosPhoneLinkClipboardRestore => 'Pulihkan';
 
   @override
-  String get iosPhoneLinkClipboardOverwrite => 'Tetap pulihkan, mengganti isi yang ada sekarang';
+  String get iosPhoneLinkClipboardOverwrite =>
+      'Tetap pulihkan, mengganti isi yang ada sekarang';
 
   @override
   String get iosPhoneLinkClipboardDiscard => 'Buang clipboard tersimpan';
@@ -12171,16 +13301,20 @@ class L10nId extends L10n {
       'Penyiapan koneksi lain masih berjalan. Kembali ke Koneksi lokal dan ketuk Batal, lalu pastikan LocalDevVPN terhubung sebelum mencoba lagi.';
 
   @override
-  String get iosPhoneLinkErrorForeground => 'Lakukan dengan aplikasi terbuka dan ponsel tidak terkunci.';
+  String get iosPhoneLinkErrorForeground =>
+      'Lakukan dengan aplikasi terbuka dan ponsel tidak terkunci.';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => 'File ini bukan catatan pemasangan jarak jauh yang dapat dipakai.';
+  String get iosPhoneLinkErrorPairingInvalid =>
+      'File ini bukan catatan pemasangan jarak jauh yang dapat dipakai.';
 
   @override
-  String get iosPhoneLinkErrorStorage => 'Gagal menyimpan. \"Disimpan di ponsel ini\" memerlukan kode sandi perangkat.';
+  String get iosPhoneLinkErrorStorage =>
+      'Gagal menyimpan. \"Disimpan di ponsel ini\" memerlukan kode sandi perangkat.';
 
   @override
-  String get iosPhoneLinkErrorPairingRequired => 'Impor catatan pemasangan terlebih dahulu.';
+  String get iosPhoneLinkErrorPairingRequired =>
+      'Impor catatan pemasangan terlebih dahulu.';
 
   @override
   String get iosPhoneLinkErrorTunnel =>
@@ -12199,26 +13333,32 @@ class L10nId extends L10n {
       'Ponsel tidak menerima catatan pemasangan ini. Buat yang baru lalu impor.';
 
   @override
-  String get iosPhoneLinkErrorDdiNeeded => 'Image disk pengembang perlu disiapkan terlebih dahulu.';
+  String get iosPhoneLinkErrorDdiNeeded =>
+      'Image disk pengembang perlu disiapkan terlebih dahulu.';
 
   @override
-  String get iosPhoneLinkErrorDdiDownload => 'Unduhan gagal. Periksa jaringan lalu coba lagi.';
+  String get iosPhoneLinkErrorDdiDownload =>
+      'Unduhan gagal. Periksa jaringan lalu coba lagi.';
 
   @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'Image yang diunduh gagal pemeriksaan dan dibuang.';
+  String get iosPhoneLinkErrorDdiIntegrity =>
+      'Image yang diunduh gagal pemeriksaan dan dibuang.';
 
   @override
-  String get iosPhoneLinkErrorDdiUnsupported => 'Tidak ada image untuk model ponsel atau versi iOS ini.';
+  String get iosPhoneLinkErrorDdiUnsupported =>
+      'Tidak ada image untuk model ponsel atau versi iOS ini.';
 
   @override
-  String get iosPhoneLinkErrorDdiMount => 'Pemasangan gagal. Image yang sedang dipakai tidak diganti.';
+  String get iosPhoneLinkErrorDdiMount =>
+      'Pemasangan gagal. Image yang sedang dipakai tidak diganti.';
 
   @override
   String get iosPhoneLinkErrorClipboardChanged =>
       'Ada konten lain yang disalin sejak itu, jadi clipboard tidak dipulihkan.';
 
   @override
-  String get iosPhoneLinkFaulted => 'Koneksi terakhir tidak mengonfirmasi bahwa sudah ditutup';
+  String get iosPhoneLinkFaulted =>
+      'Koneksi terakhir tidak mengonfirmasi bahwa sudah ditutup';
 
   @override
   String get iosPhoneLinkFaultedHint =>
@@ -12243,7 +13383,8 @@ class L10nId extends L10n {
   String get iosPetPipReady => 'Siap; muncul saat tugas ponsel dimulai';
 
   @override
-  String get iosPetPipKeepingAlive => 'Menjaga aplikasi tetap berjalan di latar belakang';
+  String get iosPetPipKeepingAlive =>
+      'Menjaga aplikasi tetap berjalan di latar belakang';
 
   @override
   String get iosPetPipAlways => 'Pertahankan setelah tugas selesai';
@@ -12252,7 +13393,8 @@ class L10nId extends L10n {
   String get iosPetPipStart => 'Mulai picture-in-picture';
 
   @override
-  String get iosPetPipStartHint => 'Jika picture-in-picture tidak muncul dengan sendirinya, buka di sini';
+  String get iosPetPipStartHint =>
+      'Jika picture-in-picture tidak muncul dengan sendirinya, buka di sini';
 
   @override
   String get iosPetPipPaused => 'Tugas ponsel dijeda dari picture-in-picture';
@@ -12270,17 +13412,20 @@ class L10nId extends L10n {
   String get iosPetPipErrorNoPet => 'Pilih peliharaan terlebih dahulu';
 
   @override
-  String get iosPetPipErrorUnsupported => 'Ponsel ini tidak mendukung picture-in-picture';
+  String get iosPetPipErrorUnsupported =>
+      'Ponsel ini tidak mendukung picture-in-picture';
 
   @override
-  String get iosPetPipErrorLocked => 'Picture-in-picture berhenti saat ponsel dikunci';
+  String get iosPetPipErrorLocked =>
+      'Picture-in-picture berhenti saat ponsel dikunci';
 
   @override
   String get iosPetPipErrorAudio =>
       'Picture-in-picture berhenti saat perekaman, panggilan, atau audio lain mengambil alih';
 
   @override
-  String get iosPetPipErrorPack => 'Gambar peliharaan ini bermasalah. Coba yang lain.';
+  String get iosPetPipErrorPack =>
+      'Gambar peliharaan ini bermasalah. Coba yang lain.';
 
   @override
   String get iosPetPipErrorStart => 'Picture-in-picture tidak dapat dibuka';
@@ -12339,7 +13484,8 @@ class L10nId extends L10n {
   String get launchSound => 'Putar suara';
 
   @override
-  String get launchSoundHint => 'Suara asli video; diam saat ponsel senyap atau getar';
+  String get launchSoundHint =>
+      'Suara asli video; diam saat ponsel senyap atau getar';
 
   @override
   String get launchReplace => 'Ganti gambar atau video';
@@ -12416,13 +13562,15 @@ class L10nId extends L10n {
   String get iconShortcutSettings => 'Pengaturan';
 
   @override
-  String get iconShortcutUnsupported => 'Layar utama ini tidak mendukung pintasan';
+  String get iconShortcutUnsupported =>
+      'Layar utama ini tidak mendukung pintasan';
 
   @override
   String get iconShortcutFailed => 'Tidak dapat menambahkan. Coba lagi nanti.';
 
   @override
-  String get searchKwLaunchScreen => 'splash,mulai,animasi peluncuran,layar pembuka,suara pembuka,video pembuka';
+  String get searchKwLaunchScreen =>
+      'splash,mulai,animasi peluncuran,layar pembuka,suara pembuka,video pembuka';
 
   @override
   String get searchKwIconShortcut => 'pintasan,ikon kustom,gambar layar utama';
@@ -12431,7 +13579,8 @@ class L10nId extends L10n {
   String get linuxTitle => 'Lingkungan Linux';
 
   @override
-  String get linuxSubtitle => 'Jalankan gh, Python, git dan alat baris perintah lain di ponsel ini';
+  String get linuxSubtitle =>
+      'Jalankan gh, Python, git dan alat baris perintah lain di ponsel ini';
 
   @override
   String get linuxSwitch => 'Aktifkan Linux';
@@ -12478,19 +13627,23 @@ class L10nId extends L10n {
   String get linuxStageTools => 'Memasang alat';
 
   @override
-  String get linuxEngineOffline => 'Engine di perangkat tidak berjalan. Mulai engine, lalu aktifkan Linux.';
+  String get linuxEngineOffline =>
+      'Engine di perangkat tidak berjalan. Mulai engine, lalu aktifkan Linux.';
 
   @override
-  String get linuxRequestFailed => 'Engine tidak dapat dijangkau. Coba lagi sebentar.';
+  String get linuxRequestFailed =>
+      'Engine tidak dapat dijangkau. Coba lagi sebentar.';
 
   @override
-  String get linuxRestartRequired => 'Linux telah berhenti. Buka ulang app untuk mengaktifkannya lagi.';
+  String get linuxRestartRequired =>
+      'Linux telah berhenti. Buka ulang app untuk mengaktifkannya lagi.';
 
   @override
   String get linuxReopenApp => 'Buka ulang app';
 
   @override
-  String get linuxReopenFailed => 'App gagal dibuka ulang. Keluar lalu buka lagi.';
+  String get linuxReopenFailed =>
+      'App gagal dibuka ulang. Keluar lalu buka lagi.';
 
   @override
   String linuxErrorWithCode(String code) {
@@ -12501,7 +13654,8 @@ class L10nId extends L10n {
   String get linuxReinstall => 'Pasang ulang Linux';
 
   @override
-  String get linuxReinstallHint => 'Menghapus semua isi Linux; mengaktifkannya lagi memasangnya dari awal';
+  String get linuxReinstallHint =>
+      'Menghapus semua isi Linux; mengaktifkannya lagi memasangnya dari awal';
 
   @override
   String get linuxReinstallAfterRestart =>
@@ -12563,14 +13717,16 @@ class L10nId extends L10n {
   String get linuxProxySameAsHttp => 'Sama seperti HTTP';
 
   @override
-  String get linuxProxyLoopbackNote => '127.0.0.1 berarti ponsel ini, bukan komputer Anda.';
+  String get linuxProxyLoopbackNote =>
+      '127.0.0.1 berarti ponsel ini, bukan komputer Anda.';
 
   @override
   String get linuxProxyUrlInvalid =>
       'Masukkan alamat yang diawali http:// atau https://, misalnya http://127.0.0.1:7890';
 
   @override
-  String get searchKwLinux => 'Linux,terminal,baris perintah,machine virtual,gh,GitHub CLI,python,pip,proksi';
+  String get searchKwLinux =>
+      'Linux,terminal,baris perintah,machine virtual,gh,GitHub CLI,python,pip,proksi';
 
   @override
   String get liveThinking => 'Berpikir';
@@ -12646,10 +13802,12 @@ class L10nId extends L10n {
       'Live Updates Android 16. Ditampilkan di Xiaomi HyperOS 3.1+, OPPO / OnePlus ColorOS 16, Honor MagicOS 10 dan Pixel; Atomic Island milik vivo dan Now Bar milik Samsung hanya terbuka untuk aplikasi yang bekerja sama dengan pabrikannya.';
 
   @override
-  String get liveUnsupported => 'Sistem ponsel ini belum mendukung aktivitas langsung';
+  String get liveUnsupported =>
+      'Sistem ponsel ini belum mendukung aktivitas langsung';
 
   @override
-  String get liveBlockedTitle => 'Aktivitas langsung dinonaktifkan untuk DSH Go';
+  String get liveBlockedTitle =>
+      'Aktivitas langsung dinonaktifkan untuk DSH Go';
 
   @override
   String get liveBlockedText =>
@@ -12673,7 +13831,8 @@ class L10nId extends L10n {
   String get liveIosUnsupported => 'Memerlukan iOS 16.2 atau lebih baru';
 
   @override
-  String get liveIosBlockedText => 'Aktifkan Live Activities di Pengaturan → DSH Go';
+  String get liveIosBlockedText =>
+      'Aktifkan Live Activities di Pengaturan → DSH Go';
 
   @override
   String get localeTitle => 'Bahasa';
@@ -12765,7 +13924,8 @@ class L10nId extends L10n {
   String get localEnvUninstallFailed => 'Gagal menghapus instalan. Coba lagi.';
 
   @override
-  String get localEnvPhoneNeedsRuntime => 'Tersedia setelah dipasang di ponsel ini';
+  String get localEnvPhoneNeedsRuntime =>
+      'Tersedia setelah dipasang di ponsel ini';
 
   @override
   String get localEnvSignInNeedsRuntime => 'Memerlukan DSH di ponsel ini';
@@ -12814,16 +13974,19 @@ class L10nId extends L10n {
   String get engineCapNone => 'Tidak tersedia';
 
   @override
-  String get marketInstallRefused => 'Engine ini tidak dapat memasang plugin pasar';
+  String get marketInstallRefused =>
+      'Engine ini tidak dapat memasang plugin pasar';
 
   @override
-  String get localEnvChooseUseTitle => 'Bagaimana Anda akan menggunakan dsh-Go?';
+  String get localEnvChooseUseTitle =>
+      'Bagaimana Anda akan menggunakan dsh-Go?';
 
   @override
   String get localEnvTavernTitle => 'Obrolan dengan karakter';
 
   @override
-  String get localEnvTavernDetail => 'Pindahkan percakapan DeepSeek ke sini juga · tidak perlu memasang apa pun';
+  String get localEnvTavernDetail =>
+      'Pindahkan percakapan DeepSeek ke sini juga · tidak perlu memasang apa pun';
 
   @override
   String get marketDisclaimerTitle => 'Risiko dan penafian pasar plugin';
@@ -12886,13 +14049,15 @@ class L10nId extends L10n {
   String get marketFlagShell => 'Menjalankan perintah';
 
   @override
-  String get marketFlagShellBody => 'Kodenya menjalankan perintah sistem (child_process)';
+  String get marketFlagShellBody =>
+      'Kodenya menjalankan perintah sistem (child_process)';
 
   @override
   String get marketFlagNetwork => 'Akses jaringan';
 
   @override
-  String get marketFlagNetworkBody => 'Kodenya membuat permintaan jaringan (fetch, http, WebSocket)';
+  String get marketFlagNetworkBody =>
+      'Kodenya membuat permintaan jaringan (fetch, http, WebSocket)';
 
   @override
   String get marketFlagFilesystem => 'Menulis di luar ruang kerja';
@@ -12915,7 +14080,8 @@ class L10nId extends L10n {
       'Tidak mendeklarasikan protokol native DSH Go, sehingga tidak punya tampilan native di aplikasi';
 
   @override
-  String get marketFlagOtherBody => 'Ciri lain yang dilaporkan pemeriksaan otomatis';
+  String get marketFlagOtherBody =>
+      'Ciri lain yang dilaporkan pemeriksaan otomatis';
 
   @override
   String get marketChecksTitle => 'Pemeriksaan otomatis';
@@ -12924,7 +14090,8 @@ class L10nId extends L10n {
   String get marketChecksClean => 'Tidak ditemukan ciri berisiko';
 
   @override
-  String get marketChecksNote => 'Ciri yang ditemukan pemeriksaan otomatis; tidak berarti plugin bersifat jahat';
+  String get marketChecksNote =>
+      'Ciri yang ditemukan pemeriksaan otomatis; tidak berarti plugin bersifat jahat';
 
   @override
   String marketCheckedOn(String date) {
@@ -12987,7 +14154,8 @@ class L10nId extends L10n {
   String get marketSubmit => 'Kirim plugin';
 
   @override
-  String get marketSubmitHint => 'Melalui GitHub; dicantumkan setelah lolos pemeriksaan otomatis';
+  String get marketSubmitHint =>
+      'Melalui GitHub; dicantumkan setelah lolos pemeriksaan otomatis';
 
   @override
   String marketLinkNotFound(String name) {
@@ -12995,7 +14163,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get marketVerificationUnavailableTitle => 'Versi tidak dapat diverifikasi';
+  String get marketVerificationUnavailableTitle =>
+      'Versi tidak dapat diverifikasi';
 
   @override
   String get marketVerificationUnavailableBody =>
@@ -13070,7 +14239,12 @@ class L10nId extends L10n {
 
   @override
   String mediaCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count gambar', one: '1 gambar');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gambar',
+      one: '1 gambar',
+    );
     return '$_temp0';
   }
 
@@ -13250,13 +14424,15 @@ class L10nId extends L10n {
   String get mediaNoDescription => 'Jelaskan dulu';
 
   @override
-  String get mediaDescriptionTooLong => 'Terlalu panjang untuk dibuat. Persingkat deskripsinya';
+  String get mediaDescriptionTooLong =>
+      'Terlalu panjang untuk dibuat. Persingkat deskripsinya';
 
   @override
   String get mediaInstallTitle => 'Gambar dan video';
 
   @override
-  String get mediaInstallBody => 'Host ini belum memiliki plugin gambar dan video';
+  String get mediaInstallBody =>
+      'Host ini belum memiliki plugin gambar dan video';
 
   @override
   String get mediaInstallAction => 'Pasang di host ini';
@@ -13289,7 +14465,8 @@ class L10nId extends L10n {
       'Pengaturan 0.2.x; dipakai jika suatu jenis tidak memiliki default sendiri';
 
   @override
-  String get mediaSettingsLegacyDefaultStale => 'Layanannya tidak tersedia; hapus agar pembuatan tidak gagal';
+  String get mediaSettingsLegacyDefaultStale =>
+      'Layanannya tidak tersedia; hapus agar pembuatan tidak gagal';
 
   @override
   String get mediaSettingsLegacyDefaultClear => 'Hapus default umum lama';
@@ -13306,7 +14483,8 @@ class L10nId extends L10n {
       'Pilih model default untuk gambar dan video; biarkan Otomatis untuk memakai yang pertama tersedia.';
 
   @override
-  String get mediaSettingsNoVideoModels => 'Katalog host ini belum memiliki model video';
+  String get mediaSettingsNoVideoModels =>
+      'Katalog host ini belum memiliki model video';
 
   @override
   String get mediaSettingsServices => 'Layanan';
@@ -13315,7 +14493,8 @@ class L10nId extends L10n {
   String get mediaSettingsAddService => 'Tambah layanan';
 
   @override
-  String get mediaSettingsAddServiceHint => 'Mulai dari preset penyedia; endpoint, protokol, dan model sudah terisi';
+  String get mediaSettingsAddServiceHint =>
+      'Mulai dari preset penyedia; endpoint, protokol, dan model sudah terisi';
 
   @override
   String mediaSettingsServiceLimit(int count) {
@@ -13323,7 +14502,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get mediaSettingsNoServices => 'Belum ada layanan. Tambahkan penyedia untuk mulai membuat gambar atau video.';
+  String get mediaSettingsNoServices =>
+      'Belum ada layanan. Tambahkan penyedia untuk mulai membuat gambar atau video.';
 
   @override
   String get mediaSettingsNoModels => 'Tidak ada model yang dipilih';
@@ -13344,7 +14524,8 @@ class L10nId extends L10n {
       'Katalog model belum memiliki model. Layanan yang ada tetap bisa diedit, tetapi belum bisa menambah atau memilih default.';
 
   @override
-  String get mediaSettingsNoPresets => 'Belum ada layanan yang bisa ditambahkan dari katalog ini.';
+  String get mediaSettingsNoPresets =>
+      'Belum ada layanan yang bisa ditambahkan dari katalog ini.';
 
   @override
   String get mediaSettingsLimits => 'Batas permintaan';
@@ -13363,7 +14544,8 @@ class L10nId extends L10n {
   String get mediaSettingsMaxResponseBytes => 'Byte maksimal respons penyedia';
 
   @override
-  String get mediaSettingsMaxTotalImageBytes => 'Byte gambar maksimal per permintaan';
+  String get mediaSettingsMaxTotalImageBytes =>
+      'Byte gambar maksimal per permintaan';
 
   @override
   String get mediaSettingsMaxVideoBytes => 'Byte video maksimal';
@@ -13375,13 +14557,16 @@ class L10nId extends L10n {
   String get mediaSettingsDailyBudget => 'Anggaran harian (CNY)';
 
   @override
-  String get mediaSettingsDailyBudgetHint => 'Diatur ulang sesuai tanggal Shanghai; pembuatan berhenti saat habis';
+  String get mediaSettingsDailyBudgetHint =>
+      'Diatur ulang sesuai tanggal Shanghai; pembuatan berhenti saat habis';
 
   @override
-  String get mediaSettingsUnknownPriceHold => 'Tahan per permintaan saat harga tidak diketahui (CNY)';
+  String get mediaSettingsUnknownPriceHold =>
+      'Tahan per permintaan saat harga tidak diketahui (CNY)';
 
   @override
-  String get mediaSettingsUnknownPriceHoldHint => 'Dipesan per permintaan; bukan batas tagihan penyedia';
+  String get mediaSettingsUnknownPriceHoldHint =>
+      'Dipesan per permintaan; bukan batas tagihan penyedia';
 
   @override
   String get mediaSettingsApiKey => 'Kunci API';
@@ -13394,7 +14579,8 @@ class L10nId extends L10n {
       'Gambar dan video dari satu penyedia dapat memakai satu kunci API; tidak perlu memasukkan lagi.';
 
   @override
-  String get mediaSettingsReuseKeyNone => 'Belum ada layanan lain dari penyedia ini.';
+  String get mediaSettingsReuseKeyNone =>
+      'Belum ada layanan lain dari penyedia ini.';
 
   @override
   String get mediaSettingsReuseKeyShared => 'Digunakan bersama';
@@ -13403,7 +14589,8 @@ class L10nId extends L10n {
   String get mediaSettingsModels => 'Model';
 
   @override
-  String get mediaSettingsModelsEmpty => 'Katalog tidak memiliki model untuk protokol ini';
+  String get mediaSettingsModelsEmpty =>
+      'Katalog tidak memiliki model untuk protokol ini';
 
   @override
   String get mediaSettingsModelKeepOne => 'Simpan minimal satu model';
@@ -13427,7 +14614,8 @@ class L10nId extends L10n {
   String get mediaSettingsKeyRef => 'Nama kredensial';
 
   @override
-  String get mediaSettingsKeyRefInvalid => 'Gunakan hanya huruf, angka, dan garis bawah';
+  String get mediaSettingsKeyRefInvalid =>
+      'Gunakan hanya huruf, angka, dan garis bawah';
 
   @override
   String get mediaSettingsResponseFormat => 'Format respons';
@@ -13442,7 +14630,8 @@ class L10nId extends L10n {
   String get mediaSettingsServiceGone => 'Layanan ini sudah tidak ada';
 
   @override
-  String get mediaSettingsServiceGoneBody => 'Mungkin dihapus di tempat lain. Kembali untuk menambahkannya lagi.';
+  String get mediaSettingsServiceGoneBody =>
+      'Mungkin dihapus di tempat lain. Kembali untuk menambahkannya lagi.';
 
   @override
   String get mediaSettingsDelete => 'Hapus layanan';
@@ -13457,22 +14646,28 @@ class L10nId extends L10n {
       'Hanya entri layanan di host ini yang dihapus; kunci API tetap disimpan. Default yang mengarah ke sana juga dikosongkan.';
 
   @override
-  String get mediaSettingsNoImageModels => 'Katalog belum memiliki model gambar';
+  String get mediaSettingsNoImageModels =>
+      'Katalog belum memiliki model gambar';
 
   @override
-  String get mediaSettingsNoAvailableService => 'Belum ada layanan yang siap (tambahkan dan masukkan kuncinya)';
+  String get mediaSettingsNoAvailableService =>
+      'Belum ada layanan yang siap (tambahkan dan masukkan kuncinya)';
 
   @override
-  String get mediaSettingsNoImageService => 'Belum ada layanan gambar yang siap (tambahkan dan masukkan kuncinya)';
+  String get mediaSettingsNoImageService =>
+      'Belum ada layanan gambar yang siap (tambahkan dan masukkan kuncinya)';
 
   @override
-  String get mediaSettingsNoVideoService => 'Belum ada layanan video yang siap (tambahkan dan masukkan kuncinya)';
+  String get mediaSettingsNoVideoService =>
+      'Belum ada layanan video yang siap (tambahkan dan masukkan kuncinya)';
 
   @override
-  String get mediaSettingsKeyExternal => 'Dikelola pengaturan lain; hanya direferensikan di sini';
+  String get mediaSettingsKeyExternal =>
+      'Dikelola pengaturan lain; hanya direferensikan di sini';
 
   @override
-  String get mediaSettingsEnabledHint => 'Menonaktifkan layanan ini untuk pembuatan';
+  String get mediaSettingsEnabledHint =>
+      'Menonaktifkan layanan ini untuk pembuatan';
 
   @override
   String get mediaConfigKeySaved => 'Tersimpan · belum diverifikasi';
@@ -13497,10 +14692,12 @@ class L10nId extends L10n {
       'Hanya cuplikan lokal; tidak ada permintaan ke penyedia atau biaya generasi. Tidak memverifikasi kunci, konektivitas, saldo, akses model, atau wilayah. Penentuan pengaturan yang diterima tetap ada pada host.';
 
   @override
-  String get mediaConfigCheckReady => 'Tidak ditemukan masalah konfigurasi lokal';
+  String get mediaConfigCheckReady =>
+      'Tidak ditemukan masalah konfigurasi lokal';
 
   @override
-  String get mediaConfigCheckMissingKey => 'Host belum melaporkan kunci tersimpan.';
+  String get mediaConfigCheckMissingKey =>
+      'Host belum melaporkan kunci tersimpan.';
 
   @override
   String get mediaConfigCheckModels =>
@@ -13518,7 +14715,8 @@ class L10nId extends L10n {
       'Ini tampaknya endpoint permintaan. Masukkan akar API; host akan menambahkan jalur permintaan.';
 
   @override
-  String get mediaConfigUrlRoot => 'Protokol ini hanya memerlukan origin (https://host), tanpa jalur API.';
+  String get mediaConfigUrlRoot =>
+      'Protokol ini hanya memerlukan origin (https://host), tanpa jalur API.';
 
   @override
   String get mediaConfigUrlHint =>
@@ -13532,7 +14730,8 @@ class L10nId extends L10n {
       'Hanya permintaan generasi/pembuatan; permintaan pengeditan dan status mungkin memakai jalur berbeda. Pratinjau bukan bukti konektivitas atau penerimaan oleh host.';
 
   @override
-  String get mediaConfigPreviewUnavailable => 'Jalur permintaan tidak tersedia dalam katalog host ini.';
+  String get mediaConfigPreviewUnavailable =>
+      'Jalur permintaan tidak tersedia dalam katalog host ini.';
 
   @override
   String get mediaConfigTargetTitle => 'Gunakan kunci pada target lain?';
@@ -13549,7 +14748,8 @@ class L10nId extends L10n {
   String get mediaVideoLoading => 'Memuat video…';
 
   @override
-  String get mediaVideoCannotPlay => 'Video ini tidak dapat diputar di sini. Coba lagi atau buka di app lain.';
+  String get mediaVideoCannotPlay =>
+      'Video ini tidak dapat diputar di sini. Coba lagi atau buka di app lain.';
 
   @override
   String get mediaVideoUnsupported =>
@@ -13571,7 +14771,8 @@ class L10nId extends L10n {
   String get mediaImageReload => 'Muat ulang gambar';
 
   @override
-  String get mediaImageReloadHint => 'Membaca file lagi; tidak menghasilkan ulang atau dikenakan biaya generasi';
+  String get mediaImageReloadHint =>
+      'Membaca file lagi; tidak menghasilkan ulang atau dikenakan biaya generasi';
 
   @override
   String get mediaVideoNoPoster => 'Ketuk untuk memutar video';
@@ -13640,16 +14841,19 @@ class L10nId extends L10n {
   String get performanceLight => 'Ringan';
 
   @override
-  String get performanceAutoHint => 'Sesuaikan efek default untuk perangkat ini';
+  String get performanceAutoHint =>
+      'Sesuaikan efek default untuk perangkat ini';
 
   @override
   String get performanceFullHint => 'Pertahankan blur dan animasi';
 
   @override
-  String get performanceLightHint => 'Kurangi efek yang terus berjalan dan penggunaan sumber daya';
+  String get performanceLightHint =>
+      'Kurangi efek yang terus berjalan dan penggunaan sumber daya';
 
   @override
-  String get performanceChoiceHint => 'Pilihan peliharaan dan engine Anda lebih diutamakan';
+  String get performanceChoiceHint =>
+      'Pilihan peliharaan dan engine Anda lebih diutamakan';
 
   @override
   String get performanceCooling => 'Mengurangi efek sampai perangkat dingin';
@@ -13664,7 +14868,8 @@ class L10nId extends L10n {
   String get performanceAnimations => 'Animasi antarmuka';
 
   @override
-  String get performanceSystemMotion => 'Juga mengikuti pengaturan sistem untuk menghapus animasi';
+  String get performanceSystemMotion =>
+      'Juga mengikuti pengaturan sistem untuk menghapus animasi';
 
   @override
   String get performanceFluid => 'Gerak halus';
@@ -13677,7 +14882,8 @@ class L10nId extends L10n {
   String get performanceFollowMode => 'Mengikuti mode kinerja';
 
   @override
-  String get performanceRemoteHint => 'Hubungkan ke komputer atau server untuk mengurangi beban ponsel ini';
+  String get performanceRemoteHint =>
+      'Hubungkan ke komputer atau server untuk mengurangi beban ponsel ini';
 
   @override
   String get performanceRefresh => 'Laju penyegaran';
@@ -13700,25 +14906,30 @@ class L10nId extends L10n {
   String get performanceFrameCache => 'Cache bingkai';
 
   @override
-  String get performanceFrameCacheHint => 'Lebih halus, dengan sedikit tambahan jeda sentuhan';
+  String get performanceFrameCacheHint =>
+      'Lebih halus, dengan sedikit tambahan jeda sentuhan';
 
   @override
-  String get searchKwRefreshRate => 'refresh rate refresh tinggi 120Hz 90Hz mulus lancar';
+  String get searchKwRefreshRate =>
+      'refresh rate refresh tinggi 120Hz 90Hz mulus lancar';
 
   @override
   String get petActionSending => 'Mengirim…';
 
   @override
-  String get petActionTargetChanged => 'Host berubah. Buka ulang Tanya singkat; teks tetap tersimpan.';
+  String get petActionTargetChanged =>
+      'Host berubah. Buka ulang Tanya singkat; teks tetap tersimpan.';
 
   @override
-  String get petActionSendFailed => 'Tidak dapat mengirim. Teks tetap tersimpan; coba lagi.';
+  String get petActionSendFailed =>
+      'Tidak dapat mengirim. Teks tetap tersimpan; coba lagi.';
 
   @override
   String get petActionBusy => 'Obrolan ini sedang sibuk. Pilih Obrolan baru.';
 
   @override
-  String get petActionVoiceMissing => 'Unduh model suara offline di aplikasi terlebih dahulu.';
+  String get petActionVoiceMissing =>
+      'Unduh model suara offline di aplikasi terlebih dahulu.';
 
   @override
   String get petActionVoiceTitle => 'Suara untuk Tanya singkat';
@@ -13779,7 +14990,8 @@ class L10nId extends L10n {
   String get phoneEngineStoppingEllipsis => 'Menghentikan…';
 
   @override
-  String get phoneEngineStoppedNextSafe => 'Dihentikan · Mulai berikutnya dalam Mode aman';
+  String get phoneEngineStoppedNextSafe =>
+      'Dihentikan · Mulai berikutnya dalam Mode aman';
 
   @override
   String get phoneEngineInstallingRuntime => 'Memasang runtime…';
@@ -13788,7 +15000,8 @@ class L10nId extends L10n {
   String get phoneEngineRuntimeNotInstalled => 'Runtime belum dipasang';
 
   @override
-  String get phoneEngineErrorSeeLogs => 'Kesalahan engine. Lihat log untuk detail.';
+  String get phoneEngineErrorSeeLogs =>
+      'Kesalahan engine. Lihat log untuk detail.';
 
   @override
   String get phoneEngineTitle => 'Engine lokal';
@@ -13824,7 +15037,8 @@ class L10nId extends L10n {
   String get phoneEngineStopTitle => 'Hentikan engine?';
 
   @override
-  String get phoneEngineStopBody => 'Obrolan aktif akan terputus. Anda dapat memulainya lagi kapan saja.';
+  String get phoneEngineStopBody =>
+      'Obrolan aktif akan terputus. Anda dapat memulainya lagi kapan saja.';
 
   @override
   String get phoneEngineInstallRuntime => 'Pasang runtime';
@@ -13845,7 +15059,8 @@ class L10nId extends L10n {
   String get phoneEngineReset => 'Atur ulang runtime';
 
   @override
-  String get phoneEngineResetHint => 'Hapus obrolan dan file, lalu ekstrak lagi';
+  String get phoneEngineResetHint =>
+      'Hapus obrolan dan file, lalu ekstrak lagi';
 
   @override
   String get phoneEngineResetTitle => 'Atur ulang runtime?';
@@ -13858,7 +15073,8 @@ class L10nId extends L10n {
   String get phoneEngineKeepUiSkills => 'Simpan pengaturan tampilan dan skill';
 
   @override
-  String get phoneEngineKeepPluginsSettings => 'Simpan plugin terpasang dan pengaturan';
+  String get phoneEngineKeepPluginsSettings =>
+      'Simpan plugin terpasang dan pengaturan';
 
   @override
   String get phoneEngineDeleteReset => 'Hapus dan atur ulang';
@@ -13897,7 +15113,8 @@ class L10nId extends L10n {
   String get phoneEngineError => 'Ada yang salah';
 
   @override
-  String get phoneEngineRuntimeCorrupt => 'Runtime bawaan rusak. Pasang ulang DSH.';
+  String get phoneEngineRuntimeCorrupt =>
+      'Runtime bawaan rusak. Pasang ulang DSH.';
 
   @override
   String get phoneEngineExited => 'Engine keluar tanpa diduga';
@@ -13906,10 +15123,12 @@ class L10nId extends L10n {
   String get phoneEngineRuntimeMissing => 'Runtime belum dipasang';
 
   @override
-  String get phoneEngineSafeUnsupported => 'Runtime ini tidak mendukung Mode aman. Perbarui DSH.';
+  String get phoneEngineSafeUnsupported =>
+      'Runtime ini tidak mendukung Mode aman. Perbarui DSH.';
 
   @override
-  String get phoneEngineRuntimeIncomplete => 'Runtime bawaan tidak lengkap. Pasang ulang DSH.';
+  String get phoneEngineRuntimeIncomplete =>
+      'Runtime bawaan tidak lengkap. Pasang ulang DSH.';
 
   @override
   String get phoneLogEmpty => 'Belum ada log';
@@ -14005,7 +15224,8 @@ class L10nId extends L10n {
   String get phoneActionLogEmpty => 'Belum ada aksi';
 
   @override
-  String get phoneActionLogEmptyHint => 'Setiap langkah DSH di ponsel Anda muncul di sini';
+  String get phoneActionLogEmptyHint =>
+      'Setiap langkah DSH di ponsel Anda muncul di sini';
 
   @override
   String get phoneAppRuleDeny => 'Serahkan ke Anda';
@@ -14017,13 +15237,16 @@ class L10nId extends L10n {
   String get phoneAppRuleNormal => 'Seperti biasa';
 
   @override
-  String get phoneAppRuleDenyHint => 'Tidak membaca atau mengetuk. Bawaan untuk aplikasi perbankan dan pembayaran.';
+  String get phoneAppRuleDenyHint =>
+      'Tidak membaca atau mengetuk. Bawaan untuk aplikasi perbankan dan pembayaran.';
 
   @override
-  String get phoneAppRuleConfirmHint => 'Dapat membaca. Meminta izin sebelum mengetuk atau mengetik.';
+  String get phoneAppRuleConfirmHint =>
+      'Dapat membaca. Meminta izin sebelum mengetuk atau mengetik.';
 
   @override
-  String get phoneAppRuleNormalHint => 'Hanya meminta izin sebelum aksi sensitif, seperti mengirim';
+  String get phoneAppRuleNormalHint =>
+      'Hanya meminta izin sebelum aksi sensitif, seperti mengirim';
 
   @override
   String get phoneAppRulesTitle => 'Aturan aplikasi';
@@ -14061,7 +15284,8 @@ class L10nId extends L10n {
   String get phoneAppRulesPackage => 'Nama paket';
 
   @override
-  String get phoneAppRulesPackageHint => 'Lihat di Pengaturan → Aplikasi → Info aplikasi';
+  String get phoneAppRulesPackageHint =>
+      'Lihat di Pengaturan → Aplikasi → Info aplikasi';
 
   @override
   String get phoneAlwaysAllowTitle => 'Selalu izinkan';
@@ -14075,7 +15299,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get phoneAlwaysAllowSwitchHint => 'Kirim konten ke aplikasi yang Anda pilih tanpa bertanya';
+  String get phoneAlwaysAllowSwitchHint =>
+      'Kirim konten ke aplikasi yang Anda pilih tanpa bertanya';
 
   @override
   String get phoneAlwaysAllowWarning =>
@@ -14115,7 +15340,8 @@ class L10nId extends L10n {
   String get phoneDndEnabled => 'Mode tanpa gangguan aktif';
 
   @override
-  String get phoneDndShizukuPermissionFailed => 'Izin belum diberikan. Izinkan DSH Go di “Manajemen aplikasi” Shizuku.';
+  String get phoneDndShizukuPermissionFailed =>
+      'Izin belum diberikan. Izinkan DSH Go di “Manajemen aplikasi” Shizuku.';
 
   @override
   String get phoneDndPairedConnect => 'Sudah berpasangan. Ketuk “Hubungkan”.';
@@ -14124,16 +15350,19 @@ class L10nId extends L10n {
   String get phoneDndTitle => 'Mode tanpa gangguan';
 
   @override
-  String get phoneDndSubtitle => 'Berjalan di layar tersembunyi saat Anda memakai ponsel';
+  String get phoneDndSubtitle =>
+      'Berjalan di layar tersembunyi saat Anda memakai ponsel';
 
   @override
-  String get phoneDndUnsupported => 'Ponsel ini memerlukan Android 14 atau lebih baru untuk memakai fitur ini.';
+  String get phoneDndUnsupported =>
+      'Ponsel ini memerlukan Android 14 atau lebih baru untuk memakai fitur ini.';
 
   @override
   String get phoneDndRequirements => 'Persyaratan';
 
   @override
-  String get phoneDndKeepUnlocked => 'Biarkan layar menyala dan tidak terkunci.';
+  String get phoneDndKeepUnlocked =>
+      'Biarkan layar menyala dan tidak terkunci.';
 
   @override
   String get phoneDndReactivate => 'Aktifkan lagi setelah ponsel restart.';
@@ -14161,7 +15390,8 @@ class L10nId extends L10n {
   String get phoneDndRootFor => 'Ponsel dengan akses root';
 
   @override
-  String get phoneDndAdbFor => 'Tanpa aplikasi tambahan, memakai wireless debugging';
+  String get phoneDndAdbFor =>
+      'Tanpa aplikasi tambahan, memakai wireless debugging';
 
   @override
   String get phoneDndStateInUse => 'Sedang digunakan';
@@ -14212,13 +15442,16 @@ class L10nId extends L10n {
       'Antarmuka Sui tidak tersedia. Periksa apakah modul Sui aktif, restart ponsel, lalu coba lagi.';
 
   @override
-  String get phoneDndSuiAllSet => 'Sui berjalan dan sudah diotorisasi. Selanjutnya, hubungkan layar latar belakang.';
+  String get phoneDndSuiAllSet =>
+      'Sui berjalan dan sudah diotorisasi. Selanjutnya, hubungkan layar latar belakang.';
 
   @override
-  String get phoneDndSuiPermissionFailed => 'Gagal meminta izin ke Sui. Periksa apakah modul Sui aktif dan coba lagi.';
+  String get phoneDndSuiPermissionFailed =>
+      'Gagal meminta izin ke Sui. Periksa apakah modul Sui aktif dan coba lagi.';
 
   @override
-  String get phoneDndRootWaiting => 'Menunggu akses root. Jawab permintaan pengelola root Anda.';
+  String get phoneDndRootWaiting =>
+      'Menunggu akses root. Jawab permintaan pengelola root Anda.';
 
   @override
   String get phoneDndRootConnected =>
@@ -14232,7 +15465,8 @@ class L10nId extends L10n {
   String get phoneDndRootRetry => 'Minta akses root lagi';
 
   @override
-  String get phoneDndInstallShizuku => 'Pasang Shizuku terlebih dahulu (gratis dan open source).';
+  String get phoneDndInstallShizuku =>
+      'Pasang Shizuku terlebih dahulu (gratis dan open source).';
 
   @override
   String get phoneDndOpenShizukuSite => 'Buka situs Shizuku';
@@ -14242,7 +15476,8 @@ class L10nId extends L10n {
       'Buka Shizuku dan ikuti “Mulai via Wireless debugging” (memerlukan Wi-Fi). Halaman ini menyegarkan saat Anda kembali.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku berjalan. Selanjutnya, izinkan DSH Go memakainya.';
+  String get phoneDndGrantShizukuHint =>
+      'Shizuku berjalan. Selanjutnya, izinkan DSH Go memakainya.';
 
   @override
   String get phoneDndGrantShizuku => 'Izinkan DSH Go';
@@ -14282,7 +15517,8 @@ class L10nId extends L10n {
       'Aktifkan “Wireless debugging” di Opsi pengembang saat terhubung ke Wi-Fi. Opsi pengembang biasanya ada di “Sistem” atau “Pengaturan tambahan”.';
 
   @override
-  String get phoneDndStartPairingStep => 'Kembali ke sini dan ketuk “Mulai berpasangan”. DSH mengirim notifikasi.';
+  String get phoneDndStartPairingStep =>
+      'Kembali ke sini dan ketuk “Mulai berpasangan”. DSH mengirim notifikasi.';
 
   @override
   String get phoneDndGetPairingCodeStep =>
@@ -14296,7 +15532,8 @@ class L10nId extends L10n {
   String get phoneDndStartPairing => 'Mulai berpasangan';
 
   @override
-  String get phoneDndPairingNotificationSent => 'Notifikasi terkirim. Ambil kode di “Wireless debugging”.';
+  String get phoneDndPairingNotificationSent =>
+      'Notifikasi terkirim. Ambil kode di “Wireless debugging”.';
 
   @override
   String get phoneDndManualEntry => 'Masukkan manual';
@@ -14305,7 +15542,8 @@ class L10nId extends L10n {
   String get phoneDndConnect => 'Hubungkan';
 
   @override
-  String get phoneDndManualEntryHint => 'Tidak ada kolom input di notifikasi? Gunakan “Masukkan manual”.';
+  String get phoneDndManualEntryHint =>
+      'Tidak ada kolom input di notifikasi? Gunakan “Masukkan manual”.';
 
   @override
   String get phoneDndXiaomiUsbHint =>
@@ -14321,7 +15559,8 @@ class L10nId extends L10n {
   String get phoneDndPortLabel => 'Port (opsional)';
 
   @override
-  String get phoneDndPortHint => 'Angka setelah titik dua di “Alamat IP & port” di bawah kode berpasangan';
+  String get phoneDndPortHint =>
+      'Angka setelah titik dua di “Alamat IP & port” di bawah kode berpasangan';
 
   @override
   String get phoneDndPair => 'Pasangkan';
@@ -14336,7 +15575,8 @@ class L10nId extends L10n {
   String get phoneConfirmAlways => 'Selalu lewati';
 
   @override
-  String get phoneConfirmAskHint => 'Bertanya sebelum memasuki aplikasi baru, mengirim, menghapus, atau membayar';
+  String get phoneConfirmAskHint =>
+      'Bertanya sebelum memasuki aplikasi baru, mengirim, menghapus, atau membayar';
 
   @override
   String get phoneConfirmTaskHint => 'Bertanya sekali putaran ini';
@@ -14370,19 +15610,23 @@ class L10nId extends L10n {
   String get phoneDisabled => 'Nonaktif';
 
   @override
-  String get phoneOpenAccessibilityFailed => 'Tidak dapat membuka pengaturan. Cari DSH di Pengaturan → Aksesibilitas.';
+  String get phoneOpenAccessibilityFailed =>
+      'Tidak dapat membuka pengaturan. Cari DSH di Pengaturan → Aksesibilitas.';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Tidak dapat membuka info aplikasi. Cari DSH Go di Pengaturan → Aplikasi.';
+  String get phoneOpenAppInfoFailed =>
+      'Tidak dapat membuka info aplikasi. Cari DSH Go di Pengaturan → Aplikasi.';
 
   @override
-  String get phoneStopFailed => 'Gagal menghentikan. Ketuk “Hentikan” di bilah mengambang atau notifikasi.';
+  String get phoneStopFailed =>
+      'Gagal menghentikan. Ketuk “Hentikan” di bilah mengambang atau notifikasi.';
 
   @override
   String get phoneControlTitle => 'Kontrol ponsel';
 
   @override
-  String get phoneControlSubtitle => 'Membaca layar dan mengetuk untuk Anda. Dapat dihentikan kapan saja.';
+  String get phoneControlSubtitle =>
+      'Membaca layar dan mengetuk untuk Anda. Dapat dihentikan kapan saja.';
 
   @override
   String get phoneControlWorking => 'Mengoperasikan ponsel Anda';
@@ -14392,7 +15636,8 @@ class L10nId extends L10n {
       'Konfirmasi dilewati untuk tugas ini · Jeda atau hentikan dari bilah mengambang';
 
   @override
-  String get phoneControlFloatingBarHint => 'Jeda atau hentikan dari bilah mengambang';
+  String get phoneControlFloatingBarHint =>
+      'Jeda atau hentikan dari bilah mengambang';
 
   @override
   String get phoneControlAdvanced => 'Pengaturan lainnya';
@@ -14414,7 +15659,8 @@ class L10nId extends L10n {
       'Aktifkan Wireless debugging di Opsi pengembang, lalu mulai berpasangan dan masukkan kode berpasangan di notifikasi.';
 
   @override
-  String get phoneControlKeepAliveHint => 'Cegah Android mematikan aksesibilitas';
+  String get phoneControlKeepAliveHint =>
+      'Cegah Android mematikan aksesibilitas';
 
   @override
   String get phoneControlReadingEllipsis => 'Membaca…';
@@ -14435,7 +15681,8 @@ class L10nId extends L10n {
   String get phoneControlAfterEngineStarts => 'Berlaku saat engine mulai';
 
   @override
-  String get phoneControlNeedsAccessibility => 'Satu langkah lagi: aktifkan aksesibilitas';
+  String get phoneControlNeedsAccessibility =>
+      'Satu langkah lagi: aktifkan aksesibilitas';
 
   @override
   String get phoneControlReady => 'Siap mengontrol ponsel Anda';
@@ -14447,13 +15694,16 @@ class L10nId extends L10n {
   String get phoneControlAccessibilityService => 'Layanan aksesibilitas';
 
   @override
-  String get phoneControlAccessibilityReady => 'Siap membaca layar dan mengetuk';
+  String get phoneControlAccessibilityReady =>
+      'Siap membaca layar dan mengetuk';
 
   @override
-  String get phoneControlAccessibilityReconnect => 'Layanan terputus. Nonaktifkan lalu aktifkan lagi.';
+  String get phoneControlAccessibilityReconnect =>
+      'Layanan terputus. Nonaktifkan lalu aktifkan lagi.';
 
   @override
-  String get phoneControlAccessibilityHint => 'Diperlukan untuk membaca layar dan mengetuk';
+  String get phoneControlAccessibilityHint =>
+      'Diperlukan untuk membaca layar dan mengetuk';
 
   @override
   String get phoneControlGoSettings => 'Buka pengaturan';
@@ -14462,7 +15712,8 @@ class L10nId extends L10n {
   String get phoneControlGoEnable => 'Aktifkan';
 
   @override
-  String get phoneControlAccessibilityBlocked => 'Sakelar aksesibilitas dinonaktifkan?';
+  String get phoneControlAccessibilityBlocked =>
+      'Sakelar aksesibilitas dinonaktifkan?';
 
   @override
   String get phoneControlRestrictedAfterAttempt =>
@@ -14476,10 +15727,12 @@ class L10nId extends L10n {
   String get phoneControlNotifications => 'Notifikasi';
 
   @override
-  String get phoneControlNotificationsPairingHint => 'Dipakai untuk persetujuan, penghentian, dan kode berpasangan';
+  String get phoneControlNotificationsPairingHint =>
+      'Dipakai untuk persetujuan, penghentian, dan kode berpasangan';
 
   @override
-  String get phoneControlNotificationsHint => 'Diperlukan untuk persetujuan dan tombol “Hentikan”';
+  String get phoneControlNotificationsHint =>
+      'Diperlukan untuk persetujuan dan tombol “Hentikan”';
 
   @override
   String get phoneControlAllowed => 'Diizinkan';
@@ -14491,10 +15744,12 @@ class L10nId extends L10n {
   String get phoneControlReadScreen => 'Baca layar saat ini';
 
   @override
-  String get phoneControlReadScreenHint => 'Lihat apa yang dibaca DSH, tanpa mengirimnya ke model';
+  String get phoneControlReadScreenHint =>
+      'Lihat apa yang dibaca DSH, tanpa mengirimnya ke model';
 
   @override
-  String get phoneControlEnableAccessibilityFirst => 'Aktifkan layanan aksesibilitas terlebih dahulu';
+  String get phoneControlEnableAccessibilityFirst =>
+      'Aktifkan layanan aksesibilitas terlebih dahulu';
 
   @override
   String get phoneControlLoading => 'Memuat';
@@ -14506,19 +15761,23 @@ class L10nId extends L10n {
   String get phoneControlRecentActions => 'Aksi terbaru';
 
   @override
-  String get phoneControlRecentActionsHint => 'Setiap langkah dicatat, tanpa isi layar';
+  String get phoneControlRecentActionsHint =>
+      'Setiap langkah dicatat, tanpa isi layar';
 
   @override
   String get phoneControlAllActions => 'Semua aksi';
 
   @override
-  String get phoneControlModuleNotReady => 'Kontrol ponsel belum siap di versi ini';
+  String get phoneControlModuleNotReady =>
+      'Kontrol ponsel belum siap di versi ini';
 
   @override
-  String get phoneControlSafeModeUnavailable => 'Tidak tersedia dalam Mode aman';
+  String get phoneControlSafeModeUnavailable =>
+      'Tidak tersedia dalam Mode aman';
 
   @override
-  String get phoneControlSafeModeHint => 'Mode aman melewati plugin. Beralih ke mode normal untuk memakainya.';
+  String get phoneControlSafeModeHint =>
+      'Mode aman melewati plugin. Beralih ke mode normal untuk memakainya.';
 
   @override
   String get phoneControlRemoteHost => 'Terhubung ke host jarak jauh';
@@ -14542,7 +15801,8 @@ class L10nId extends L10n {
   String get phoneControlTapType => 'Mengetuk dan mengetik untuk Anda';
 
   @override
-  String get phoneControlSensitiveHint => 'Bertanya sebelum mengirim atau membeli. Tidak pernah membayar.';
+  String get phoneControlSensitiveHint =>
+      'Bertanya sebelum mengirim atau membeli. Tidak pernah membayar.';
 
   @override
   String get phoneDisclosureWhatTitle => 'Apa yang dibacanya';
@@ -14566,7 +15826,8 @@ class L10nId extends L10n {
       'Model DeepSeek pilihan Anda di cloud. Nomor kartu bank dan KTP ditutupi terlebih dahulu.';
 
   @override
-  String get phoneDisclosureNeverTitle => 'Apa yang tidak dilakukannya secara bawaan';
+  String get phoneDisclosureNeverTitle =>
+      'Apa yang tidak dilakukannya secara bawaan';
 
   @override
   String get phoneDisclosureNeverBody =>
@@ -14587,7 +15848,8 @@ class L10nId extends L10n {
       'DSH membaca layar dan mengetuk seperti Anda untuk menyelesaikan pekerjaan. Sebelum mengaktifkannya, ada yang perlu diketahui:';
 
   @override
-  String get phoneDisclosureRestartNote => 'Engine akan restart dan menghentikan balasan yang sedang berjalan';
+  String get phoneDisclosureRestartNote =>
+      'Engine akan restart dan menghentikan balasan yang sedang berjalan';
 
   @override
   String get phoneDisclosureNotNow => 'Nanti saja';
@@ -14624,10 +15886,12 @@ class L10nId extends L10n {
       'Coba aktifkan DSH di “Aksesibilitas” terlebih dahulu. Saat “Pengaturan terbatas” muncul, ketuk “OK”. Opsi di bawah baru muncul setelah langkah ini.';
 
   @override
-  String get phoneRestrictedOpenInfoStep => 'Kembali ke sini dan ketuk “Buka info aplikasi”.';
+  String get phoneRestrictedOpenInfoStep =>
+      'Kembali ke sini dan ketuk “Buka info aplikasi”.';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Kembali ke “Aksesibilitas” dan aktifkan DSH.';
+  String get phoneRestrictedBackAccessibility =>
+      'Kembali ke “Aksesibilitas” dan aktifkan DSH.';
 
   @override
   String get phoneRestrictedMenuStep =>
@@ -14638,7 +15902,8 @@ class L10nId extends L10n {
       'Coba aktifkan DSH Go di pengaturan jendela mengambang terlebih dahulu. Saat “Pengaturan terbatas” muncul, ketuk “OK”. Opsi di bawah baru muncul setelah langkah ini.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Kembali ke pengaturan jendela mengambang dan aktifkan DSH Go.';
+  String get phoneRestrictedBackOverlay =>
+      'Kembali ke pengaturan jendela mengambang dan aktifkan DSH Go.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
@@ -14743,25 +16008,29 @@ class L10nId extends L10n {
   String get phoneScreenEmpty => '(Tidak ada teks yang dapat dibaca di layar)';
 
   @override
-  String get phoneScreenReadNote => 'Ini yang akan dilihat model. Pembacaan ini tidak dikirim ke model.';
+  String get phoneScreenReadNote =>
+      'Ini yang akan dilihat model. Pembacaan ini tidak dikirim ke model.';
 
   @override
   String get phoneFailureSafeStartup => 'Gagal memulai bahkan dalam Mode aman';
 
   @override
-  String get phoneFailureSafeStartupHint => 'Kemungkinan masalah konfigurasi global atau runtime';
+  String get phoneFailureSafeStartupHint =>
+      'Kemungkinan masalah konfigurasi global atau runtime';
 
   @override
   String get phoneFailureKilled => 'Android menghentikan engine';
 
   @override
-  String get phoneFailureKilledHint => 'Kemungkinan memori rendah atau pembatasan baterai';
+  String get phoneFailureKilledHint =>
+      'Kemungkinan memori rendah atau pembatasan baterai';
 
   @override
   String get phoneFailureLaunch => 'Runtime lokal gagal dimulai';
 
   @override
-  String get phoneFailureLaunchHint => 'Periksa log, atau hubungkan ke host jarak jauh untuk melanjutkan';
+  String get phoneFailureLaunchHint =>
+      'Periksa log, atau hubungkan ke host jarak jauh untuk melanjutkan';
 
   @override
   String get phoneFailureTawcHint =>
@@ -14804,7 +16073,8 @@ class L10nId extends L10n {
   String get phoneSafeMoveAsideTitle => 'Pindahkan file ini ke samping dulu?';
 
   @override
-  String get phoneSafeMoveAsideIntro => 'File ini memengaruhi semua konfigurasi, termasuk Mode aman:';
+  String get phoneSafeMoveAsideIntro =>
+      'File ini memengaruhi semua konfigurasi, termasuk Mode aman:';
 
   @override
   String get phoneSafeMoveAsideNote =>
@@ -14817,19 +16087,23 @@ class L10nId extends L10n {
   String get phoneSafeMoveAsideStart => 'Pindahkan dan mulai';
 
   @override
-  String get phoneSafeNoRestoreNeeded => 'Konfigurasi sesuai versi terakhir yang berhasil. Tidak perlu memulihkan.';
+  String get phoneSafeNoRestoreNeeded =>
+      'Konfigurasi sesuai versi terakhir yang berhasil. Tidak perlu memulihkan.';
 
   @override
-  String get phoneSafeNoRestoreRecord => 'Tidak ada catatan konfigurasi sebelumnya yang berhasil';
+  String get phoneSafeNoRestoreRecord =>
+      'Tidak ada catatan konfigurasi sebelumnya yang berhasil';
 
   @override
-  String get phoneSafeRestoreTitle => 'Pulihkan konfigurasi terakhir yang berhasil?';
+  String get phoneSafeRestoreTitle =>
+      'Pulihkan konfigurasi terakhir yang berhasil?';
 
   @override
   String get phoneSafeRestoreStart => 'Pulihkan dan mulai';
 
   @override
-  String get phoneSafeRestoredStarting => 'Konfigurasi terakhir yang berhasil dipulihkan. Memulai…';
+  String get phoneSafeRestoredStarting =>
+      'Konfigurasi terakhir yang berhasil dipulihkan. Memulai…';
 
   @override
   String get phoneSafeRestoreFailed => 'Gagal memulihkan';
@@ -14843,7 +16117,8 @@ class L10nId extends L10n {
       'Operasi konfigurasi selesai, tetapi engine belum berhenti atau mulai ulang. Tunggu hingga berhenti sebelum memulainya lagi.';
 
   @override
-  String get phoneSafeRestoreIntro => 'DSH akan memulihkan konfigurasi terakhir yang berhasil:';
+  String get phoneSafeRestoreIntro =>
+      'DSH akan memulihkan konfigurasi terakhir yang berhasil:';
 
   @override
   String get phoneSafeRestoreSettings =>
@@ -14873,7 +16148,8 @@ class L10nId extends L10n {
   String get phoneSafeFailureLog => 'Log di sekitar kegagalan';
 
   @override
-  String get phoneSafeFailureLogEmpty => 'Tidak ada output yang tercatat saat kegagalan';
+  String get phoneSafeFailureLogEmpty =>
+      'Tidak ada output yang tercatat saat kegagalan';
 
   @override
   String get phoneSafeBannerTitle => 'Mode aman · Plugin tidak dimuat';
@@ -14886,13 +16162,16 @@ class L10nId extends L10n {
       'Jika tidak ada kesalahan dalam 2 menit, pemulihan selesai. Jika ada, Mode aman kembali otomatis.';
 
   @override
-  String get phoneSafeBannerRunningHint => 'Obrolan Anda aman. Perbaiki konfigurasi, lalu kembali ke mode normal.';
+  String get phoneSafeBannerRunningHint =>
+      'Obrolan Anda aman. Perbaiki konfigurasi, lalu kembali ke mode normal.';
 
   @override
-  String get phoneSafeBannerFailedHint => 'Gagal memulai bahkan dalam Mode aman. Periksa halaman engine.';
+  String get phoneSafeBannerFailedHint =>
+      'Gagal memulai bahkan dalam Mode aman. Periksa halaman engine.';
 
   @override
-  String get phoneSafeBannerStoppedHint => 'Engine berhenti. Mulai berikutnya tetap memakai Mode aman.';
+  String get phoneSafeBannerStoppedHint =>
+      'Engine berhenti. Mulai berikutnya tetap memakai Mode aman.';
 
   @override
   String get phoneSafeRepair => 'Bantu saya memperbaikinya';
@@ -14907,19 +16186,22 @@ class L10nId extends L10n {
   String get phoneSafeReasonManual => 'Diaktifkan manual';
 
   @override
-  String get phoneSafeNormalSettingsHint => 'Mulai ulang dengan konfigurasi dan plugin asli';
+  String get phoneSafeNormalSettingsHint =>
+      'Mulai ulang dengan konfigurasi dan plugin asli';
 
   @override
   String get phoneSafeStartSettings => 'Mulai dalam Mode aman';
 
   @override
-  String get phoneSafeStartSettingsHint => 'Lewati plugin untuk mencari masalah saat mulai';
+  String get phoneSafeStartSettingsHint =>
+      'Lewati plugin untuk mencari masalah saat mulai';
 
   @override
   String get phoneSafeAutoSettings => 'Mode aman otomatis';
 
   @override
-  String get phoneSafeAutoSettingsHint => 'Aktifkan setelah berulang kali gagal memulai';
+  String get phoneSafeAutoSettingsHint =>
+      'Aktifkan setelah berulang kali gagal memulai';
 
   @override
   String get phoneAccentMist => 'Kabut';
@@ -14954,7 +16236,12 @@ class L10nId extends L10n {
 
   @override
   String phoneLogLineCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '$_temp0';
   }
 
@@ -15137,21 +16424,24 @@ class L10nId extends L10n {
       'Ini akan menghapus obrolan dan ruang kerja, lalu memasang ulang runtime.';
 
   @override
-  String get phoneResetDeletesWithPlugins => 'obrolan, ruang kerja, plugin, dan pengaturan';
+  String get phoneResetDeletesWithPlugins =>
+      'obrolan, ruang kerja, plugin, dan pengaturan';
 
   @override
   String get phoneResetBodyWithPlugins =>
       'Ini akan menghapus obrolan, ruang kerja, plugin, dan pengaturan, lalu memasang ulang runtime.';
 
   @override
-  String get phoneResetDeletesWithUi => 'obrolan, ruang kerja, pengaturan tampilan, dan skill';
+  String get phoneResetDeletesWithUi =>
+      'obrolan, ruang kerja, pengaturan tampilan, dan skill';
 
   @override
   String get phoneResetBodyWithUi =>
       'Ini akan menghapus obrolan, ruang kerja, pengaturan tampilan, dan skill, lalu memasang ulang runtime.';
 
   @override
-  String get phoneResetDeletesEverything => 'obrolan, ruang kerja, plugin, pengaturan, pengaturan tampilan, dan skill';
+  String get phoneResetDeletesEverything =>
+      'obrolan, ruang kerja, plugin, pengaturan, pengaturan tampilan, dan skill';
 
   @override
   String get phoneResetBodyEverything =>
@@ -15166,7 +16456,8 @@ class L10nId extends L10n {
   String get phoneControlEnabledRestarting => 'Aktif · Memulai ulang engine';
 
   @override
-  String get phoneControlDisabledRestarting => 'Nonaktif · Memulai ulang engine';
+  String get phoneControlDisabledRestarting =>
+      'Nonaktif · Memulai ulang engine';
 
   @override
   String get phoneControlEnabledPending => 'Aktif · Berlaku saat engine mulai';
@@ -15230,17 +16521,20 @@ class L10nId extends L10n {
       'Mulai ini memakai peluncuran kompatibel; alasannya di atas. Pilihan Anda tetap disimpan, dan mulai berikutnya mencoba lagi.';
 
   @override
-  String get phoneDirectStopFirst => 'Hentikan engine lokal sebelum mengubah metode peluncurannya.';
+  String get phoneDirectStopFirst =>
+      'Hentikan engine lokal sebelum mengubah metode peluncurannya.';
 
   @override
   String get phoneDirectSafeHint =>
       'Mode aman memakai peluncuran kompatibel. Pilihan ini berlaku saat Anda kembali ke mode normal.';
 
   @override
-  String get phoneDirectNeedsRuntime => 'Opsi ini memerlukan runtime dengan dukungan peluncuran langsung.';
+  String get phoneDirectNeedsRuntime =>
+      'Opsi ini memerlukan runtime dengan dukungan peluncuran langsung.';
 
   @override
-  String get phoneDirectChangeFailed => 'Gagal mengubah metode peluncuran. Hentikan engine lokal dan coba lagi.';
+  String get phoneDirectChangeFailed =>
+      'Gagal mengubah metode peluncuran. Hentikan engine lokal dan coba lagi.';
 
   @override
   String get phoneTawcEngine => 'Peluncuran cepat tawcroot';
@@ -15292,13 +16586,16 @@ class L10nId extends L10n {
   String get phoneLaunchCompatible => 'Peluncuran kompatibel';
 
   @override
-  String get phoneDirectIncompatibleFiles => 'File plugin belum dirapikan, sementara ini pakai peluncuran kompatibel';
+  String get phoneDirectIncompatibleFiles =>
+      'File plugin belum dirapikan, sementara ini pakai peluncuran kompatibel';
 
   @override
-  String get phoneDirectNotEnoughSpace => 'Penyimpanan tidak cukup, sementara ini pakai peluncuran kompatibel';
+  String get phoneDirectNotEnoughSpace =>
+      'Penyimpanan tidak cukup, sementara ini pakai peluncuran kompatibel';
 
   @override
-  String get phoneDirectMigrationFailed => 'Perapian file belum selesai, sementara ini pakai peluncuran kompatibel';
+  String get phoneDirectMigrationFailed =>
+      'Perapian file belum selesai, sementara ini pakai peluncuran kompatibel';
 
   @override
   String get phoneDirectLaunchFailed => 'Peluncuran langsung gagal';
@@ -15343,7 +16640,8 @@ class L10nId extends L10n {
   String get phonePreviewOff => 'Tugas berakhir atau pratinjau nonaktif';
 
   @override
-  String get phonePreviewUnavailable => 'Pratinjau tidak tersedia atau layar dilindungi';
+  String get phonePreviewUnavailable =>
+      'Pratinjau tidak tersedia atau layar dilindungi';
 
   @override
   String get phonePreviewWaiting => 'Menunggu frame latar belakang baru';
@@ -15369,7 +16667,8 @@ class L10nId extends L10n {
       'Izinkan aksi ponsel berikutnya dalam percakapan ini. Aksi yang sudah selesai tidak akan diputar ulang.';
 
   @override
-  String get phoneResumeTaskFailed => 'Gagal melanjutkan. Aksi sebelumnya mungkin masih selesai.';
+  String get phoneResumeTaskFailed =>
+      'Gagal melanjutkan. Aksi sebelumnya mungkin masih selesai.';
 
   @override
   String phoneStoppedTask(int task) {
@@ -15377,7 +16676,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get phoneTaskDrainingHint => 'Menunggu aksi sebelumnya dan pembersihan layar latar belakang selesai.';
+  String get phoneTaskDrainingHint =>
+      'Menunggu aksi sebelumnya dan pembersihan layar latar belakang selesai.';
 
   @override
   String get phoneTaskCleanupFailedHint =>
@@ -15399,6 +16699,20 @@ class L10nId extends L10n {
   String get phoneSelfCheckTitle => 'Periksa kontrol ponsel';
 
   @override
+  String get phoneOperatorModelTitle => 'Kontrol ponsel cepat';
+
+  @override
+  String get phoneOperatorModelHint =>
+      'Pilih model cepat untuk memutuskan setiap langkah ponsel (pemikiran terendah) saat model obrolan Anda menetapkan tujuan.\n\nJika model obrolan Anda sudah cepat, membiarkan ini mati lebih cepat.';
+
+  @override
+  String get phoneOperatorModelOff => 'Mati';
+
+  @override
+  String get phoneOperatorModelOffDetail =>
+      'Model obrolan mengoperasikan ponselnya sendiri';
+
+  @override
   String get phoneSelfCheckTechnicalDetails => 'Detail teknis';
 
   @override
@@ -15409,7 +16723,16 @@ class L10nId extends L10n {
   String get phoneLocalOcrPrivacyDetails => 'Detail privasi';
 
   @override
-  String get phoneSelfCheckPartial => 'Pemeriksaan sebagian — hanya item yang teramati yang punya hasil';
+  String get phoneSelfCheckPartial =>
+      'Pemeriksaan sebagian — hanya item yang teramati yang punya hasil';
+
+  @override
+  String get phoneTraceSelfCheckScope =>
+      'Membaca layar saat ini secara lokal 3 kali dan memverifikasi setiap rekaman waktu yang tersimpan dengan membacanya kembali (tanpa memanggil model). Tidak bergantung pada pemeriksaan mandiri latar belakang di atas.';
+
+  @override
+  String get phoneTraceSelfCheckTiming =>
+      'T membentang dari awal batch hingga pembacaan benar-benar selesai (tidak termasuk simpan/baca ulang); Σ adalah jumlah dari 3 interval baca; R = T − Σ.\n\nPemeriksaan jumlah hanya lulus jika interval lengkap, berurutan, dan R ≥ 0. Terukur 0 ms tetap nol; nilai bukan nol diperiksa terpisah.';
 
   @override
   String get phoneSelfCheckScope =>
@@ -15496,7 +16819,8 @@ class L10nId extends L10n {
   String phoneSelfCheckReason(String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'busy': 'Ponsel atau kanal sedang sibuk.',
-      'unsupported': 'Perangkat atau rekan ini tidak mendukung pemeriksaan ini.',
+      'unsupported':
+          'Perangkat atau rekan ini tidak mendukung pemeriksaan ini.',
       'cancelled': 'Permintaan ini dibatalkan atau dihentikan.',
       'disabled': 'Kontrol ponsel nonaktif.',
       'locked': 'Perangkat terkunci.',
@@ -15506,24 +16830,25 @@ class L10nId extends L10n {
       'input': 'Penerimaan atau pengiriman input tidak terkonfirmasi. Input yang terkirim tidak dicoba ulang.',
       'cleanup': 'Pembersihan sumber daya tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.',
       'denied': 'Sistem menolak operasi.',
-      'timeout': 'Operasi waktu habis; pekerjaan yang terkirim mungkin tetap selesai.',
+      'timeout':
+          'Operasi waktu habis; pekerjaan yang terkirim mungkin tetap selesai.',
       'unavailable': 'Status lokal atau kanal yang dipilih tidak tersedia.',
       'target_unavailable': 'Target tetap tidak dapat diverifikasi. Selesaikan pembersihan sebelum mulai lagi.',
-      'target_changed': 'Target asli berubah. Lanjutkan hanya untuk pembersihan.',
+      'target_changed':
+          'Target asli berubah. Lanjutkan hanya untuk pembersihan.',
       'target_cleanup': 'Pembersihan target tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.',
       'target_main': 'Target teramati di MAIN. Langkah berikutnya dihentikan; selesaikan pembersihan.',
       'target_readback': 'Jumlah atau teks target tetap tidak cocok. Jangan ulangi aksi; selesaikan pembersihan.',
       'tree_cleanup': 'Pembersihan sambungan pohon tidak terkonfirmasi. Sambungkan ulang kanal, lalu periksa lagi.',
-      'target_launch':
-          'Peluncuran target ditolak atau tidak terkonfirmasi. Periksa perangkat dan selesaikan pembersihan.',
-      'frame_unavailable':
-          'Tidak ada frame pola lokal yang dapat dipakai. Selesaikan pembersihan sebelum pemeriksaan baru.',
+      'target_launch': 'Peluncuran target ditolak atau tidak terkonfirmasi. Periksa perangkat dan selesaikan pembersihan.',
+      'frame_unavailable': 'Tidak ada frame pola lokal yang dapat dipakai. Selesaikan pembersihan sebelum pemeriksaan baru.',
       'frame_mismatch': 'Frame aktual tidak cocok dengan target dan tahap ini. Selesaikan pembersihan.',
       'continuity': 'Sekuens penyegaran terkendali terbatas tidak terkonfirmasi. Ini bukan hasil frame rate.',
       'main_changed': 'Sampel MAIN berubah; bisa jadi termasuk aksi pengguna. Selesaikan pembersihan. Ini tidak menetapkan penyebabnya.',
       'main_unchanged': 'Tidak ada perubahan pada titik pengambilan sampel terbatas ini. Gangguan di antaranya tetap tidak diketahui.',
       'main_incomplete': 'Sampel MAIN tidak lengkap. Sampel itu tidak dapat membuktikan tidak ada gangguan.',
-      'not_installed': 'Pemeriksaan mandiri ini tidak menyertakan OCR. OCR tidak diuji.',
+      'not_installed':
+          'Pemeriksaan mandiri ini tidak menyertakan OCR. OCR tidak diuji.',
       'other': 'Hasil yang tidak dikenali diterima.',
     });
     return '$_temp0';
@@ -15534,7 +16859,8 @@ class L10nId extends L10n {
       'Memakai display sementara biasa dan target lokal tetap untuk peluncuran, pembacaan pohon, dan satu ketukan tombol. Teks, pengguliran, tangkapan layar, dan OCR tidak diuji. MAIN hanya dapat mencatat kegagalan yang teramati, bukan keberhasilan. Pembersihan saja tidak membuktikan display dibuat.';
 
   @override
-  String get phoneSelfCheckProfileChoice => 'Pilih pemeriksaan berikutnya (tidak mengubah laporan di bawah)';
+  String get phoneSelfCheckProfileChoice =>
+      'Pilih pemeriksaan berikutnya (tidak mengubah laporan di bawah)';
 
   @override
   String phoneSelfCheckProfile(String profile) {
@@ -15589,7 +16915,8 @@ class L10nId extends L10n {
   String get phoneTaskBackgroundResource => 'layar latar belakang';
 
   @override
-  String get phoneInterruptionTitle => 'Tugas ponsel sebelumnya tidak mengonfirmasi penyelesaian';
+  String get phoneInterruptionTitle =>
+      'Tugas ponsel sebelumnya tidak mengonfirmasi penyelesaian';
 
   @override
   String get phoneInterruptionLoading => 'Membaca catatan tugas yang terputus…';
@@ -15599,24 +16926,41 @@ class L10nId extends L10n {
       'Catatan penyelesaian tugas tidak dapat disimpan atau dibaca. Coba lagi; ini tidak berarti sumber daya latar belakang sudah dilepaskan.';
 
   @override
+  String get phoneInterruptionCorrupt =>
+      'Tindakan sebelumnya mungkin sudah dijalankan. Membangun ulang hanya memperbaiki rekaman yang rusak ini dan tidak memutar ulang apa pun.';
+
+  @override
+  String get phoneInterruptionRebuild => 'Bangun ulang rekaman';
+
+  @override
   String phoneInterruptionHint(int count) {
     return '$count tugas terputus atau gagal menyimpan penyelesaian. Aksi mungkin sudah berlaku. Periksa dulu. Mengakui hanya menandakan Anda melihat pemberitahuan ini; tidak melanjutkan aksi atau membuktikan sumber daya latar belakang dilepaskan.';
   }
 
   @override
-  String get phoneInterruptionAcknowledge => 'Saya sudah memeriksa pemberitahuan gangguan';
+  String get phoneInterruptionAcknowledge =>
+      'Saya sudah memeriksa pemberitahuan gangguan';
 
   @override
   String get phoneInterruptionRetry => 'Coba simpan atau baca lagi';
 
   @override
-  String get phoneInterruptionActionFailed => 'Catatan tugas belum terkonfirmasi. Silakan coba lagi.';
+  String get phoneInterruptionActionFailed =>
+      'Catatan tugas belum terkonfirmasi. Silakan coba lagi.';
 
   @override
   String get phoneLocalOcrTitle => 'Pengenalan teks';
 
   @override
-  String get phoneLocalOcrUnknown => 'Pengaturan ini tidak dapat dibaca. Segarkan dan coba lagi.';
+  String get phoneAutoDismissTitle => 'Tutup pop-up secara otomatis';
+
+  @override
+  String get phoneAutoDismissSummary =>
+      'Mengetuk otomatis tombol seperti “Lewati”, “Nanti saja”, atau “Mengerti” saat menunggu halaman—tanpa memanggil model.';
+
+  @override
+  String get phoneLocalOcrUnknown =>
+      'Pengaturan ini tidak dapat dibaca. Segarkan dan coba lagi.';
 
   @override
   String get phoneLocalOcrDisclosure =>
@@ -15630,7 +16974,11 @@ class L10nId extends L10n {
   String get phoneBackgroundParallelTitle => 'Batas tugas latar belakang';
 
   @override
-  String phoneBackgroundParallelStatus(int configured, int effective, int held) {
+  String phoneBackgroundParallelStatus(
+    int configured,
+    int effective,
+    int held,
+  ) {
     return 'Dikonfigurasi: $configured · Batas tersedia: $effective · Dipakai: $held';
   }
 
@@ -15648,10 +16996,12 @@ class L10nId extends L10n {
       'Kanal latar belakang nonaktif. Menyimpan preferensi ini tidak mengaktifkannya.';
 
   @override
-  String get phoneBackgroundParallelUnsupported => 'Operasi latar belakang tidak tersedia di perangkat ini.';
+  String get phoneBackgroundParallelUnsupported =>
+      'Operasi latar belakang tidak tersedia di perangkat ini.';
 
   @override
-  String get phoneBackgroundParallelConnection => 'Koneksi diperlukan sebelum tugas latar belakang baru dapat dimulai.';
+  String get phoneBackgroundParallelConnection =>
+      'Koneksi diperlukan sebelum tugas latar belakang baru dapat dimulai.';
 
   @override
   String get phoneBackgroundParallelBusy =>
@@ -15689,7 +17039,8 @@ class L10nId extends L10n {
       'Rute ini tidak tersedia untuk eksekusi terkendali di ponsel ini. Templat skill biasa tetap tersedia.';
 
   @override
-  String get phoneSkillReplayConfirm => 'Saya telah meninjau rute ini dan aplikasi yang dipilih untuk penggunaan ini.';
+  String get phoneSkillReplayConfirm =>
+      'Saya telah meninjau rute ini dan aplikasi yang dipilih untuk penggunaan ini.';
 
   @override
   String get phoneSkillReplayToComposer => 'Sisipkan ke percakapan ini';
@@ -15726,7 +17077,8 @@ class L10nId extends L10n {
       'Kembali ke percakapan ini saat tugas selesai, lalu hentikan layanan kontrol ponsel.';
 
   @override
-  String get phoneIosNeedsSetup => 'Runner belum siap. Periksa engine lokal dan penyiapan pengembang.';
+  String get phoneIosNeedsSetup =>
+      'Runner belum siap. Periksa engine lokal dan penyiapan pengembang.';
 
   @override
   String get phoneTaskResultReady => 'Tugas selesai · Lihat hasil';
@@ -15738,7 +17090,8 @@ class L10nId extends L10n {
   String get phoneBackgroundGuideTitle => 'Konfirmasi dan kembali';
 
   @override
-  String get phoneBackgroundGuideSubtitle => 'Lihat konfirmasi dan hasil tugas tepat waktu';
+  String get phoneBackgroundGuideSubtitle =>
+      'Lihat konfirmasi dan hasil tugas tepat waktu';
 
   @override
   String get phoneBackgroundGuideBody =>
@@ -15759,7 +17112,8 @@ class L10nId extends L10n {
   String get phoneBackgroundOpenSettings => 'Buka pengaturan sistem';
 
   @override
-  String get phoneBackgroundNotificationBlocked => 'Izinkan pop-up untuk notifikasi kontrol ponsel';
+  String get phoneBackgroundNotificationBlocked =>
+      'Izinkan pop-up untuk notifikasi kontrol ponsel';
 
   @override
   String get phonePrivilegedUpgrade =>
@@ -15792,7 +17146,8 @@ class L10nId extends L10n {
   String get phonePrivilegedGrantSui => 'Beri izin dengan Sui';
 
   @override
-  String get phonePrivilegedGrantSuiPermission => 'Otorisasi Sui, lalu beri izin';
+  String get phonePrivilegedGrantSuiPermission =>
+      'Otorisasi Sui, lalu beri izin';
 
   @override
   String get phonePrivilegedSuggested => 'Disarankan';
@@ -15838,22 +17193,75 @@ class L10nId extends L10n {
   String get phoneKeepWaitingService => 'Menunggu layanan berjalan';
 
   @override
-  String get phoneKeepWaitingPermission => 'Tidak diizinkan. Akan menyambung ulang setelah izin diberikan.';
+  String get phoneKeepWaitingPermission =>
+      'Tidak diizinkan. Akan menyambung ulang setelah izin diberikan.';
 
   @override
   String get phoneKeepWaitingNetwork => 'Menunggu Wi‑Fi';
 
   @override
-  String get phoneKeepNotPaired => 'Belum dipasangkan. Pasangkan debugging nirkabel terlebih dahulu.';
+  String get phoneKeepNotPaired =>
+      'Belum dipasangkan. Pasangkan debugging nirkabel terlebih dahulu.';
 
   @override
-  String get phoneKeepFailed => 'Gagal menyambung ulang. Akan coba lagi saat aplikasi dibuka atau tugas dimulai.';
+  String get phoneKeepFailed =>
+      'Gagal menyambung ulang. Akan coba lagi saat aplikasi dibuka atau tugas dimulai.';
 
   @override
   String get phoneSkillsTitle => 'Keterampilan ponsel';
 
   @override
-  String get phoneSkillsSummaryNone => 'Hal yang berhasil dilakukan DSH menjadi keterampilan di sini';
+  String get phoneSkillImport => 'Impor keterampilan ponsel';
+
+  @override
+  String get phoneSkillImportHint => 'Pilih file .md UTF-8';
+
+  @override
+  String get phoneSkillImportPreview => 'Pratinjau impor';
+
+  @override
+  String get phoneSkillImportPreviewHint =>
+      'Ini yang akan disimpan. Mengimpor tidak menjalankan tugas ponsel.';
+
+  @override
+  String get phoneSkillImportConfirm => 'Impor keterampilan';
+
+  @override
+  String get phoneSkillImportDone => 'Keterampilan ponsel diimpor';
+
+  @override
+  String get phoneSkillImportExtension => 'Pilih file .md.';
+
+  @override
+  String get phoneSkillImportEncoding => 'File bukan teks UTF-8 yang valid.';
+
+  @override
+  String get phoneSkillImportFileTooLarge =>
+      'File terlalu besar. Batasnya 96 KiB.';
+
+  @override
+  String get phoneSkillImportTextTooLong =>
+      'Teks keterampilan terlalu panjang. Batasnya 32.768 unit kode UTF-16.';
+
+  @override
+  String get phoneSkillImportReadFailed =>
+      'Tidak bisa membaca file. Pilih file lagi.';
+
+  @override
+  String get phoneSkillImportInvalid =>
+      'Ini bukan keterampilan ponsel yang valid. Periksa metadata dan format isi keterampilan.';
+
+  @override
+  String get phoneSkillImportDuplicate =>
+      'Keterampilan dengan nama ini sudah ada dan tidak ditimpa. Ubah nama keterampilan di file lalu impor lagi.';
+
+  @override
+  String get phoneSkillImportCheckList =>
+      'Ada masalah saat menyimpan. Periksa daftar dulu untuk melihat apakah keterampilan sudah diimpor.';
+
+  @override
+  String get phoneSkillsSummaryNone =>
+      'Hal yang berhasil dilakukan DSH menjadi keterampilan di sini';
 
   @override
   String phoneSkillsSummary(int count) {
@@ -15881,10 +17289,12 @@ class L10nId extends L10n {
   String get phoneSkillsLearn => 'Pelajari dari apa yang dilakukan DSH';
 
   @override
-  String get phoneSkillsLearnHint => 'Tugas yang berhasil menjadi draf; DSH hanya memakainya setelah Anda menerimanya';
+  String get phoneSkillsLearnHint =>
+      'Tugas yang berhasil menjadi draf; DSH hanya memakainya setelah Anda menerimanya';
 
   @override
-  String get phoneSkillsLearnOffHint => 'Saat mati, tidak ada draf baru; keterampilan yang diterima tetap berfungsi';
+  String get phoneSkillsLearnOffHint =>
+      'Saat mati, tidak ada draf baru; keterampilan yang diterima tetap berfungsi';
 
   @override
   String get phoneSkillsTabMine => 'Keterampilan saya';
@@ -15926,7 +17336,8 @@ class L10nId extends L10n {
   String get phoneSkillStateSuspended => 'Dimatikan';
 
   @override
-  String get phoneSkillStateSuspendedMisses => 'Dimatikan · akhirnya tidak berfungsi';
+  String get phoneSkillStateSuspendedMisses =>
+      'Dimatikan · akhirnya tidak berfungsi';
 
   @override
   String get phoneSkillSourceWritten => 'Ditulis atas permintaan Anda';
@@ -15935,7 +17346,8 @@ class L10nId extends L10n {
   String get phoneSkillUse => 'Pakai keterampilan ini';
 
   @override
-  String get phoneSkillLearnedTitle => 'DSH mempelajari cara baru melakukan ini';
+  String get phoneSkillLearnedTitle =>
+      'DSH mempelajari cara baru melakukan ini';
 
   @override
   String phoneSkillUpdateTitle(String name) {
@@ -15969,7 +17381,8 @@ class L10nId extends L10n {
   String get phoneSkillLegacyTitle => 'Tersimpan sebelumnya';
 
   @override
-  String get phoneSkillLegacyHint => 'Templat dari versi lama. DSH tidak memakainya; Anda dapat menghapusnya';
+  String get phoneSkillLegacyHint =>
+      'Templat dari versi lama. DSH tidak memakainya; Anda dapat menghapusnya';
 
   @override
   String get phoneSkillDelete => 'Hapus keterampilan';
@@ -16045,13 +17458,16 @@ class L10nId extends L10n {
       'Keterampilan berubah sementara itu, jadi pengubahan ini tidak menimpanya. Kembali dan periksa lagi.';
 
   @override
-  String get phoneSkillErrorInvalid => 'Ada bagian yang kosong atau salah bentuk; isi semua bagian lalu simpan lagi.';
+  String get phoneSkillErrorInvalid =>
+      'Ada bagian yang kosong atau salah bentuk; isi semua bagian lalu simpan lagi.';
 
   @override
-  String get phoneSkillErrorSensitive => 'Isinya memuat kata sandi atau kode; hapus lalu simpan lagi.';
+  String get phoneSkillErrorSensitive =>
+      'Isinya memuat kata sandi atau kode; hapus lalu simpan lagi.';
 
   @override
-  String get phoneSkillErrorUnavailable => 'Keterampilan ponsel tidak tersedia saat ini; coba lagi nanti.';
+  String get phoneSkillErrorUnavailable =>
+      'Keterampilan ponsel tidak tersedia saat ini; coba lagi nanti.';
 
   @override
   String phoneSkillPromoted(String name) {
@@ -16075,19 +17491,267 @@ class L10nId extends L10n {
   String get phoneSkillUndo => 'Batalkan';
 
   @override
-  String get searchKwPhoneSkills => 'keterampilan,pelajari,kebiasaan,cara melakukan,keterampilan tersimpan';
+  String get searchKwPhoneSkills =>
+      'keterampilan,pelajari,kebiasaan,cara melakukan,keterampilan tersimpan';
+
+  @override
+  String get phoneSkillScriptTitle => 'Skrip pemutaran ulang';
+
+  @override
+  String phoneSkillScriptStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+      one: '1 langkah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneSkillScriptParameters => 'Parameter';
+
+  @override
+  String get phoneSkillScriptStepsTitle => 'Langkah';
+
+  @override
+  String phoneSkillScriptParamFrom(String label) {
+    return 'Dari kolom “$label”';
+  }
+
+  @override
+  String get phoneSkillScriptNote =>
+      'Skrip ini dipelajari dari tugas yang Anda selesaikan. Pemutaran ulang menjalankan langkah-langkah berurutan di ponsel dan menyerahkan ke model pada langkah pertama yang tidak cocok.';
+
+  @override
+  String get phoneSkillScriptRelearn =>
+      'Aplikasi telah diperbarui sejak itu. Skrip akan dipelajari ulang saat pemutaran ulang berikutnya keluar jalur.';
+
+  @override
+  String phoneSkillStepOpen(String app) {
+    return 'Buka $app';
+  }
+
+  @override
+  String phoneSkillStepTap(String target) {
+    return 'Ketuk $target';
+  }
+
+  @override
+  String phoneSkillStepLongPress(String target) {
+    return 'Tekan lama $target';
+  }
+
+  @override
+  String phoneSkillStepType(String target, String text) {
+    return 'Ketik $text ke $target';
+  }
+
+  @override
+  String phoneSkillStepTypeFocused(String text) {
+    return 'Ketik $text';
+  }
+
+  @override
+  String get phoneSkillStepSubmit => ' dan kirim';
+
+  @override
+  String phoneSkillStepScroll(String dir) {
+    return 'Gulir $dir';
+  }
+
+  @override
+  String phoneSkillStepKey(String key) {
+    return 'Tekan $key';
+  }
+
+  @override
+  String phoneSkillStepWait(String condition) {
+    return 'Tunggu sampai $condition';
+  }
+
+  @override
+  String phoneSkillStepCollect(String target) {
+    return 'Kumpulkan item di $target';
+  }
+
+  @override
+  String phoneSkillStepCollectUntil(String target, String until) {
+    return 'Kumpulkan item di $target sampai $until muncul';
+  }
+
+  @override
+  String get phoneSkillStepRead => 'Baca layar';
+
+  @override
+  String get phoneSkillStepOptional => ' (jika ada)';
+
+  @override
+  String phoneSkillStepExpect(String condition) {
+    return 'Lalu: $condition';
+  }
+
+  @override
+  String phoneSkillConditionExists(String target) {
+    return '$target muncul';
+  }
+
+  @override
+  String phoneSkillConditionGone(String target) {
+    return '$target hilang';
+  }
+
+  @override
+  String phoneSkillConditionApp(String app) {
+    return '$app terbuka';
+  }
+
+  @override
+  String get phoneSkillConditionChanged => 'layar berubah';
+
+  @override
+  String phoneSkillConditionTextEquals(String target, String text) {
+    return '$target menampilkan $text';
+  }
+
+  @override
+  String get phoneSkillConditionOr => ' atau ';
+
+  @override
+  String get phoneSkillConditionAnd => ' dan ';
+
+  @override
+  String phoneSkillQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get phoneSkillTargetAny => 'sebuah kontrol';
+
+  @override
+  String get phoneSkillTargetFocused => 'kolom yang sedang difokus';
+
+  @override
+  String phoneSkillTargetWithin(String target, String container) {
+    return '$target di $container';
+  }
+
+  @override
+  String phoneSkillTargetIndex(String target, int n) {
+    return '$target #$n';
+  }
+
+  @override
+  String get phoneSkillRoleButton => 'tombol';
+
+  @override
+  String get phoneSkillRoleInput => 'kolom teks';
+
+  @override
+  String get phoneSkillRoleList => 'daftar';
+
+  @override
+  String get phoneSkillRoleTab => 'tab';
+
+  @override
+  String get phoneSkillRoleSwitch => 'sakelar';
+
+  @override
+  String get phoneSkillRoleCheckbox => 'kotak centang';
+
+  @override
+  String get phoneSkillRoleImage => 'gambar';
+
+  @override
+  String get phoneSkillRoleLink => 'tautan';
+
+  @override
+  String get phoneSkillDirUp => 'ke atas';
+
+  @override
+  String get phoneSkillDirDown => 'ke bawah';
+
+  @override
+  String get phoneSkillDirLeft => 'ke kiri';
+
+  @override
+  String get phoneSkillDirRight => 'ke kanan';
+
+  @override
+  String get phoneSkillKeyBack => 'Kembali';
+
+  @override
+  String get phoneSkillKeyHome => 'Beranda';
+
+  @override
+  String get phoneSkillKeyEnter => 'Enter';
+
+  @override
+  String phoneSkillConditionGroup(String text) {
+    return '($text)';
+  }
+
+  @override
+  String phoneSkillStepPageCap(int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: ', hingga $pages halaman',
+      one: ', hingga 1 halaman',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phoneSkillStepScrollIn(String target, String dir) {
+    return 'Gulir $dir di $target';
+  }
+
+  @override
+  String get phoneSkillScriptRemove => 'Hentikan pemutaran ulang';
+
+  @override
+  String get phoneSkillScriptRemoveTitle =>
+      'Hentikan pemutaran ulang keterampilan ini?';
+
+  @override
+  String get phoneSkillScriptRemoveBody =>
+      'Skrip dihapus dan keterampilan tetap ada; model akan melakukannya langkah demi langkah. Untuk mengembalikannya, gunakan Pulihkan versi sebelumnya di halaman keterampilan.';
+
+  @override
+  String get phoneSkillScriptRemoveConfirm => 'Hentikan pemutaran ulang';
+
+  @override
+  String get phoneSkillScriptRemoved =>
+      'Model sekarang akan melakukannya langkah demi langkah';
+
+  @override
+  String get phoneSkillScriptRenameTitle => 'Nama parameter';
+
+  @override
+  String get phoneSkillScriptRenameHint =>
+      'Model memberikan nilai dengan nama ini saat memutar ulang';
+
+  @override
+  String get phoneSkillScriptRenamed => 'Nama diubah';
+
+  @override
+  String get phoneSkillScriptGone =>
+      'Keterampilan ini tidak lagi memiliki skrip pemutaran ulang.';
 
   @override
   String get phoneModeTitle => 'Cara DSH mengonfirmasi';
 
   @override
-  String get phoneModeMessage => 'Anda dapat mengubahnya di Pengaturan kapan saja';
+  String get phoneModeMessage =>
+      'Anda dapat mengubahnya di Pengaturan kapan saja';
 
   @override
   String get phoneModeAsk => 'Tanyakan pada saya di langkah penting';
 
   @override
-  String get phoneModeAskHint => 'Sebelum app baru, pengiriman, penghapusan atau pembayaran';
+  String get phoneModeAskHint =>
+      'Sebelum app baru, pengiriman, penghapusan atau pembayaran';
 
   @override
   String get phoneModeAuto => 'Otomatis sepenuhnya';
@@ -16129,19 +17793,22 @@ class L10nId extends L10n {
   String get phoneUnlockTitle => 'Cabut batasan';
 
   @override
-  String get phoneUnlockSubtitle => 'Izinkan AI melakukan hal yang secara bawaan menjadi milik Anda';
+  String get phoneUnlockSubtitle =>
+      'Izinkan AI melakukan hal yang secara bawaan menjadi milik Anda';
 
   @override
   String get phoneUnlockSystem => 'Pengaturan sistem';
 
   @override
-  String get phoneUnlockSystemHint => 'Izin, penginstal, pusat keamanan, notifikasi';
+  String get phoneUnlockSystemHint =>
+      'Izin, penginstal, pusat keamanan, notifikasi';
 
   @override
   String get phoneUnlockSecrets => 'Kata sandi dan kode';
 
   @override
-  String get phoneUnlockSecretsHint => 'Isi kata sandi, kode verifikasi dan kode pembayaran';
+  String get phoneUnlockSecretsHint =>
+      'Isi kata sandi, kode verifikasi dan kode pembayaran';
 
   @override
   String get phoneUnlockOwnApp => 'DSH Go sendiri';
@@ -16150,7 +17817,8 @@ class L10nId extends L10n {
   String get phoneUnlockOwnAppHint => 'Ketuk dan ketik di dalam DSH Go';
 
   @override
-  String get phoneUnlockBusy => 'Tidak dapat diaktifkan saat ada tugas berjalan';
+  String get phoneUnlockBusy =>
+      'Tidak dapat diaktifkan saat ada tugas berjalan';
 
   @override
   String get phoneUnlockFootnote =>
@@ -16167,7 +17835,12 @@ class L10nId extends L10n {
 
   @override
   String phoneUnlockCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count aktif', one: '1 aktif');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktif',
+      one: '1 aktif',
+    );
     return '$_temp0';
   }
 
@@ -16175,13 +17848,16 @@ class L10nId extends L10n {
   String get phoneUnlockedBadge => 'Batasan dicabut';
 
   @override
-  String get phoneUnlockConfirmSystemTitle => 'Izinkan AI mengoperasikan pengaturan sistem?';
+  String get phoneUnlockConfirmSystemTitle =>
+      'Izinkan AI mengoperasikan pengaturan sistem?';
 
   @override
-  String get phoneUnlockConfirmSecretsTitle => 'Izinkan AI mengisi kata sandi dan kode?';
+  String get phoneUnlockConfirmSecretsTitle =>
+      'Izinkan AI mengisi kata sandi dan kode?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Izinkan AI mengoperasikan DSH Go sendiri?';
+  String get phoneUnlockConfirmOwnAppTitle =>
+      'Izinkan AI mengoperasikan DSH Go sendiri?';
 
   @override
   String get phoneUnlockCanTitle => 'Setelah aktif, AI dapat';
@@ -16197,7 +17873,8 @@ class L10nId extends L10n {
       'Membuka dan mengubah pengaturan sistem, termasuk izin, aksesibilitas dan opsi pengembang';
 
   @override
-  String get phoneUnlockSystemCan2 => 'Memasang, memperbarui atau menghapus instalan app di penginstal';
+  String get phoneUnlockSystemCan2 =>
+      'Memasang, memperbarui atau menghapus instalan app di penginstal';
 
   @override
   String get phoneUnlockSystemCan3 =>
@@ -16212,47 +17889,56 @@ class L10nId extends L10n {
       'Perubahan pada pengaturan jaringan, akun atau keamanan yang terjadi karena kesalahan menjadi tanggung jawab Anda untuk memulihkannya';
 
   @override
-  String get phoneUnlockSecretsCan1 => 'Mengetik di kolom kata sandi, kode verifikasi dan kode pembayaran';
+  String get phoneUnlockSecretsCan1 =>
+      'Mengetik di kolom kata sandi, kode verifikasi dan kode pembayaran';
 
   @override
   String get phoneUnlockSecretsCan2 =>
       'Memakai kode yang dilihatnya di obrolan, pesan teks atau notifikasi untuk masuk atau verifikasi';
 
   @override
-  String get phoneUnlockSecretsCan3 => 'Log tindakan menampilkan •••• dan tidak pernah menampilkan apa yang diketik';
+  String get phoneUnlockSecretsCan3 =>
+      'Log tindakan menampilkan •••• dan tidak pernah menampilkan apa yang diketik';
 
   @override
   String get phoneUnlockSecretsRisk1 =>
       'Instruksi berbahaya dapat membuat AI memasukkan kode di tempat lain, sehingga orang lain masuk ke akun Anda';
 
   @override
-  String get phoneUnlockSecretsRisk2 => 'AI dapat menyelesaikan pembayaran atau transfer yang tidak Anda maksud';
+  String get phoneUnlockSecretsRisk2 =>
+      'AI dapat menyelesaikan pembayaran atau transfer yang tidak Anda maksud';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Mengetuk dan mengetik di dalam DSH Go, termasuk mengubah pengaturan';
+  String get phoneUnlockOwnAppCan1 =>
+      'Mengetuk dan mengetik di dalam DSH Go, termasuk mengubah pengaturan';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Membaca percakapan dan pengaturan di layar DSH Go';
+  String get phoneUnlockOwnAppCan2 =>
+      'Membaca percakapan dan pengaturan di layar DSH Go';
 
   @override
   String get phoneUnlockOwnAppRisk1 =>
       'Instruksi berbahaya dapat membuat AI menyetujui permintaannya sendiri atau mematikan konfirmasi';
 
   @override
-  String get phoneUnlockOwnAppRisk2 => 'Apa yang tampil di layar tersebut dikirim ke model';
+  String get phoneUnlockOwnAppRisk2 =>
+      'Apa yang tampil di layar tersebut dikirim ke model';
 
   @override
-  String get phoneUnlockDisclaimer1 => 'Setelah aktif, AI dapat melakukan hal di atas tanpa konfirmasi dari siapa pun.';
+  String get phoneUnlockDisclaimer1 =>
+      'Setelah aktif, AI dapat melakukan hal di atas tanpa konfirmasi dari siapa pun.';
 
   @override
-  String get phoneUnlockDisclaimer2 => 'AI dapat disesatkan oleh konten di laman web, pesan atau file.';
+  String get phoneUnlockDisclaimer2 =>
+      'AI dapat disesatkan oleh konten di laman web, pesan atau file.';
 
   @override
   String get phoneUnlockDisclaimer3 =>
       'Kerugian apa pun pada akun, uang, data atau perangkat Anda yang timbul menjadi tanggung jawab Anda. DSH Go dan pengembangnya tidak bertanggung jawab.';
 
   @override
-  String get phoneUnlockDisclaimer4 => 'Aktifkan hanya saat diperlukan dan matikan setelah selesai.';
+  String get phoneUnlockDisclaimer4 =>
+      'Aktifkan hanya saat diperlukan dan matikan setelah selesai.';
 
   @override
   String get phoneUnlockDisclaimer5 =>
@@ -16303,19 +17989,26 @@ class L10nId extends L10n {
   String get pluginConfigResetAll => 'Kembalikan semua ke pengaturan bawaan';
 
   @override
-  String get pluginConfigResetAllTitle => 'Kembalikan semua ke pengaturan bawaan?';
+  String get pluginConfigResetAllTitle =>
+      'Kembalikan semua ke pengaturan bawaan?';
 
   @override
   String get pluginConfigReset => 'Kembalikan';
 
   @override
   String pluginConfigChanges(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count perubahan', one: '1 perubahan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perubahan',
+      one: '1 perubahan',
+    );
     return '$_temp0';
   }
 
   @override
-  String get pluginConfigAppliesOnReload => 'Menyimpan akan memuat ulang plugin';
+  String get pluginConfigAppliesOnReload =>
+      'Menyimpan akan memuat ulang plugin';
 
   @override
   String get pluginConfigSaving => 'Menyimpan…';
@@ -16333,7 +18026,8 @@ class L10nId extends L10n {
   String get pluginConfigRestored => 'Pengaturan sebelumnya dipulihkan';
 
   @override
-  String get pluginConfigStopped => 'Gagal diterapkan, dan pengaturan sebelumnya tidak dapat dipulihkan';
+  String get pluginConfigStopped =>
+      'Gagal diterapkan, dan pengaturan sebelumnya tidak dapat dipulihkan';
 
   @override
   String get pluginConfigRestore => 'Pulihkan pengaturan sebelumnya';
@@ -16348,13 +18042,16 @@ class L10nId extends L10n {
   String get pluginConfigNone => 'Tidak ada yang bisa diatur';
 
   @override
-  String get pluginConfigInvalidOperation => 'Perubahan ini tidak dapat diterapkan';
+  String get pluginConfigInvalidOperation =>
+      'Perubahan ini tidak dapat diterapkan';
 
   @override
-  String get pluginConfigGone => 'Plugin sudah tidak berjalan. Sudah disegarkan.';
+  String get pluginConfigGone =>
+      'Plugin sudah tidak berjalan. Sudah disegarkan.';
 
   @override
-  String get pluginConfigUnknown => 'Koneksi terputus. Pengaturan dimuat ulang.';
+  String get pluginConfigUnknown =>
+      'Koneksi terputus. Pengaturan dimuat ulang.';
 
   @override
   String get pluginConfigUnsupported => 'Belum bisa diatur di sini';
@@ -16363,16 +18060,19 @@ class L10nId extends L10n {
   String get pluginConfigSecretUnbound => 'Perlu dukungan plugin';
 
   @override
-  String get pluginConfigListFailed => 'Gagal membaca daftar plugin. Coba lagi nanti.';
+  String get pluginConfigListFailed =>
+      'Gagal membaca daftar plugin. Coba lagi nanti.';
 
   @override
-  String get pluginConfigListUpdating => 'Daftar plugin sedang diperbarui. Coba lagi sebentar.';
+  String get pluginConfigListUpdating =>
+      'Daftar plugin sedang diperbarui. Coba lagi sebentar.';
 
   @override
   String get pluginConfigFixed => 'Ditetapkan oleh file konfigurasi';
 
   @override
-  String get pluginConfigFixedNote => 'Ditetapkan oleh file konfigurasi. Hanya bisa dilihat di sini.';
+  String get pluginConfigFixedNote =>
+      'Ditetapkan oleh file konfigurasi. Hanya bisa dilihat di sini.';
 
   @override
   String get pluginConfigReadOnly => 'Hanya baca';
@@ -16456,13 +18156,16 @@ class L10nId extends L10n {
   String get plugInputUnavailable => 'Komponen ini tidak didukung di sini';
 
   @override
-  String get plugInputNoPassword => 'Plugin tidak bisa memakai kolom kata sandi';
+  String get plugInputNoPassword =>
+      'Plugin tidak bisa memakai kolom kata sandi';
 
   @override
-  String get plugInputBadBinding => 'Ikatan input harus berupa jalur kolom di bawah data';
+  String get plugInputBadBinding =>
+      'Ikatan input harus berupa jalur kolom di bawah data';
 
   @override
-  String get plugInputDuplicateBinding => 'Setiap kolom hanya bisa terikat pada satu input';
+  String get plugInputDuplicateBinding =>
+      'Setiap kolom hanya bisa terikat pada satu input';
 
   @override
   String get plugInputNamedPattern => 'Gunakan pola validasi bawaan';
@@ -16474,7 +18177,8 @@ class L10nId extends L10n {
   String get plugInputSubmitMissing => 'Form memerlukan aksi kirim';
 
   @override
-  String get plugInputTooLarge => 'Konten terlalu banyak. Persingkat lalu coba lagi';
+  String get plugInputTooLarge =>
+      'Konten terlalu banyak. Persingkat lalu coba lagi';
 
   @override
   String get plugInputCheckFields => 'Periksa kolom yang ditandai';
@@ -16510,7 +18214,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugInputFormula => 'Formula tidak valid atau batas formula terlampaui';
+  String get plugInputFormula =>
+      'Formula tidak valid atau batas formula terlampaui';
 
   @override
   String get plugInputDatePicker => 'Tanggal plugin';
@@ -16522,7 +18227,8 @@ class L10nId extends L10n {
   String get plugInputChoices => 'Pilihan plugin';
 
   @override
-  String get plugInputGestureRequired => 'Efek ini memerlukan ketukan dari pengguna';
+  String get plugInputGestureRequired =>
+      'Efek ini memerlukan ketukan dari pengguna';
 
   @override
   String get seamsTitle => 'Antarmuka dalam aplikasi';
@@ -16531,7 +18237,8 @@ class L10nId extends L10n {
   String get seamsOverlay => 'Lapisan obrolan';
 
   @override
-  String get seamsOverlayNote => 'Tetap di atas obrolan dan mengalah saat memori ketat';
+  String get seamsOverlayNote =>
+      'Tetap di atas obrolan dan mengalah saat memori ketat';
 
   @override
   String get seamsSidebarPage => 'Entri bilah samping';
@@ -16543,7 +18250,8 @@ class L10nId extends L10n {
   String get seamsDetailPage => 'Ekstensi detail plugin';
 
   @override
-  String get pluginsOperationHostChanged => 'Host berubah — tidak ada tindakan yang dilakukan';
+  String get pluginsOperationHostChanged =>
+      'Host berubah — tidak ada tindakan yang dilakukan';
 
   @override
   String get pluginsReloadLocal => 'Mulai ulang engine untuk memuat ulang';
@@ -16567,10 +18275,12 @@ class L10nId extends L10n {
   String get pluginsReloadRequested => 'Permintaan mulai ulang engine dikirim';
 
   @override
-  String get pluginsReloadChanged => 'Host atau status plugin berubah. Coba lagi.';
+  String get pluginsReloadChanged =>
+      'Host atau status plugin berubah. Coba lagi.';
 
   @override
-  String get pluginsReloadFailed => 'Gagal memulai ulang engine. Periksa log engine.';
+  String get pluginsReloadFailed =>
+      'Gagal memulai ulang engine. Periksa log engine.';
 
   @override
   String get pluginsFile => 'File';
@@ -16624,7 +18334,8 @@ class L10nId extends L10n {
   String get pluginsNamespaceChatLog => 'Log obrolan';
 
   @override
-  String get pluginsNamespaceThinkingTranslation => 'Terjemahan proses berpikir';
+  String get pluginsNamespaceThinkingTranslation =>
+      'Terjemahan proses berpikir';
 
   @override
   String get pluginsNamespaceTranslation => 'Terjemahan';
@@ -16660,7 +18371,8 @@ class L10nId extends L10n {
   String get pluginsOfficialPlugin => 'Plugin resmi';
 
   @override
-  String get pluginsLocalUnshareable => 'Dipasang secara lokal, tidak dapat dibagikan';
+  String get pluginsLocalUnshareable =>
+      'Dipasang secara lokal, tidak dapat dibagikan';
 
   @override
   String pluginsIncludesPresets(String names) {
@@ -16668,11 +18380,17 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsSecretsUnshareable => 'Berisi rahasia, tidak dapat dibagikan';
+  String get pluginsSecretsUnshareable =>
+      'Berisi rahasia, tidak dapat dibagikan';
 
   @override
   String pluginsLineCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '$_temp0';
   }
 
@@ -16686,13 +18404,15 @@ class L10nId extends L10n {
   String get pluginsOffValue => 'Nonaktif';
 
   @override
-  String get pluginsOfficialUnavailable => 'Host ini tidak memiliki plugin resmi ini';
+  String get pluginsOfficialUnavailable =>
+      'Host ini tidak memiliki plugin resmi ini';
 
   @override
   String get pluginsEnabled => 'Aktif';
 
   @override
-  String get pluginsVersionMismatch => 'Versi berbeda dari versi yang dibagikan';
+  String get pluginsVersionMismatch =>
+      'Versi berbeda dari versi yang dibagikan';
 
   @override
   String get pluginsCurrentVersion => 'Versi saat ini';
@@ -16714,10 +18434,12 @@ class L10nId extends L10n {
   String get pluginsSettingsReadFailed => 'Gagal membaca pengaturan host ini';
 
   @override
-  String get pluginsSettingUnavailable => 'Host ini tidak memiliki pengaturan ini';
+  String get pluginsSettingUnavailable =>
+      'Host ini tidak memiliki pengaturan ini';
 
   @override
-  String get pluginsSettingsReadOnly => 'Pengaturan host ini bersifat hanya baca';
+  String get pluginsSettingsReadOnly =>
+      'Pengaturan host ini bersifat hanya baca';
 
   @override
   String get pluginsImportLocal => 'Impor dari file lokal';
@@ -16728,14 +18450,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'Pilih plugin DSH .tgz yang dibuat dengan npm pack.';
+  String get pluginsImportLocalInvalid =>
+      'Pilih plugin DSH .tgz yang dibuat dengan npm pack.';
 
   @override
   String get pluginsImportLocalTooLarge =>
       'Paket terlalu besar: arsip maksimal 32 MB terkompresi dan 128 MB setelah dibongkar.';
 
   @override
-  String get pluginsImportLocalReadFailed => 'Gagal membaca atau menyimpan paket. Pilih lagi filenya.';
+  String get pluginsImportLocalReadFailed =>
+      'Gagal membaca atau menyimpan paket. Pilih lagi filenya.';
 
   @override
   String get pluginsImportLocalOnly => 'Hanya dapat diimpor ke ponsel ini';
@@ -16747,16 +18471,22 @@ class L10nId extends L10n {
   String get pluginsReplaceContent => 'Ganti konten yang sudah ada';
 
   @override
-  String get pluginsSafeModeInstallBlocked => 'Plugin tidak dapat dipasang dalam Mode Aman';
+  String get pluginsSafeModeInstallBlocked =>
+      'Plugin tidak dapat dipasang dalam Mode Aman';
 
   @override
-  String get pluginsHostInstallBlocked => 'Plugin tidak dapat dipasang di host ini dari sini';
+  String get pluginsHostInstallBlocked =>
+      'Plugin tidak dapat dipasang di host ini dari sini';
 
   @override
   String get pluginsInstallFailed => 'Pemasangan gagal';
 
   @override
   String get pluginsAfterRestart => 'Berlaku setelah mulai ulang';
+
+  @override
+  String get pluginsPhoneSkillNotCarried =>
+      'File diimpor. Keterampilan ponsel tidak ikut terbawa; ponsel ini harus mempelajarinya lagi';
 
   @override
   String get pluginsSettingsChanged => 'Pengaturan baru saja berubah';
@@ -16774,7 +18504,8 @@ class L10nId extends L10n {
   String get pluginsProfileTitle => 'Pengaturan DSH Go';
 
   @override
-  String get pluginsGistTokenInvalid => 'Token GitHub tidak valid atau tidak memiliki izin Gist';
+  String get pluginsGistTokenInvalid =>
+      'Token GitHub tidak valid atau tidak memiliki izin Gist';
 
   @override
   String pluginsGistCreateHttpFailed(int status) {
@@ -16794,7 +18525,8 @@ class L10nId extends L10n {
   String get pluginsGistNotFound => 'Gist tidak ditemukan';
 
   @override
-  String get pluginsGistNoProfile => 'Gist ini tidak memiliki pengaturan untuk diimpor';
+  String get pluginsGistNoProfile =>
+      'Gist ini tidak memiliki pengaturan untuk diimpor';
 
   @override
   String get pluginsGistReadFailed => 'Gagal membaca Gist';
@@ -16819,7 +18551,8 @@ class L10nId extends L10n {
   String get pluginsNoThirdParty => 'Belum ada plugin pihak ketiga';
 
   @override
-  String get pluginsPluginsDescription => 'Tambahkan alat, memori, dan model ke DSH';
+  String get pluginsPluginsDescription =>
+      'Tambahkan alat, memori, dan model ke DSH';
 
   @override
   String get pluginsBrowseMarket => 'Jelajahi plugin';
@@ -16855,7 +18588,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsMarketCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugin', one: '1 plugin');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plugin',
+      one: '1 plugin',
+    );
     return '$_temp0 · dari dshfind';
   }
 
@@ -16922,7 +18660,8 @@ class L10nId extends L10n {
   String get pluginsAllowBuildScripts => 'Izinkan skrip build?';
 
   @override
-  String get pluginsBuildScriptPackages => 'Paket ini menjalankan skrip saat pemasangan:';
+  String get pluginsBuildScriptPackages =>
+      'Paket ini menjalankan skrip saat pemasangan:';
 
   @override
   String pluginsBuildScriptWarning(String host) {
@@ -16971,7 +18710,8 @@ class L10nId extends L10n {
   String get pluginsThatComputer => 'Komputer itu';
 
   @override
-  String get pluginsCommandAfterInstall => 'Setelah pemasangan, mulai ulang DSH di komputer itu, lalu segarkan di sini';
+  String get pluginsCommandAfterInstall =>
+      'Setelah pemasangan, mulai ulang DSH di komputer itu, lalu segarkan di sini';
 
   @override
   String get pluginsError => 'Kesalahan';
@@ -16990,19 +18730,34 @@ class L10nId extends L10n {
 
   @override
   String pluginsComponentCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count komponen', one: '1 komponen');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count komponen',
+      one: '1 komponen',
+    );
     return '$_temp0';
   }
 
   @override
   String pluginsEnabledCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count aktif', one: '1 aktif');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktif',
+      one: '1 aktif',
+    );
     return '$_temp0';
   }
 
   @override
   String pluginsErrorCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kesalahan', one: '1 kesalahan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kesalahan',
+      one: '1 kesalahan',
+    );
     return '$_temp0';
   }
 
@@ -17034,7 +18789,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
@@ -17062,10 +18822,12 @@ class L10nId extends L10n {
   String get pluginsGet => 'Ambil';
 
   @override
-  String get pluginsLoadingCannotCancel => 'Memuat plugin. Langkah ini tidak dapat dibatalkan.';
+  String get pluginsLoadingCannotCancel =>
+      'Memuat plugin. Langkah ini tidak dapat dibatalkan.';
 
   @override
-  String get pluginsInstallDuration => 'Memerlukan satu atau dua menit. Anda dapat meninggalkan halaman ini.';
+  String get pluginsInstallDuration =>
+      'Memerlukan satu atau dua menit. Anda dapat meninggalkan halaman ini.';
 
   @override
   String get pluginsViewInstallLogs => 'Lihat log pemasangan';
@@ -17080,16 +18842,21 @@ class L10nId extends L10n {
   String get pluginsCommandCopied => 'Perintah tersalin';
 
   @override
-  String get pluginsMissingFiles => 'File plugin tidak ada. Pasang ulang untuk memperbaikinya.';
+  String get pluginsMissingFiles =>
+      'File plugin tidak ada. Pasang ulang untuk memperbaikinya.';
 
   @override
   String get pluginsNotDshPlugin => 'Bukan plugin DSH, tidak dapat dimuat';
 
   @override
-  String get pluginsIncompatible => 'Tidak kompatibel dengan versi DSH ini, tidak dimuat';
+  String get pluginsIncompatible =>
+      'Tidak kompatibel dengan versi DSH ini, tidak dimuat';
 
   @override
-  String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
+  String pluginsRequiresDshVersion(
+    String requiredVersion,
+    String currentVersion,
+  ) {
     return 'Memerlukan DSH $requiredVersion, saat ini $currentVersion, tidak dimuat';
   }
 
@@ -17121,10 +18888,12 @@ class L10nId extends L10n {
   String get pluginsMarketTitle => 'Pasar plugin';
 
   @override
-  String get pluginsConnectToManage => 'Terhubung ke engine untuk mengelola plugin';
+  String get pluginsConnectToManage =>
+      'Terhubung ke engine untuk mengelola plugin';
 
   @override
-  String get pluginsSafeModeOperationsBlocked => 'Plugin tidak dapat dipasang atau dihapus instalannya dalam Mode Aman';
+  String get pluginsSafeModeOperationsBlocked =>
+      'Plugin tidak dapat dipasang atau dihapus instalannya dalam Mode Aman';
 
   @override
   String pluginsRelayToggleOnly(String host) {
@@ -17144,7 +18913,8 @@ class L10nId extends L10n {
       'Plugin yang terpasang muncul saat engine berjalan. Anda dapat menjelajahi pasar sekarang.';
 
   @override
-  String get pluginsIconChanged => 'Ikon dipilih. Kembali ke layar utama untuk melihat perubahannya.';
+  String get pluginsIconChanged =>
+      'Ikon dipilih. Kembali ke layar utama untuk melihat perubahannya.';
 
   @override
   String get pluginsIconChangeFailed => 'Gagal mengubah ikon. Coba lagi nanti.';
@@ -17203,7 +18973,8 @@ class L10nId extends L10n {
   String get pluginsFollowWallpaper => 'Gunakan warna wallpaper';
 
   @override
-  String get pluginsAllowHighPower => 'Izinkan penggunaan daya latar belakang tinggi';
+  String get pluginsAllowHighPower =>
+      'Izinkan penggunaan daya latar belakang tinggi';
 
   @override
   String pluginsVivoBatteryPath(String app) {
@@ -17211,7 +18982,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsXiaomiBatterySetting => 'Penghemat baterai: Tanpa pembatasan';
+  String get pluginsXiaomiBatterySetting =>
+      'Penghemat baterai: Tanpa pembatasan';
 
   @override
   String pluginsXiaomiBatteryPath(String app) {
@@ -17243,7 +19015,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsVivoBatteryStep => 'Aktifkan “Izinkan penggunaan daya latar belakang tinggi”';
+  String get pluginsVivoBatteryStep =>
+      'Aktifkan “Izinkan penggunaan daya latar belakang tinggi”';
 
   @override
   String pluginsXiaomiBatteryFullPath(String app) {
@@ -17251,14 +19024,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsXiaomiAutostart => 'Aktifkan “Mulai otomatis” di halaman yang sama';
+  String get pluginsXiaomiAutostart =>
+      'Aktifkan “Mulai otomatis” di halaman yang sama';
 
   @override
   String get pluginsHuaweiBatteryStep =>
       'Nonaktifkan “Kelola otomatis” dan aktifkan “Izinkan aktivitas latar belakang”';
 
   @override
-  String get pluginsOppoBatteryStep => 'Aktifkan “Izinkan aktivitas latar belakang”';
+  String get pluginsOppoBatteryStep =>
+      'Aktifkan “Izinkan aktivitas latar belakang”';
 
   @override
   String get pluginsSamsungBatteryStep => 'Pilih “Tanpa batasan”';
@@ -17267,7 +19042,8 @@ class L10nId extends L10n {
   String get pluginsBackgroundTitle => 'Berjalan di latar belakang';
 
   @override
-  String get pluginsBackgroundDescription => 'Biarkan obrolan selesai di latar belakang';
+  String get pluginsBackgroundDescription =>
+      'Biarkan obrolan selesai di latar belakang';
 
   @override
   String get pluginsSystem => 'Sistem';
@@ -17285,7 +19061,8 @@ class L10nId extends L10n {
   String get pluginsStayOnline => 'Tetap daring';
 
   @override
-  String get pluginsKeepEngineNotification => 'Pertahankan notifikasi “Engine berjalan”';
+  String get pluginsKeepEngineNotification =>
+      'Pertahankan notifikasi “Engine berjalan”';
 
   @override
   String pluginsLockInRecents(String app) {
@@ -17318,7 +19095,8 @@ class L10nId extends L10n {
   String get pluginsDiagnostics => 'Diagnostik';
 
   @override
-  String get pluginsDiagnosticsDescription => 'Sertakan dengan laporan bug. Tidak ada kunci API atau token.';
+  String get pluginsDiagnosticsDescription =>
+      'Sertakan dengan laporan bug. Tidak ada kunci API atau token.';
 
   @override
   String get pluginsRuntime => 'Runtime';
@@ -17376,17 +19154,20 @@ class L10nId extends L10n {
   String get pluginsSystemNotificationsOff => 'Notifikasi sistem nonaktif';
 
   @override
-  String get pluginsBackgroundNoAlerts => 'Anda tidak akan mendapat notifikasi saat aplikasi di latar belakang';
+  String get pluginsBackgroundNoAlerts =>
+      'Anda tidak akan mendapat notifikasi saat aplikasi di latar belakang';
 
   @override
-  String get pluginsApprovalNotificationsOff => 'Notifikasi “Perlu persetujuan” nonaktif';
+  String get pluginsApprovalNotificationsOff =>
+      'Notifikasi “Perlu persetujuan” nonaktif';
 
   @override
   String get pluginsBackgroundNoApprovalAlerts =>
       'Anda tidak akan mendapat notifikasi persetujuan saat aplikasi di latar belakang';
 
   @override
-  String get pluginsDoneNotificationsOff => 'Notifikasi “Putaran selesai” nonaktif';
+  String get pluginsDoneNotificationsOff =>
+      'Notifikasi “Putaran selesai” nonaktif';
 
   @override
   String get pluginsBackgroundNoDoneAlerts =>
@@ -17396,19 +19177,22 @@ class L10nId extends L10n {
   String get pluginsTurnOn => 'Aktifkan';
 
   @override
-  String get pluginsNotificationsDescription => 'Dapatkan notifikasi saat obrolan selesai atau memerlukan Anda';
+  String get pluginsNotificationsDescription =>
+      'Dapatkan notifikasi saat obrolan selesai atau memerlukan Anda';
 
   @override
   String get pluginsAllowNotifications => 'Izinkan notifikasi';
 
   @override
-  String get pluginsNotificationsAndBanners => 'Notifikasi sistem dan banner atas';
+  String get pluginsNotificationsAndBanners =>
+      'Notifikasi sistem dan banner atas';
 
   @override
   String get pluginsAlerts => 'Notifikasi';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'Notifikasi host jarak jauh memerlukan aplikasi berjalan dan terhubung';
+  String get pluginsRemoteAlertsRequirement =>
+      'Notifikasi host jarak jauh memerlukan aplikasi berjalan dan terhubung';
 
   @override
   String get pluginsTurnComplete => 'Putaran selesai';
@@ -17420,7 +19204,8 @@ class L10nId extends L10n {
   String get pluginsErrorOrStopped => 'Kesalahan atau dihentikan';
 
   @override
-  String get pluginsErrorOrStoppedDescription => 'Permintaan gagal, engine dimulai ulang, atau dihentikan';
+  String get pluginsErrorOrStoppedDescription =>
+      'Permintaan gagal, engine dimulai ulang, atau dihentikan';
 
   @override
   String get pluginsApprovalDescription =>
@@ -17436,22 +19221,26 @@ class L10nId extends L10n {
   String get pluginsSystemSettings => 'Pengaturan sistem';
 
   @override
-  String get pluginsLockScreenPrivacy => 'Isi obrolan tetap tersembunyi di layar kunci';
+  String get pluginsLockScreenPrivacy =>
+      'Isi obrolan tetap tersembunyi di layar kunci';
 
   @override
   String get pluginsSoundBannerLockScreen => 'Suara, banner, dan layar kunci';
 
   @override
-  String get pluginsEnableFloatingNotifications => 'Aktifkan “Notifikasi mengambang” jika banner tidak muncul';
+  String get pluginsEnableFloatingNotifications =>
+      'Aktifkan “Notifikasi mengambang” jika banner tidak muncul';
 
   @override
   String get pluginsPersonalPreferences => 'Preferensi pribadi';
 
   @override
-  String get pluginsPreferencesDescription => 'Obrolan baru akan mengikuti petunjuk ini';
+  String get pluginsPreferencesDescription =>
+      'Obrolan baru akan mengikuti petunjuk ini';
 
   @override
-  String get pluginsPreferencesHint => 'Misalnya: Balas dalam bahasa Tionghoa. Saya terutama menulis Flutter.';
+  String get pluginsPreferencesHint =>
+      'Misalnya: Balas dalam bahasa Tionghoa. Saya terutama menulis Flutter.';
 
   @override
   String get pluginsSaving => 'Menyimpan';
@@ -17508,7 +19297,8 @@ class L10nId extends L10n {
   String get pluginsUnavailable => 'Tidak tersedia';
 
   @override
-  String get pluginsHostProfileReadFailed => 'Gagal membaca pengaturan host ini';
+  String get pluginsHostProfileReadFailed =>
+      'Gagal membaca pengaturan host ini';
 
   @override
   String get pluginsAlreadyMatches => 'Host ini sudah sesuai';
@@ -17535,7 +19325,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsImportCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Impor $count item', one: 'Impor 1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Impor $count item',
+      one: 'Impor 1 item',
+    );
     return '$_temp0';
   }
 
@@ -17547,7 +19342,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsImportFailedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item gagal', one: '1 item gagal');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item gagal',
+      one: '1 item gagal',
+    );
     return '$_temp0';
   }
 
@@ -17555,7 +19355,8 @@ class L10nId extends L10n {
   String get pluginsCouldNotInstall => 'Gagal memasang';
 
   @override
-  String get pluginsEngineRestartToApply => 'Mulai ulang engine untuk menerapkan';
+  String get pluginsEngineRestartToApply =>
+      'Mulai ulang engine untuk menerapkan';
 
   @override
   String pluginsRemoteRestartToApply(String host) {
@@ -17574,26 +19375,42 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsLocalPluginUnshareable => 'Plugin ini dipasang secara lokal dan tidak dapat dibagikan';
+  String get pluginsLocalPluginUnshareable =>
+      'Plugin ini dipasang secara lokal dan tidak dapat dibagikan';
 
   @override
   String get pluginsSharePlugin => 'Bagikan plugin';
 
   @override
   String pluginsPluginCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugin', one: '1 plugin');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plugin',
+      one: '1 plugin',
+    );
     return '$_temp0';
   }
 
   @override
   String pluginsSettingsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pengaturan', one: '1 pengaturan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pengaturan',
+      one: '1 pengaturan',
+    );
     return '$_temp0';
   }
 
   @override
   String pluginsPresetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count preset', one: '1 preset');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preset',
+      one: '1 preset',
+    );
     return '$_temp0';
   }
 
@@ -17625,7 +19442,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsFileCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count file', one: '1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
     return '$_temp0';
   }
 
@@ -17651,7 +19473,8 @@ class L10nId extends L10n {
   String get pluginsShareSheetOpenFailed => 'Gagal membuka berbagi';
 
   @override
-  String get pluginsSavePermissionDenied => 'Gagal menyimpan tanpa izin penyimpanan';
+  String get pluginsSavePermissionDenied =>
+      'Gagal menyimpan tanpa izin penyimpanan';
 
   @override
   String get pluginsQrCode => 'Kode QR';
@@ -17663,7 +19486,8 @@ class L10nId extends L10n {
   String get pluginsGistLinkReady => 'Tautan Gist dibuat';
 
   @override
-  String get pluginsTooLargeShareFile => 'Konten terlalu banyak. Bagikan sebagai file.';
+  String get pluginsTooLargeShareFile =>
+      'Konten terlalu banyak. Bagikan sebagai file.';
 
   @override
   String get pluginsGenerateLink => 'Buat tautan';
@@ -17707,7 +19531,8 @@ class L10nId extends L10n {
   String get pluginsDisableFailed => 'Gagal menonaktifkan';
 
   @override
-  String get pluginsEnabledRestartLocal => 'Diaktifkan. Mulai ulang engine untuk menerapkannya.';
+  String get pluginsEnabledRestartLocal =>
+      'Diaktifkan. Mulai ulang engine untuk menerapkannya.';
 
   @override
   String pluginsEnabledRestartRemote(String host) {
@@ -17715,7 +19540,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get pluginsDisabledRestartLocal => 'Dinonaktifkan. Mulai ulang engine untuk menerapkannya.';
+  String get pluginsDisabledRestartLocal =>
+      'Dinonaktifkan. Mulai ulang engine untuk menerapkannya.';
 
   @override
   String pluginsDisabledRestartRemote(String host) {
@@ -17780,7 +19606,12 @@ class L10nId extends L10n {
 
   @override
   String pluginsSettingsChanges(String shown, int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item',
+      one: '1 item',
+    );
     return '$shown dan lainnya · $_temp0';
   }
 
@@ -17808,7 +19639,8 @@ class L10nId extends L10n {
   String get pluginsLoadUnreported => 'Belum dilaporkan';
 
   @override
-  String get pluginsLoadNoRuntimeDetail => 'Host tidak mengembalikan detail kesalahan runtime. Periksa log engine-nya.';
+  String get pluginsLoadNoRuntimeDetail =>
+      'Host tidak mengembalikan detail kesalahan runtime. Periksa log engine-nya.';
 
   @override
   String get pluginsLoadRemoteLogs => 'Periksa log engine di host ini.';
@@ -17839,7 +19671,12 @@ class L10nId extends L10n {
 
   @override
   String plugslotsIssueCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count masalah', one: '1 masalah');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count masalah',
+      one: '1 masalah',
+    );
     return '$_temp0';
   }
 
@@ -17926,10 +19763,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugslotsIssueNewerProtocol => 'Memerlukan aplikasi yang lebih baru';
+  String get plugslotsIssueNewerProtocol =>
+      'Memerlukan aplikasi yang lebih baru';
 
   @override
-  String get plugslotsIssueUnknownIcon => 'Ikon tidak dikenal; menggunakan bawaan';
+  String get plugslotsIssueUnknownIcon =>
+      'Ikon tidak dikenal; menggunakan bawaan';
 
   @override
   String plugslotsIssueUnknownEffect(String name) {
@@ -17937,7 +19776,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugslotsIssueLate => 'Kembali lebih dari 3 dtk setelah ketukan; diabaikan';
+  String get plugslotsIssueLate =>
+      'Kembali lebih dari 3 dtk setelah ketukan; diabaikan';
 
   @override
   String get plugslotsIssueHttps => 'Hanya tautan https';
@@ -17967,7 +19807,8 @@ class L10nId extends L10n {
   String get plugslotsIssueDuplicate => 'ID duplikat; dilewati';
 
   @override
-  String get plugslotsIssueNoPlacement => 'Tidak ada tempat untuk menampilkannya';
+  String get plugslotsIssueNoPlacement =>
+      'Tidak ada tempat untuk menampilkannya';
 
   @override
   String plugslotsWantsMessage(String plugin) {
@@ -17975,7 +19816,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugslotsCodeInvalidManifest => 'Deklarasi tidak valid; bagian asli dinonaktifkan';
+  String get plugslotsCodeInvalidManifest =>
+      'Deklarasi tidak valid; bagian asli dinonaktifkan';
 
   @override
   String get plugslotsCodeInvalidField => 'Format salah; dilewati';
@@ -17987,16 +19829,19 @@ class L10nId extends L10n {
   String get plugslotsCodeUnknownSurface => 'Belum didukung di sini; diabaikan';
 
   @override
-  String get plugslotsCodeTooMany => 'Terlalu banyak; yang berlebih disembunyikan';
+  String get plugslotsCodeTooMany =>
+      'Terlalu banyak; yang berlebih disembunyikan';
 
   @override
   String get plugslotsCodeTooLong => 'Terlalu panjang; dipotong';
 
   @override
-  String get plugslotsCodeNoHandler => 'Belum ditangani oleh plugin; disembunyikan';
+  String get plugslotsCodeNoHandler =>
+      'Belum ditangani oleh plugin; disembunyikan';
 
   @override
-  String get plugslotsCodeUndeclared => 'Terdaftar tetapi tidak dideklarasikan; diabaikan';
+  String get plugslotsCodeUndeclared =>
+      'Terdaftar tetapi tidak dideklarasikan; diabaikan';
 
   @override
   String get plugslotsCodeViewFile => 'Tidak dapat membaca file tampilan';
@@ -18006,12 +19851,18 @@ class L10nId extends L10n {
 
   @override
   String plugslotsCodeViolation(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kali', one: 'sekali');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kali',
+      one: 'sekali',
+    );
     return 'Gagal $_temp0';
   }
 
   @override
-  String get plugslotsCodeDegraded => 'Terlalu banyak kesalahan; dinonaktifkan sampai mulai berikutnya';
+  String get plugslotsCodeDegraded =>
+      'Terlalu banyak kesalahan; dinonaktifkan sampai mulai berikutnya';
 
   @override
   String get plugslotsCodeTimeout => 'Plugin tidak menjawab tepat waktu';
@@ -18020,7 +19871,8 @@ class L10nId extends L10n {
   String get plugslotsCodeRateLimited => 'Terlalu cepat mengetuk';
 
   @override
-  String get plugslotsCodeNotFound => 'Plugin dinonaktifkan atau tidak ditemukan';
+  String get plugslotsCodeNotFound =>
+      'Plugin dinonaktifkan atau tidak ditemukan';
 
   @override
   String get plugslotsCodePluginError => 'Plugin mengalami kesalahan';
@@ -18068,10 +19920,12 @@ class L10nId extends L10n {
   String get plugslotsVoiceSwitch => 'Dengar Anda berbicara';
 
   @override
-  String get plugslotsPickerUnavailable => 'Pemilihan file tidak tersedia di perangkat ini';
+  String get plugslotsPickerUnavailable =>
+      'Pemilihan file tidak tersedia di perangkat ini';
 
   @override
-  String get plugslotsPickerBusy => 'Selesaikan pemilihan file saat ini terlebih dahulu';
+  String get plugslotsPickerBusy =>
+      'Selesaikan pemilihan file saat ini terlebih dahulu';
 
   @override
   String plugslotsPickerLimit(int count) {
@@ -18079,7 +19933,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugslotsPickerFailed => 'Tidak dapat membagikan file ke plugin ini. Coba lagi';
+  String get plugslotsPickerFailed =>
+      'Tidak dapat membagikan file ke plugin ini. Coba lagi';
 
   @override
   String get plugslotsWebPlacesTitle => 'Di DSH Web';
@@ -18174,7 +20029,12 @@ class L10nId extends L10n {
 
   @override
   String plugViewArgsLimit(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit byte', one: '1 byte');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit byte',
+      one: '1 byte',
+    );
     return 'Argumen aksi melebihi $_temp0; diabaikan';
   }
 
@@ -18194,23 +20054,39 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugViewBadMax => 'max harus berupa angka lebih dari 0; memakai 100';
+  String get plugViewBadMax =>
+      'max harus berupa angka lebih dari 0; memakai 100';
 
   @override
   String plugViewColumnLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first kolom', one: '1 kolom');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first kolom',
+      one: '1 kolom',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String plugViewFirstColumns(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit kolom', one: '1 kolom');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit kolom',
+      one: '1 kolom',
+    );
     return 'Hanya menampilkan $_temp0 pertama';
   }
 
   @override
   String plugViewFirstRows(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit baris',
+      one: '1 baris',
+    );
     return 'Hanya menampilkan $_temp0 pertama';
   }
 
@@ -18223,23 +20099,36 @@ class L10nId extends L10n {
       'Gambar memakai aset plugin (asset:<path>, png, jpg, webp, atau gif) atau URL data:image/…';
 
   @override
-  String get plugViewBadAspect => 'aspect harus berupa angka dari 0.25 sampai 4; diabaikan';
+  String get plugViewBadAspect =>
+      'aspect harus berupa angka dari 0.25 sampai 4; diabaikan';
 
   @override
   String plugViewImageTooLarge(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit byte', one: '1 byte');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit byte',
+      one: '1 byte',
+    );
     return 'data: gambar melebihi $_temp0';
   }
 
   @override
-  String get plugViewImageDecode => 'Gambar tidak dapat didekode (hanya PNG, JPEG, WebP, atau GIF)';
+  String get plugViewImageDecode =>
+      'Gambar tidak dapat didekode (hanya PNG, JPEG, WebP, atau GIF)';
 
   @override
-  String get plugViewImagePixels => 'Gambar melebihi batas ukuran: 4096 per sisi, 4 juta piksel secara total';
+  String get plugViewImagePixels =>
+      'Gambar melebihi batas ukuran: 4096 per sisi, 4 juta piksel secara total';
 
   @override
   String plugViewTooDeep(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit tingkat', one: '1 tingkat');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit tingkat',
+      one: '1 tingkat',
+    );
     return 'JSON bertingkat lebih dari $_temp0';
   }
 
@@ -18257,16 +20146,24 @@ class L10nId extends L10n {
   }
 
   @override
-  String get plugViewStyleReserved => 'Tampilan ini dikhususkan untuk aplikasi; diabaikan';
+  String get plugViewStyleReserved =>
+      'Tampilan ini dikhususkan untuk aplikasi; diabaikan';
 
   @override
-  String get plugViewStyleContainerOnly => 'Gaya ini hanya tersedia pada stack dan row';
+  String get plugViewStyleContainerOnly =>
+      'Gaya ini hanya tersedia pada stack dan row';
 
   @override
-  String get plugViewStyleTextOnly => 'Gaya ini hanya tersedia pada text, metric, dan callout';
+  String get plugViewStyleTextOnly =>
+      'Gaya ini hanya tersedia pada text, metric, dan callout';
 
   @override
-  String plugViewContrastAdjusted(String mode, String before, String after, String minimum) {
+  String plugViewContrastAdjusted(
+    String mode,
+    String before,
+    String after,
+    String minimum,
+  ) {
     return '$mode: $before disesuaikan menjadi $after, kontras minimal $minimum:1';
   }
 
@@ -18417,7 +20314,8 @@ class L10nId extends L10n {
   String get pullRequestRefresh => 'Muat ulang';
 
   @override
-  String get pullRequestStale => 'Tidak dapat menjangkau GitHub saat ini. Ini yang terakhir dilaporkan.';
+  String get pullRequestStale =>
+      'Tidak dapat menjangkau GitHub saat ini. Ini yang terakhir dilaporkan.';
 
   @override
   String pullRequestRateLimited(String time) {
@@ -18518,7 +20416,8 @@ class L10nId extends L10n {
       'DSH jarak jauh yang dikelola masih berjalan, tetapi perintah mulai atau log peluncurannya berbeda. Untuk melindungi pemakaian bersama, instansi tidak dimulai ulang. Periksa pengaturan, gunakan Hanya tersambung, atau pilih Mulai ulang DSH yang dikelola di Edit host.';
 
   @override
-  String get remoteErrAttachSettings => 'Masukkan port DSH jarak jauh dan token peluncuran yang valid';
+  String get remoteErrAttachSettings =>
+      'Masukkan port DSH jarak jauh dan token peluncuran yang valid';
 
   @override
   String get remoteDshAttached => 'Terhubung ke DSH yang sudah ada';
@@ -18530,7 +20429,8 @@ class L10nId extends L10n {
   String get remoteAutoConnectOnStartup => 'Hubungkan ke host terakhir';
 
   @override
-  String get remoteAutoConnectOnStartupHint => 'Saat nonaktif, mulai dari ponsel ini';
+  String get remoteAutoConnectOnStartupHint =>
+      'Saat nonaktif, mulai dari ponsel ini';
 
   @override
   String get remoteStepConnect => 'Hubungkan ke server';
@@ -18585,7 +20485,8 @@ class L10nId extends L10n {
   String get remoteErrIdentityKeyChanged => 'Kunci identitas host berubah';
 
   @override
-  String get remoteErrIdentityUnconfirmed => 'Sidik jari identitas host belum dikonfirmasi';
+  String get remoteErrIdentityUnconfirmed =>
+      'Sidik jari identitas host belum dikonfirmasi';
 
   @override
   String get remoteErrConnectionReplaced => 'Koneksi jarak jauh digantikan';
@@ -18597,10 +20498,12 @@ class L10nId extends L10n {
   String get remoteErrHostNotOwned => 'Host tidak ada di akun DSH Remote-mu';
 
   @override
-  String get remoteErrUpdateNeeded => 'Versi tidak cocok. Perbarui DSH Go dan plugin remote di host';
+  String get remoteErrUpdateNeeded =>
+      'Versi tidak cocok. Perbarui DSH Go dan plugin remote di host';
 
   @override
-  String get remoteErrVersionIncompatible => 'Perbarui DSH atau plugin remote di host';
+  String get remoteErrVersionIncompatible =>
+      'Perbarui DSH atau plugin remote di host';
 
   @override
   String get remoteErrSignInTimeout => 'Waktu masuk habis';
@@ -18609,13 +20512,15 @@ class L10nId extends L10n {
   String get remoteSignInCancelled => 'Masuk dibatalkan';
 
   @override
-  String get remoteErrBrowserSignInUnsupported => 'Server tidak mendukung masuk lewat browser';
+  String get remoteErrBrowserSignInUnsupported =>
+      'Server tidak mendukung masuk lewat browser';
 
   @override
   String get remoteErrTooManyRequests => 'Terlalu banyak permintaan';
 
   @override
-  String get remoteErrHostUnreachable => 'Tidak dapat menjangkau host jarak jauh';
+  String get remoteErrHostUnreachable =>
+      'Tidak dapat menjangkau host jarak jauh';
 
   @override
   String get remoteErrRemoteConnection => 'Gagal terhubung jarak jauh';
@@ -18653,13 +20558,15 @@ class L10nId extends L10n {
       'dsh tidak terpasang di host. Pasang lalu coba lagi, atau masukkan path lengkapnya sebagai perintah mulai.';
 
   @override
-  String get remoteStartCommandExample => 'Contoh perintah mulai: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
+  String get remoteStartCommandExample =>
+      'Contoh perintah mulai: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
   String get remoteErrDshStartTimeout => 'DSH jarak jauh terlalu lama mulai';
 
   @override
-  String get remoteErrDshExited => 'DSH jarak jauh keluar tepat setelah dimulai';
+  String get remoteErrDshExited =>
+      'DSH jarak jauh keluar tepat setelah dimulai';
 
   @override
   String get remoteErrDshStart => 'Gagal memulai DSH jarak jauh';
@@ -18670,13 +20577,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteErrNoShell => 'Host tidak punya sh. Hanya Linux dan macOS yang didukung.';
+  String get remoteErrNoShell =>
+      'Host tidak punya sh. Hanya Linux dan macOS yang didukung.';
 
   @override
-  String get remoteErrFingerprintChanged => 'Sidik jari host berubah. Koneksi diputus.';
+  String get remoteErrFingerprintChanged =>
+      'Sidik jari host berubah. Koneksi diputus.';
 
   @override
-  String get remoteErrFingerprintUnconfirmed => 'Sidik jari host belum dikonfirmasi';
+  String get remoteErrFingerprintUnconfirmed =>
+      'Sidik jari host belum dikonfirmasi';
 
   @override
   String get remoteHostTrustCancelled => 'Kepercayaan host dibatalkan';
@@ -18727,13 +20637,15 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteErrSshNetworkChanged => 'SSH terputus setelah jaringan berubah';
+  String get remoteErrSshNetworkChanged =>
+      'SSH terputus setelah jaringan berubah';
 
   @override
   String get remoteErrReadFingerprint => 'Gagal membaca sidik jari host';
 
   @override
-  String get remoteErrNoFingerprint => 'Server tidak memberikan sidik jari host';
+  String get remoteErrNoFingerprint =>
+      'Server tidak memberikan sidik jari host';
 
   @override
   String get remoteErrPasswordMissing => 'Masukkan kata sandi';
@@ -18747,7 +20659,8 @@ class L10nId extends L10n {
   String get remoteErrPrivateKeyMissing => 'Masukkan kunci privat';
 
   @override
-  String get remoteErrKeyNeedsPassword => 'Kunci privat ini memerlukan frasa sandi';
+  String get remoteErrKeyNeedsPassword =>
+      'Kunci privat ini memerlukan frasa sandi';
 
   @override
   String get remoteErrKeyPassword => 'Frasa sandi kunci privat salah';
@@ -18779,7 +20692,8 @@ class L10nId extends L10n {
   String get remoteErrUsernamePassword => 'Nama pengguna atau kata sandi salah';
 
   @override
-  String get remoteErrPrivateKeyRejected => 'Server tidak menerima kunci privat ini';
+  String get remoteErrPrivateKeyRejected =>
+      'Server tidak menerima kunci privat ini';
 
   @override
   String remoteAuthorizedKeysHelp(String username, String error) {
@@ -18802,25 +20716,30 @@ class L10nId extends L10n {
   String get remoteErrCommandTimeout => 'Perintah jarak jauh waktu habis';
 
   @override
-  String get remoteHostedErrNetwork => 'Tidak dapat menjangkau layanan berbagi. Periksa koneksi lalu coba lagi.';
+  String get remoteHostedErrNetwork =>
+      'Tidak dapat menjangkau layanan berbagi. Periksa koneksi lalu coba lagi.';
 
   @override
-  String get remoteHostedErrTooLarge => 'Obrolan terlalu besar untuk membuat tautan';
+  String get remoteHostedErrTooLarge =>
+      'Obrolan terlalu besar untuk membuat tautan';
 
   @override
-  String get remoteHostedErrRateLimited => 'Terlalu sering berbagi. Coba lagi nanti.';
+  String get remoteHostedErrRateLimited =>
+      'Terlalu sering berbagi. Coba lagi nanti.';
 
   @override
   String get remoteHostedErrCreate => 'Gagal membuat tautan';
 
   @override
-  String get remoteHostedErrUnavailable => 'Layanan berbagi tidak tersedia. Coba lagi nanti.';
+  String get remoteHostedErrUnavailable =>
+      'Layanan berbagi tidak tersedia. Coba lagi nanti.';
 
   @override
   String get remoteHostedErrGone => 'Tautan kedaluwarsa atau dihapus';
 
   @override
-  String get remoteHostedErrForbidden => 'Kamu tidak punya izin menghapus tautan ini';
+  String get remoteHostedErrForbidden =>
+      'Kamu tidak punya izin menghapus tautan ini';
 
   @override
   String get remoteHostedErrBroken => 'Tautan tidak lengkap atau rusak';
@@ -18931,7 +20850,8 @@ class L10nId extends L10n {
   String get remoteForumAttachShareCode => 'Lampirkan kode berbagi';
 
   @override
-  String get remoteForumPendingApproval => 'Terkirim. Terlihat setelah disetujui.';
+  String get remoteForumPendingApproval =>
+      'Terkirim. Terlihat setelah disetujui.';
 
   @override
   String get remoteForumLatest => 'Terbaru';
@@ -18972,7 +20892,8 @@ class L10nId extends L10n {
   String get remoteForumSignedIn => 'Sudah masuk ke Forum';
 
   @override
-  String get remoteForumSignInForNotifications => 'Masuk untuk melihat notifikasi';
+  String get remoteForumSignInForNotifications =>
+      'Masuk untuk melihat notifikasi';
 
   @override
   String get remoteForumErrNotifications => 'Gagal memuat notifikasi';
@@ -19093,7 +21014,8 @@ class L10nId extends L10n {
   String get remoteForumPostApproved => 'Postinganmu disetujui';
 
   @override
-  String get remoteForumAdminProblems => 'Forum punya masalah yang perlu diselesaikan';
+  String get remoteForumAdminProblems =>
+      'Forum punya masalah yang perlu diselesaikan';
 
   @override
   String get remoteForumNewNotification => 'Notifikasi baru';
@@ -19218,25 +21140,45 @@ class L10nId extends L10n {
 
   @override
   String remoteForumMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count menit lalu', one: '1 menit lalu');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count menit lalu',
+      one: '1 menit lalu',
+    );
     return '$_temp0';
   }
 
   @override
   String remoteForumHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jam lalu', one: '1 jam lalu');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jam lalu',
+      one: '1 jam lalu',
+    );
     return '$_temp0';
   }
 
   @override
   String remoteForumDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hari lalu', one: '1 hari lalu');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari lalu',
+      one: '1 hari lalu',
+    );
     return '$_temp0';
   }
 
   @override
   String remoteForumReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count balasan', one: '1 balasan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count balasan',
+      one: '1 balasan',
+    );
     return '$_temp0';
   }
 
@@ -19287,7 +21229,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteHostKeyChangeWarning => 'DSH akan menolak koneksi jika sidik jari berubah.';
+  String get remoteHostKeyChangeWarning =>
+      'DSH akan menolak koneksi jika sidik jari berubah.';
 
   @override
   String get remoteHostKeyTrustAgain => 'Percayai lagi';
@@ -19328,7 +21271,8 @@ class L10nId extends L10n {
   String get remoteConnectionMethods => 'Lewat SSH atau DSH Remote';
 
   @override
-  String get remoteRelayLoginRequired => 'Masukkan alamat server, email, dan kata sandi';
+  String get remoteRelayLoginRequired =>
+      'Masukkan alamat server, email, dan kata sandi';
 
   @override
   String get remoteErrSignIn => 'Gagal masuk';
@@ -19359,13 +21303,15 @@ class L10nId extends L10n {
   String get remoteConsole => 'Konsol jarak jauh';
 
   @override
-  String get remoteHostsIntro => 'Terus pakai DSH dari komputer atau server di ponselmu';
+  String get remoteHostsIntro =>
+      'Terus pakai DSH dari komputer atau server di ponselmu';
 
   @override
   String get remoteSshHosts => 'Host SSH';
 
   @override
-  String get remoteSshRequirements => 'Host perlu mengaktifkan SSH dan memasang DSH';
+  String get remoteSshRequirements =>
+      'Host perlu mengaktifkan SSH dan memasang DSH';
 
   @override
   String get remoteAddSshHost => 'Tambah host SSH';
@@ -19405,7 +21351,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteConnectedEncrypted => 'Terhubung · Terenkripsi ujung ke ujung';
+  String get remoteConnectedEncrypted =>
+      'Terhubung · Terenkripsi ujung ke ujung';
 
   @override
   String remoteConnectedVia(String path) {
@@ -19451,7 +21398,8 @@ class L10nId extends L10n {
   String get remoteNoHosts => 'Belum ada host';
 
   @override
-  String get remoteRelaySetupHelp => 'Pasang plugin remote di DSH host lalu masuk';
+  String get remoteRelaySetupHelp =>
+      'Pasang plugin remote di DSH host lalu masuk';
 
   @override
   String get remoteRelaySignOutTitle => 'Keluar dari DSH Remote?';
@@ -19464,7 +21412,8 @@ class L10nId extends L10n {
   String get remoteRelaySignInTitle => 'Masuk ke DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'Tanpa pengaturan jaringan. Koneksi terenkripsi ujung ke ujung.';
+  String get remoteRelaySignInHelp =>
+      'Tanpa pengaturan jaringan. Koneksi terenkripsi ujung ke ujung.';
 
   @override
   String get remoteBrowserSignIn => 'Masuk di browser';
@@ -19478,7 +21427,8 @@ class L10nId extends L10n {
   String get remoteComingSoon => 'Segera hadir';
 
   @override
-  String get remoteSelfHostedEmailSignIn => 'Server mandiri · Masuk dengan email';
+  String get remoteSelfHostedEmailSignIn =>
+      'Server mandiri · Masuk dengan email';
 
   @override
   String get remoteBrowserSignInPending => 'Selesaikan masuk di browsermu…';
@@ -19487,16 +21437,19 @@ class L10nId extends L10n {
   String get remoteCopySignInLink => 'Salin tautan masuk';
 
   @override
-  String get remoteSshAddressRequired => 'Masukkan alamat host (IP atau domain)';
+  String get remoteSshAddressRequired =>
+      'Masukkan alamat host (IP atau domain)';
 
   @override
   String get remoteSshUsernameRequired => 'Masukkan nama pengguna';
 
   @override
-  String get remoteSshPasswordRequired => 'Masukkan kata sandi SSH, atau gunakan kunci privat';
+  String get remoteSshPasswordRequired =>
+      'Masukkan kata sandi SSH, atau gunakan kunci privat';
 
   @override
-  String get remoteSshKeyRequired => 'Tempel seluruh kunci privat (diawali -----BEGIN)';
+  String get remoteSshKeyRequired =>
+      'Tempel seluruh kunci privat (diawali -----BEGIN)';
 
   @override
   String get remoteHostKeyResetTitle => 'Reset sidik jari host?';
@@ -19523,10 +21476,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteErrPublicKeyFile => 'Ini bukan kunci privat. Pilih file tanpa .pub (misalnya id_ed25519).';
+  String get remoteErrPublicKeyFile =>
+      'Ini bukan kunci privat. Pilih file tanpa .pub (misalnya id_ed25519).';
 
   @override
-  String get remotePrivateKeyImported => 'Kunci privat diimpor. File aslinya bisa dihapus.';
+  String get remotePrivateKeyImported =>
+      'Kunci privat diimpor. File aslinya bisa dihapus.';
 
   @override
   String get remoteEditHost => 'Edit host';
@@ -19556,14 +21511,16 @@ class L10nId extends L10n {
   String get remoteAuthentication => 'Metode masuk';
 
   @override
-  String get remotePasswordStorageHelp => 'Hanya disimpan di ponsel ini, dienkripsi Android Keystore';
+  String get remotePasswordStorageHelp =>
+      'Hanya disimpan di ponsel ini, dienkripsi Android Keystore';
 
   @override
   String get remoteKeyStorageHelp =>
       'Hanya disimpan di ponsel ini, dienkripsi Android Keystore. Mendukung Ed25519, RSA, dan ECDSA.';
 
   @override
-  String get remotePasswordStorageHelpIos => 'Hanya disimpan di ponsel ini, dienkripsi keychain sistem';
+  String get remotePasswordStorageHelpIos =>
+      'Hanya disimpan di ponsel ini, dienkripsi keychain sistem';
 
   @override
   String get remoteKeyStorageHelpIos =>
@@ -19585,13 +21542,15 @@ class L10nId extends L10n {
   String get remoteStartCommand => 'Perintah mulai';
 
   @override
-  String get remoteStartCommandHelp => 'Jika dipasang dengan nvm, kamu bisa memasukkan path lengkapnya';
+  String get remoteStartCommandHelp =>
+      'Jika dipasang dengan nvm, kamu bisa memasukkan path lengkapnya';
 
   @override
   String get remoteWorkingDirectory => 'Direktori kerja (opsional)';
 
   @override
-  String get remoteWorkingDirectoryHelp => 'Folder bawaan untuk obrolan baru. Mendukung ~/.';
+  String get remoteWorkingDirectoryHelp =>
+      'Folder bawaan untuk obrolan baru. Mendukung ~/.';
 
   @override
   String get remoteHostFingerprint => 'Sidik jari host';
@@ -19600,7 +21559,8 @@ class L10nId extends L10n {
   String get remoteHostKeyNotConfirmed => 'Belum dikonfirmasi';
 
   @override
-  String get remoteHostKeyFirstCheck => 'Saat koneksi pertama, kamu akan diminta memeriksa sidik jarinya';
+  String get remoteHostKeyFirstCheck =>
+      'Saat koneksi pertama, kamu akan diminta memeriksa sidik jarinya';
 
   @override
   String get remoteDeleteHost => 'Hapus host ini';
@@ -19612,7 +21572,8 @@ class L10nId extends L10n {
   String get remoteTestConnection => 'Uji';
 
   @override
-  String get remoteHostedUpdateRequired => 'Perbarui DSH untuk membuka tautan ini';
+  String get remoteHostedUpdateRequired =>
+      'Perbarui DSH untuk membuka tautan ini';
 
   @override
   String get remoteHostedCannotOpen => 'Tautan ini tidak dapat dibuka';
@@ -19658,7 +21619,8 @@ class L10nId extends L10n {
   String get remoteHostedNoLinks => 'Belum ada tautan bagikan';
 
   @override
-  String get remoteHostedErrDeleteNetwork => 'Gagal menghapus. Periksa koneksi lalu coba lagi.';
+  String get remoteHostedErrDeleteNetwork =>
+      'Gagal menghapus. Periksa koneksi lalu coba lagi.';
 
   @override
   String get remoteHostedErrDelete => 'Gagal menghapus. Coba lagi nanti.';
@@ -19703,7 +21665,8 @@ class L10nId extends L10n {
   String get remoteDirectoryGo => 'Pergi';
 
   @override
-  String get remoteDirectoryAbsolutePath => 'Masukkan path lengkap, seperti /root/workspace atau C:/Users/me';
+  String get remoteDirectoryAbsolutePath =>
+      'Masukkan path lengkap, seperti /root/workspace atau C:/Users/me';
 
   @override
   String get remoteDirectoryNewFolder => 'Folder baru';
@@ -19740,7 +21703,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get remoteDirectoryTruncated => 'Terlalu banyak folder. Hanya yang pertama yang ditampilkan.';
+  String get remoteDirectoryTruncated =>
+      'Terlalu banyak folder. Hanya yang pertama yang ditampilkan.';
 
   @override
   String get remoteWorkspaceAdd => 'Tambah ruang kerja';
@@ -19758,7 +21722,12 @@ class L10nId extends L10n {
 
   @override
   String remoteWorkspaceChatCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count obrolan', one: '1 obrolan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count obrolan',
+      one: '1 obrolan',
+    );
     return '$_temp0';
   }
 
@@ -19826,10 +21795,12 @@ class L10nId extends L10n {
   String get remoteDirectoryInvalidName => 'Nama tidak boleh mengandung “/”';
 
   @override
-  String get remoteWorkspaceErrNameConflict => 'Ruang kerja dengan nama ini sudah ada';
+  String get remoteWorkspaceErrNameConflict =>
+      'Ruang kerja dengan nama ini sudah ada';
 
   @override
-  String get remoteWorkspaceErrInvalidPath => 'Folder ini tidak bisa dipakai sebagai ruang kerja';
+  String get remoteWorkspaceErrInvalidPath =>
+      'Folder ini tidak bisa dipakai sebagai ruang kerja';
 
   @override
   String get remoteWorkspaceErrNotFound => 'Ruang kerja ini sudah tidak ada';
@@ -19841,10 +21812,12 @@ class L10nId extends L10n {
   String get remoteDirectoryErrExists => 'Folder dengan nama ini sudah ada';
 
   @override
-  String get remoteDirectoryErrUnavailable => 'Host ini tidak dapat menjelajah folder di sini';
+  String get remoteDirectoryErrUnavailable =>
+      'Host ini tidak dapat menjelajah folder di sini';
 
   @override
-  String get remoteWorkspaceErrUnsupported => 'Host ini tidak mendukung tindakan ini';
+  String get remoteWorkspaceErrUnsupported =>
+      'Host ini tidak mendukung tindakan ini';
 
   @override
   String get remoteWorkspaceAllChats => 'Semua obrolan';
@@ -19864,11 +21837,17 @@ class L10nId extends L10n {
   String get remoteWorkspaceEmpty => 'Belum ada ruang kerja';
 
   @override
-  String get remoteWorkspaceEmptyHint => 'Tambahkan folder yang paling sering kamu pakai';
+  String get remoteWorkspaceEmptyHint =>
+      'Tambahkan folder yang paling sering kamu pakai';
 
   @override
   String remoteWorkspaceCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ruang kerja', one: '1 ruang kerja');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ruang kerja',
+      one: '1 ruang kerja',
+    );
     return '$_temp0';
   }
 
@@ -19878,13 +21857,22 @@ class L10nId extends L10n {
   }
 
   @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
+  String remoteHostKeyMismatchDetail(
+    String saved,
+    String received,
+    String type,
+  ) {
     return 'Jika host dipasang ulang atau diganti, reset sidik jarinya di pengaturan host.\nTersimpan: $saved\nDiterima: $received ($type)';
   }
 
   @override
   String remoteForumCompactReplies(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$label balasan', one: '$label balasan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$label balasan',
+      one: '$label balasan',
+    );
     return '$_temp0';
   }
 
@@ -20037,41 +22025,51 @@ class L10nId extends L10n {
   String get remoteNetworkMeasuring => 'Mengukur…';
 
   @override
-  String get remoteNetworkMeasureFailed => 'Gagal mengukur latensi. Coba lagi nanti.';
+  String get remoteNetworkMeasureFailed =>
+      'Gagal mengukur latensi. Coba lagi nanti.';
 
   @override
-  String get remoteNetworkDisconnected => 'Terputus. Hubungkan kembali untuk mengukur latensi.';
+  String get remoteNetworkDisconnected =>
+      'Terputus. Hubungkan kembali untuk mengukur latensi.';
 
   @override
   String get remoteNetworkFallback => 'Alasan jalur cadangan';
 
   @override
-  String get remoteNetworkFallbackUnknown => 'Koneksi langsung tidak tersedia; jalur yang tersedia dipilih otomatis.';
+  String get remoteNetworkFallbackUnknown =>
+      'Koneksi langsung tidak tersedia; jalur yang tersedia dipilih otomatis.';
 
   @override
-  String get remoteNetworkFallbackWebrtcUnavailable => 'WebRTC tidak tersedia di perangkat ini; memakai Relay.';
+  String get remoteNetworkFallbackWebrtcUnavailable =>
+      'WebRTC tidak tersedia di perangkat ini; memakai Relay.';
 
   @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P gagal terhubung; mencoba jalur tersedia berikutnya.';
+  String get remoteNetworkFallbackDirectFailed =>
+      'LAN / P2P gagal terhubung; mencoba jalur tersedia berikutnya.';
 
   @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P waktu habis; mencoba jalur tersedia berikutnya.';
+  String get remoteNetworkFallbackDirectTimeout =>
+      'LAN / P2P waktu habis; mencoba jalur tersedia berikutnya.';
 
   @override
   String get remoteNetworkFallbackDirectRecentlyFailed =>
       'Upaya langsung baru-baru ini gagal; koneksi ini memakai relay yang tersedia.';
 
   @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN tidak tersedia; memakai Relay.';
+  String get remoteNetworkFallbackTurnUnavailable =>
+      'TURN tidak tersedia; memakai Relay.';
 
   @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN gagal terhubung; memakai Relay.';
+  String get remoteNetworkFallbackTurnFailed =>
+      'TURN gagal terhubung; memakai Relay.';
 
   @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN waktu habis; memakai Relay.';
+  String get remoteNetworkFallbackTurnTimeout =>
+      'TURN waktu habis; memakai Relay.';
 
   @override
-  String get remoteNetworkFallbackPathUnverified => 'Jenis jalur WebRTC belum dikonfirmasi.';
+  String get remoteNetworkFallbackPathUnverified =>
+      'Jenis jalur WebRTC belum dikonfirmasi.';
 
   @override
   String get remoteNetworkSnapshotHint =>
@@ -20081,13 +22079,16 @@ class L10nId extends L10n {
   String get remoteNetworkObservedAt => 'Terakhir diperiksa';
 
   @override
-  String get remoteHostedLoadFailed => 'Gagal membaca tautan tersimpan. Coba lagi.';
+  String get remoteHostedLoadFailed =>
+      'Gagal membaca tautan tersimpan. Coba lagi.';
 
   @override
-  String get remoteHostedSaveFailed => 'Perubahan pada tautan bagikan belum disimpan. Coba lagi.';
+  String get remoteHostedSaveFailed =>
+      'Perubahan pada tautan bagikan belum disimpan. Coba lagi.';
 
   @override
-  String get remoteHostedDeleteSaveFailed => 'Penghapusan tidak dijadwalkan. Tautan masih aktif. Coba lagi.';
+  String get remoteHostedDeleteSaveFailed =>
+      'Penghapusan tidak dijadwalkan. Tautan masih aktif. Coba lagi.';
 
   @override
   String get remoteHostedUndoUnsaved =>
@@ -20102,7 +22103,8 @@ class L10nId extends L10n {
       'Tautan siap disalin dan dipakai, tetapi belum disimpan di perangkat ini. Simpan salinannya dan coba simpan lagi di Tautan bagiku.';
 
   @override
-  String get remoteHostedStopFailed => 'Gagal menghentikan berbagi. Tautan masih aktif. Coba lagi.';
+  String get remoteHostedStopFailed =>
+      'Gagal menghentikan berbagi. Tautan masih aktif. Coba lagi.';
 
   @override
   String get remoteNetworkLocalIpVersion => 'Versi IP ICE ponsel';
@@ -20125,7 +22127,8 @@ class L10nId extends L10n {
       'Pada Host DSH Remote yang mendukung, detail alat lama dirangkum; balasan dan persetujuan langsung tetap sama. Ganti host atau mulai ulang aplikasi untuk menerapkan. Host lama tetap mengirim riwayat lengkap.';
 
   @override
-  String get searchKwRemoteCompactHistory => 'ringkas,padat,riwayat,alat,transfer,bandwidth,remote,compact,slim,lite';
+  String get searchKwRemoteCompactHistory =>
+      'ringkas,padat,riwayat,alat,transfer,bandwidth,remote,compact,slim,lite';
 
   @override
   String get remotePairEntry => 'Pasangkan komputer dengan memindai';
@@ -20141,7 +22144,8 @@ class L10nId extends L10n {
   String get remotePairTitle => 'Pasangkan komputer';
 
   @override
-  String get remotePairSubtitle => 'Tidak perlu akun Remote. Kata sandi DeepSeek dan token masuk tidak pernah dikirim.';
+  String get remotePairSubtitle =>
+      'Tidak perlu akun Remote. Kata sandi DeepSeek dan token masuk tidak pernah dikirim.';
 
   @override
   String get remotePairNeedsDeepSeek => 'Masuk ke DeepSeek terlebih dahulu';
@@ -20151,35 +22155,41 @@ class L10nId extends L10n {
       'Pemasangan memerlukan akun DeepSeek yang masuk di DSH Go. Hanya ID akun yang disertakan untuk menandai ponsel ini; tanpa kata sandi, cookie, atau token.';
 
   @override
-  String get remotePairScanHint => 'Arahkan kamera ke kode pemasangan yang ditampilkan plugin Remote di komputer';
+  String get remotePairScanHint =>
+      'Arahkan kamera ke kode pemasangan yang ditampilkan plugin Remote di komputer';
 
   @override
   String get remotePairPasteLink => 'Tempel tautan pemasangan';
 
   @override
-  String get remotePairPasteEmpty => 'Tidak ada tautan pemasangan di papan klip';
+  String get remotePairPasteEmpty =>
+      'Tidak ada tautan pemasangan di papan klip';
 
   @override
-  String get remotePairScannerFailed => 'Pembaca QR tidak tersedia. Tempel tautan pemasangan untuk melanjutkan.';
+  String get remotePairScannerFailed =>
+      'Pembaca QR tidak tersedia. Tempel tautan pemasangan untuk melanjutkan.';
 
   @override
   String get remotePairFromImage => 'Dari foto';
 
   @override
-  String get remotePairImageNoCode => 'Tidak ada kode QR ditemukan di gambar itu';
+  String get remotePairImageNoCode =>
+      'Tidak ada kode QR ditemukan di gambar itu';
 
   @override
   String get remotePairCameraDenied =>
       'Tidak ada akses kamera. Aktifkan di pengaturan sistem, atau gunakan Dari foto atau Tempel tautan pemasangan.';
 
   @override
-  String get remotePairCameraFailed => 'Kamera tidak dapat dibuka. Gunakan Dari foto atau Tempel tautan pemasangan.';
+  String get remotePairCameraFailed =>
+      'Kamera tidak dapat dibuka. Gunakan Dari foto atau Tempel tautan pemasangan.';
 
   @override
   String get remotePairSystemScan => 'Pindai';
 
   @override
-  String get remotePairSystemScanHint => 'Membuka pemindai sistem; juga bisa membaca tangkapan layar dari foto';
+  String get remotePairSystemScanHint =>
+      'Membuka pemindai sistem; juga bisa membaca tangkapan layar dari foto';
 
   @override
   String get remotePairReading => 'Membaca kode pemasangan…';
@@ -20234,7 +22244,8 @@ class L10nId extends L10n {
   String get remotePairApproved => 'Komputer mengonfirmasi. Menyelesaikan…';
 
   @override
-  String get remotePairCodeExpired => 'Kode kedaluwarsa. Tampilkan kode pemasangan baru di komputer.';
+  String get remotePairCodeExpired =>
+      'Kode kedaluwarsa. Tampilkan kode pemasangan baru di komputer.';
 
   @override
   String remotePairConnecting(String name) {
@@ -20259,10 +22270,12 @@ class L10nId extends L10n {
   String get remotePairErrInvalidCode => 'Ini bukan kode pemasangan DSH Go';
 
   @override
-  String get remotePairErrOtherServer => 'Kode ini berasal dari server Remote lain';
+  String get remotePairErrOtherServer =>
+      'Kode ini berasal dari server Remote lain';
 
   @override
-  String get remotePairErrUnsupported => 'Server Remote ini belum mendukung pemasangan dengan memindai';
+  String get remotePairErrUnsupported =>
+      'Server Remote ini belum mendukung pemasangan dengan memindai';
 
   @override
   String get remotePairErrExpired =>
@@ -20284,10 +22297,12 @@ class L10nId extends L10n {
       'Informasi pemasangan tidak lagi cocok dengan komputer atau ponsel ini, jadi dihentikan. Tampilkan kode pemasangan baru di komputer.';
 
   @override
-  String get remotePairErrHostLimit => 'Akun ini sudah memiliki jumlah komputer maksimum';
+  String get remotePairErrHostLimit =>
+      'Akun ini sudah memiliki jumlah komputer maksimum';
 
   @override
-  String get remotePairErrNetwork => 'Tidak dapat menjangkau server Remote. Periksa jaringan dan coba lagi.';
+  String get remotePairErrNetwork =>
+      'Tidak dapat menjangkau server Remote. Periksa jaringan dan coba lagi.';
 
   @override
   String get remotePairErrFailed => 'Pemasangan tidak selesai. Pindai lagi.';
@@ -20309,27 +22324,32 @@ class L10nId extends L10n {
       'Sudah terpasang, tetapi ponsel ini tidak dapat menyimpan sidik jari komputer. Tampilkan kode pemasangan baru di komputer dan pindai lagi.';
 
   @override
-  String get stateWorkspaceFilesHint => 'File yang diunggah ke ruang kerja saat ini:';
+  String get stateWorkspaceFilesHint =>
+      'File yang diunggah ke ruang kerja saat ini:';
 
   @override
   String get stateRemoteUploadNameInvalid =>
       'Host menolak nama file. Persingkat atau hapus karakter khusus, lalu coba lagi.';
 
   @override
-  String get stateRemoteUploadWorkspaceUnavailable => 'Obrolan ini tidak memiliki direktori kerja yang dapat ditulis';
+  String get stateRemoteUploadWorkspaceUnavailable =>
+      'Obrolan ini tidak memiliki direktori kerja yang dapat ditulis';
 
   @override
-  String get stateRemoteUploadWorkspaceChanged => 'Direktori kerja berubah. Periksa lagi sebelum mengunggah.';
+  String get stateRemoteUploadWorkspaceChanged =>
+      'Direktori kerja berubah. Periksa lagi sebelum mengunggah.';
 
   @override
-  String get stateRemoteUploadLimit => 'Host menolak unggahan. Periksa ukuran file atau coba lagi nanti.';
+  String get stateRemoteUploadLimit =>
+      'Host menolak unggahan. Periksa ukuran file atau coba lagi nanti.';
 
   @override
   String get stateRemoteUploadUnsupported =>
       'Host ini tidak mendukung unggahan file. Perbarui plugin Remote-nya lalu sambungkan ulang.';
 
   @override
-  String get stateRemoteUploadTooLarge => 'File melebihi batas ukuran protokol unggah jarak jauh';
+  String get stateRemoteUploadTooLarge =>
+      'File melebihi batas ukuran protokol unggah jarak jauh';
 
   @override
   String get remoteWebTitle => 'DSH Web';
@@ -20344,17 +22364,20 @@ class L10nId extends L10n {
   String get remoteWebRefresh => 'Muat ulang beranda';
 
   @override
-  String get remoteWebBusy => 'Terlalu banyak orang yang menggunakannya saat ini. Coba lagi nanti.';
+  String get remoteWebBusy =>
+      'Terlalu banyak orang yang menggunakannya saat ini. Coba lagi nanti.';
 
   @override
-  String get remoteWebPairingRequired => 'Otorisasi koneksi kedaluwarsa. Hubungkan kembali atau pasangkan Host lagi.';
+  String get remoteWebPairingRequired =>
+      'Otorisasi koneksi kedaluwarsa. Hubungkan kembali atau pasangkan Host lagi.';
 
   @override
   String get remoteWebHostNotReady =>
       'Halaman web Host belum siap. Mulai DSH Web dan perbarui plugin Remote ke 0.6.6 atau lebih baru.';
 
   @override
-  String get remoteWebReconnect => 'Koneksi terputus. Hubungkan kembali ke Host sebelum membuka ulang.';
+  String get remoteWebReconnect =>
+      'Koneksi terputus. Hubungkan kembali ke Host sebelum membuka ulang.';
 
   @override
   String get remoteWebUnsafeUrl =>
@@ -20371,10 +22394,12 @@ class L10nId extends L10n {
       'Platform ini belum mendukung masuk ke web ini. Gunakan antarmuka remote native.';
 
   @override
-  String get remoteWebTryAgain => 'Halaman tidak dapat dibuka sementara ini. Periksa koneksi Host lalu coba lagi.';
+  String get remoteWebTryAgain =>
+      'Halaman tidak dapat dibuka sementara ini. Periksa koneksi Host lalu coba lagi.';
 
   @override
-  String get remoteWebUnavailable => 'Tidak dapat dibuka sementara ini. Coba lagi nanti.';
+  String get remoteWebUnavailable =>
+      'Tidak dapat dibuka sementara ini. Coba lagi nanti.';
 
   @override
   String get riskDontShowAgain => 'Jangan tampilkan lagi';
@@ -20431,13 +22456,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get askAiNoGuide => 'Host ini tidak memiliki panduan DSH Go, jadi jawabannya mungkin tidak tepat';
+  String get askAiNoGuide =>
+      'Host ini tidak memiliki panduan DSH Go, jadi jawabannya mungkin tidak tepat';
 
   @override
-  String get askAiQuestionOverview => 'Apa yang bisa dilakukan DSH Go, dan dari mana saya harus mulai?';
+  String get askAiQuestionOverview =>
+      'Apa yang bisa dilakukan DSH Go, dan dari mana saya harus mulai?';
 
   @override
-  String get askAiQuestionPhoneControl => 'Bagaimana cara kerja kontrol ponsel, dan apa risikonya?';
+  String get askAiQuestionPhoneControl =>
+      'Bagaimana cara kerja kontrol ponsel, dan apa risikonya?';
 
   @override
   String get askAiQuestionPhoneAlways =>
@@ -20448,7 +22476,8 @@ class L10nId extends L10n {
       'Untuk apa daftar aplikasi dalam kontrol ponsel, dan apa risikonya jika mengizinkan aplikasi bank dan pembayaran?';
 
   @override
-  String get askAiQuestionFullAccess => 'Apa yang terjadi saat akses penuh aktif, dan apa risikonya?';
+  String get askAiQuestionFullAccess =>
+      'Apa yang terjadi saat akses penuh aktif, dan apa risikonya?';
 
   @override
   String get askAiQuestionPhoneFiles =>
@@ -20543,7 +22572,8 @@ class L10nId extends L10n {
       'pengenalan ucapan,dikte,mikrofon,mic,suara,bacakan dengan suara,panggilan suara,panggilan,TTS,ucapan';
 
   @override
-  String get searchKwVoiceReading => 'bacakan dengan suara,suara membaca,TTS,suara,Stella,Tide,ucapan';
+  String get searchKwVoiceReading =>
+      'bacakan dengan suara,suara membaca,TTS,suara,Stella,Tide,ucapan';
 
   @override
   String get searchKwNotifications => 'pemberitahuan,push,spanduk,suara';
@@ -20558,7 +22588,8 @@ class L10nId extends L10n {
   String get searchKwPhone => 'aksesibilitas,otomatisasi,ketuk,kontrol ponsel';
 
   @override
-  String get searchKwAppRules => 'aplikasi,daftar blokir,daftar izin,tolak,daftar aplikasi';
+  String get searchKwAppRules =>
+      'aplikasi,daftar blokir,daftar izin,tolak,daftar aplikasi';
 
   @override
   String get searchKwDnd => 'dnd,shizuku,sui,root,adb,latar belakang';
@@ -20567,29 +22598,35 @@ class L10nId extends L10n {
   String get searchKwEngine => 'engine,runtime,mulai,hentikan,mulai ulang,DSH';
 
   @override
-  String get searchKwBackground => 'tetap aktif,aktivitas latar belakang,optimasi baterai,autostart,terhenti';
+  String get searchKwBackground =>
+      'tetap aktif,aktivitas latar belakang,optimasi baterai,autostart,terhenti';
 
   @override
   String get searchKwSystemAccess =>
       'izin,berikan,overlay,tampil di atas aplikasi lain,aksesibilitas,pop-up latar belakang,mikrofon,akses file,izin notifikasi,pengaturan terbatas';
 
   @override
-  String get searchKwDiagnostics => 'log,memecahkan masalah,laporan,bug,kesalahan';
+  String get searchKwDiagnostics =>
+      'log,memecahkan masalah,laporan,bug,kesalahan';
 
   @override
-  String get searchKwModels => 'penyedia model,penyedia,penyedia,ganti model,OpenRouter,ChatGPT,Claude';
+  String get searchKwModels =>
+      'penyedia model,penyedia,penyedia,ganti model,OpenRouter,ChatGPT,Claude';
 
   @override
-  String get searchKwEngineParams => 'pengaturan engine,lanjut,parameter,subagen,perintah';
+  String get searchKwEngineParams =>
+      'pengaturan engine,lanjut,parameter,subagen,perintah';
 
   @override
-  String get searchKwSubagent => 'pengaturan subagen,kedalaman,konkurensi,subtugas';
+  String get searchKwSubagent =>
+      'pengaturan subagen,kedalaman,konkurensi,subtugas';
 
   @override
   String get searchKwAgentLoop => 'loop,paralel,panggilan alat';
 
   @override
-  String get searchKwShell => 'perintah,batas waktu,keluaran,terminal,shell,bash';
+  String get searchKwShell =>
+      'perintah,batas waktu,keluaran,terminal,shell,bash';
 
   @override
   String get searchKwWebSearch => 'cari,internet,jelajahi,kunci API';
@@ -20607,13 +22644,16 @@ class L10nId extends L10n {
   String get searchKwAllFeatures => 'fitur,katalog,semua';
 
   @override
-  String get searchKwAccount => 'akun,saldo,isi saldo,masuk,keluar,kunci API,penggunaan,DeepSeek';
+  String get searchKwAccount =>
+      'akun,saldo,isi saldo,masuk,keluar,kunci API,penggunaan,DeepSeek';
 
   @override
-  String get searchKwRemote => 'jarak jauh,ssh,komputer,server,DSH Remote,hubungkan';
+  String get searchKwRemote =>
+      'jarak jauh,ssh,komputer,server,DSH Remote,hubungkan';
 
   @override
-  String get searchKwPermission => 'izin,persetujuan,jangan tanya,hanya baca,akses penuh,jalankan perintah otomatis';
+  String get searchKwPermission =>
+      'izin,persetujuan,jangan tanya,hanya baca,akses penuh,jalankan perintah otomatis';
 
   @override
   String get searchKwAgentPresets => 'preset,mode,mode agen';
@@ -20625,7 +22665,8 @@ class L10nId extends L10n {
   String get searchKwLanguage => 'bahasa Tionghoa,bahasa Inggris,locale';
 
   @override
-  String get searchKwAutoCommands => 'jangan tanya,setujui otomatis,akses penuh,tanpa konfirmasi';
+  String get searchKwAutoCommands =>
+      'jangan tanya,setujui otomatis,akses penuh,tanpa konfirmasi';
 
   @override
   String get searchKwPhoneFiles => 'penyimpanan,file,unduhan,foto';
@@ -20634,10 +22675,12 @@ class L10nId extends L10n {
   String get searchKwVisualReplies => 'grafik,kartu,visual,opsi';
 
   @override
-  String get searchKwTextSize => 'font,ukuran font,ukuran teks,teks lebih besar';
+  String get searchKwTextSize =>
+      'font,ukuran font,ukuran teks,teks lebih besar';
 
   @override
-  String get searchKwTableTint => 'tabel,warna,header,garis,baris,latar belakang';
+  String get searchKwTableTint =>
+      'tabel,warna,header,garis,baris,latar belakang';
 
   @override
   String get searchKwFoldTurns => 'lipat,putaran,langkah';
@@ -20652,7 +22695,8 @@ class L10nId extends L10n {
   String get searchKwOpenWeb => 'web,browser,antarmuka web';
 
   @override
-  String get searchKwSafeMode => 'mode aman,keluar dari mode aman,memecahkan masalah';
+  String get searchKwSafeMode =>
+      'mode aman,keluar dari mode aman,memecahkan masalah';
 
   @override
   String get searchKwVersion => 'versi,tentang,build';
@@ -20676,7 +22720,8 @@ class L10nId extends L10n {
   String get searchKwLicenses => 'lisensi,sumber terbuka';
 
   @override
-  String get searchKwDarkMode => 'gelap,terang,mode gelap,malam,tema,sistem,tampilan';
+  String get searchKwDarkMode =>
+      'gelap,terang,mode gelap,malam,tema,sistem,tampilan';
 
   @override
   String get searchKwAccent => 'warna,aksen,palet,wallpaper';
@@ -20694,19 +22739,23 @@ class L10nId extends L10n {
   String get searchKwPetQuiet => 'diam,peliharaan diam';
 
   @override
-  String get searchKwPetOutside => 'overlay,peliharaan mengambang,di luar aplikasi';
+  String get searchKwPetOutside =>
+      'overlay,peliharaan mengambang,di luar aplikasi';
 
   @override
   String get searchKwPetDisplayWhen => 'tampilan peliharaan,kapan ditampilkan';
 
   @override
-  String get searchKwPetOverlayShows => 'teman mengambang,teman di ruang kerja,peliharaan piksel,live2d';
+  String get searchKwPetOverlayShows =>
+      'teman mengambang,teman di ruang kerja,peliharaan piksel,live2d';
 
   @override
-  String get searchKwPetOverlayFraming => 'bingkai,seluruh tubuh,setengah tubuh';
+  String get searchKwPetOverlayFraming =>
+      'bingkai,seluruh tubuh,setengah tubuh';
 
   @override
-  String get searchKwWorkshop => 'Workshop,unduh peliharaan,unduh teman,bagikan peliharaan,kirim';
+  String get searchKwWorkshop =>
+      'Workshop,unduh peliharaan,unduh teman,bagikan peliharaan,kirim';
 
   @override
   String get searchKwBlur => 'buram,kaca,buram kaca';
@@ -20740,7 +22789,8 @@ class L10nId extends L10n {
   String get searchKwNotifySystem => 'suara,spanduk,layar kunci,sistem';
 
   @override
-  String get searchKwPhoneConfirm => 'jangan tanya,konfirmasi,selalu tanya,tanpa konfirmasi';
+  String get searchKwPhoneConfirm =>
+      'jangan tanya,konfirmasi,selalu tanya,tanpa konfirmasi';
 
   @override
   String get searchKwPhoneAutoCollapse => 'bilah mengambang,lipat,gelembung';
@@ -20749,13 +22799,15 @@ class L10nId extends L10n {
   String get searchKwPhoneEdgeGlow => 'cahaya tepi,cahaya,lampu,efek,pinggiran';
 
   @override
-  String get searchKwPhoneSystemIsland => 'island,dynamic island,live update,bilah mengambang,kapsul';
+  String get searchKwPhoneSystemIsland =>
+      'island,dynamic island,live update,bilah mengambang,kapsul';
 
   @override
   String get searchKwPhoneReturn => 'kembali,datang kembali';
 
   @override
-  String get searchKwPhoneBackgroundGuide => 'konfirmasi latar belakang,kembali';
+  String get searchKwPhoneBackgroundGuide =>
+      'konfirmasi latar belakang,kembali';
 
   @override
   String get searchKwAutoStart => 'mulai otomatis,jalankan';
@@ -20774,7 +22826,8 @@ class L10nId extends L10n {
       'ruang kerja,indeks,pemulihan,penyelamatan,obrolan hilang,obrolan tidak bisa dibuka';
 
   @override
-  String get searchKwAddProvider => 'tambah model,penyedia baru,model kustom,base url';
+  String get searchKwAddProvider =>
+      'tambah model,penyedia baru,model kustom,base url';
 
   @override
   String get searchKwSubagentDepth => 'kedalaman,tingkat';
@@ -20798,7 +22851,8 @@ class L10nId extends L10n {
   String get searchKwRemoteAutoConnect => 'sambung otomatis,saat diluncurkan';
 
   @override
-  String get searchKwPermissionCurrent => 'izinkan untuk obrolan ini,obrolan ini';
+  String get searchKwPermissionCurrent =>
+      'izinkan untuk obrolan ini,obrolan ini';
 
   @override
   String get searchKwPermissionDefault =>
@@ -20849,7 +22903,8 @@ class L10nId extends L10n {
   String get searchKwAbout => 'tentang,versi,pembaruan,lisensi';
 
   @override
-  String get searchKwPhoneConfirmEntry => 'konfirmasi,kontrol ponsel,jangan tanya';
+  String get searchKwPhoneConfirmEntry =>
+      'konfirmasi,kontrol ponsel,jangan tanya';
 
   @override
   String get searchKwWebCodingView => 'tampilan coding,tampilan kerja,web';
@@ -20864,10 +22919,12 @@ class L10nId extends L10n {
   String get searchKwPluginsMarket => 'pasar plugin,pasang plugin,pasar';
 
   @override
-  String get searchKwUsageStats => 'statistik,stat,data penggunaan,analitik,telemetri,anonim,privasi,data';
+  String get searchKwUsageStats =>
+      'statistik,stat,data penggunaan,analitik,telemetri,anonim,privasi,data';
 
   @override
-  String get searchKwQuickPanel => 'geser,geser ke kiri,pintasan,gestur,panel cepat,akses cepat';
+  String get searchKwQuickPanel =>
+      'geser,geser ke kiri,pintasan,gestur,panel cepat,akses cepat';
 
   @override
   String get selfUpdateTransport => 'Rute instalasi';
@@ -20904,7 +22961,8 @@ class L10nId extends L10n {
   String get selfUpdateReady => 'Diizinkan';
 
   @override
-  String get selfUpdatePermissionRequired => 'Pasang, jalankan, dan izinkan Shizuku terlebih dahulu';
+  String get selfUpdatePermissionRequired =>
+      'Pasang, jalankan, dan izinkan Shizuku terlebih dahulu';
 
   @override
   String get selfUpdateUnsupportedIdentity =>
@@ -20972,7 +23030,8 @@ class L10nId extends L10n {
       'Ponsel gagal menyimpan catatan pemulihan. Simpan ID percakapan di atas dan periksa target; jangan impor ulang.';
 
   @override
-  String get backupSearchKeywords => 'cadangan,pulihkan,migrasi,salin percakapan,sinkron,backup,restore';
+  String get backupSearchKeywords =>
+      'cadangan,pulihkan,migrasi,salin percakapan,sinkron,backup,restore';
 
   @override
   String get backupTitle => 'Cadangan percakapan';
@@ -20982,7 +23041,8 @@ class L10nId extends L10n {
       'Cadangkan ke ponsel ini, lalu ganti host untuk memulihkan ke ruang kerja yang sudah ada. Setiap pemulihan membuat percakapan baru; lampiran, file sumber, dan relasi antar sesi tidak disertakan.';
 
   @override
-  String get backupCancelled => 'Dibatalkan. Cadangan yang sudah diverifikasi dan disimpan tetap tersedia.';
+  String get backupCancelled =>
+      'Dibatalkan. Cadangan yang sudah diverifikasi dan disimpan tetap tersedia.';
 
   @override
   String get backupUnknown =>
@@ -21031,7 +23091,8 @@ class L10nId extends L10n {
       'Hubungkan host Remote yang sudah dipasangkan untuk mencadangkan atau memulihkan percakapan.';
 
   @override
-  String get backupNoWorkspace => 'Menunggu ruang kerja dari host. Jika belum ada, buat dulu di host.';
+  String get backupNoWorkspace =>
+      'Menunggu ruang kerja dari host. Jika belum ada, buat dulu di host.';
 
   @override
   String get backupWorkspace => 'Seluruh ruang kerja';
@@ -21040,10 +23101,12 @@ class L10nId extends L10n {
   String get backupToPhone => 'Cadangkan ke ponsel';
 
   @override
-  String get backupExportUnsupported => 'Host ini tidak menyediakan ekspor sesi. Perbarui plugin Remote-nya.';
+  String get backupExportUnsupported =>
+      'Host ini tidak menyediakan ekspor sesi. Perbarui plugin Remote-nya.';
 
   @override
-  String get backupImportUnsupported => 'Host ini tidak menyediakan impor sesi. Perbarui plugin Remote-nya.';
+  String get backupImportUnsupported =>
+      'Host ini tidak menyediakan impor sesi. Perbarui plugin Remote-nya.';
 
   @override
   String get backupPending => 'Pemulihan yang perlu diperiksa';
@@ -21076,10 +23139,12 @@ class L10nId extends L10n {
   String get shellDeletePermanently => 'Hapus permanen';
 
   @override
-  String get shellDeleteNoUndo => 'Tidak dapat dibatalkan; ini bukan pengarsipan';
+  String get shellDeleteNoUndo =>
+      'Tidak dapat dibatalkan; ini bukan pengarsipan';
 
   @override
-  String get shellDeleteChecking => 'Memeriksa apakah host ini mendukung penghapusan permanen…';
+  String get shellDeleteChecking =>
+      'Memeriksa apakah host ini mendukung penghapusan permanen…';
 
   @override
   String get shellDeleteUnsupported =>
@@ -21135,7 +23200,12 @@ class L10nId extends L10n {
       other: '$deleted obrolan dihapus',
       one: '1 obrolan dihapus',
     );
-    String _temp1 = intl.Intl.pluralLogic(failed, locale: localeName, other: '$failed gagal', one: '1 gagal');
+    String _temp1 = intl.Intl.pluralLogic(
+      failed,
+      locale: localeName,
+      other: '$failed gagal',
+      one: '1 gagal',
+    );
     return '$_temp0; $_temp1';
   }
 
@@ -21148,10 +23218,12 @@ class L10nId extends L10n {
       'Obrolan ini masih memiliki tugas terjadwal. Host menolak penghapusan untuk melindunginya.';
 
   @override
-  String get shellDeleteWriterHeld => 'Proses lain sedang menggunakan obrolan ini. Tutup di sana lalu coba lagi.';
+  String get shellDeleteWriterHeld =>
+      'Proses lain sedang menggunakan obrolan ini. Tutup di sana lalu coba lagi.';
 
   @override
-  String get shellDeleteNotFound => 'Obrolan sudah tidak ada di host ini. Muat ulang daftar.';
+  String get shellDeleteNotFound =>
+      'Obrolan sudah tidak ada di host ini. Muat ulang daftar.';
 
   @override
   String get shellDeleteConnectionLost =>
@@ -21162,17 +23234,20 @@ class L10nId extends L10n {
       'Operasi pengarsipan sedang tertunda. Selesaikan atau batalkan sebelum menghapus.';
 
   @override
-  String get shellDeleteInventoryChanged => 'Daftar obrolan berubah. Muat ulang dan pilih lagi obrolannya.';
+  String get shellDeleteInventoryChanged =>
+      'Daftar obrolan berubah. Muat ulang dan pilih lagi obrolannya.';
 
   @override
   String get shellDeleteProtocolError =>
       'Hasil penghapusan belum terkonfirmasi. Muat ulang daftar obrolan sebelum tindakan lebih lanjut.';
 
   @override
-  String get shellDeleteNotAttempted => 'Tidak dicoba. Periksa daftar obrolan sebelum mencoba lagi.';
+  String get shellDeleteNotAttempted =>
+      'Tidak dicoba. Periksa daftar obrolan sebelum mencoba lagi.';
 
   @override
-  String get shellDeleteFailed => 'Host tidak dapat mengonfirmasi penghapusan. Muat ulang sebelum coba lagi.';
+  String get shellDeleteFailed =>
+      'Host tidak dapat mengonfirmasi penghapusan. Muat ulang sebelum coba lagi.';
 
   @override
   String get setupAppearanceTitle => 'Pilih tampilan';
@@ -21216,7 +23291,8 @@ class L10nId extends L10n {
       'Kunci DeepSeek biasanya diawali sk-. Periksa apakah kunci yang disalin sudah benar.';
 
   @override
-  String get shellApiKeyIncompleteWarning => 'Kunci ini tampaknya tidak lengkap. Periksa apakah semuanya tersalin.';
+  String get shellApiKeyIncompleteWarning =>
+      'Kunci ini tampaknya tidak lengkap. Periksa apakah semuanya tersalin.';
 
   @override
   String get shellBrowserUrlCopied => 'Gagal membuka browser. URL disalin.';
@@ -21234,7 +23310,8 @@ class L10nId extends L10n {
   String get shellEnterApiKey => 'Masukkan kunci API';
 
   @override
-  String get shellApiKeyBilling => 'Ditagih oleh platform DeepSeek berdasarkan penggunaan';
+  String get shellApiKeyBilling =>
+      'Ditagih oleh platform DeepSeek berdasarkan penggunaan';
 
   @override
   String get shellSaving => 'Menyimpan';
@@ -21261,10 +23338,12 @@ class L10nId extends L10n {
   String get shellConnectDeepSeek => 'Hubungkan DeepSeek';
 
   @override
-  String get shellConnectDeepSeekMessage => 'Masuk ke DeepSeek untuk mulai. Kunci API tidak diperlukan.';
+  String get shellConnectDeepSeekMessage =>
+      'Masuk ke DeepSeek untuk mulai. Kunci API tidak diperlukan.';
 
   @override
-  String get shellAccountSignInUnsupported => 'Engine ini tidak mendukung masuk dengan akun';
+  String get shellAccountSignInUnsupported =>
+      'Engine ini tidak mendukung masuk dengan akun';
 
   @override
   String get shellSignInDeepSeek => 'Masuk dengan DeepSeek';
@@ -21296,7 +23375,8 @@ class L10nId extends L10n {
   String get shellRuntimeFilesKept => 'Obrolan dan file Anda tetap ada';
 
   @override
-  String get shellRuntimeFirstSetup => 'Pemasangan pertama memakan satu atau dua menit';
+  String get shellRuntimeFirstSetup =>
+      'Pemasangan pertama memakan satu atau dua menit';
 
   @override
   String get shellRuntimeContinuing => 'Segera dilanjutkan';
@@ -21484,7 +23564,8 @@ class L10nId extends L10n {
   String get shellNoRunningChats => 'Tidak ada obrolan yang berjalan';
 
   @override
-  String get shellNoPendingChats => 'Tidak ada obrolan yang menunggu persetujuan';
+  String get shellNoPendingChats =>
+      'Tidak ada obrolan yang menunggu persetujuan';
 
   @override
   String get shellNoUnreadChats => 'Tidak ada obrolan belum dibaca';
@@ -21557,7 +23638,12 @@ class L10nId extends L10n {
 
   @override
   String shellSelectedCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dipilih', one: '1 dipilih');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dipilih',
+      one: '1 dipilih',
+    );
     return '$_temp0';
   }
 
@@ -21605,7 +23691,8 @@ class L10nId extends L10n {
   String get shellSearchTitlesHint => 'Cari judul, termasuk obrolan terarsip';
 
   @override
-  String get shellSearchContentHint => 'Cari judul dan isi, termasuk obrolan terarsip';
+  String get shellSearchContentHint =>
+      'Cari judul dan isi, termasuk obrolan terarsip';
 
   @override
   String get shellLoadingChatsEllipsis => 'Memuat obrolan…';
@@ -21614,13 +23701,15 @@ class L10nId extends L10n {
   String get shellNoMatchingChats => 'Tidak ada obrolan yang cocok';
 
   @override
-  String get shellSearchDifferentKeywords => 'Coba kata kunci lain, atau pisahkan kata dengan spasi';
+  String get shellSearchDifferentKeywords =>
+      'Coba kata kunci lain, atau pisahkan kata dengan spasi';
 
   @override
   String get shellArchived => 'Terarsip';
 
   @override
-  String get shellRestoreBeforeOpening => 'Pulihkan obrolan terarsip ini untuk membukanya';
+  String get shellRestoreBeforeOpening =>
+      'Pulihkan obrolan terarsip ini untuk membukanya';
 
   @override
   String get shellRestoreAndOpen => 'Pulihkan dan buka';
@@ -21632,13 +23721,16 @@ class L10nId extends L10n {
   String get shellSearchingMessages => 'Mencari isi pesan…';
 
   @override
-  String get shellHostTitleSearchOnly => 'Host ini hanya mendukung pencarian judul';
+  String get shellHostTitleSearchOnly =>
+      'Host ini hanya mendukung pencarian judul';
 
   @override
-  String get shellContentSearchFailed => 'Gagal mencari isi. Hanya menampilkan hasil pencarian judul.';
+  String get shellContentSearchFailed =>
+      'Gagal mencari isi. Hanya menampilkan hasil pencarian judul.';
 
   @override
-  String get shellContentSearchLimit => 'Pencarian isi menampilkan 20 obrolan paling relevan';
+  String get shellContentSearchLimit =>
+      'Pencarian isi menampilkan 20 obrolan paling relevan';
 
   @override
   String get shellMoveToOtherFolder => 'Pindahkan ke folder lain';
@@ -21693,7 +23785,8 @@ class L10nId extends L10n {
   String get shellEngineStarting => 'Engine sedang dimulai';
 
   @override
-  String get shellChatsAfterStarting => 'Obrolan tampil setelah engine berjalan';
+  String get shellChatsAfterStarting =>
+      'Obrolan tampil setelah engine berjalan';
 
   @override
   String get shellStartEngine => 'Jalankan engine';
@@ -21720,7 +23813,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get shellHostChatsAfterConnecting => 'Obrolan host ini tampil setelah terhubung';
+  String get shellHostChatsAfterConnecting =>
+      'Obrolan host ini tampil setelah terhubung';
 
   @override
   String shellCurrentHostLabel(String name, String view) {
@@ -21798,7 +23892,12 @@ class L10nId extends L10n {
 
   @override
   String shellSettingCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
@@ -21810,7 +23909,12 @@ class L10nId extends L10n {
 
   @override
   String shellSuggestionCardCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kartu', one: '1 kartu');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kartu',
+      one: '1 kartu',
+    );
     return '$_temp0';
   }
 
@@ -21892,7 +23996,8 @@ class L10nId extends L10n {
   String get shellConfigUnknownKey => 'Kunci tidak dikenal, diabaikan';
 
   @override
-  String get shellConfigDuplicateKey => 'Kunci ganda, hanya yang terakhir yang dipakai';
+  String get shellConfigDuplicateKey =>
+      'Kunci ganda, hanya yang terakhir yang dipakai';
 
   @override
   String get shellConfigDuplicateItem => 'Duplikat, diabaikan';
@@ -21947,16 +24052,19 @@ class L10nId extends L10n {
   String get shellConfigHeaderItem => 'Diharapkan ID tombol atau objek';
 
   @override
-  String get shellConfigHeaderId => 'ID boleh memakai huruf, angka, dan -, diawali huruf kecil';
+  String get shellConfigHeaderId =>
+      'ID boleh memakai huruf, angka, dan -, diawali huruf kecil';
 
   @override
   String get shellConfigIdTaken => 'ID ganda';
 
   @override
-  String get shellConfigCommandSlash => 'Nama perintah tidak mengandung /, dihapus';
+  String get shellConfigCommandSlash =>
+      'Nama perintah tidak mengandung /, dihapus';
 
   @override
-  String get shellConfigCommandName => 'Nama perintah hanya boleh memakai huruf, angka, dan : . _ -';
+  String get shellConfigCommandName =>
+      'Nama perintah hanya boleh memakai huruf, angka, dan : . _ -';
 
   @override
   String get shellConfigNoNewline => 'Baris baru tidak diizinkan';
@@ -21971,10 +24079,12 @@ class L10nId extends L10n {
   String get shellConfigAccentFormat => 'Pakai #RRGGBB untuk warna';
 
   @override
-  String get shellConfigAccentBoth => 'Pilih salah satu dari ini atau accentPreset; accentPreset yang dipakai';
+  String get shellConfigAccentBoth =>
+      'Pilih salah satu dari ini atau accentPreset; accentPreset yang dipakai';
 
   @override
-  String get shellConfigPetId => 'ID hanya boleh memakai huruf kecil, angka, dan -';
+  String get shellConfigPetId =>
+      'ID hanya boleh memakai huruf kecil, angka, dan -';
 
   @override
   String get shellConfigKeysFormat => 'Format tidak valid, misalnya ctrl+k';
@@ -21997,7 +24107,8 @@ class L10nId extends L10n {
   String get shellConfigSlotName => 'Format nama slot tidak valid';
 
   @override
-  String get shellConfigUnknownSlot => 'Slot ini belum ada di DSH, disimpan untuk nanti';
+  String get shellConfigUnknownSlot =>
+      'Slot ini belum ada di DSH, disimpan untuk nanti';
 
   @override
   String get shellConfigUnseatableSlot => 'Plugin tidak didukung di sini';
@@ -22078,7 +24189,8 @@ class L10nId extends L10n {
   String get shellJsonBadEscape => 'Escape string tidak valid';
 
   @override
-  String get shellJsonStringNewline => 'String tidak boleh memuat baris baru langsung';
+  String get shellJsonStringNewline =>
+      'String tidak boleh memuat baris baru langsung';
 
   @override
   String get shellJsonControlCharacter => 'String memuat karakter kontrol';
@@ -22162,7 +24274,8 @@ class L10nId extends L10n {
   String get shellNoUiJson => 'Tidak ada ui.json';
 
   @override
-  String get shellConfigUsingPrevious => 'Tidak diterapkan, konfigurasi sebelumnya tetap dipakai';
+  String get shellConfigUsingPrevious =>
+      'Tidak diterapkan, konfigurasi sebelumnya tetap dipakai';
 
   @override
   String get shellConfigDroppedHeading => 'Tidak diterapkan';
@@ -22231,13 +24344,23 @@ class L10nId extends L10n {
 
   @override
   String shellPanelMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lagi', one: '1 lagi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lagi',
+      one: '1 lagi',
+    );
     return '$_temp0';
   }
 
   @override
   String shellPanelTodosLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tugas lagi', one: '1 tugas lagi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tugas lagi',
+      one: '1 tugas lagi',
+    );
     return '$_temp0';
   }
 
@@ -22259,7 +24382,8 @@ class L10nId extends L10n {
   String get speechReadSection => 'Bacakan';
 
   @override
-  String get speechReadFooter => 'Dipakai tombol bacakan di bawah balasan, ruang pendamping, dan panggilan suara.';
+  String get speechReadFooter =>
+      'Dipakai tombol bacakan di bawah balasan, ruang pendamping, dan panggilan suara.';
 
   @override
   String get speechVoiceTitle => 'Suara pembaca';
@@ -22297,10 +24421,12 @@ class L10nId extends L10n {
   String get speechVoiceFollowHint => 'Suara pembaca di Pengaturan › Suara';
 
   @override
-  String get speechNotSetUp => 'Suara pembaca belum diatur. Lihat Pengaturan › Suara';
+  String get speechNotSetUp =>
+      'Suara pembaca belum diatur. Lihat Pengaturan › Suara';
 
   @override
-  String get speechNoCredential => 'Masuk ke DeepSeek atau tambahkan kunci API di Pengaturan dulu';
+  String get speechNoCredential =>
+      'Masuk ke DeepSeek atau tambahkan kunci API di Pengaturan dulu';
 
   @override
   String get speechAccountUnusable =>
@@ -22311,28 +24437,33 @@ class L10nId extends L10n {
       'Akun DeepSeek tidak bisa membayar layanan suara (masa masuk habis, atau suara hanya menerima kunci API). Masuk lagi, atau tambahkan kunci API di Pengaturan';
 
   @override
-  String get speechUnauthorized => 'Kunci API DeepSeek ditolak. Periksa di Pengaturan';
+  String get speechUnauthorized =>
+      'Kunci API DeepSeek ditolak. Periksa di Pengaturan';
 
   @override
   String get speechBalance => 'Saldo DeepSeek tidak cukup';
 
   @override
-  String get speechRateLimited => 'Terlalu banyak permintaan. Coba lagi sebentar';
+  String get speechRateLimited =>
+      'Terlalu banyak permintaan. Coba lagi sebentar';
 
   @override
-  String get speechNothingToRead => 'Balasan ini tidak ada teks untuk dibacakan';
+  String get speechNothingToRead =>
+      'Balasan ini tidak ada teks untuk dibacakan';
 
   @override
   String get speechNotHeard => 'Tidak terdengar jelas. Ulangi, ya';
 
   @override
-  String get speechTooLong => 'Rekaman terlalu panjang. Coba bagi menjadi bagian yang lebih pendek';
+  String get speechTooLong =>
+      'Rekaman terlalu panjang. Coba bagi menjadi bagian yang lebih pendek';
 
   @override
   String get speechBusy => 'Layanan suara sedang sibuk. Coba lagi sebentar';
 
   @override
-  String get speechNetwork => 'Tidak dapat menjangkau layanan suara. Periksa jaringan';
+  String get speechNetwork =>
+      'Tidak dapat menjangkau layanan suara. Periksa jaringan';
 
   @override
   String get speechReadFailed => 'Gagal membacakan';
@@ -22368,13 +24499,15 @@ class L10nId extends L10n {
   String get speechCallSpoken => 'Balasan percakapan';
 
   @override
-  String get speechCallSpokenHint => 'Pesan pertama dalam panggilan meminta balasan yang singkat dan percakapan';
+  String get speechCallSpokenHint =>
+      'Pesan pertama dalam panggilan meminta balasan yang singkat dan percakapan';
 
   @override
   String get speechCallSpeaker => 'Speaker aktif secara bawaan';
 
   @override
-  String get speechCallSpeakerHint => 'Headphone selalu dipakai saat tersambung';
+  String get speechCallSpeakerHint =>
+      'Headphone selalu dipakai saat tersambung';
 
   @override
   String get speechCallHint =>
@@ -22386,13 +24519,21 @@ class L10nId extends L10n {
   }
 
   @override
-  String get speechCallCutEarly => '(Aku memotongmu sebelum kamu mengatakan apa pun; balasan itu tidak kudengar.)';
+  String get speechCallCutEarly =>
+      '(Aku memotongmu sebelum kamu mengatakan apa pun; balasan itu tidak kudengar.)';
 
   @override
   String get speechCallCue => 'Suara tanda berpikir';
 
   @override
   String get speechCallCueHint => 'Dering halus saat balasan agak lama mulai';
+
+  @override
+  String get speechCallBackground => 'Tetap panggilan di latar belakang';
+
+  @override
+  String get speechCallBackgroundHint =>
+      'Tetap bicara saat berpindah aplikasi atau mengunci layar; berakhir jika dimatikan atau dibatasi oleh sistem';
 
   @override
   String get speechLiveSection => 'Subtitle langsung';
@@ -22476,7 +24617,8 @@ class L10nId extends L10n {
   String get speechCallEndPermission => 'Tidak ada izin mikrofon';
 
   @override
-  String get speechCallEndMicrophone => 'Mikrofon sedang digunakan atau tidak dapat dibuka';
+  String get speechCallEndMicrophone =>
+      'Mikrofon sedang digunakan atau tidak dapat dibuka';
 
   @override
   String get speechCallEndNoRecognizerSignedIn =>
@@ -22487,7 +24629,8 @@ class L10nId extends L10n {
       'Panggilan memerlukan pengenal yang menerima rekaman: masuk ke DeepSeek, tambahkan kunci API, atau unduh model suara';
 
   @override
-  String get speechCallEndBackground => 'Panggilan berakhir saat aplikasi ke latar belakang';
+  String get speechCallEndBackground =>
+      'Panggilan berakhir saat aplikasi ke latar belakang';
 
   @override
   String get speechCallEndFailed => 'Rekaman gagal; panggilan telah berakhir';
@@ -22502,7 +24645,8 @@ class L10nId extends L10n {
   String get speechCallTranscript => 'Subtitle';
 
   @override
-  String get speechCallTranscriptHint => 'Semua yang dikatakan dalam panggilan ini';
+  String get speechCallTranscriptHint =>
+      'Semua yang dikatakan dalam panggilan ini';
 
   @override
   String get speechCallTranscriptEmpty =>
@@ -22555,7 +24699,8 @@ class L10nId extends L10n {
   String get speechCallVoice => 'Suara dia';
 
   @override
-  String get speechCallSpeechHint => 'Perubahan berlaku mulai kalimat berikutnya.';
+  String get speechCallSpeechHint =>
+      'Perubahan berlaku mulai kalimat berikutnya.';
 
   @override
   String get speechBackdropSea => 'Laut dalam';
@@ -22578,13 +24723,15 @@ class L10nId extends L10n {
       'Ketuk Gambar saya lagi untuk menggantinya. Bersama pendamping, dia ikut berbicara mengikuti suara.';
 
   @override
-  String get speechBackdropNoCompanion => 'Atur dia dulu di ruang pendamping agar bisa ikut ke dalam panggilan.';
+  String get speechBackdropNoCompanion =>
+      'Atur dia dulu di ruang pendamping agar bisa ikut ke dalam panggilan.';
 
   @override
   String get speechBackdropReplace => 'Ganti gambar';
 
   @override
-  String get speechBackdropPickFailed => 'Gambar ini tidak bisa dipakai. Coba yang lain';
+  String get speechBackdropPickFailed =>
+      'Gambar ini tidak bisa dipakai. Coba yang lain';
 
   @override
   String get speechCallVisual => 'Cahaya';
@@ -22599,7 +24746,8 @@ class L10nId extends L10n {
   String get speechCallVisualGlass => 'Bola';
 
   @override
-  String get speechInsecure => 'Alamat layanan itu bukan https; kunci tidak bisa dikirim begitu';
+  String get speechInsecure =>
+      'Alamat layanan itu bukan https; kunci tidak bisa dikirim begitu';
 
   @override
   String starPromptTitle(int hours) {
@@ -22678,10 +24826,12 @@ class L10nId extends L10n {
   String get hubChatSuggestions => 'Saran obrolan';
 
   @override
-  String get hubChatSuggestionsHint => 'Tampilkan saran obrolan di halaman awal';
+  String get hubChatSuggestionsHint =>
+      'Tampilkan saran obrolan di halaman awal';
 
   @override
-  String get searchKwChatSuggestions => 'halaman awal,halaman kosong,obrolan baru,saran obrolan,kartu saran';
+  String get searchKwChatSuggestions =>
+      'halaman awal,halaman kosong,obrolan baru,saran obrolan,kartu saran';
 
   @override
   String get phoneStartupFailureStopping => 'Gagal memulai; menghentikan';
@@ -22703,13 +24853,16 @@ class L10nId extends L10n {
   String get stateDiagnosticsSubject => 'Paket diagnostik DSH Go';
 
   @override
-  String get stateStoragePermission => 'Tidak ada izin penyimpanan untuk menyimpan ke Unduhan';
+  String get stateStoragePermission =>
+      'Tidak ada izin penyimpanan untuk menyimpan ke Unduhan';
 
   @override
-  String get stateDiagnosticsStorageFull => 'Penyimpanan tidak cukup untuk membuat paket diagnostik';
+  String get stateDiagnosticsStorageFull =>
+      'Penyimpanan tidak cukup untuk membuat paket diagnostik';
 
   @override
-  String get stateDiagnosticsExportFailed => 'Gagal mengekspor paket diagnostik';
+  String get stateDiagnosticsExportFailed =>
+      'Gagal mengekspor paket diagnostik';
 
   @override
   String get stateForumUnreachable => 'Tidak bisa terhubung ke forum';
@@ -22721,7 +24874,8 @@ class L10nId extends L10n {
   String get stateForbidden => 'Izin ditolak';
 
   @override
-  String get stateForumContentMissing => 'Konten tidak ditemukan atau sudah dihapus';
+  String get stateForumContentMissing =>
+      'Konten tidak ditemukan atau sudah dihapus';
 
   @override
   String get stateTooManyActions => 'Terlalu banyak tindakan. Coba lagi nanti.';
@@ -22739,7 +24893,8 @@ class L10nId extends L10n {
   String get stateSignInStartFailed => 'Gagal memulai proses masuk';
 
   @override
-  String get stateSignInIncompleteRetry => 'Proses masuk belum selesai. Coba lagi.';
+  String get stateSignInIncompleteRetry =>
+      'Proses masuk belum selesai. Coba lagi.';
 
   @override
   String get statePluginLabel => 'Plugin';
@@ -22772,10 +24927,12 @@ class L10nId extends L10n {
   String get stateAlertPublicStopped => 'Satu putaran dihentikan';
 
   @override
-  String get stateAlertPublicApproval => 'Satu langkah memerlukan persetujuan Anda';
+  String get stateAlertPublicApproval =>
+      'Satu langkah memerlukan persetujuan Anda';
 
   @override
-  String get stateAlertPublicQuestion => 'Ada pertanyaan yang menunggu jawaban Anda';
+  String get stateAlertPublicQuestion =>
+      'Ada pertanyaan yang menunggu jawaban Anda';
 
   @override
   String get stateAlertTurnDone => 'Putaran ini selesai';
@@ -22835,10 +24992,12 @@ class L10nId extends L10n {
   String get statePhoneNotReady => 'Kontrol ponsel belum siap';
 
   @override
-  String get stateBackgroundRestricted => 'Akses jaringan di latar belakang dibatasi';
+  String get stateBackgroundRestricted =>
+      'Akses jaringan di latar belakang dibatasi';
 
   @override
-  String get stateBackgroundFinish => 'Biarkan obrolan selesai di latar belakang';
+  String get stateBackgroundFinish =>
+      'Biarkan obrolan selesai di latar belakang';
 
   @override
   String get stateDeepSeekAccount => 'Akun DeepSeek';
@@ -22865,31 +25024,37 @@ class L10nId extends L10n {
   String get stateSignInInterrupted => 'Proses masuk terinterupsi';
 
   @override
-  String get stateAccountUnsupported => 'Engine ini tidak mendukung masuk dengan akun';
+  String get stateAccountUnsupported =>
+      'Engine ini tidak mendukung masuk dengan akun';
 
   @override
   String get stateCheckPhoneNetwork => 'Periksa jaringan ponsel lalu coba lagi';
 
   @override
-  String get stateServiceUnavailableRetry => 'Layanan tidak tersedia. Coba lagi nanti.';
+  String get stateServiceUnavailableRetry =>
+      'Layanan tidak tersedia. Coba lagi nanti.';
 
   @override
   String get stateAuthorizationFailed => 'Otorisasi gagal. Masuk lagi.';
 
   @override
-  String get stateAuthorizationExpired => 'Halaman otorisasi kedaluwarsa. Masuk lagi.';
+  String get stateAuthorizationExpired =>
+      'Halaman otorisasi kedaluwarsa. Masuk lagi.';
 
   @override
-  String get stateRestartEngineRetry => 'Mulai ulang dari Engine, lalu coba lagi';
+  String get stateRestartEngineRetry =>
+      'Mulai ulang dari Engine, lalu coba lagi';
 
   @override
-  String get stateEngineStartingRetry => 'Engine sedang dimulai. Coba lagi nanti.';
+  String get stateEngineStartingRetry =>
+      'Engine sedang dimulai. Coba lagi nanti.';
 
   @override
   String get stateEngineDisconnectedSignIn => 'Engine terputus. Masuk lagi.';
 
   @override
-  String get stateUpdateRuntimeOrKey => 'Perbarui runtime atau gunakan kunci API';
+  String get stateUpdateRuntimeOrKey =>
+      'Perbarui runtime atau gunakan kunci API';
 
   @override
   String get stateEngineDisconnected => 'Engine terputus';
@@ -22931,16 +25096,19 @@ class L10nId extends L10n {
   String get stateIconInk => 'Tinta';
 
   @override
-  String get stateAppDisclaimer => 'Dibangun di atas DeepSeek Harness · Aplikasi DeepSeek tidak resmi';
+  String get stateAppDisclaimer =>
+      'Dibangun di atas DeepSeek Harness · Aplikasi DeepSeek tidak resmi';
 
   @override
   String get stateWallpaper => 'Wallpaper';
 
   @override
-  String get stateFileMissing => 'File tidak ditemukan. Mungkin sudah dihapus atau dipindahkan.';
+  String get stateFileMissing =>
+      'File tidak ditemukan. Mungkin sudah dihapus atau dipindahkan.';
 
   @override
-  String get stateFileNoApp => 'Tidak ada aplikasi di ponsel ini yang bisa membuka jenis file ini';
+  String get stateFileNoApp =>
+      'Tidak ada aplikasi di ponsel ini yang bisa membuka jenis file ini';
 
   @override
   String get stateFileConnectionLimit => 'File terlalu besar untuk koneksi ini';
@@ -22979,7 +25147,8 @@ class L10nId extends L10n {
   String get stateArtifactFile => 'File';
 
   @override
-  String get statePrivateKeyTooLarge => 'File terlalu besar untuk menjadi kunci privat';
+  String get statePrivateKeyTooLarge =>
+      'File terlalu besar untuk menjadi kunci privat';
 
   @override
   String get stateBotTeamBusy => 'DSH lain sedang memakai tim ini';
@@ -23018,7 +25187,8 @@ class L10nId extends L10n {
   String get stateChatForkUnavailable => 'Tidak bisa bercabang di sini';
 
   @override
-  String get stateChatImagesTooLarge => 'Gambar terlalu besar. Kirim lebih sedikit sekaligus.';
+  String get stateChatImagesTooLarge =>
+      'Gambar terlalu besar. Kirim lebih sedikit sekaligus.';
 
   @override
   String get stateChatSyncInterrupted => 'Sinkronisasi obrolan terinterupsi';
@@ -23030,7 +25200,8 @@ class L10nId extends L10n {
   String get stateChatSyncRetry => 'Sinkronkan lagi';
 
   @override
-  String get stateChatSyncRequired => 'Obrolan belum tersinkron. Sinkronkan lagi lalu coba.';
+  String get stateChatSyncRequired =>
+      'Obrolan belum tersinkron. Sinkronkan lagi lalu coba.';
 
   @override
   String get stateChatAutoApproveFailed => 'Gagal mengizinkan secara otomatis';
@@ -23042,7 +25213,8 @@ class L10nId extends L10n {
   String get stateCommandFailed => 'Perintah tidak berjalan';
 
   @override
-  String get stateChatStopSteered => 'Gagal menghentikan putaran ini. Dikirim sebagai sisipan.';
+  String get stateChatStopSteered =>
+      'Gagal menghentikan putaran ini. Dikirim sebagai sisipan.';
 
   @override
   String get stateChatTextOnlyModel =>
@@ -23062,7 +25234,8 @@ class L10nId extends L10n {
   String get stateChatStopFailed => 'Gagal menghentikan. Coba lagi.';
 
   @override
-  String get stateChatTurnEnded => 'Putaran ini telah berakhir. Pesan Anda akan memulai putaran baru.';
+  String get stateChatTurnEnded =>
+      'Putaran ini telah berakhir. Pesan Anda akan memulai putaran baru.';
 
   @override
   String get stateChatSteerFailed => 'Gagal menyisipkan';
@@ -23086,7 +25259,8 @@ class L10nId extends L10n {
   String get stateChatHistoryFailed => 'Gagal memuat riwayat';
 
   @override
-  String get stateChatBranchLastReply => 'Bercabang dari balasan terakhir putaran yang sudah selesai';
+  String get stateChatBranchLastReply =>
+      'Bercabang dari balasan terakhir putaran yang sudah selesai';
 
   @override
   String get stateChatBranchFailed => 'Gagal bercabang';
@@ -23095,7 +25269,8 @@ class L10nId extends L10n {
   String get stateChatEarlierHistoryFailed => 'Gagal memuat riwayat sebelumnya';
 
   @override
-  String get stateChatNoEarlierHistory => 'Tidak ada riwayat sebelum pesan ini. Mulai obrolan baru.';
+  String get stateChatNoEarlierHistory =>
+      'Tidak ada riwayat sebelum pesan ini. Mulai obrolan baru.';
 
   @override
   String get stateCommandNewDescription => 'Mulai obrolan baru';
@@ -23104,7 +25279,8 @@ class L10nId extends L10n {
   String get stateModelLabel => 'Model';
 
   @override
-  String get stateCommandModelDescription => 'Ganti model dan kedalaman berpikir';
+  String get stateCommandModelDescription =>
+      'Ganti model dan kedalaman berpikir';
 
   @override
   String get stateCommandExportLabel => 'Ekspor log';
@@ -23123,13 +25299,15 @@ class L10nId extends L10n {
   String get stateCompactLabel => 'Pemadatkan';
 
   @override
-  String get stateCommandCompactDescription => 'Padatkan obrolan di atas untuk mengosongkan konteks';
+  String get stateCommandCompactDescription =>
+      'Padatkan obrolan di atas untuk mengosongkan konteks';
 
   @override
   String get statePermissionLabel => 'Izin';
 
   @override
-  String get stateCommandPermissionDescription => 'Ganti preset izin (mode sandbox + kebijakan persetujuan)';
+  String get stateCommandPermissionDescription =>
+      'Ganti preset izin (mode sandbox + kebijakan persetujuan)';
 
   @override
   String get stateCommandPermissionHint => '<nama preset>';
@@ -23138,25 +25316,29 @@ class L10nId extends L10n {
   String get statePlanLabel => 'Rencana';
 
   @override
-  String get stateCommandPlanDescription => 'Masuk atau keluar dari Mode rencana';
+  String get stateCommandPlanDescription =>
+      'Masuk atau keluar dari Mode rencana';
 
   @override
   String get stateGoalLabel => 'Tujuan';
 
   @override
-  String get stateCommandGoalDescription => 'Atur atau lihat tujuan tugas jangka panjang';
+  String get stateCommandGoalDescription =>
+      'Atur atau lihat tujuan tugas jangka panjang';
 
   @override
   String get stateFeedbackLabel => 'Masukan';
 
   @override
-  String get stateCommandFeedbackDescription => 'Kirim masukan tentang obrolan ini';
+  String get stateCommandFeedbackDescription =>
+      'Kirim masukan tentang obrolan ini';
 
   @override
   String get stateCommandFeedbackHint => '<pesan>';
 
   @override
-  String get stateShareFileTooLarge => 'Ada file yang terlalu besar dan tidak ditambahkan';
+  String get stateShareFileTooLarge =>
+      'Ada file yang terlalu besar dan tidak ditambahkan';
 
   @override
   String get stateShareFileUnreadable => 'Gagal membaca file';
@@ -23180,7 +25362,8 @@ class L10nId extends L10n {
   String get stateCordisNoApproval => 'Izin menjalankan tidak diberikan';
 
   @override
-  String get stateCordisBackendFailed => 'Gagal memulai komponen latar belakang';
+  String get stateCordisBackendFailed =>
+      'Gagal memulai komponen latar belakang';
 
   @override
   String get stateCordisClientLoadFailed => 'Gagal memuat antarmuka';
@@ -23228,10 +25411,12 @@ class L10nId extends L10n {
       'Engine tidak bisa menjalankan operasi ini saat ini. Periksa log engine.';
 
   @override
-  String get stateSettingsRefreshed => 'Diubah di tempat lain. Sudah disegarkan.';
+  String get stateSettingsRefreshed =>
+      'Diubah di tempat lain. Sudah disegarkan.';
 
   @override
-  String get stateCredentialFromEnvironment => 'Kunci ini berasal dari lingkungan engine dan tidak bisa diubah di sini';
+  String get stateCredentialFromEnvironment =>
+      'Kunci ini berasal dari lingkungan engine dan tidak bisa diubah di sini';
 
   @override
   String get stateSettingsFromFile => 'Ditetapkan oleh file konfigurasi';
@@ -23249,7 +25434,8 @@ class L10nId extends L10n {
   String get statePluginDisabled => 'Plugin dinonaktifkan';
 
   @override
-  String get stateSettingsRestartRequired => 'Mulai ulang engine untuk mengubah ini';
+  String get stateSettingsRestartRequired =>
+      'Mulai ulang engine untuk mengubah ini';
 
   @override
   String get stateSettingsInvalidValue => 'Nilai tidak valid';
@@ -23291,7 +25477,8 @@ class L10nId extends L10n {
   String get stateGoalResumeFailed => 'Gagal melanjutkan';
 
   @override
-  String get stateGoalClearOffline => 'Gagal menghapus: Tidak bisa terhubung ke engine';
+  String get stateGoalClearOffline =>
+      'Gagal menghapus: Tidak bisa terhubung ke engine';
 
   @override
   String get stateGoalClearFailed => 'Gagal menghapus';
@@ -23315,25 +25502,29 @@ class L10nId extends L10n {
   String get stateSshHost => 'Host SSH';
 
   @override
-  String get stateHostBrowserFailed => 'Gagal membuka browser. Salin tautan masuk dan buka di browser.';
+  String get stateHostBrowserFailed =>
+      'Gagal membuka browser. Salin tautan masuk dan buka di browser.';
 
   @override
   String get stateSignInFailed => 'Gagal masuk';
 
   @override
-  String get stateMarketTooLarge => 'Katalog plugin terlalu besar. Pengunduhan dihentikan.';
+  String get stateMarketTooLarge =>
+      'Katalog plugin terlalu besar. Pengunduhan dihentikan.';
 
   @override
   String get stateMarketUnreachable => 'Tidak bisa terhubung ke katalog plugin';
 
   @override
-  String get stateMarketInsecure => 'Gagal terhubung dengan aman ke katalog plugin';
+  String get stateMarketInsecure =>
+      'Gagal terhubung dengan aman ke katalog plugin';
 
   @override
   String get stateMarketTimeout => 'Katalog plugin waktu habis';
 
   @override
-  String get stateMarketInterrupted => 'Pengunduhan katalog plugin terinterupsi';
+  String get stateMarketInterrupted =>
+      'Pengunduhan katalog plugin terinterupsi';
 
   @override
   String get stateRegistryDefault => 'Registry default';
@@ -23345,7 +25536,8 @@ class L10nId extends L10n {
   String get stateRegistryMirror => 'Mirror npmmirror';
 
   @override
-  String get statePluginIncompatible => 'Plugin ini tidak mendukung versi DSH saat ini.';
+  String get statePluginIncompatible =>
+      'Plugin ini tidak mendukung versi DSH saat ini.';
 
   @override
   String get statePluginInstallCancelled => 'Instalasi dibatalkan';
@@ -23360,7 +25552,8 @@ class L10nId extends L10n {
   String get statePluginNetworkFailed => 'Tidak bisa terhubung';
 
   @override
-  String get statePluginSourceUnreachable => 'Tidak bisa terhubung ke situs sumber plugin';
+  String get statePluginSourceUnreachable =>
+      'Tidak bisa terhubung ke situs sumber plugin';
 
   @override
   String get statePluginDownloadTimeout => 'Unduhan waktu habis';
@@ -23393,7 +25586,8 @@ class L10nId extends L10n {
   String get statePluginVersionMissing => 'Versi tidak ditemukan';
 
   @override
-  String get statePluginRegistryVersionMissing => 'Versi ini belum ada di registry';
+  String get statePluginRegistryVersionMissing =>
+      'Versi ini belum ada di registry';
 
   @override
   String get stateDeviceStorageFull => 'Penyimpanan perangkat tidak cukup';
@@ -23402,7 +25596,8 @@ class L10nId extends L10n {
   String get statePluginNoWritePermission => 'Tidak ada izin menulis';
 
   @override
-  String get statePluginConfigReadOnly => 'Direktori konfigurasi engine tidak bisa ditulis';
+  String get statePluginConfigReadOnly =>
+      'Direktori konfigurasi engine tidak bisa ditulis';
 
   @override
   String get statePluginIntegrityFailed => 'Verifikasi file gagal';
@@ -23420,13 +25615,15 @@ class L10nId extends L10n {
   String get statePluginAlreadyInstalled => 'Sudah dipasang';
 
   @override
-  String get statePluginUninstallFirst => 'Hapus instalan dulu sebelum mengganti versi';
+  String get statePluginUninstallFirst =>
+      'Hapus instalan dulu sebelum mengganti versi';
 
   @override
   String get statePluginInvalid => 'Bukan plugin DSH';
 
   @override
-  String get statePluginNoEntry => 'Paket ini tidak memiliki entri plugin. Instalasi dibatalkan.';
+  String get statePluginNoEntry =>
+      'Paket ini tidak memiliki entri plugin. Instalasi dibatalkan.';
 
   @override
   String get statePluginInUse => 'Plugin sedang digunakan';
@@ -23444,28 +25641,34 @@ class L10nId extends L10n {
   String get statePluginAuthorizationExpired => 'Otorisasi kedaluwarsa';
 
   @override
-  String get statePluginBuildChanged => 'Skrip build berubah. Pasang ulang plugin.';
+  String get statePluginBuildChanged =>
+      'Skrip build berubah. Pasang ulang plugin.';
 
   @override
   String get statePluginInvalidAddress => 'URL instalasi tidak valid';
 
   @override
-  String get statePluginCatalogInvalidAddress => 'URL instalasi katalog tidak valid';
+  String get statePluginCatalogInvalidAddress =>
+      'URL instalasi katalog tidak valid';
 
   @override
   String get statePluginOperationIncomplete => 'Operasi belum selesai';
 
   @override
-  String get statePluginRemoteForbidden => 'Host ini tidak mengizinkan instalasi jarak jauh';
+  String get statePluginRemoteForbidden =>
+      'Host ini tidak mengizinkan instalasi jarak jauh';
 
   @override
-  String get statePluginRelayToggleOnly => 'Koneksi relay hanya bisa mengaktifkan atau menonaktifkan plugin';
+  String get statePluginRelayToggleOnly =>
+      'Koneksi relay hanya bisa mengaktifkan atau menonaktifkan plugin';
 
   @override
-  String get statePluginManagementUnsupported => 'Host tidak mendukung pengelolaan plugin';
+  String get statePluginManagementUnsupported =>
+      'Host tidak mendukung pengelolaan plugin';
 
   @override
-  String get statePluginEngineUnsupported => 'Engine ini tidak mendukung pengelolaan plugin';
+  String get statePluginEngineUnsupported =>
+      'Engine ini tidak mendukung pengelolaan plugin';
 
   @override
   String get statePluginResultMissing => 'Gagal mendapatkan hasil instalasi';
@@ -23492,7 +25695,8 @@ class L10nId extends L10n {
   String get statePluginCancelling => 'Membatalkan';
 
   @override
-  String get statePluginInstalledRestart => 'Terpasang. Mulai ulang untuk menerapkan.';
+  String get statePluginInstalledRestart =>
+      'Terpasang. Mulai ulang untuk menerapkan.';
 
   @override
   String get statePluginInstallFailed => 'Gagal memasang';
@@ -23510,7 +25714,8 @@ class L10nId extends L10n {
   String get stateProviderUrlRequired => 'Masukkan Base URL';
 
   @override
-  String get stateProviderUrlInvalid => 'Masukkan URL lengkap yang diawali http:// atau https://';
+  String get stateProviderUrlInvalid =>
+      'Masukkan URL lengkap yang diawali http:// atau https://';
 
   @override
   String get stateProviderUrlSuffix => 'Hapus bagian setelah ? atau #';
@@ -23519,7 +25724,8 @@ class L10nId extends L10n {
   String get stateProviderKeyRequired => 'Masukkan kunci API';
 
   @override
-  String get stateProviderKeyOnly => 'Tempel hanya kuncinya, tanpa nama variabel';
+  String get stateProviderKeyOnly =>
+      'Tempel hanya kuncinya, tanpa nama variabel';
 
   @override
   String get stateProviderKeyQuotes => 'Hapus tanda kutip di kedua sisi';
@@ -23531,41 +25737,50 @@ class L10nId extends L10n {
   String get stateProviderModelRequired => 'Masukkan ID model';
 
   @override
-  String get stateProviderModelSpaces => 'ID model tidak boleh mengandung spasi';
+  String get stateProviderModelSpaces =>
+      'ID model tidak boleh mengandung spasi';
 
   @override
   String get stateProviderAlreadyAdded => 'Sudah ditambahkan';
 
   @override
-  String get stateProviderConflict => 'Penyedia berubah. Kembali lalu coba lagi.';
+  String get stateProviderConflict =>
+      'Penyedia berubah. Kembali lalu coba lagi.';
 
   @override
-  String get stateProviderUnsupported => 'Versi engine ini tidak mendukung tindakan ini';
+  String get stateProviderUnsupported =>
+      'Versi engine ini tidak mendukung tindakan ini';
 
   @override
-  String get stateProviderKeyRejected => 'Kunci API tidak valid atau tidak memiliki izin';
+  String get stateProviderKeyRejected =>
+      'Kunci API tidak valid atau tidak memiliki izin';
 
   @override
   String get stateProviderModelsMissing =>
       'Daftar model tidak ditemukan. Periksa Base URL; beberapa layanan tidak mencantumkan model, jadi model bisa ditambahkan manual.';
 
   @override
-  String get stateProviderRateLimited => 'Terlalu banyak permintaan. Coba lagi nanti.';
+  String get stateProviderRateLimited =>
+      'Terlalu banyak permintaan. Coba lagi nanti.';
 
   @override
   String get stateProviderResponseTooLarge => 'Respons terlalu besar';
 
   @override
-  String get stateProviderUnreachable => 'Tidak bisa terhubung ke alamat ini. Periksa Base URL dan jaringan.';
+  String get stateProviderUnreachable =>
+      'Tidak bisa terhubung ke alamat ini. Periksa Base URL dan jaringan.';
 
   @override
-  String get stateProviderModelsUnreadable => 'Gagal membaca daftar model. Periksa Base URL.';
+  String get stateProviderModelsUnreadable =>
+      'Gagal membaca daftar model. Periksa Base URL.';
 
   @override
-  String get stateProviderManualModels => 'Protokol ini tidak bisa mencantumkan model. Tambahkan manual.';
+  String get stateProviderManualModels =>
+      'Protokol ini tidak bisa mencantumkan model. Tambahkan manual.';
 
   @override
-  String get stateProviderConfigRejected => 'Engine menolak konfigurasi ini. Periksa protokol dan model.';
+  String get stateProviderConfigRejected =>
+      'Engine menolak konfigurasi ini. Periksa protokol dan model.';
 
   @override
   String get stateProviderOffline => 'Tidak bisa terhubung ke engine';
@@ -23586,7 +25801,8 @@ class L10nId extends L10n {
   String get stateSafeManualEntry => 'Saya masuk ke mode aman secara manual';
 
   @override
-  String get stateScheduleNotCreated => 'Obrolan berakhir tanpa membuat otomatisasi';
+  String get stateScheduleNotCreated =>
+      'Obrolan berakhir tanpa membuat otomatisasi';
 
   @override
   String get stateScheduleChatFailed => 'Obrolan gagal';
@@ -23601,7 +25817,8 @@ class L10nId extends L10n {
   String get stateQuestionPending => 'Menunggu jawaban';
 
   @override
-  String get stateExportRelayUnsupported => 'Ekspor belum tersedia melalui Relay';
+  String get stateExportRelayUnsupported =>
+      'Ekspor belum tersedia melalui Relay';
 
   @override
   String get stateExportChatMissing => 'Obrolan tidak ditemukan';
@@ -23613,19 +25830,24 @@ class L10nId extends L10n {
   String get stateSizeExtraLarge => 'Sangat besar';
 
   @override
-  String get stateSubscriptionUnsupported => 'Engine ini tidak mendukung masuk dengan langganan';
+  String get stateSubscriptionUnsupported =>
+      'Engine ini tidak mendukung masuk dengan langganan';
 
   @override
-  String get stateSubscriptionUnreachable => 'Tidak bisa terhubung ke layanan masuk. Periksa jaringan lalu coba lagi.';
+  String get stateSubscriptionUnreachable =>
+      'Tidak bisa terhubung ke layanan masuk. Periksa jaringan lalu coba lagi.';
 
   @override
-  String get stateSubscriptionSignInFailed => 'Gagal menyelesaikan proses masuk. Coba lagi.';
+  String get stateSubscriptionSignInFailed =>
+      'Gagal menyelesaikan proses masuk. Coba lagi.';
 
   @override
-  String get stateSubscriptionTimeout => 'Permintaan waktu habis. Periksa jaringan lalu coba lagi.';
+  String get stateSubscriptionTimeout =>
+      'Permintaan waktu habis. Periksa jaringan lalu coba lagi.';
 
   @override
-  String get stateSubscriptionDisconnected => 'Engine terputus. Coba lagi nanti.';
+  String get stateSubscriptionDisconnected =>
+      'Engine terputus. Coba lagi nanti.';
 
   @override
   String get stateTerminalLimit => 'Batas terminal tercapai';
@@ -23662,7 +25884,12 @@ class L10nId extends L10n {
 
   @override
   String stateSharePluginCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugin', one: '1 plugin');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plugin',
+      one: '1 plugin',
+    );
     return '$_temp0';
   }
 
@@ -23912,7 +26139,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get statePluginRegistryUnreachable => 'Tidak bisa terhubung ke registry';
+  String get statePluginRegistryUnreachable =>
+      'Tidak bisa terhubung ke registry';
 
   @override
   String statePluginNamedRegistryUnreachable(String registry) {
@@ -23925,7 +26153,11 @@ class L10nId extends L10n {
   }
 
   @override
-  String statePluginRegistryProgress(String registry, int attempt, int attempts) {
+  String statePluginRegistryProgress(
+    String registry,
+    int attempt,
+    int attempts,
+  ) {
     return 'Mengunduh dari $registry (registry $attempt/$attempts)';
   }
 
@@ -24015,14 +26247,16 @@ class L10nId extends L10n {
   String get statePasteEmpty => 'Clipboard tidak memiliki teks untuk ditempel.';
 
   @override
-  String get statePasteDenied => 'Penempelan tidak diizinkan. Ketuk tombol Tempel lagi.';
+  String get statePasteDenied =>
+      'Penempelan tidak diizinkan. Ketuk tombol Tempel lagi.';
 
   @override
   String get statePasteBusy =>
       'Jendela tempel masih aktif atau sedang ditutup. Selesaikan atau batalkan, lalu coba lagi.';
 
   @override
-  String get statePasteFailed => 'Tidak bisa membaca clipboard. Coba lagi atau masukkan teks manual.';
+  String get statePasteFailed =>
+      'Tidak bisa membaca clipboard. Coba lagi atau masukkan teks manual.';
 
   @override
   String get systemActionsTitle => 'Tindakan sistem';
@@ -24038,13 +26272,15 @@ class L10nId extends L10n {
   String get systemActionsWaitingEngine => 'Aktif, menunggu engine lokal';
 
   @override
-  String get systemActionsOffScreen => 'Aktif, bekerja setelah kembali ke DSH Go';
+  String get systemActionsOffScreen =>
+      'Aktif, bekerja setelah kembali ke DSH Go';
 
   @override
   String get systemActionsConnecting => 'Menghubungkan';
 
   @override
-  String get systemActionsUnavailable => 'Aktif, belum bisa terhubung sekarang, mencoba lagi';
+  String get systemActionsUnavailable =>
+      'Aktif, belum bisa terhubung sekarang, mencoba lagi';
 
   @override
   String get systemActionsUnsupported => 'Tidak tersedia di versi ini';
@@ -24056,10 +26292,12 @@ class L10nId extends L10n {
   String get systemActionsRemoteTitle => 'Terhubung ke host jarak jauh';
 
   @override
-  String get systemActionsRemoteHint => 'Tindakan sistem hanya bekerja di obrolan engine lokal';
+  String get systemActionsRemoteHint =>
+      'Tindakan sistem hanya bekerja di obrolan engine lokal';
 
   @override
-  String get systemActionsOnScreenTitle => 'Hanya bekerja saat DSH Go tampil di layar';
+  String get systemActionsOnScreenTitle =>
+      'Hanya bekerja saat DSH Go tampil di layar';
 
   @override
   String get systemActionsOnScreenBody =>
@@ -24072,52 +26310,61 @@ class L10nId extends L10n {
   String get systemActionsCanOpen => 'Buka aplikasi atau tautan';
 
   @override
-  String get systemActionsCanOpenHint => 'Aplikasi berdasarkan nama paket, bukan nama tampilan';
+  String get systemActionsCanOpenHint =>
+      'Aplikasi berdasarkan nama paket, bukan nama tampilan';
 
   @override
   String get systemActionsCanPages => 'Kalender, dialer, bagikan, navigasi';
 
   @override
-  String get systemActionsCanPagesHint => 'Membuka halaman sistem; langkah terakhir ada pada Anda';
+  String get systemActionsCanPagesHint =>
+      'Membuka halaman sistem; langkah terakhir ada pada Anda';
 
   @override
   String get systemActionsCanSettings => 'Beberapa halaman pengaturan sistem';
 
   @override
-  String get systemActionsCanSettingsHint => 'Jaringan seluler, tampilan, suara, NFC, dan notifikasi aplikasi ini';
+  String get systemActionsCanSettingsHint =>
+      'Jaringan seluler, tampilan, suara, NFC, dan notifikasi aplikasi ini';
 
   @override
   String get systemActionsCanNotify => 'Kirim notifikasi';
 
   @override
-  String get systemActionsCanNotifyHint => 'Terkirim tidak berarti sudah Anda lihat';
+  String get systemActionsCanNotifyHint =>
+      'Terkirim tidak berarti sudah Anda lihat';
 
   @override
   String get systemActionsCanClipboard => 'Tulis ke clipboard';
 
   @override
-  String get systemActionsCanClipboardHint => 'Hanya menulis, tidak pernah membaca';
+  String get systemActionsCanClipboardHint =>
+      'Hanya menulis, tidak pernah membaca';
 
   @override
   String get systemActionsCanHandoff => 'Serahkan kembali kepada Anda';
 
   @override
-  String get systemActionsCanHandoffHint => 'Anda melakukan langkah seperti masuk atau kode, lalu tekan Lanjutkan';
+  String get systemActionsCanHandoffHint =>
+      'Anda melakukan langkah seperti masuk atau kode, lalu tekan Lanjutkan';
 
   @override
   String get systemActionsCannotTitle => 'Yang tidak bisa dilakukan';
 
   @override
-  String get systemActionsCannotScreen => 'Melihat layar atau mengetuk di dalam aplikasi lain';
+  String get systemActionsCannotScreen =>
+      'Melihat layar atau mengetuk di dalam aplikasi lain';
 
   @override
   String get systemActionsCannotScreenHint => 'Sistem tidak mengizinkan';
 
   @override
-  String get systemActionsCannotOther => 'Membaca clipboard, mencari aplikasi berdasarkan nama, SMS';
+  String get systemActionsCannotOther =>
+      'Membaca clipboard, mencari aplikasi berdasarkan nama, SMS';
 
   @override
-  String get systemActionsCannotOtherHint => 'Tidak ada API publik yang andal; AI diberi tahu bahwa ini tidak didukung';
+  String get systemActionsCannotOtherHint =>
+      'Tidak ada API publik yang andal; AI diberi tahu bahwa ini tidak didukung';
 
   @override
   String get systemActionsConfirmTitle => 'Konfirmasi';
@@ -24134,10 +26381,12 @@ class L10nId extends L10n {
       'Tindakan sistem juga mengikuti izin ini: tidak bertanya dengan akses penuh, selain itu bertanya setiap kali.';
 
   @override
-  String get systemActionsLogHint => 'Mencatat apa yang dijalankan dan bagaimana akhirnya, bukan isinya';
+  String get systemActionsLogHint =>
+      'Mencatat apa yang dijalankan dan bagaimana akhirnya, bukan isinya';
 
   @override
-  String get systemActionsLogEmptyHint => 'Tindakan sistem yang dipakai AI tercantum di sini';
+  String get systemActionsLogEmptyHint =>
+      'Tindakan sistem yang dipakai AI tercantum di sini';
 
   @override
   String get systemActionsOpenedUi => 'Halaman dibuka';
@@ -24152,7 +26401,8 @@ class L10nId extends L10n {
   String get systemActionsNotRun => 'Tidak dijalankan';
 
   @override
-  String get systemActionsDisclosureTitle => 'Sebelum mengaktifkan tindakan sistem';
+  String get systemActionsDisclosureTitle =>
+      'Sebelum mengaktifkan tindakan sistem';
 
   @override
   String get systemActionsDisclosureIntro =>
@@ -24176,7 +26426,8 @@ class L10nId extends L10n {
   String get systemActionsDisclosureWhoTitle => 'Ke mana hasilnya pergi';
 
   @override
-  String get systemActionsDisclosureWhoBody => 'Hasilnya dikirim kembali ke obrolan dan model yang Anda pilih.';
+  String get systemActionsDisclosureWhoBody =>
+      'Hasilnya dikirim kembali ke obrolan dan model yang Anda pilih.';
 
   @override
   String get systemActionsDisclosureNeverTitle => 'Yang tidak pernah dilakukan';
@@ -24200,17 +26451,20 @@ class L10nId extends L10n {
       'Setelah selesai, kembali ke DSH Go dan tekan Lanjutkan. Tindakan itu hanya menyatakan konfirmasi; AI tidak melihat apa yang terjadi di aplikasi lain.';
 
   @override
-  String get systemActionsHandoffFailed => 'Itu tidak terhitung. Jika permintaan masih tampil, tekan lagi';
+  String get systemActionsHandoffFailed =>
+      'Itu tidak terhitung. Jika permintaan masih tampil, tekan lagi';
 
   @override
-  String get systemActionsResultOpened => 'Halaman sudah dibuka. Tidak diketahui apakah tugasnya selesai di sana.';
+  String get systemActionsResultOpened =>
+      'Halaman sudah dibuka. Tidak diketahui apakah tugasnya selesai di sana.';
 
   @override
   String get systemActionsResultContinued =>
       'Anda menekan Lanjutkan. Itu hanya konfirmasi, bukan tanda tugas di aplikasi lain selesai.';
 
   @override
-  String get systemActionsResultNotified => 'Notifikasi sudah dikirim. Tidak diketahui apakah Anda melihatnya.';
+  String get systemActionsResultNotified =>
+      'Notifikasi sudah dikirim. Tidak diketahui apakah Anda melihatnya.';
 
   @override
   String get systemActionsResultReminder =>
@@ -24224,10 +26478,12 @@ class L10nId extends L10n {
       'Panggilan sistem mungkin sudah dikirim dan hasilnya tidak diketahui. Tidak akan dicoba lagi, jadi periksa sendiri.';
 
   @override
-  String get systemActionsResultUnsupported => 'HarmonyOS tidak mendukung tindakan ini. Tidak ada yang dijalankan.';
+  String get systemActionsResultUnsupported =>
+      'HarmonyOS tidak mendukung tindakan ini. Tidak ada yang dijalankan.';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go tidak tampil di layar. Tidak ada yang dijalankan.';
+  String get systemActionsResultOffScreen =>
+      'DSH Go tidak tampil di layar. Tidak ada yang dijalankan.';
 
   @override
   String get systemActionsResultUnavailable =>
@@ -24262,7 +26518,8 @@ class L10nId extends L10n {
   String get tavernEmptyTitle => 'Belum ada karakter';
 
   @override
-  String get tavernEmptyMessage => 'Bawa obrolan dari DeepSeek, atau impor kartu karakter';
+  String get tavernEmptyMessage =>
+      'Bawa obrolan dari DeepSeek, atau impor kartu karakter';
 
   @override
   String get tavernContinue => 'Lanjutkan';
@@ -24276,7 +26533,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernImportLorebook => 'Ini adalah lorebook, bukan kartu karakter';
+  String get tavernImportLorebook =>
+      'Ini adalah lorebook, bukan kartu karakter';
 
   @override
   String get tavernImportFailed => 'Tidak dapat membaca kartu ini';
@@ -24317,7 +26575,12 @@ class L10nId extends L10n {
 
   @override
   String tavernMessageCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pesan', one: '1 pesan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pesan',
+      one: '1 pesan',
+    );
     return '$_temp0';
   }
 
@@ -24357,7 +26620,8 @@ class L10nId extends L10n {
   String get tavernNext => 'Balasan berikutnya';
 
   @override
-  String get tavernErrorNoKey => 'Tambahkan kunci API DeepSeek di Pengaturan terlebih dahulu';
+  String get tavernErrorNoKey =>
+      'Tambahkan kunci API DeepSeek di Pengaturan terlebih dahulu';
 
   @override
   String get tavernKeyMissing => 'Belum ada kunci API DeepSeek';
@@ -24372,7 +26636,8 @@ class L10nId extends L10n {
   String get tavernErrorBusy => 'Model sedang sibuk; coba lagi sebentar lagi';
 
   @override
-  String get tavernErrorNetwork => 'Tidak dapat terhubung; periksa jaringan dan coba lagi';
+  String get tavernErrorNetwork =>
+      'Tidak dapat terhubung; periksa jaringan dan coba lagi';
 
   @override
   String get tavernErrorTooLong => 'Obrolan lebih panjang dari konteks model';
@@ -24382,13 +26647,16 @@ class L10nId extends L10n {
       'Balasan mencapai batas balasan. Lanjutkan, atau naikkan batas di preset yang digunakan obrolan ini.';
 
   @override
-  String get tavernFiltered => 'Filter konten menghentikan sebagian balasan ini.';
+  String get tavernFiltered =>
+      'Filter konten menghentikan sebagian balasan ini.';
 
   @override
-  String get tavernErrorBalance => 'Saldo DeepSeek Anda terlalu rendah. Isi ulang, lalu coba lagi';
+  String get tavernErrorBalance =>
+      'Saldo DeepSeek Anda terlalu rendah. Isi ulang, lalu coba lagi';
 
   @override
-  String get tavernErrorParameters => 'Model tidak menerima parameter permintaan ini';
+  String get tavernErrorParameters =>
+      'Model tidak menerima parameter permintaan ini';
 
   @override
   String tavernErrorParametersDetail(String detail) {
@@ -24470,7 +26738,8 @@ class L10nId extends L10n {
   String get tavernPresetStDefault => 'Preset bawaan SillyTavern';
 
   @override
-  String get tavernPresetStDefaultNote => 'Digunakan saat tidak ada preset dipilih';
+  String get tavernPresetStDefaultNote =>
+      'Digunakan saat tidak ada preset dipilih';
 
   @override
   String get tavernPresetDefault => 'Bawaan';
@@ -24561,7 +26830,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernRegexIncompatible => 'Tidak dapat dijalankan di sini; dilewati';
+  String get tavernRegexIncompatible =>
+      'Tidak dapat dijalankan di sini; dilewati';
 
   @override
   String get tavernRegexEmpty => 'Belum ada regex global';
@@ -24605,7 +26875,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernLorebookDeleteMessage => 'Di mana pun terikat, lorebook akan dilewati. Tidak dapat dikembalikan.';
+  String get tavernLorebookDeleteMessage =>
+      'Di mana pun terikat, lorebook akan dilewati. Tidak dapat dikembalikan.';
 
   @override
   String tavernLorebookImported(String name, int count) {
@@ -24616,7 +26887,8 @@ class L10nId extends L10n {
   String get tavernLorebooksEmpty => 'Belum ada lorebook mandiri';
 
   @override
-  String get tavernLorebooksEmptyMessage => 'JSON lorebook yang diekspor dari SillyTavern dapat diimpor.';
+  String get tavernLorebooksEmptyMessage =>
+      'JSON lorebook yang diekspor dari SillyTavern dapat diimpor.';
 
   @override
   String tavernLorebookCount(int count) {
@@ -24666,7 +26938,8 @@ class L10nId extends L10n {
   String get tavernReportNone => 'Belum diperiksa';
 
   @override
-  String get tavernReportNoneMessage => 'Ini diimpor sebelum pemeriksaan ada; periksa sekarang.';
+  String get tavernReportNoneMessage =>
+      'Ini diimpor sebelum pemeriksaan ada; periksa sekarang.';
 
   @override
   String get tavernReportCheckNow => 'Periksa sekarang';
@@ -24675,16 +26948,19 @@ class L10nId extends L10n {
   String get tavernReportRender0 => 'Tampilan yang disarankan: asli';
 
   @override
-  String get tavernReportRender1 => 'Tampilan yang disarankan: tampilan web di dalam pesan';
+  String get tavernReportRender1 =>
+      'Tampilan yang disarankan: tampilan web di dalam pesan';
 
   @override
-  String get tavernReportRender2 => 'Tampilan yang disarankan: kanvas satu halaman penuh';
+  String get tavernReportRender2 =>
+      'Tampilan yang disarankan: kanvas satu halaman penuh';
 
   @override
   String get tavernReportCounts => 'Berisi';
 
   @override
-  String get tavernReportFindings => 'Tidak dijalankan, atau perlu diperhatikan';
+  String get tavernReportFindings =>
+      'Tidak dijalankan, atau perlu diperhatikan';
 
   @override
   String get tavernReportNoFindings => 'Tidak ada yang perlu diperhatikan';
@@ -24701,7 +26977,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernPresetPickerEmpty => 'Impor preset di Pustaka › Preset untuk memberi obrolan ini preset lain.';
+  String get tavernPresetPickerEmpty =>
+      'Impor preset di Pustaka › Preset untuk memberi obrolan ini preset lain.';
 
   @override
   String get tavernSectionShelf => 'Rak';
@@ -24719,7 +26996,8 @@ class L10nId extends L10n {
   String get tavernNoChats => 'Belum ada obrolan';
 
   @override
-  String get tavernNoChatsMessage => 'Buka karakter di rak untuk memulai obrolan pertama.';
+  String get tavernNoChatsMessage =>
+      'Buka karakter di rak untuk memulai obrolan pertama.';
 
   @override
   String get tavernSettingsGeneration => 'Generasi';
@@ -24786,7 +27064,8 @@ class L10nId extends L10n {
   String get tavernFieldNickname => 'Nama panggilan';
 
   @override
-  String get tavernFieldNicknameHelp => 'Jika diisi, obrolan memanggil karakter dengan ini';
+  String get tavernFieldNicknameHelp =>
+      'Jika diisi, obrolan memanggil karakter dengan ini';
 
   @override
   String get tavernFieldTags => 'Tag';
@@ -24815,7 +27094,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernFieldGreetingsNote => 'Obrolan baru dapat dimulai dari salah satu sapaan ini.';
+  String get tavernFieldGreetingsNote =>
+      'Obrolan baru dapat dimulai dari salah satu sapaan ini.';
 
   @override
   String get tavernAddGreeting => 'Tambah sapaan';
@@ -24824,13 +27104,15 @@ class L10nId extends L10n {
   String get tavernMoreFields => 'Bidang lainnya';
 
   @override
-  String get tavernMoreFieldsSubtitle => 'Contoh dialog, prompt sistem, instruksi pasca-riwayat';
+  String get tavernMoreFieldsSubtitle =>
+      'Contoh dialog, prompt sistem, instruksi pasca-riwayat';
 
   @override
   String get tavernFieldExamples => 'Contoh dialog';
 
   @override
-  String get tavernFieldExamplesHelp => 'Mulai setiap contoh dengan baris <START>';
+  String get tavernFieldExamplesHelp =>
+      'Mulai setiap contoh dengan baris <START>';
 
   @override
   String get tavernFieldPrompts => 'Prompt';
@@ -24846,7 +27128,8 @@ class L10nId extends L10n {
   String get tavernFieldPostHistory => 'Instruksi pasca-riwayat';
 
   @override
-  String get tavernFieldNotesNote => 'Untuk orang yang membaca kartu; tidak dikirim ke model.';
+  String get tavernFieldNotesNote =>
+      'Untuk orang yang membaca kartu; tidak dikirim ke model.';
 
   @override
   String tavernEditKeeps(int count) {
@@ -24861,7 +27144,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernEditKeepsChats => 'Menyimpan tidak mengubah obrolan yang ada.';
+  String get tavernEditKeepsChats =>
+      'Menyimpan tidak mengubah obrolan yang ada.';
 
   @override
   String get tavernPersonas => 'Persona';
@@ -24880,7 +27164,8 @@ class L10nId extends L10n {
       'Persona adalah siapa Anda dalam obrolan: nama dan beberapa baris, agar karakter tahu siapa Anda.';
 
   @override
-  String get tavernPersonasNote => 'Tekan lama untuk menjadikannya bawaan atau menghapusnya.';
+  String get tavernPersonasNote =>
+      'Tekan lama untuk menjadikannya bawaan atau menghapusnya.';
 
   @override
   String get tavernPersonaUnsetDefault => 'Berhenti jadikan bawaan';
@@ -24913,13 +27198,16 @@ class L10nId extends L10n {
   String get tavernPersonaNameHint => 'Apa karakter memanggil Anda';
 
   @override
-  String get tavernPersonaDescriptionHelp => 'Siapa Anda, seperti apa Anda, bagaimana Anda mengenal karakter';
+  String get tavernPersonaDescriptionHelp =>
+      'Siapa Anda, seperti apa Anda, bagaimana Anda mengenal karakter';
 
   @override
-  String get tavernPersonaDescriptionHint => 'mis. Dokter baru di kota: pendiam, selalu membawa tas kulit tua.';
+  String get tavernPersonaDescriptionHint =>
+      'mis. Dokter baru di kota: pendiam, selalu membawa tas kulit tua.';
 
   @override
-  String get tavernPersonaDefaultSubtitle => 'Obrolan tanpa persona sendiri menggunakannya';
+  String get tavernPersonaDefaultSubtitle =>
+      'Obrolan tanpa persona sendiri menggunakannya';
 
   @override
   String get tavernPersonaDelete => 'Hapus persona';
@@ -24967,7 +27255,8 @@ class L10nId extends L10n {
   String get tavernExportPng => 'Ekspor kartu (PNG)';
 
   @override
-  String get tavernExportPngSubtitle => 'SillyTavern dan tavern lain dapat mengimpornya';
+  String get tavernExportPngSubtitle =>
+      'SillyTavern dan tavern lain dapat mengimpornya';
 
   @override
   String get tavernExportJson => 'Ekspor sebagai JSON';
@@ -25052,7 +27341,8 @@ class L10nId extends L10n {
   String get tavernInspectCostPeak => 'Pada harga resmi DeepSeek, jam puncak';
 
   @override
-  String get tavernInspectCostOffPeak => 'Pada harga resmi DeepSeek, jam sepi (setengah harga)';
+  String get tavernInspectCostOffPeak =>
+      'Pada harga resmi DeepSeek, jam sepi (setengah harga)';
 
   @override
   String tavernInspectSegments(int count) {
@@ -25160,7 +27450,8 @@ class L10nId extends L10n {
   String get tavernImportChats => 'Impor obrolan';
 
   @override
-  String get tavernImportChatsSubtitle => 'File .jsonl SillyTavern, satu atau beberapa';
+  String get tavernImportChatsSubtitle =>
+      'File .jsonl SillyTavern, satu atau beberapa';
 
   @override
   String get tavernOnlyJsonl => 'Hanya file obrolan .jsonl yang dapat diimpor';
@@ -25198,7 +27489,12 @@ class L10nId extends L10n {
 
   @override
   String tavernLorebookEntries(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count entri', one: '1 entri');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entri',
+      one: '1 entri',
+    );
     return '$_temp0';
   }
 
@@ -25224,19 +27520,22 @@ class L10nId extends L10n {
   String get tavernImportFromFile => 'Dari file';
 
   @override
-  String get tavernImportFromFileSubtitle => 'Kartu, preset, lorebook, dan lainnya, dikenali untuk Anda';
+  String get tavernImportFromFileSubtitle =>
+      'Kartu, preset, lorebook, dan lainnya, dikenali untuk Anda';
 
   @override
   String get tavernImportFromLink => 'Dari tautan';
 
   @override
-  String get tavernImportFromLinkSubtitle => 'Chub, RisuRealm, atau tautan ke file kartu';
+  String get tavernImportFromLinkSubtitle =>
+      'Chub, RisuRealm, atau tautan ke file kartu';
 
   @override
   String get tavernLinkInvalid => 'Itu bukan alamat web';
 
   @override
-  String get tavernLinkFailed => 'Tidak dapat mengunduh; periksa koneksi atau tautan';
+  String get tavernLinkFailed =>
+      'Tidak dapat mengunduh; periksa koneksi atau tautan';
 
   @override
   String tavernLinkStatus(int status) {
@@ -25248,7 +27547,8 @@ class L10nId extends L10n {
       'Itu halaman web, bukan file kartu. Halaman karakter di Chub dan RisuRealm bisa langsung dipakai; di tempat lain, cari tautan unduh .png atau .json lalu coba itu.';
 
   @override
-  String get tavernLinkSiteMissing => 'Situs tidak memiliki karakter itu; mungkin dihapus atau privat';
+  String get tavernLinkSiteMissing =>
+      'Situs tidak memiliki karakter itu; mungkin dihapus atau privat';
 
   @override
   String get tavernQuickReplies => 'Balasan cepat';
@@ -25264,11 +27564,17 @@ class L10nId extends L10n {
   String get tavernQuickReplyAdd => 'Tambah satu';
 
   @override
-  String get tavernQuickReplyHint => 'mis. *melihat sekitar mencari orang lain*';
+  String get tavernQuickReplyHint =>
+      'mis. *melihat sekitar mencari orang lain*';
 
   @override
   String tavernQuickReplyCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '$_temp0';
   }
 
@@ -25351,7 +27657,12 @@ class L10nId extends L10n {
 
   @override
   String tavernStorybookWholeNote(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '$_temp0; pesan tersembunyi tidak disertakan.';
   }
 
@@ -25369,7 +27680,12 @@ class L10nId extends L10n {
 
   @override
   String tavernStorybookLines(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '$_temp0';
   }
 
@@ -25392,7 +27708,12 @@ class L10nId extends L10n {
 
   @override
   String tavernStorybookEarlierShort(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return '… $_temp0 sebelum ini …';
   }
 
@@ -25417,7 +27738,8 @@ class L10nId extends L10n {
   String get tavernLive2d => 'Model Live2D';
 
   @override
-  String get tavernLive2dSubtitle => 'Menggantikan gambar kartu di tata letak novel visual';
+  String get tavernLive2dSubtitle =>
+      'Menggantikan gambar kartu di tata letak novel visual';
 
   @override
   String get tavernLive2dNone => 'Tidak ada';
@@ -25426,7 +27748,8 @@ class L10nId extends L10n {
   String get tavernLive2dSet => 'Sudah diimpor';
 
   @override
-  String get tavernLive2dImported => 'Diimpor. Ubah obrolan ke tata letak novel visual untuk melihatnya.';
+  String get tavernLive2dImported =>
+      'Diimpor. Ubah obrolan ke tata letak novel visual untuk melihatnya.';
 
   @override
   String get tavernLive2dReplace => 'Ganti';
@@ -25588,7 +27911,8 @@ class L10nId extends L10n {
   String get tavernStageStateEmpty => 'Kartu ini belum menyimpan status';
 
   @override
-  String get tavernStageStateNote => 'Saat kartu mendefinisikan statusnya, relasi, angka, dan barang muncul di sini.';
+  String get tavernStageStateNote =>
+      'Saat kartu mendefinisikan statusnya, relasi, angka, dan barang muncul di sini.';
 
   @override
   String get tavernStageDirectorEmpty => 'Belum ada sutradara';
@@ -25625,10 +27949,12 @@ class L10nId extends L10n {
   String get tavernLorebooksBound => 'Lorebook terikat';
 
   @override
-  String get tavernLorebooksBoundCharacter => 'Digunakan di setiap obrolan dengan karakter ini';
+  String get tavernLorebooksBoundCharacter =>
+      'Digunakan di setiap obrolan dengan karakter ini';
 
   @override
-  String get tavernLorebooksBoundPersona => 'Digunakan di setiap obrolan saat Anda menjadi persona ini';
+  String get tavernLorebooksBoundPersona =>
+      'Digunakan di setiap obrolan saat Anda menjadi persona ini';
 
   @override
   String get tavernLorebookForChat => 'Lorebook untuk obrolan ini';
@@ -25644,14 +27970,16 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernLorebookChatNote => 'Hanya obrolan ini. Yang global aktif di setiap obrolan.';
+  String get tavernLorebookChatNote =>
+      'Hanya obrolan ini. Yang global aktif di setiap obrolan.';
 
   @override
   String get tavernLorebookCharacterNote =>
       'Setiap obrolan dengan karakter ini menggunakannya, bersama lorebook milik kartu.';
 
   @override
-  String get tavernLorebookPersonaNote => 'Setiap obrolan saat Anda menjadi persona ini menggunakannya.';
+  String get tavernLorebookPersonaNote =>
+      'Setiap obrolan saat Anda menjadi persona ini menggunakannya.';
 
   @override
   String get tavernLorebookPickEmpty => 'Belum ada lorebook di pustaka';
@@ -25663,7 +27991,8 @@ class L10nId extends L10n {
   String get tavernLorebookMissing => 'Lorebook yang dihapus';
 
   @override
-  String get tavernLorebookMissingSubtitle => 'Masih terikat dan dilewati saat membalas; matikan untuk melepas ikatan';
+  String get tavernLorebookMissingSubtitle =>
+      'Masih terikat dan dilewati saat membalas; matikan untuk melepas ikatan';
 
   @override
   String get tavernPresetOrder => 'Susun ulang';
@@ -25730,7 +28059,8 @@ class L10nId extends L10n {
   String get tavernUndoFailed => 'Tidak dapat mengurungkan';
 
   @override
-  String get tavernShowUsage => 'Tampilkan penggunaan dan biaya di bawah setiap balasan';
+  String get tavernShowUsage =>
+      'Tampilkan penggunaan dan biaya di bawah setiap balasan';
 
   @override
   String get tavernShowUsageSubtitle =>
@@ -25738,9 +28068,11 @@ class L10nId extends L10n {
 
   @override
   String tavernUsageLine(int input, int output) {
-    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat inputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String inputString = inputNumberFormat.format(input);
-    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat outputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String outputString = outputNumberFormat.format(output);
 
     return 'Masuk $inputString · keluar $outputString';
@@ -25748,11 +28080,14 @@ class L10nId extends L10n {
 
   @override
   String tavernUsageLineCached(int input, int cached, int output) {
-    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat inputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String inputString = inputNumberFormat.format(input);
-    final intl.NumberFormat cachedNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat cachedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String cachedString = cachedNumberFormat.format(cached);
-    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat outputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String outputString = outputNumberFormat.format(output);
 
     return 'Masuk $inputString ($cachedString cache) · keluar $outputString';
@@ -25836,7 +28171,8 @@ class L10nId extends L10n {
   String get tavernLorebookFieldName => 'Nama entri';
 
   @override
-  String get tavernLorebookFieldNameHelp => 'Hanya untuk Anda, untuk menemukannya; tidak dikirim ke model.';
+  String get tavernLorebookFieldNameHelp =>
+      'Hanya untuk Anda, untuk menemukannya; tidak dikirim ke model.';
 
   @override
   String get tavernLorebookFieldKeys => 'Kunci';
@@ -25856,7 +28192,8 @@ class L10nId extends L10n {
   String get tavernLorebookFieldContent => 'Teks';
 
   @override
-  String get tavernLorebookFieldConstantSubtitle => 'Selalu disertakan, ada kunci atau tidak';
+  String get tavernLorebookFieldConstantSubtitle =>
+      'Selalu disertakan, ada kunci atau tidak';
 
   @override
   String get tavernLorebookFieldEnabled => 'Aktif';
@@ -25874,7 +28211,8 @@ class L10nId extends L10n {
   String get tavernLorebookFieldOrder => 'Urutan';
 
   @override
-  String get tavernLorebookFieldOrderHelp => 'Angka lebih besar didahulukan, dan masuk lebih dulu.';
+  String get tavernLorebookFieldOrderHelp =>
+      'Angka lebih besar didahulukan, dan masuk lebih dulu.';
 
   @override
   String get tavernLorebookEntryDelete => 'Hapus entri ini';
@@ -25885,7 +28223,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernLorebookEntryDeleteMessage => 'Entri ini akan hilang dari kartu selamanya.';
+  String get tavernLorebookEntryDeleteMessage =>
+      'Entri ini akan hilang dari kartu selamanya.';
 
   @override
   String get tavernNarrator => 'Narator';
@@ -25916,7 +28255,8 @@ class L10nId extends L10n {
   String get tavernBackup => 'Cadangkan seluruh tavern';
 
   @override
-  String get tavernBackupSubtitle => 'Kartu, obrolan, preset, lorebook, persona, dan pengaturan, dalam satu zip';
+  String get tavernBackupSubtitle =>
+      'Kartu, obrolan, preset, lorebook, persona, dan pengaturan, dalam satu zip';
 
   @override
   String get tavernBackingUp => 'Mencadangkan…';
@@ -25985,7 +28325,8 @@ class L10nId extends L10n {
   String get tavernLoreTestNone => 'Baris ini tidak memicu entri apa pun.';
 
   @override
-  String get tavernLoreTestOverflow => 'Melebihi anggaran lorebook; entri berikutnya tidak dimasukkan.';
+  String get tavernLoreTestOverflow =>
+      'Melebihi anggaran lorebook; entri berikutnya tidak dimasukkan.';
 
   @override
   String tavernLoreTestFailed(String error) {
@@ -26049,7 +28390,8 @@ class L10nId extends L10n {
   String get tavernBranchSwitch => 'Beralih ke cabang ini';
 
   @override
-  String get tavernBranchSwitchSubtitle => 'Melanjutkan dari tempat terakhir berhenti';
+  String get tavernBranchSwitchSubtitle =>
+      'Melanjutkan dari tempat terakhir berhenti';
 
   @override
   String get tavernBranchName => 'Beri nama cabang ini';
@@ -26061,7 +28403,8 @@ class L10nId extends L10n {
   String get tavernBranchNameHint => 'mis. Jalur ruang bawah tanah';
 
   @override
-  String get tavernBranchNameCaption => 'Hanya untuk Anda, untuk menemukannya lagi; kosongkan untuk menghapusnya.';
+  String get tavernBranchNameCaption =>
+      'Hanya untuk Anda, untuk menemukannya lagi; kosongkan untuk menghapusnya.';
 
   @override
   String get tavernBranchSwitched => 'Beralih ke cabang ini';
@@ -26100,7 +28443,8 @@ class L10nId extends L10n {
   String get tavernFavorited => 'Difavoritkan';
 
   @override
-  String get tavernChatSearchHint => 'Cari obrolan: siapa, judul, baris terakhir';
+  String get tavernChatSearchHint =>
+      'Cari obrolan: siapa, judul, baris terakhir';
 
   @override
   String get tavernNoChatMatch => 'Tidak ada obrolan yang cocok';
@@ -26115,13 +28459,15 @@ class L10nId extends L10n {
   String get tavernCharacterTabSetup => 'Pengaturan';
 
   @override
-  String get tavernCharacterNoDefinition => 'Kartu ini tidak memiliki definisi atau catatan.';
+  String get tavernCharacterNoDefinition =>
+      'Kartu ini tidak memiliki definisi atau catatan.';
 
   @override
   String get tavernNovelIndent => 'Indentasi paragraf di Novel';
 
   @override
-  String get tavernNovelIndentSubtitle => 'Setiap paragraf dimulai dua karakter masuk, seperti di buku';
+  String get tavernNovelIndentSubtitle =>
+      'Setiap paragraf dimulai dua karakter masuk, seperti di buku';
 
   @override
   String get tavernShelfSelect => 'Pilih';
@@ -26192,7 +28538,8 @@ class L10nId extends L10n {
       'Semua ini hanya ada di perangkat ini; sebelum ganti ponsel atau hapus instalan, cadangkan seluruh tavern.';
 
   @override
-  String get tavernDefaultPresetEmpty => 'Impor preset di Pustaka › Preset untuk memilih yang lain.';
+  String get tavernDefaultPresetEmpty =>
+      'Impor preset di Pustaka › Preset untuk memilih yang lain.';
 
   @override
   String tavernQuickRepliesAdded(int count) {
@@ -26211,7 +28558,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernImportChatNoName => 'Obrolan ini tidak menyebutkan milik siapa; impor dari halaman karakter';
+  String get tavernImportChatNoName =>
+      'Obrolan ini tidak menyebutkan milik siapa; impor dari halaman karakter';
 
   @override
   String tavernImportChatNoCharacter(String name) {
@@ -26267,7 +28615,8 @@ class L10nId extends L10n {
   String get tavernIslandOffline => 'Jaga halaman itu offline';
 
   @override
-  String get tavernIslandOfflineSubtitle => 'Hanya gambar dan font di dalam kartu; tidak ada yang dimuat dari internet';
+  String get tavernIslandOfflineSubtitle =>
+      'Hanya gambar dan font di dalam kartu; tidak ada yang dimuat dari internet';
 
   @override
   String get tavernSessionUsage => 'Penggunaan obrolan ini';
@@ -26284,7 +28633,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernSessionUsageNone => 'Model belum melaporkan penggunaan apa pun';
+  String get tavernSessionUsageNone =>
+      'Model belum melaporkan penggunaan apa pun';
 
   @override
   String tavernSessionUsageCost(String usd) {
@@ -26301,7 +28651,8 @@ class L10nId extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count balasan menggunakan model yang tidak ada di daftar harga dan tidak masuk biaya',
+      other:
+          '$count balasan menggunakan model yang tidak ada di daftar harga dan tidak masuk biaya',
       one: '1 balasan menggunakan model yang tidak ada di daftar harga dan tidak masuk biaya',
     );
     return '$_temp0';
@@ -26332,7 +28683,8 @@ class L10nId extends L10n {
   String get tavernBookmarkRemove => 'Hapus penanda';
 
   @override
-  String get tavernBookmarkAdded => 'Ditandai; temukan di Panggung › Obrolan ini › Penanda';
+  String get tavernBookmarkAdded =>
+      'Ditandai; temukan di Panggung › Obrolan ini › Penanda';
 
   @override
   String get tavernBookmarkRemoved => 'Penanda dihapus';
@@ -26344,13 +28696,15 @@ class L10nId extends L10n {
   String get tavernBookmarksEmptyMessage => 'Tekan lama pesan dan pilih Tandai';
 
   @override
-  String get tavernBookmarkGone => 'Baris itu sudah tidak ada; penandanya dihapus';
+  String get tavernBookmarkGone =>
+      'Baris itu sudah tidak ada; penandanya dihapus';
 
   @override
   String get tavernUsageStats => 'Penggunaan';
 
   @override
-  String get tavernUsageStatsSubtitle => 'Berapa token yang dipakai setiap obrolan, dan kira-kira biayanya';
+  String get tavernUsageStatsSubtitle =>
+      'Berapa token yang dipakai setiap obrolan, dan kira-kira biayanya';
 
   @override
   String get tavernUsageAllNote =>
@@ -26384,7 +28738,8 @@ class L10nId extends L10n {
       'Hanya aturan ini, di perangkat ini, tanpa panggilan model; berjalan di sini apa pun targetnya dan aktif atau tidak.';
 
   @override
-  String get tavernRegexTestMacros => 'Makro seperti {{char}} tidak diisi di sini; dibaca apa adanya.';
+  String get tavernRegexTestMacros =>
+      'Makro seperti {{char}} tidak diisi di sini; dibaca apa adanya.';
 
   @override
   String get tavernRegexTestNone => 'Tidak ada kecocokan; teks tetap sama';
@@ -26404,7 +28759,8 @@ class L10nId extends L10n {
       'Sampai pesan saat ini. Ketuk satu untuk melihat atau mengubahnya; perubahan ikut kembali dengan pesan ini.';
 
   @override
-  String get tavernStatePreview => 'Belum ada yang disimpan; ini adalah nilai awal.';
+  String get tavernStatePreview =>
+      'Belum ada yang disimpan; ini adalah nilai awal.';
 
   @override
   String get tavernStateChanged => 'berubah';
@@ -26422,10 +28778,12 @@ class L10nId extends L10n {
   String get tavernStateEditText => 'Teks disimpan apa adanya';
 
   @override
-  String get tavernStateEditJson => 'Tulis JSON: angka, true / false, \"teks berkutip\", […], {…}';
+  String get tavernStateEditJson =>
+      'Tulis JSON: angka, true / false, \"teks berkutip\", […], {…}';
 
   @override
-  String get tavernStateEditBad => 'Itu bukan JSON yang valid; tidak ada yang berubah';
+  String get tavernStateEditBad =>
+      'Itu bukan JSON yang valid; tidak ada yang berubah';
 
   @override
   String get tavernStateEditSaved => 'Diubah';
@@ -26458,13 +28816,15 @@ class L10nId extends L10n {
   String get tavernDirectorSuggestions => 'Anda mungkin…';
 
   @override
-  String get tavernDirectorSuggestionsNote => 'Ketuk satu untuk memasukkannya ke kotak';
+  String get tavernDirectorSuggestionsNote =>
+      'Ketuk satu untuk memasukkannya ke kotak';
 
   @override
   String get tavernDirectorNotes => 'Catatan sutradara';
 
   @override
-  String get tavernDirectorStale => 'Dipikirkan untuk momen sebelumnya; disimpan untuk dibaca.';
+  String get tavernDirectorStale =>
+      'Dipikirkan untuk momen sebelumnya; disimpan untuk dibaca.';
 
   @override
   String tavernDirectorFailed(String reason) {
@@ -26480,7 +28840,8 @@ class L10nId extends L10n {
   String get tavernBranchHere => 'Cabang dari sini';
 
   @override
-  String get tavernBranchedHere => 'Kembali ke pesan ini; yang setelahnya disimpan di Cabang';
+  String get tavernBranchedHere =>
+      'Kembali ke pesan ini; yang setelahnya disimpan di Cabang';
 
   @override
   String get tavernBranchHereFailed => 'Tidak dapat kembali ke pesan ini';
@@ -26507,7 +28868,8 @@ class L10nId extends L10n {
   String get tavernRunsEmpty => 'Belum ada apa pun';
 
   @override
-  String get tavernRunsEmptyMessage => 'Perubahan status dan jalannya sutradara muncul di sini.';
+  String get tavernRunsEmptyMessage =>
+      'Perubahan status dan jalannya sutradara muncul di sini.';
 
   @override
   String get tavernRunUser => 'Anda';
@@ -26638,7 +29000,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernPromptRelativeNote => 'Dikirim di tempat urutan preset menaruhnya, seperti Relative ST.';
+  String get tavernPromptRelativeNote =>
+      'Dikirim di tempat urutan preset menaruhnya, seperti Relative ST.';
 
   @override
   String tavernPromptPlace(int depth) {
@@ -26656,10 +29019,12 @@ class L10nId extends L10n {
   String get tavernPromptForbid => 'Jangan biarkan kartu menggantinya';
 
   @override
-  String get tavernPromptForbidMain => 'Prompt sistem milik kartu tidak akan menggantikan yang ini.';
+  String get tavernPromptForbidMain =>
+      'Prompt sistem milik kartu tidak akan menggantikan yang ini.';
 
   @override
-  String get tavernPromptForbidJailbreak => 'Instruksi pasca-riwayat milik kartu tidak akan menggantikan yang ini.';
+  String get tavernPromptForbidJailbreak =>
+      'Instruksi pasca-riwayat milik kartu tidak akan menggantikan yang ini.';
 
   @override
   String get tavernLoreCommon => 'Umum';
@@ -26779,7 +29144,8 @@ class L10nId extends L10n {
   String get tavernRollFailure => 'Gagal';
 
   @override
-  String get tavernGameHere => 'Mini-game ada di sini; belum bisa dimainkan di sini';
+  String get tavernGameHere =>
+      'Mini-game ada di sini; belum bisa dimainkan di sini';
 
   @override
   String tavernCanvasReplied(String name) {
@@ -26790,7 +29156,8 @@ class L10nId extends L10n {
   String get tavernMvuIssues => 'Variabel kartu ini mengalami masalah';
 
   @override
-  String get tavernMvuUnfinished => 'Variabel pesan ini belum sepenuhnya diperbarui; teksnya disimpan';
+  String get tavernMvuUnfinished =>
+      'Variabel pesan ini belum sepenuhnya diperbarui; teksnya disimpan';
 
   @override
   String get tavernRegexEdit => 'Edit aturan';
@@ -26799,16 +29166,19 @@ class L10nId extends L10n {
   String get tavernRegexFieldName => 'Nama';
 
   @override
-  String get tavernRegexFieldFindHelp => 'Ditulis /pola/bendera, mis. /(hai|bye)/gi';
+  String get tavernRegexFieldFindHelp =>
+      'Ditulis /pola/bendera, mis. /(hai|bye)/gi';
 
   @override
-  String get tavernRegexFieldReplaceHelp => '\$1 adalah grup pertama; {{match}} adalah seluruh kecocokan';
+  String get tavernRegexFieldReplaceHelp =>
+      '\$1 adalah grup pertama; {{match}} adalah seluruh kecocokan';
 
   @override
   String get tavernRegexFieldTrim => 'Potong dulu';
 
   @override
-  String get tavernRegexFieldTrimHelp => 'Satu per baris, dipotong dari kecocokan sebelum diganti';
+  String get tavernRegexFieldTrimHelp =>
+      'Satu per baris, dipotong dari kecocokan sebelum diganti';
 
   @override
   String get tavernRegexPlacement => 'Berlaku untuk';
@@ -26854,7 +29224,8 @@ class L10nId extends L10n {
   String get tavernRegexMaxDepth => 'Ke kedalaman';
 
   @override
-  String get tavernRegexDepthHelp => 'Kosong berarti apa saja; 0 adalah pesan terbaru';
+  String get tavernRegexDepthHelp =>
+      'Kosong berarti apa saja; 0 adalah pesan terbaru';
 
   @override
   String get tavernRegexSubstitute => 'Makro di pola';
@@ -26875,13 +29246,15 @@ class L10nId extends L10n {
   String get tavernRegexFieldEnabled => 'Gunakan aturan ini';
 
   @override
-  String get tavernRegexSavedIncompatible => 'Disimpan. Aturan ini tidak dapat dijalankan di sini, jadi dilewati';
+  String get tavernRegexSavedIncompatible =>
+      'Disimpan. Aturan ini tidak dapat dijalankan di sini, jadi dilewati';
 
   @override
   String get tavernRegexGone => 'Aturan ini sudah tidak ada; kembali ke daftar';
 
   @override
-  String get tavernRegexDeferred => 'Menggunakan makro; apakah berjalan hanya diketahui saat dijalankan';
+  String get tavernRegexDeferred =>
+      'Menggunakan makro; apakah berjalan hanya diketahui saat dijalankan';
 
   @override
   String get tavernRegexTryDraft => 'Coba seperti yang diisi';
@@ -26947,7 +29320,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernGroupNoSpeakers => 'Tidak ada yang mengambil putaran ini. Ketuk nama di atas agar mereka berbicara.';
+  String get tavernGroupNoSpeakers =>
+      'Tidak ada yang mengambil putaran ini. Ketuk nama di atas agar mereka berbicara.';
 
   @override
   String get tavernGroupSpeakNext => 'Biarkan mereka melanjutkan';
@@ -26959,7 +29333,8 @@ class L10nId extends L10n {
   String get tavernGroupMembers => 'Siapa di dalamnya';
 
   @override
-  String get tavernGroupMembersNote => 'Sesuai urutan dipilih; yang pertama menjadi host.';
+  String get tavernGroupMembersNote =>
+      'Sesuai urutan dipilih; yang pertama menjadi host.';
 
   @override
   String get tavernGroupHost => 'Host';
@@ -26990,16 +29365,20 @@ class L10nId extends L10n {
       'Seperti SillyTavern: yang disebut namanya bicara dulu, sisanya sesuai seberapa banyak bicara masing-masing.';
 
   @override
-  String get tavernGroupListOrderNote => 'Setiap putaran menuruni daftar dari atas (yang dibisukan dilewati).';
+  String get tavernGroupListOrderNote =>
+      'Setiap putaran menuruni daftar dari atas (yang dibisukan dilewati).';
 
   @override
-  String get tavernGroupRandomNote => 'Setiap putaran memilih satu yang belum bicara sejak baris terakhir Anda.';
+  String get tavernGroupRandomNote =>
+      'Setiap putaran memilih satu yang belum bicara sejak baris terakhir Anda.';
 
   @override
-  String get tavernGroupManualNote => 'Tidak ada yang bicara sendiri; ketuk nama di atas kotak agar mereka bicara.';
+  String get tavernGroupManualNote =>
+      'Tidak ada yang bicara sendiri; ketuk nama di atas kotak agar mereka bicara.';
 
   @override
-  String get tavernGroupDirectorNote => 'Sutradara memilih siapa yang bicara berikutnya, sesuai cerita.';
+  String get tavernGroupDirectorNote =>
+      'Sutradara memilih siapa yang bicara berikutnya, sesuai cerita.';
 
   @override
   String get tavernGroupPickTwo => 'Pilih setidaknya dua';
@@ -27032,7 +29411,8 @@ class L10nId extends L10n {
   String get tavernGroupSelfResponses => 'Boleh menjawab diri sendiri';
 
   @override
-  String get tavernGroupSelfResponsesNote => 'Yang terakhir bicara boleh bicara lagi putaran ini.';
+  String get tavernGroupSelfResponsesNote =>
+      'Yang terakhir bicara boleh bicara lagi putaran ini.';
 
   @override
   String tavernGroupHostNote(String name) {
@@ -27043,13 +29423,15 @@ class L10nId extends L10n {
   String get tavernGroupMuted => 'Dibisukan';
 
   @override
-  String get tavernGroupMutedNote => 'Tidak akan bicara sendiri; tetap bicara saat disebut.';
+  String get tavernGroupMutedNote =>
+      'Tidak akan bicara sendiri; tetap bicara saat disebut.';
 
   @override
   String get tavernGroupTalkativeness => 'Kecerewetan';
 
   @override
-  String get tavernGroupTalkativenessNote => 'Di putaran alami, semakin tinggi semakin mungkin bicara.';
+  String get tavernGroupTalkativenessNote =>
+      'Di putaran alami, semakin tinggi semakin mungkin bicara.';
 
   @override
   String get tavernGroupHelperModel => 'Model pembantu';
@@ -27085,31 +29467,39 @@ class L10nId extends L10n {
   String get tavernGroupErrorNotGroup => 'Ini bukan lagi obrolan grup';
 
   @override
-  String get tavernGroupErrorCharacterNotFound => 'Kartu karakter itu sudah tidak ada';
+  String get tavernGroupErrorCharacterNotFound =>
+      'Kartu karakter itu sudah tidak ada';
 
   @override
   String get tavernGroupErrorMemberExists => 'Karakter itu sudah ada di grup';
 
   @override
-  String get tavernGroupErrorMemberNotFound => 'Karakter itu sudah tidak ada di grup';
+  String get tavernGroupErrorMemberNotFound =>
+      'Karakter itu sudah tidak ada di grup';
 
   @override
-  String get tavernGroupErrorInvalidMembers => 'Anggota tidak boleh berulang, dan grup butuh setidaknya satu karakter';
+  String get tavernGroupErrorInvalidMembers =>
+      'Anggota tidak boleh berulang, dan grup butuh setidaknya satu karakter';
 
   @override
-  String get tavernGroupErrorInvalidTalkativeness => 'Kecerewetan dari 0 sampai 1';
+  String get tavernGroupErrorInvalidTalkativeness =>
+      'Kecerewetan dari 0 sampai 1';
 
   @override
-  String get tavernGroupErrorInvalidLimit => 'Setidaknya satu anggota bicara setiap ronde';
+  String get tavernGroupErrorInvalidLimit =>
+      'Setidaknya satu anggota bicara setiap ronde';
 
   @override
-  String get tavernGroupErrorInvalidOrder => 'Urutan itu tidak cocok dengan anggota; buka lagi dan susun ulang';
+  String get tavernGroupErrorInvalidOrder =>
+      'Urutan itu tidak cocok dengan anggota; buka lagi dan susun ulang';
 
   @override
-  String get tavernGroupErrorHostInUse => 'Karakter ini menjadi host obrolan grup; hapus obrolan itu dulu';
+  String get tavernGroupErrorHostInUse =>
+      'Karakter ini menjadi host obrolan grup; hapus obrolan itu dulu';
 
   @override
-  String get tavernGroupErrorInvalidTitle => 'Nama obrolan grup tidak boleh kosong';
+  String get tavernGroupErrorInvalidTitle =>
+      'Nama obrolan grup tidak boleh kosong';
 
   @override
   String tavernToolRollUnsettled(String dice) {
@@ -27160,7 +29550,8 @@ class L10nId extends L10n {
   String get tavernToolMemoryRejected => 'Tidak diingat';
 
   @override
-  String get tavernToolMemoryInactive => 'Putaran ini tidak selesai normal; tidak diingat';
+  String get tavernToolMemoryInactive =>
+      'Putaran ini tidak selesai normal; tidak diingat';
 
   @override
   String get tavernToolMemoryWaiting => 'Keputusan terakhir Anda belum selesai';
@@ -27176,7 +29567,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernToolReasonRevision => 'sudah berubah; segarkan dan putuskan lagi';
+  String get tavernToolReasonRevision =>
+      'sudah berubah; segarkan dan putuskan lagi';
 
   @override
   String get tavernToolReasonResolved => 'sudah diputuskan';
@@ -27206,7 +29598,8 @@ class L10nId extends L10n {
   String get tavernToolPolicyRoll => 'Izinkan karakter melempar dadu';
 
   @override
-  String get tavernToolPolicyRollSubtitle => 'Saat balasan butuh lemparan, tavern melemparnya dan menyimpan hasilnya';
+  String get tavernToolPolicyRollSubtitle =>
+      'Saat balasan butuh lemparan, tavern melemparnya dan menyimpan hasilnya';
 
   @override
   String get tavernToolPolicyRemember => 'Izinkan karakter menyimpan catatan';
@@ -27255,7 +29648,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernChatToolHeld => 'Yang dimatikan di pengaturan tavern tetap mati, meski aktif di sini';
+  String get tavernChatToolHeld =>
+      'Yang dimatikan di pengaturan tavern tetap mati, meski aktif di sini';
 
   @override
   String tavernInspectRequests(int count) {
@@ -27263,7 +29657,11 @@ class L10nId extends L10n {
   }
 
   @override
-  String tavernInspectUsageTotals(String prompt, String hit, String completion) {
+  String tavernInspectUsageTotals(
+    String prompt,
+    String hit,
+    String completion,
+  ) {
     return 'Masuk $prompt (cache $hit) · keluar $completion';
   }
 
@@ -27309,19 +29707,24 @@ class L10nId extends L10n {
       'Putaran ini sudah memakai habis permintaan alatnya dan berhenti di sini; dadu yang sudah dilempar tetap dihitung';
 
   @override
-  String get tavernToolFailBatch => 'Model meminta terlalu banyak alat sekaligus; batch itu tidak dijalankan';
+  String get tavernToolFailBatch =>
+      'Model meminta terlalu banyak alat sekaligus; batch itu tidak dijalankan';
 
   @override
-  String get tavernToolFailProtocol => 'Panggilan alat model salah format dan tidak dijalankan';
+  String get tavernToolFailProtocol =>
+      'Panggilan alat model salah format dan tidak dijalankan';
 
   @override
-  String get tavernToolFailSnapshot => 'Balasan model ini tidak dapat dilanjutkan dengan alat, jadi berhenti di sini';
+  String get tavernToolFailSnapshot =>
+      'Balasan model ini tidak dapat dilanjutkan dengan alat, jadi berhenti di sini';
 
   @override
-  String get tavernToolFailReceipt => 'Hasil alat tidak dapat disimpan; periksa putaran ini lagi sebentar lagi';
+  String get tavernToolFailReceipt =>
+      'Hasil alat tidak dapat disimpan; periksa putaran ini lagi sebentar lagi';
 
   @override
-  String get tavernToolFailAnchor => 'Obrolan berubah selama putaran ini, jadi tidak dilanjutkan';
+  String get tavernToolFailAnchor =>
+      'Obrolan berubah selama putaran ini, jadi tidak dilanjutkan';
 
   @override
   String get tavernToolFail => 'Terjadi kesalahan dengan alat';
@@ -27344,7 +29747,8 @@ class L10nId extends L10n {
   String get tavernDiceForget => 'Lepaskan';
 
   @override
-  String get tavernDiceBusy => 'Sedang sibuk; lempar setelah putaran ini ditulis';
+  String get tavernDiceBusy =>
+      'Sedang sibuk; lempar setelah putaran ini ditulis';
 
   @override
   String get tavernDiceOff => 'Dadu dimatikan di pengaturan tavern';
@@ -27385,13 +29789,16 @@ class L10nId extends L10n {
   String get tavernChannelNameHint => 'Kosongkan untuk memakai alamat';
 
   @override
-  String get tavernChannelBaseUrlInvalid => 'Diawali dengan http:// atau https://';
+  String get tavernChannelBaseUrlInvalid =>
+      'Diawali dengan http:// atau https://';
 
   @override
-  String get tavernChannelKeyOptional => 'Server lokal tanpa kunci boleh dikosongkan';
+  String get tavernChannelKeyOptional =>
+      'Server lokal tanpa kunci boleh dikosongkan';
 
   @override
-  String get tavernChannelKeyKept => 'Kunci sudah disimpan; kosongkan untuk mempertahankannya';
+  String get tavernChannelKeyKept =>
+      'Kunci sudah disimpan; kosongkan untuk mempertahankannya';
 
   @override
   String get tavernChannelFetchModels => 'Ambil daftar';
@@ -27405,10 +29812,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernChannelNoModels => 'Layanan ini tidak mencantumkan model. Ketik nama model.';
+  String get tavernChannelNoModels =>
+      'Layanan ini tidak mencantumkan model. Ketik nama model.';
 
   @override
-  String get tavernChannelModelHint => 'Nama model yang diberikan penyedia Anda';
+  String get tavernChannelModelHint =>
+      'Nama model yang diberikan penyedia Anda';
 
   @override
   String get tavernChannelModelMissing => 'Masukkan nama model';
@@ -27435,7 +29844,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernChannelDeleteMessage => 'Kuncinya juga ikut dihapus. Jika sedang dipakai, DeepSeek mengambil alih.';
+  String get tavernChannelDeleteMessage =>
+      'Kuncinya juga ikut dihapus. Jika sedang dipakai, DeepSeek mengambil alih.';
 
   @override
   String get tavernChannelCopyFromApp => 'Salin dari kanal aplikasi';
@@ -27479,19 +29889,22 @@ class L10nId extends L10n {
       'Satu per baris, sebagai “Nama: nilai”. Disimpan di penyimpanan aman ponsel ini, seperti kunci.';
 
   @override
-  String get tavernChannelHeadersInvalid => 'Tulis setiap baris sebagai “Nama: nilai”';
+  String get tavernChannelHeadersInvalid =>
+      'Tulis setiap baris sebagai “Nama: nilai”';
 
   @override
   String get tavernAuxiliary => 'Model pembantu';
 
   @override
-  String get tavernAuxiliaryNote => 'Digunakan untuk sutradara, memilih siapa yang bicara di grup, dan rahasia';
+  String get tavernAuxiliaryNote =>
+      'Digunakan untuk sutradara, memilih siapa yang bicara di grup, dan rahasia';
 
   @override
   String get tavernAuxiliaryAuto => 'Otomatis';
 
   @override
-  String get tavernAuxiliaryAutoNote => 'Mengikuti kanal utama: Flash di DeepSeek, model yang sama di tempat lain';
+  String get tavernAuxiliaryAutoNote =>
+      'Mengikuti kanal utama: Flash di DeepSeek, model yang sama di tempat lain';
 
   @override
   String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
@@ -27506,7 +29919,8 @@ class L10nId extends L10n {
   String get tavernDrafts => 'Draf';
 
   @override
-  String get tavernDraftsSubtitle => 'Perubahan menunggu di draf sampai Anda memilih apa yang masuk ke yang asli';
+  String get tavernDraftsSubtitle =>
+      'Perubahan menunggu di draf sampai Anda memilih apa yang masuk ke yang asli';
 
   @override
   String get tavernDraftsForCard => 'Ubah kartu ini dengan AI';
@@ -27515,7 +29929,8 @@ class L10nId extends L10n {
   String get tavernDraftsEmpty => 'Belum ada draf';
 
   @override
-  String get tavernDraftsEmptyOwn => 'Mulai draf dan beri tahu AI cara mengubah kartu ini.';
+  String get tavernDraftsEmptyOwn =>
+      'Mulai draf dan beri tahu AI cara mengubah kartu ini.';
 
   @override
   String get tavernDraftsEmptyAll =>
@@ -27564,7 +29979,8 @@ class L10nId extends L10n {
   String get tavernDraftNoChanges => 'Belum ada perubahan';
 
   @override
-  String get tavernDraftNoChangesHint => 'Beri tahu AI di bawah apa yang ingin diubah';
+  String get tavernDraftNoChangesHint =>
+      'Beri tahu AI di bawah apa yang ingin diubah';
 
   @override
   String get tavernDraftBefore => 'Sebelumnya';
@@ -27604,7 +30020,8 @@ class L10nId extends L10n {
   String get tavernDraftChecked => 'Diperiksa: tidak ada yang ditemukan';
 
   @override
-  String get tavernDraftCannotApply => 'Draf regex dan preset dapat dipratinjau, belum dapat diterapkan';
+  String get tavernDraftCannotApply =>
+      'Draf regex dan preset dapat dipratinjau, belum dapat diterapkan';
 
   @override
   String tavernDraftApplied(String name) {
@@ -27612,7 +30029,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernDraftNoChange => 'Sama seperti sekarang: tidak ada yang diubah';
+  String get tavernDraftNoChange =>
+      'Sama seperti sekarang: tidak ada yang diubah';
 
   @override
   String tavernDraftNotApplied(String reason) {
@@ -27620,7 +30038,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernDraftUnconfirmed => 'Penulisan belum dikonfirmasi. Jangan ulangi; periksa riwayat sebentar lagi.';
+  String get tavernDraftUnconfirmed =>
+      'Penulisan belum dikonfirmasi. Jangan ulangi; periksa riwayat sebentar lagi.';
 
   @override
   String tavernDraftApplyUnknown(String reason) {
@@ -27636,10 +30055,12 @@ class L10nId extends L10n {
   String get tavernDraftCatchUp => 'Lanjutkan dari sekarang';
 
   @override
-  String get tavernDraftChangedMeanwhile => 'Draf baru saja berubah; dimuat ulang';
+  String get tavernDraftChangedMeanwhile =>
+      'Draf baru saja berubah; dimuat ulang';
 
   @override
-  String get tavernDraftPending => 'Penulisan terakhir belum dikonfirmasi; belum dapat diterapkan lagi';
+  String get tavernDraftPending =>
+      'Penulisan terakhir belum dikonfirmasi; belum dapat diterapkan lagi';
 
   @override
   String get tavernDraftDelete => 'Hapus draf';
@@ -27648,10 +30069,12 @@ class L10nId extends L10n {
   String get tavernDraftDeleteTitle => 'Hapus draf ini?';
 
   @override
-  String get tavernDraftDeleteBody => 'Hanya draf yang hilang; yang sudah diterapkan tetap ada.';
+  String get tavernDraftDeleteBody =>
+      'Hanya draf yang hilang; yang sudah diterapkan tetap ada.';
 
   @override
-  String get tavernDraftAskHint => 'Apa yang ingin diubah? mis. sapaan yang lebih dingin';
+  String get tavernDraftAskHint =>
+      'Apa yang ingin diubah? mis. sapaan yang lebih dingin';
 
   @override
   String get tavernDraftAiSend => 'Minta AI';
@@ -27666,7 +30089,8 @@ class L10nId extends L10n {
   String get tavernDraftAiRunning => 'Sedang bekerja…';
 
   @override
-  String get tavernDraftAiDone => 'Selesai: perubahan ada di atas; pilih dan terapkan';
+  String get tavernDraftAiDone =>
+      'Selesai: perubahan ada di atas; pilih dan terapkan';
 
   @override
   String get tavernDraftAiStopped => 'Dihentikan';
@@ -27675,7 +30099,8 @@ class L10nId extends L10n {
   String get tavernDraftAiConflict => 'Draf berubah sementara itu; AI berhenti';
 
   @override
-  String get tavernDraftAiBudget => 'Empat permintaan terpakai; berhenti di sini';
+  String get tavernDraftAiBudget =>
+      'Empat permintaan terpakai; berhenti di sini';
 
   @override
   String get tavernDraftAiFailed => 'Terjadi kesalahan';
@@ -27754,10 +30179,12 @@ class L10nId extends L10n {
   String get tavernDraftPromptComplete => 'Prompt';
 
   @override
-  String get tavernDraftPromptUnsupported => 'Sebagian kartu ini tidak dapat dirakit secara setia dalam pratinjau';
+  String get tavernDraftPromptUnsupported =>
+      'Sebagian kartu ini tidak dapat dirakit secara setia dalam pratinjau';
 
   @override
-  String get tavernDraftPromptNote => 'Skrip kartu tidak berjalan dalam pratinjau.';
+  String get tavernDraftPromptNote =>
+      'Skrip kartu tidak berjalan dalam pratinjau.';
 
   @override
   String tavernDraftUsagePartial(String prompt, String completion) {
@@ -27768,10 +30195,12 @@ class L10nId extends L10n {
   String get tavernDraftTrial => 'Coba';
 
   @override
-  String get tavernDraftTrialSubtitle => 'Beberapa baris dengan draf di obrolan sendiri; obrolan nyata tidak tersentuh';
+  String get tavernDraftTrialSubtitle =>
+      'Beberapa baris dengan draf di obrolan sendiri; obrolan nyata tidak tersentuh';
 
   @override
-  String get tavernDraftTrialNote => 'Model benar-benar diminta dan ditagih sesuai penggunaan; maksimal empat baris.';
+  String get tavernDraftTrialNote =>
+      'Model benar-benar diminta dan ditagih sesuai penggunaan; maksimal empat baris.';
 
   @override
   String tavernDraftTrialLine(int n) {
@@ -27797,7 +30226,8 @@ class L10nId extends L10n {
   String get tavernImportFromDeepSeek => 'Bawa dari DeepSeek';
 
   @override
-  String get tavernImportFromDeepSeekSubtitle => 'Pilih ZIP yang diekspor di pengaturan DeepSeek';
+  String get tavernImportFromDeepSeekSubtitle =>
+      'Pilih ZIP yang diekspor di pengaturan DeepSeek';
 
   @override
   String get tavernDeepSeekTitle => 'Bawa obrolan dari DeepSeek';
@@ -27835,7 +30265,8 @@ class L10nId extends L10n {
   String get tavernDeepSeekNotExport => 'Ini bukan ekspor obrolan DeepSeek';
 
   @override
-  String get tavernDeepSeekNotExportMessage => 'Pilih ZIP yang diberikan DeepSeek saat Anda mengekspor semua obrolan';
+  String get tavernDeepSeekNotExportMessage =>
+      'Pilih ZIP yang diberikan DeepSeek saat Anda mengekspor semua obrolan';
 
   @override
   String get tavernDeepSeekFailed => 'Tidak dapat membawanya; coba lagi';
@@ -27857,7 +30288,8 @@ class L10nId extends L10n {
   String get tavernPacks => 'Paket gameplay';
 
   @override
-  String get tavernPacksSubtitle => 'Paket berlaku setelah ditambahkan secara global, ke karakter, atau ke obrolan.';
+  String get tavernPacksSubtitle =>
+      'Paket berlaku setelah ditambahkan secara global, ke karakter, atau ke obrolan.';
 
   @override
   String get tavernPacksEmpty => 'Belum ada paket gameplay';
@@ -27905,7 +30337,8 @@ class L10nId extends L10n {
   String get tavernPackScopeChat => 'Paket obrolan ini';
 
   @override
-  String get tavernPackForCardSubtitle => 'Dipakai semua obrolan dengan kartu ini';
+  String get tavernPackForCardSubtitle =>
+      'Dipakai semua obrolan dengan kartu ini';
 
   @override
   String get tavernPackBindingsSubtitle =>
@@ -27922,7 +30355,8 @@ class L10nId extends L10n {
   String get tavernPackUnsaved => 'Belum disimpan';
 
   @override
-  String get tavernPackResetPending => 'Status sekali pakai direset saat disimpan';
+  String get tavernPackResetPending =>
+      'Status sekali pakai direset saat disimpan';
 
   @override
   String tavernPackCastMappedCount(int n) {
@@ -27965,13 +30399,15 @@ class L10nId extends L10n {
   String get tavernPackAddGlobal => 'Aktifkan di semua tempat';
 
   @override
-  String get tavernPackAddNote => 'Untuk satu karakter atau obrolan: tambahkan di halaman karakter atau panel panggung';
+  String get tavernPackAddNote =>
+      'Untuk satu karakter atau obrolan: tambahkan di halaman karakter atau panel panggung';
 
   @override
   String get tavernPackCast => 'Karakter';
 
   @override
-  String get tavernPackCastNote => 'Mengimpor membuat karakter baru; kartu aslinya tidak berubah.';
+  String get tavernPackCastNote =>
+      'Mengimpor membuat karakter baru; kartu aslinya tidak berubah.';
 
   @override
   String get tavernPackCastFromCard => 'Kartu karakter lengkap';
@@ -27994,7 +30430,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernPackCastNotAdopted => 'Tidak ada karakter yang dibuat kali ini';
+  String get tavernPackCastNotAdopted =>
+      'Tidak ada karakter yang dibuat kali ini';
 
   @override
   String tavernPackCastUnknown(String state) {
@@ -28044,7 +30481,8 @@ class L10nId extends L10n {
   String get tavernPackPreview => 'Pratinjau';
 
   @override
-  String get tavernPackPreviewSubtitle => 'Digabung dengan perubahan saat ini; tidak ada yang disimpan atau dijalankan';
+  String get tavernPackPreviewSubtitle =>
+      'Digabung dengan perubahan saat ini; tidak ada yang disimpan atau dijalankan';
 
   @override
   String get tavernPackPreviewSources => 'Sumber';
@@ -28066,16 +30504,20 @@ class L10nId extends L10n {
       'Hanya baca: tidak ada binding yang disimpan, variabel tidak disiapkan, model tidak diminta.';
 
   @override
-  String get tavernPackStateUnavailable => 'Obrolan ini belum punya status yang bisa diperiksa';
+  String get tavernPackStateUnavailable =>
+      'Obrolan ini belum punya status yang bisa diperiksa';
 
   @override
-  String get tavernPackStateNotValidated => 'Nilai saat ini tidak divalidasi kali ini; lihat definisi dan konflik';
+  String get tavernPackStateNotValidated =>
+      'Nilai saat ini tidak divalidasi kali ini; lihat definisi dan konflik';
 
   @override
-  String get tavernPackStateValid => 'Nilai saat ini sesuai definisi hasil gabungan';
+  String get tavernPackStateValid =>
+      'Nilai saat ini sesuai definisi hasil gabungan';
 
   @override
-  String get tavernPackStateInvalid => 'Nilai saat ini tidak sesuai definisi hasil gabungan';
+  String get tavernPackStateInvalid =>
+      'Nilai saat ini tidak sesuai definisi hasil gabungan';
 
   @override
   String get tavernPackStateMissing => 'Obrolan ini tidak punya nilai tersebut';
@@ -28084,10 +30526,12 @@ class L10nId extends L10n {
   String get tavernPackCardExport => 'Ekspor dengan paket';
 
   @override
-  String get tavernPackCardExportMenuSubtitle => 'Gabungkan sumber daya paket pilihan ke dalam kartu';
+  String get tavernPackCardExportMenuSubtitle =>
+      'Gabungkan sumber daya paket pilihan ke dalam kartu';
 
   @override
-  String get tavernPackCardExportSubtitle => 'Pratinjau dulu; ekspor setelah tidak ada yang menghalangi';
+  String get tavernPackCardExportSubtitle =>
+      'Pratinjau dulu; ekspor setelah tidak ada yang menghalangi';
 
   @override
   String get tavernPackExportFormat => 'Format';
@@ -28135,48 +30579,58 @@ class L10nId extends L10n {
   String get tavernPackDraftRoots => 'Jalur status yang disertakan';
 
   @override
-  String get tavernPackDraftRootsHint => 'mis. /hp /items; kosongkan untuk semuanya';
+  String get tavernPackDraftRootsHint =>
+      'mis. /hp /items; kosongkan untuk semuanya';
 
   @override
   String get tavernPackInstallMade => 'Pasang di sini';
 
   @override
-  String get tavernPackCommitted => 'Perubahan berlaku, tetapi pemberitahuan berikutnya gagal';
+  String get tavernPackCommitted =>
+      'Perubahan berlaku, tetapi pemberitahuan berikutnya gagal';
 
   @override
-  String get tavernPackVersionConflict => 'ID dan versi paket ini sudah punya isi berbeda; gunakan nama versi baru';
+  String get tavernPackVersionConflict =>
+      'ID dan versi paket ini sudah punya isi berbeda; gunakan nama versi baru';
 
   @override
   String get tavernPackRevisionConflict =>
       'Diubah di tempat lain. Sudah dimuat ulang: silakan lakukan perubahan ini lagi';
 
   @override
-  String get tavernPackOperationConflict => 'ID operasi ini sudah pernah dipakai; silakan lakukan lagi';
+  String get tavernPackOperationConflict =>
+      'ID operasi ini sudah pernah dipakai; silakan lakukan lagi';
 
   @override
   String get tavernPackVersionNotFound => 'Versi tidak ditemukan';
 
   @override
-  String get tavernPackVersionRemoved => 'Versi ini sudah ditarik dan tidak bisa dipilih lagi';
+  String get tavernPackVersionRemoved =>
+      'Versi ini sudah ditarik dan tidak bisa dipilih lagi';
 
   @override
   String get tavernPackTimerConflict =>
       'Pemutakhiran ini mengubah pengaturan sticky atau cooldown: reset status sekali pakai bersamaan, atau tambahkan instance baru';
 
   @override
-  String get tavernPackTargetGone => 'Karakter, obrolan, atau binding sudah tidak ada';
+  String get tavernPackTargetGone =>
+      'Karakter, obrolan, atau binding sudah tidak ada';
 
   @override
-  String get tavernPackAuthorityConflict => 'Sumber karakter berubah; muat ulang lalu konfirmasi lagi';
+  String get tavernPackAuthorityConflict =>
+      'Sumber karakter berubah; muat ulang lalu konfirmasi lagi';
 
   @override
-  String get tavernPackCastUnproven => 'Tidak bisa memastikan karakter ini diimpor dari paket ini';
+  String get tavernPackCastUnproven =>
+      'Tidak bisa memastikan karakter ini diimpor dari paket ini';
 
   @override
-  String get tavernPackCastOtherVersion => 'Karakter yang tertaut berasal dari versi lain paket ini';
+  String get tavernPackCastOtherVersion =>
+      'Karakter yang tertaut berasal dari versi lain paket ini';
 
   @override
-  String get tavernPackExportChanged => 'Sumber atau opsi ekspor berubah; pratinjau lagi';
+  String get tavernPackExportChanged =>
+      'Sumber atau opsi ekspor berubah; pratinjau lagi';
 
   @override
   String get tavernScripts => 'Pustaka skrip';
@@ -28235,7 +30689,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get tavernScriptDeleteMessage => 'Variabel dan tombolnya ikut terhapus. Tidak bisa dikembalikan.';
+  String get tavernScriptDeleteMessage =>
+      'Variabel dan tombolnya ikut terhapus. Tidak bisa dikembalikan.';
 
   @override
   String get tavernChatScripts => 'Skrip';
@@ -28309,37 +30764,43 @@ class L10nId extends L10n {
   String get updateUpToDate => 'Sudah menggunakan versi terbaru';
 
   @override
-  String get updateCheckUnavailable => 'Tidak dapat memeriksa pembaruan sekarang. Coba lagi nanti.';
+  String get updateCheckUnavailable =>
+      'Tidak dapat memeriksa pembaruan sekarang. Coba lagi nanti.';
 
   @override
   String get updateDownloadInterrupted => 'Unduhan terputus';
 
   @override
-  String get updateDownloadInterruptedMessage => 'Jaringan terputus atau terlalu lambat. Coba lagi untuk melanjutkan.';
+  String get updateDownloadInterruptedMessage =>
+      'Jaringan terputus atau terlalu lambat. Coba lagi untuk melanjutkan.';
 
   @override
   String get updateDownloadUnavailable => 'Tautan unduhan tidak tersedia';
 
   @override
-  String get updateDownloadUnavailableMessage => 'Coba lagi nanti, atau unduh dari halaman rilis.';
+  String get updateDownloadUnavailableMessage =>
+      'Coba lagi nanti, atau unduh dari halaman rilis.';
 
   @override
   String get updateChecksumFailed => 'Verifikasi paket gagal';
 
   @override
-  String get updateChecksumFailedMessage => 'File tidak sesuai dengan rilis dan sudah dihapus. Coba lagi.';
+  String get updateChecksumFailedMessage =>
+      'File tidak sesuai dengan rilis dan sudah dihapus. Coba lagi.';
 
   @override
   String get updateChecksumMissing => 'Informasi verifikasi tidak ada';
 
   @override
-  String get updateChecksumMissingMessage => 'Demi keamanan, unduh dari halaman rilis untuk memasangnya.';
+  String get updateChecksumMissingMessage =>
+      'Demi keamanan, unduh dari halaman rilis untuk memasangnya.';
 
   @override
   String get updateStorageWriteFailed => 'Gagal menyimpan paket';
 
   @override
-  String get updateStorageWriteFailedMessage => 'Penyimpanan mungkin penuh. Kosongkan ruang dan coba lagi.';
+  String get updateStorageWriteFailedMessage =>
+      'Penyimpanan mungkin penuh. Kosongkan ruang dan coba lagi.';
 
   @override
   String get updateFreeSpaceRetry => 'Kosongkan ruang dan coba lagi.';
@@ -28360,7 +30821,8 @@ class L10nId extends L10n {
   String get updateInstallCancelled => 'Pemasangan dibatalkan';
 
   @override
-  String get updateInstallCancelledMessage => 'Paket sudah disimpan. Anda dapat memasangnya kapan saja.';
+  String get updateInstallCancelledMessage =>
+      'Paket sudah disimpan. Anda dapat memasangnya kapan saja.';
 
   @override
   String get updateInstallUnconfirmed => 'Hasil pemasangan belum terkonfirmasi';
@@ -28380,13 +30842,15 @@ class L10nId extends L10n {
   String get updateWrongPackage => 'Ini bukan paket DSH';
 
   @override
-  String get updateWrongPackageMessage => 'File yang terunduh salah dan sudah dihapus. Coba lagi nanti.';
+  String get updateWrongPackageMessage =>
+      'File yang terunduh salah dan sudah dihapus. Coba lagi nanti.';
 
   @override
   String get updateDowngradeBlocked => 'Tidak dapat memasang versi lebih lama';
 
   @override
-  String get updateDowngradeBlockedMessage => 'DSH di ponsel Anda lebih baru daripada paket ini.';
+  String get updateDowngradeBlockedMessage =>
+      'DSH di ponsel Anda lebih baru daripada paket ini.';
 
   @override
   String get updateIncompatible => 'Tidak kompatibel dengan ponsel ini';
@@ -28412,7 +30876,8 @@ class L10nId extends L10n {
   String get updateInstallIncomplete => 'Pemasangan tidak selesai';
 
   @override
-  String get updateInstallIncompleteMessage => 'Coba lagi, atau unduh dari halaman rilis.';
+  String get updateInstallIncompleteMessage =>
+      'Coba lagi, atau unduh dari halaman rilis.';
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
@@ -28454,19 +30919,22 @@ class L10nId extends L10n {
   }
 
   @override
-  String get updateDownloadInBackgroundNote => 'Unduhan berlanjut setelah jendela ini ditutup';
+  String get updateDownloadInBackgroundNote =>
+      'Unduhan berlanjut setelah jendela ini ditutup';
 
   @override
   String get updateVerifyingPackage => 'Memverifikasi paket…';
 
   @override
-  String get updateVerifyingPackageNote => 'Memeriksa kesesuaian file dengan rilis';
+  String get updateVerifyingPackageNote =>
+      'Memeriksa kesesuaian file dengan rilis';
 
   @override
   String get updateInstalling => 'Memasang…';
 
   @override
-  String get updateConfirmInstallNote => 'Konfirmasi pemasangan di prompt sistem';
+  String get updateConfirmInstallNote =>
+      'Konfirmasi pemasangan di prompt sistem';
 
   @override
   String get updatePackageDownloaded => 'Paket terunduh';
@@ -28538,7 +31006,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get updateNoPackage => 'Belum ada paket untuk rilis ini. Periksa halaman rilis.';
+  String get updateNoPackage =>
+      'Belum ada paket untuk rilis ini. Periksa halaman rilis.';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -28556,14 +31025,16 @@ class L10nId extends L10n {
       'Sakelar ini hanya mengontrol statistik milik dsh-go: jumlah penggunaan fitur (termasuk pesan tavern, kunjungan ruang pendamping, dan panggilan suara), jumlah token yang dilaporkan balasan model, versi, merek dan model ponsel, serta versi sistem. Tidak mencakup obrolan, kartu karakter, file, atau akun, dan tidak mengontrol statistik Google ML Kit SDK.';
 
   @override
-  String get usageNoticeBody => 'Tanpa obrolan atau info pribadi.\nMatikan kapan saja.';
+  String get usageNoticeBody =>
+      'Tanpa obrolan atau info pribadi.\nMatikan kapan saja.';
 
   @override
   String get usageUpgradeNotice =>
       'Baru: statistik penggunaan anonim, untuk membantu meningkatkan DSH Go.\nTanpa obrolan atau info pribadi.';
 
   @override
-  String get usageV4Welcome => 'Penggunaan harian dan jumlah token. Tanpa obrolan. Matikan kapan saja.';
+  String get usageV4Welcome =>
+      'Penggunaan harian dan jumlah token. Tanpa obrolan. Matikan kapan saja.';
 
   @override
   String get usageV4Notice =>
@@ -28616,13 +31087,23 @@ class L10nId extends L10n {
 
   @override
   String viewArtifactLines(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return 'File besar. Menampilkan $_temp0 pertama';
   }
 
   @override
   String viewArtifactRows(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris',
+      one: '1 baris',
+    );
     return 'Menampilkan $_temp0 pertama';
   }
 
@@ -28653,11 +31134,17 @@ class L10nId extends L10n {
   String get viewArtifactPhoneOpen => 'Buka di aplikasi di ponsel ini';
 
   @override
-  String get viewArtifactPdfFailed => 'PDF ini tidak dapat dibuka. Coba aplikasi lain.';
+  String get viewArtifactPdfFailed =>
+      'PDF ini tidak dapat dibuka. Coba aplikasi lain.';
 
   @override
   String viewArtifactPages(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count halaman', one: '1 halaman');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halaman',
+      one: '1 halaman',
+    );
     return '$_temp0';
   }
 
@@ -28667,7 +31154,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewBalanceInvalidKey => 'Kunci tidak valid. Saldo tidak dapat diperiksa.';
+  String get viewBalanceInvalidKey =>
+      'Kunci tidak valid. Saldo tidak dapat diperiksa.';
 
   @override
   String get viewBalancePrefix => 'Saldo ';
@@ -28685,10 +31173,12 @@ class L10nId extends L10n {
   String get viewBalanceTitle => 'Saldo DeepSeek';
 
   @override
-  String get viewBalanceKeyRequired => 'Masukkan kunci API untuk memeriksa saldo';
+  String get viewBalanceKeyRequired =>
+      'Masukkan kunci API untuk memeriksa saldo';
 
   @override
-  String get viewBalanceKeyInvalid => 'Kunci API tidak valid. Saldo tidak dapat diperiksa.';
+  String get viewBalanceKeyInvalid =>
+      'Kunci API tidak valid. Saldo tidak dapat diperiksa.';
 
   @override
   String viewBalancePaid(String value) {
@@ -28716,7 +31206,8 @@ class L10nId extends L10n {
   String get viewBalanceNoAlert => 'Nonaktif';
 
   @override
-  String get viewBalanceBannerHidden => 'Pemberitahuan saldo disembunyikan sampai DSH Go dimulai ulang';
+  String get viewBalanceBannerHidden =>
+      'Pemberitahuan saldo disembunyikan sampai DSH Go dimulai ulang';
 
   @override
   String get viewBalanceTurnOff => 'Matikan';
@@ -28741,7 +31232,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewBalanceModelDisabled => 'Saldo tidak cukup. Model dinonaktifkan.';
+  String get viewBalanceModelDisabled =>
+      'Saldo tidak cukup. Model dinonaktifkan.';
 
   @override
   String get viewBalanceRestore => 'Isi saldo untuk melanjutkan';
@@ -28787,8 +31279,18 @@ class L10nId extends L10n {
 
   @override
   String viewUiBytesLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first byte', one: 'byte kedua');
-    String _temp1 = intl.Intl.pluralLogic(second, locale: localeName, other: '$second byte', one: 'byte kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first byte',
+      one: 'byte kedua',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      second,
+      locale: localeName,
+      other: '$second byte',
+      one: 'byte kedua',
+    );
     return 'Tampilan berukuran $_temp0, melebihi batas $_temp1';
   }
 
@@ -28842,7 +31344,12 @@ class L10nId extends L10n {
 
   @override
   String viewUiNodeLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first komponen', one: 'komponen kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first komponen',
+      one: 'komponen kedua',
+    );
     String _temp1 = intl.Intl.pluralLogic(
       second,
       locale: localeName,
@@ -28854,7 +31361,12 @@ class L10nId extends L10n {
 
   @override
   String viewUiChildLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first item', one: 'item kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first item',
+      one: 'item kedua',
+    );
     String _temp1 = intl.Intl.pluralLogic(
       second,
       locale: localeName,
@@ -28869,7 +31381,12 @@ class L10nId extends L10n {
 
   @override
   String viewUiTextLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first karakter', one: 'karakter kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first karakter',
+      one: 'karakter kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
@@ -28899,17 +31416,28 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewUiExpectedCategories => 'Diharapkan larik label yang tidak kosong';
+  String get viewUiExpectedCategories =>
+      'Diharapkan larik label yang tidak kosong';
 
   @override
   String viewUiCategoryLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first kategori', one: 'kategori kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first kategori',
+      one: 'kategori kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String viewUiFirstPoints(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit titik', one: '1 titik');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit titik',
+      one: '1 titik',
+    );
     return 'Hanya menampilkan $_temp0 pertama';
   }
 
@@ -28923,8 +31451,18 @@ class L10nId extends L10n {
 
   @override
   String viewUiValuesCategories(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first nilai', one: 'nilai kedua');
-    String _temp1 = intl.Intl.pluralLogic(second, locale: localeName, other: '$second kategori', one: 'kategori kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first nilai',
+      one: 'nilai kedua',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      second,
+      locale: localeName,
+      other: '$second kategori',
+      one: 'kategori kedua',
+    );
     return '$_temp0 untuk $_temp1; nilai lebih dibuang, nilai kurang dibiarkan kosong';
   }
 
@@ -28958,13 +31496,23 @@ class L10nId extends L10n {
 
   @override
   String viewUiSeriesLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first seri', one: 'seri kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first seri',
+      one: 'seri kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String viewUiFirstSeriesCount(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit seri', one: '1 seri');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit seri',
+      one: '1 seri',
+    );
     return 'Hanya menampilkan $_temp0 pertama';
   }
 
@@ -28983,13 +31531,23 @@ class L10nId extends L10n {
 
   @override
   String viewUiItemLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first item', one: 'item kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first item',
+      one: 'item kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String viewUiFirstItems(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit item', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit item',
+      one: '1 item',
+    );
     return 'Hanya menampilkan $_temp0 pertama';
   }
 
@@ -28999,11 +31557,17 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewUiSkippedItemLabel => 'Diharapkan string tidak kosong; item dilewati';
+  String get viewUiSkippedItemLabel =>
+      'Diharapkan string tidak kosong; item dilewati';
 
   @override
   String viewUiRowLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first baris', one: 'baris kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first baris',
+      one: 'baris kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
@@ -29015,7 +31579,12 @@ class L10nId extends L10n {
 
   @override
   String viewUiFirstRows(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit baris', one: '1 baris');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit baris',
+      one: '1 baris',
+    );
     return 'Hanya menampilkan $_temp0 pertama per item';
   }
 
@@ -29026,13 +31595,23 @@ class L10nId extends L10n {
 
   @override
   String viewUiStepLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first langkah', one: 'langkah kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first langkah',
+      one: 'langkah kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String viewUiFirstSteps(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit langkah', one: '1 langkah');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit langkah',
+      one: '1 langkah',
+    );
     return 'Dipotong: hanya menampilkan $_temp0 pertama';
   }
 
@@ -29061,13 +31640,23 @@ class L10nId extends L10n {
 
   @override
   String viewUiOptionLimit(int first, int second) {
-    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first opsi', one: 'opsi kedua');
+    String _temp0 = intl.Intl.pluralLogic(
+      first,
+      locale: localeName,
+      other: '$first opsi',
+      one: 'opsi kedua',
+    );
     return '$_temp0, melebihi batas $second';
   }
 
   @override
   String viewUiFirstOptions(int limit) {
-    String _temp0 = intl.Intl.pluralLogic(limit, locale: localeName, other: '$limit opsi', one: '1 opsi');
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit opsi',
+      one: '1 opsi',
+    );
     return 'Dipotong: hanya menampilkan $_temp0 pertama';
   }
 
@@ -29090,7 +31679,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewUiSummaryInvalid => '[Tampilan] (kesalahan format, tidak dapat ditampilkan)';
+  String get viewUiSummaryInvalid =>
+      '[Tampilan] (kesalahan format, tidak dapat ditampilkan)';
 
   @override
   String viewUiSummaryText(String value) {
@@ -29209,7 +31799,8 @@ class L10nId extends L10n {
   String get viewSuggestNode => 'Proyek baru';
 
   @override
-  String get viewSuggestNodePrompt => 'Buat proyek Node.js di ruang kerja dengan TypeScript dan unit test minimal.';
+  String get viewSuggestNodePrompt =>
+      'Buat proyek Node.js di ruang kerja dengan TypeScript dan unit test minimal.';
 
   @override
   String get viewSuggestGit => 'Jelaskan Git';
@@ -29239,98 +31830,127 @@ class L10nId extends L10n {
   }
 
   @override
-  String get viewTipSteer => 'Saat bekerja, tahan Send untuk mengarahkan, mengantre, atau menyela';
+  String get viewTipSteer =>
+      'Saat bekerja, tahan Send untuk mengarahkan, mengantre, atau menyela';
 
   @override
-  String get viewTipMidRun => 'Anda bisa mengirim pesan saat proses berjalan — dibaca pada langkah berikutnya';
+  String get viewTipMidRun =>
+      'Anda bisa mengirim pesan saat proses berjalan — dibaca pada langkah berikutnya';
 
   @override
-  String get viewTipSlash => 'Ketik / untuk perintah: ringkas konteks, ganti model, dan lain-lain';
+  String get viewTipSlash =>
+      'Ketik / untuk perintah: ringkas konteks, ganti model, dan lain-lain';
 
   @override
-  String get viewTipMention => 'Ketik @ untuk merujuk file ruang kerja atau obrolan lain';
+  String get viewTipMention =>
+      'Ketik @ untuk merujuk file ruang kerja atau obrolan lain';
 
   @override
-  String get viewTipReplyMenu => 'Tahan balasan untuk menyalin, mengutip, atau membuat ulang';
+  String get viewTipReplyMenu =>
+      'Tahan balasan untuk menyalin, mengutip, atau membuat ulang';
 
   @override
-  String get viewTipEditResend => 'Tahan pesan Anda sendiri untuk mengubah dan mengirim ulang — yang asli tetap ada';
+  String get viewTipEditResend =>
+      'Tahan pesan Anda sendiri untuk mengubah dan mengirim ulang — yang asli tetap ada';
 
   @override
-  String get viewTipQuote => 'Pilih bagian balasan lalu ketuk Kutip untuk bertanya hanya tentang bagian itu';
+  String get viewTipQuote =>
+      'Pilih bagian balasan lalu ketuk Kutip untuk bertanya hanya tentang bagian itu';
 
   @override
-  String get viewTipTitleDetails => 'Ketuk judul obrolan untuk melihat perubahan, file, dan terminal';
+  String get viewTipTitleDetails =>
+      'Ketuk judul obrolan untuk melihat perubahan, file, dan terminal';
 
   @override
-  String get viewTipContextRing => 'Lingkaran di dekat Send menunjukkan pemakaian konteks — ketuk untuk detail';
+  String get viewTipContextRing =>
+      'Lingkaran di dekat Send menunjukkan pemakaian konteks — ketuk untuk detail';
 
   @override
-  String get viewTipDrawerMenu => 'Tahan obrolan di bilah samping untuk menyematkan, mengubah nama, atau mengarsipkan';
+  String get viewTipDrawerMenu =>
+      'Tahan obrolan di bilah samping untuk menyematkan, mengubah nama, atau mengarsipkan';
 
   @override
-  String get viewTipSearch => 'Di host yang mendukung, pencarian obrolan mencocokkan isi pesan, bukan hanya judul';
+  String get viewTipSearch =>
+      'Di host yang mendukung, pencarian obrolan mencocokkan isi pesan, bukan hanya judul';
 
   @override
-  String get viewTipSettingsSearch => 'Tahan Pengaturan di bilah samping untuk mencari pengaturan';
+  String get viewTipSettingsSearch =>
+      'Tahan Pengaturan di bilah samping untuk mencari pengaturan';
 
   @override
-  String get viewTipQuickPanel => 'Geser obrolan ke kiri untuk membuka panel cepat';
+  String get viewTipQuickPanel =>
+      'Geser obrolan ke kiri untuk membuka panel cepat';
 
   @override
-  String get viewTipFolderNewChat => 'Tahan folder di bilah samping untuk memulai obrolan di dalamnya';
+  String get viewTipFolderNewChat =>
+      'Tahan folder di bilah samping untuk memulai obrolan di dalamnya';
 
   @override
-  String get viewTipSwitchHost => 'Ketuk nama host di bawah bilah samping untuk beralih ke DSH di komputer Anda';
+  String get viewTipSwitchHost =>
+      'Ketuk nama host di bawah bilah samping untuk beralih ke DSH di komputer Anda';
 
   @override
-  String get viewTipPasteImage => 'Tangkap layar dan stiker dari keyboard bisa langsung masuk ke kolom input';
+  String get viewTipPasteImage =>
+      'Tangkap layar dan stiker dari keyboard bisa langsung masuk ke kolom input';
 
   @override
-  String get viewTipLauncher => 'Tahan ikon aplikasi untuk bertanya lewat suara atau memulai obrolan baru';
+  String get viewTipLauncher =>
+      'Tahan ikon aplikasi untuk bertanya lewat suara atau memulai obrolan baru';
 
   @override
-  String get viewTipPetBubble => 'Saat peliharaan mengeluarkan gelembung, ketuk untuk lompat ke obrolan yang menunggu';
+  String get viewTipPetBubble =>
+      'Saat peliharaan mengeluarkan gelembung, ketuk untuk lompat ke obrolan yang menunggu';
 
   @override
-  String get viewTipPetPlay => 'Ketuk peliharaan tiga kali untuk menggelitiknya; tahan untuk menggantinya';
+  String get viewTipPetPlay =>
+      'Ketuk peliharaan tiga kali untuk menggelitiknya; tahan untuk menggantinya';
 
   @override
-  String get viewTipActivityStrip => 'Saat bekerja, ketuk strip status untuk melihat jejak lengkap putaran ini';
+  String get viewTipActivityStrip =>
+      'Saat bekerja, ketuk strip status untuk melihat jejak lengkap putaran ini';
 
   @override
   String get viewTipImageZoom =>
       'Di penampil gambar, ketuk dua kali atau cubit untuk memperbesar; tahan untuk menyimpan';
 
   @override
-  String get viewTipQueuedRecall => 'Pesan yang antre bisa ditarik kembali ke kolom input untuk diubah';
+  String get viewTipQueuedRecall =>
+      'Pesan yang antre bisa ditarik kembali ke kolom input untuk diubah';
 
   @override
-  String get viewTipKeyboard => 'Dengan keyboard: Ctrl+Enter mengirim, Esc dua kali menghentikan';
+  String get viewTipKeyboard =>
+      'Dengan keyboard: Ctrl+Enter mengirim, Esc dua kali menghentikan';
 
   @override
-  String get viewTipShareIn => 'Bagikan teks atau gambar ke DSH Go dari aplikasi lain untuk memulai obrolan baru';
+  String get viewTipShareIn =>
+      'Bagikan teks atau gambar ke DSH Go dari aplikasi lain untuk memulai obrolan baru';
 
   @override
-  String get viewTipShareSelect => 'Saat membagikan obrolan, tahan dan geser untuk memilih beberapa pesan sekaligus';
+  String get viewTipShareSelect =>
+      'Saat membagikan obrolan, tahan dan geser untuk memilih beberapa pesan sekaligus';
 
   @override
-  String get viewTipChartDrag => 'Tarik melintasi diagram dalam balasan untuk membaca tiap titik';
+  String get viewTipChartDrag =>
+      'Tarik melintasi diagram dalam balasan untuk membaca tiap titik';
 
   @override
-  String get viewTipCopyPath => 'Tahan file di kartu perubahan untuk menyalin jalannya';
+  String get viewTipCopyPath =>
+      'Tahan file di kartu perubahan untuk menyalin jalannya';
 
   @override
   String get viewTipCompanion => 'Ruang Teman ada di lembar Ganti Host';
 
   @override
-  String get viewTipAnswerInline => 'Saat AI bertanya, ketik saja jawabannya di kolom input';
+  String get viewTipAnswerInline =>
+      'Saat AI bertanya, ketik saja jawabannya di kolom input';
 
   @override
-  String get viewTipWallpaper => 'Wallpaper bisa ditarik, diperbesar, diburamkan, dan diredupkan';
+  String get viewTipWallpaper =>
+      'Wallpaper bisa ditarik, diperbesar, diburamkan, dan diredupkan';
 
   @override
-  String get viewTipModelHere => 'Pilih model, preset, dan izin di sini — hanya untuk obrolan ini';
+  String get viewTipModelHere =>
+      'Pilih model, preset, dan izin di sini — hanya untuk obrolan ini';
 
   @override
   String get viewNewChatFolder => 'Folder';
@@ -29351,7 +31971,8 @@ class L10nId extends L10n {
   String get viewNewChatChange => 'Ubah';
 
   @override
-  String get viewNewChatModesFailed => 'Gagal menetapkan preset atau izin. Pesan tidak terkirim.';
+  String get viewNewChatModesFailed =>
+      'Gagal menetapkan preset atau izin. Pesan tidak terkirim.';
 
   @override
   String get viewGreetingMorning => 'Selamat pagi';
@@ -29454,13 +32075,23 @@ class L10nId extends L10n {
 
   @override
   String viewScheduleDaysAhead(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hari', one: '1 hari');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+      one: '1 hari',
+    );
     return 'Dalam $_temp0';
   }
 
   @override
   String viewScheduleDaysOverdue(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hari', one: '1 hari');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+      one: '1 hari',
+    );
     return '$_temp0 terlambat';
   }
 
@@ -29471,7 +32102,12 @@ class L10nId extends L10n {
 
   @override
   String viewScheduleCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count otomatisasi', one: '1 otomatisasi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count otomatisasi',
+      one: '1 otomatisasi',
+    );
     return '$_temp0';
   }
 
@@ -29522,7 +32158,8 @@ class L10nId extends L10n {
   String get viewModelKeyRequired => 'Kunci API diperlukan';
 
   @override
-  String get viewModelProvidersHint => 'Mendukung DeepSeek dan penyedia model lain';
+  String get viewModelProvidersHint =>
+      'Mendukung DeepSeek dan penyedia model lain';
 
   @override
   String get viewModelEnterKey => 'Masukkan kunci API';
@@ -29534,17 +32171,24 @@ class L10nId extends L10n {
   String get viewModelNone => 'Tidak ada model tersedia';
 
   @override
-  String get viewModelKeyHint => 'Kunci mungkin tidak aktif atau sudah kedaluwarsa';
+  String get viewModelKeyHint =>
+      'Kunci mungkin tidak aktif atau sudah kedaluwarsa';
 
   @override
   String get viewModelManageProviders => 'Kelola penyedia';
 
   @override
-  String get viewContinuePrompt => 'Lanjutkan obrolan yang dilampirkan di sini:';
+  String get viewContinuePrompt =>
+      'Lanjutkan obrolan yang dilampirkan di sini:';
 
   @override
   String viewContinueRange(int first, int second, int third) {
-    String _temp0 = intl.Intl.pluralLogic(third, locale: localeName, other: '$third putaran', one: '1 putaran');
+    String _temp0 = intl.Intl.pluralLogic(
+      third,
+      locale: localeName,
+      other: '$third putaran',
+      one: '1 putaran',
+    );
     return 'Putaran $first–$second dari $_temp0';
   }
 
@@ -29558,7 +32202,12 @@ class L10nId extends L10n {
 
   @override
   String viewImageCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count gambar', one: '1 gambar');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gambar',
+      one: '1 gambar',
+    );
     return '$_temp0';
   }
 
@@ -29595,7 +32244,8 @@ class L10nId extends L10n {
   String get viewShareChat => 'Obrolan';
 
   @override
-  String get viewShareNoPermission => 'Tidak ada izin penyimpanan. Gagal menyimpan.';
+  String get viewShareNoPermission =>
+      'Tidak ada izin penyimpanan. Gagal menyimpan.';
 
   @override
   String get viewShareOpenFailed => 'Gagal membuka panel berbagi';
@@ -29613,7 +32263,12 @@ class L10nId extends L10n {
 
   @override
   String viewShareMessageCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count pesan', one: '1 pesan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pesan',
+      one: '1 pesan',
+    );
     return '$_temp0';
   }
 
@@ -29638,7 +32293,8 @@ class L10nId extends L10n {
   String get viewShareMarkdownHint => 'Teks biasa, bisa dibaca di mana saja';
 
   @override
-  String get viewShareLinkHint => 'Terenkripsi ujung ke ujung. Server tidak dapat melihat isi Anda.';
+  String get viewShareLinkHint =>
+      'Terenkripsi ujung ke ujung. Server tidak dapat melihat isi Anda.';
 
   @override
   String get viewSharePreview => 'Pratinjau';
@@ -29717,13 +32373,23 @@ class L10nId extends L10n {
 
   @override
   String viewReplaySeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dtk', one: '1 dtk');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dtk',
+      one: '1 dtk',
+    );
     return '$_temp0';
   }
 
   @override
   String viewReplayMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mnt', one: '1 mnt');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mnt',
+      one: '1 mnt',
+    );
     return '$_temp0';
   }
 
@@ -29764,7 +32430,12 @@ class L10nId extends L10n {
 
   @override
   String viewShareSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count langkah', one: '1 langkah');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+      one: '1 langkah',
+    );
     return '$_temp0';
   }
 
@@ -29832,7 +32503,12 @@ class L10nId extends L10n {
 
   @override
   String viewShareImagesMarker(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count gambar', one: '1 gambar');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gambar',
+      one: '1 gambar',
+    );
     return '[$_temp0]';
   }
 
@@ -29856,37 +32532,67 @@ class L10nId extends L10n {
 
   @override
   String viewScheduleHoursAhead(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h', one: '1 h');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count h',
+      one: '1 h',
+    );
     return 'Dalam $_temp0';
   }
 
   @override
   String viewScheduleHoursOverdue(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h', one: '1 h');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count h',
+      one: '1 h',
+    );
     return '$_temp0 terlambat';
   }
 
   @override
   String viewScheduleMinutesAhead(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mnt', one: '1 mnt');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mnt',
+      one: '1 mnt',
+    );
     return 'Dalam $_temp0';
   }
 
   @override
   String viewScheduleMinutesOverdue(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mnt', one: '1 mnt');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mnt',
+      one: '1 mnt',
+    );
     return '$_temp0 terlambat';
   }
 
   @override
   String viewScheduleSecondsAhead(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dtk', one: '1 dtk');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dtk',
+      one: '1 dtk',
+    );
     return 'Dalam $_temp0';
   }
 
   @override
   String viewScheduleSecondsOverdue(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dtk', one: '1 dtk');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dtk',
+      one: '1 dtk',
+    );
     return '$_temp0 terlambat';
   }
 
@@ -29936,14 +32642,29 @@ class L10nId extends L10n {
 
   @override
   String viewReplayHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count h', one: '1 h');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count h',
+      one: '1 h',
+    );
     return '$_temp0';
   }
 
   @override
   String viewReplayHoursMinutes(int hours, int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours h', one: '1 h');
-    String _temp1 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes mnt', one: '1 mnt');
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours h',
+      one: '1 h',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes mnt',
+      one: '1 mnt',
+    );
     return '$_temp0 $_temp1';
   }
 
@@ -30010,7 +32731,12 @@ class L10nId extends L10n {
 
   @override
   String viewScheduleCountNextLabel(int count, String when) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count otomatisasi', one: '1 otomatisasi');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count otomatisasi',
+      one: '1 otomatisasi',
+    );
     return '$_temp0, berikutnya $when';
   }
 
@@ -30041,7 +32767,11 @@ class L10nId extends L10n {
   }
 
   @override
-  String viewMetricCaptionSemantics(String label, String value, String caption) {
+  String viewMetricCaptionSemantics(
+    String label,
+    String value,
+    String caption,
+  ) {
     return '$label $value, $caption';
   }
 
@@ -30105,6 +32835,57 @@ class L10nId extends L10n {
   String get viewUiDialectNote => 'Ditampilkan di DSH Web';
 
   @override
+  String get viewShowSource => 'Lihat sumber';
+
+  @override
+  String get viewShowRendered => 'Lihat hasil render';
+
+  @override
+  String get viewPageClosed => 'Halaman ditutup';
+
+  @override
+  String get viewPreviewBackdrop => 'Ganti latar';
+
+  @override
+  String get viewAudioUnsupported =>
+      'Tidak bisa memutar audio ini langsung di perangkat ini';
+
+  @override
+  String viewZipSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file',
+      one: '1 file',
+    );
+    return '$_temp0 · $size tidak terkompresi';
+  }
+
+  @override
+  String get viewZipFilter => 'Saring file';
+
+  @override
+  String get viewZipNoMatch => 'Tidak ada file yang cocok';
+
+  @override
+  String get viewZipEmpty => 'Arsip ini kosong';
+
+  @override
+  String get viewZipUnreadable => 'Tidak bisa membaca isi arsip ini';
+
+  @override
+  String get viewZipEncrypted => 'Terenkripsi';
+
+  @override
+  String get viewAudioBack => 'Mundur 15 detik';
+
+  @override
+  String get viewAudioForward => 'Maju 15 detik';
+
+  @override
+  String get viewPlaybackSpeed => 'Kecepatan pemutaran';
+
+  @override
   String get voiceSettingsTitle => 'Suara';
 
   @override
@@ -30121,67 +32902,83 @@ class L10nId extends L10n {
       'Memakai DeepSeek saat Anda sudah masuk atau memiliki kunci API, selain itu memakai model suara atau layanan ponsel';
 
   @override
-  String get voiceModeSystemHint => 'Gunakan layanan pengenalan yang dipilih di ponsel ini';
+  String get voiceModeSystemHint =>
+      'Gunakan layanan pengenalan yang dipilih di ponsel ini';
 
   @override
-  String get voiceModeEngineHint => 'Mengenali ucapan dengan model suara engine';
+  String get voiceModeEngineHint =>
+      'Mengenali ucapan dengan model suara engine';
 
   @override
   String get voiceFallbackStarted => 'Beralih ke model suara. Ucapkan lagi.';
 
   @override
-  String get voiceChooseSystem => 'Pilih layanan pengenalan ucapan di pengaturan sistem';
+  String get voiceChooseSystem =>
+      'Pilih layanan pengenalan ucapan di pengaturan sistem';
 
   @override
-  String get voiceConfigureEngine => 'Unduh model suara di pengaturan suara terlebih dahulu';
+  String get voiceConfigureEngine =>
+      'Unduh model suara di pengaturan suara terlebih dahulu';
 
   @override
-  String get voiceConfigureEither => 'Layanan ponsel tidak tersedia. Unduh model suara di pengaturan suara.';
+  String get voiceConfigureEither =>
+      'Layanan ponsel tidak tersedia. Unduh model suara di pengaturan suara.';
 
   @override
-  String get voiceErrorNetworkTimeout => 'Waktu pengenalan ucapan habis. Periksa koneksi Anda.';
+  String get voiceErrorNetworkTimeout =>
+      'Waktu pengenalan ucapan habis. Periksa koneksi Anda.';
 
   @override
-  String get voiceErrorNetwork => 'Pengenalan ucapan tidak dapat terhubung ke jaringan';
+  String get voiceErrorNetwork =>
+      'Pengenalan ucapan tidak dapat terhubung ke jaringan';
 
   @override
   String get voiceErrorAudio => 'Perekaman audio gagal. Periksa mikrofon.';
 
   @override
-  String get voiceErrorServer => 'Layanan ucapan sistem gagal. Coba lagi nanti.';
+  String get voiceErrorServer =>
+      'Layanan ucapan sistem gagal. Coba lagi nanti.';
 
   @override
-  String get voiceErrorClient => 'Pengenalan sistem tidak dapat dimulai. Periksa layanan ucapan.';
+  String get voiceErrorClient =>
+      'Pengenalan sistem tidak dapat dimulai. Periksa layanan ucapan.';
 
   @override
-  String get voiceErrorSpeechTimeout => 'Tidak terdeteksi ucapan. Ucapkan lagi.';
+  String get voiceErrorSpeechTimeout =>
+      'Tidak terdeteksi ucapan. Ucapkan lagi.';
 
   @override
   String get voiceErrorNoMatch => 'Tidak terdengar jelas. Coba lagi.';
 
   @override
-  String get voiceErrorBusy => 'Layanan ucapan sistem sedang sibuk. Coba lagi nanti.';
+  String get voiceErrorBusy =>
+      'Layanan ucapan sistem sedang sibuk. Coba lagi nanti.';
 
   @override
   String get voiceErrorPermission => 'Input suara memerlukan akses mikrofon';
 
   @override
-  String get voiceErrorTooManyRequests => 'Terlalu banyak permintaan ucapan. Coba lagi nanti.';
+  String get voiceErrorTooManyRequests =>
+      'Terlalu banyak permintaan ucapan. Coba lagi nanti.';
 
   @override
   String get voiceErrorDisconnected => 'Layanan ucapan sistem terputus';
 
   @override
-  String get voiceErrorLanguageUnsupported => 'Pengenalan sistem tidak mendukung bahasa ini';
+  String get voiceErrorLanguageUnsupported =>
+      'Pengenalan sistem tidak mendukung bahasa ini';
 
   @override
-  String get voiceErrorLanguageUnavailable => 'Unduh bahasa ini di layanan ucapan terlebih dahulu';
+  String get voiceErrorLanguageUnavailable =>
+      'Unduh bahasa ini di layanan ucapan terlebih dahulu';
 
   @override
-  String get voiceErrorSupportCheck => 'Layanan ucapan tidak dapat memeriksa dukungan pengenalan';
+  String get voiceErrorSupportCheck =>
+      'Layanan ucapan tidak dapat memeriksa dukungan pengenalan';
 
   @override
-  String get voiceErrorDownloadEvents => 'Layanan ucapan tidak dapat melaporkan progres unduhan model';
+  String get voiceErrorDownloadEvents =>
+      'Layanan ucapan tidak dapat melaporkan progres unduhan model';
 
   @override
   String voiceErrorUnknown(int code) {
@@ -30189,7 +32986,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get voiceSettingsFailed => 'Gagal membaca pengaturan ucapan. Coba lagi.';
+  String get voiceSettingsFailed =>
+      'Gagal membaca pengaturan ucapan. Coba lagi.';
 
   @override
   String get voiceModeSection => 'Pengenalan';
@@ -30247,7 +33045,8 @@ class L10nId extends L10n {
   String get voiceModelFailTimeout => 'Progres unduhan berhenti';
 
   @override
-  String get voiceModelFailCertificate => 'Koneksi aman gagal; periksa tanggal ponsel';
+  String get voiceModelFailCertificate =>
+      'Koneksi aman gagal; periksa tanggal ponsel';
 
   @override
   String get voiceModelFailServer => 'Sumber unduhan belum tersedia';
@@ -30287,13 +33086,16 @@ class L10nId extends L10n {
   String get voiceModelDeleteTitle => 'Hapus model suara?';
 
   @override
-  String get voiceModelDeleteBody => 'Input suara akan memakai layanan ponsel. Model dapat diunduh lagi kapan saja.';
+  String get voiceModelDeleteBody =>
+      'Input suara akan memakai layanan ponsel. Model dapat diunduh lagi kapan saja.';
 
   @override
-  String get voiceModelDeleteFailed => 'Gagal menghapus model suara. Coba lagi.';
+  String get voiceModelDeleteFailed =>
+      'Gagal menghapus model suara. Coba lagi.';
 
   @override
-  String get voiceModelDeleteStopping => 'Unduhan masih dalam penghentian. Coba hapus lagi sebentar lagi.';
+  String get voiceModelDeleteStopping =>
+      'Unduhan masih dalam penghentian. Coba hapus lagi sebentar lagi.';
 
   @override
   String voiceModelStartedToast(String size) {
@@ -30322,40 +33124,49 @@ class L10nId extends L10n {
   String get voiceModelNoticePreparing => 'Memeriksa model suara';
 
   @override
-  String get voiceModelNoticeFailed => 'Unduhan model suara gagal. Buka aplikasi untuk mencoba lagi.';
+  String get voiceModelNoticeFailed =>
+      'Unduhan model suara gagal. Buka aplikasi untuk mencoba lagi.';
 
   @override
   String get voiceModeDeepseek => 'DeepSeek';
 
   @override
-  String get voiceModeDeepseekHint => 'Pengenal DeepSeek, dikenakan biaya ke akun yang Anda masuki atau kunci API';
+  String get voiceModeDeepseekHint =>
+      'Pengenal DeepSeek, dikenakan biaya ke akun yang Anda masuki atau kunci API';
 
   @override
   String get voiceModeCloud => 'Layanan cloud lain';
 
   @override
-  String get voiceModeCloudHint => 'API transkripsi yang kompatibel dengan OpenAI, seperti Whisper atau SiliconFlow';
+  String get voiceModeCloudHint =>
+      'API transkripsi yang kompatibel dengan OpenAI, seperti Whisper atau SiliconFlow';
 
   @override
   String get voiceCloudSection => 'Layanan pengenalan cloud';
 
   @override
-  String get voiceCloudFooter => 'Rekaman dikirim ke layanan ini. Kunci tetap di ponsel ini.';
+  String get voiceCloudFooter =>
+      'Rekaman dikirim ke layanan ini. Kunci tetap di ponsel ini.';
 
   @override
-  String get voiceCloudBaseHelper => 'Hingga /v1; aplikasi memanggil …/audio/transcriptions';
+  String get voiceCloudBaseHelper =>
+      'Hingga /v1; aplikasi memanggil …/audio/transcriptions';
 
   @override
-  String get voiceCloudModelHelper => 'Misalnya whisper-1 atau FunAudioLLM/SenseVoiceSmall';
+  String get voiceCloudModelHelper =>
+      'Misalnya whisper-1 atau FunAudioLLM/SenseVoiceSmall';
 
   @override
-  String get voiceScribeReadFailed => 'Tidak dapat membaca pengaturan suara. Coba lagi.';
+  String get voiceScribeReadFailed =>
+      'Tidak dapat membaca pengaturan suara. Coba lagi.';
 
   @override
-  String get voiceScribeSavedReadFailed => 'Tersimpan. Muat ulang untuk melihat pengaturan terbaru.';
+  String get voiceScribeSavedReadFailed =>
+      'Tersimpan. Muat ulang untuk melihat pengaturan terbaru.';
 
   @override
-  String get voiceScribeSaveUnconfirmed => 'Tidak dapat mengonfirmasi penyimpanan. Muat ulang atau coba lagi.';
+  String get voiceScribeSaveUnconfirmed =>
+      'Tidak dapat mengonfirmasi penyimpanan. Muat ulang atau coba lagi.';
 
   @override
   String get voiceScribeTitle => 'Pengaturan suara';
@@ -30370,10 +33181,12 @@ class L10nId extends L10n {
   String get voiceScribeRefresh => 'Muat ulang';
 
   @override
-  String get voiceScribeHostChanged => 'Koneksi berubah. Buka kembali untuk melanjutkan.';
+  String get voiceScribeHostChanged =>
+      'Koneksi berubah. Buka kembali untuk melanjutkan.';
 
   @override
-  String get voiceScribeUnsupported => 'Pengaturan suara tidak tersedia pada koneksi ini.';
+  String get voiceScribeUnsupported =>
+      'Pengaturan suara tidak tersedia pada koneksi ini.';
 
   @override
   String get voiceScribePluginDefault => 'Bawaan';
@@ -30395,7 +33208,12 @@ class L10nId extends L10n {
 
   @override
   String voiceScribeHotwordRules(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count aturan', one: '1 aturan');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aturan',
+      one: '1 aturan',
+    );
     return '$_temp0';
   }
 
@@ -30435,13 +33253,15 @@ class L10nId extends L10n {
   String get wallpaperPlay => 'Putar animasi';
 
   @override
-  String get wallpaperPlayHint => 'Menampilkan bingkai pertama saat pengurangan gerak aktif';
+  String get wallpaperPlayHint =>
+      'Menampilkan bingkai pertama saat pengurangan gerak aktif';
 
   @override
   String get wallpaperPlayVideo => 'Putar video';
 
   @override
-  String get wallpaperPlayVideoHint => 'Menampilkan bingkai pertama saat pengurangan gerak atau mode Ringan aktif';
+  String get wallpaperPlayVideoHint =>
+      'Menampilkan bingkai pertama saat pengurangan gerak atau mode Ringan aktif';
 
   @override
   String get wallpaperVolume => 'Suara video';
@@ -30454,6 +33274,17 @@ class L10nId extends L10n {
 
   @override
   String get wallpaperPreview => 'Pratinjau';
+
+  @override
+  String get wallpaperPreviewPaused => 'Pratinjau · Gerakan dijeda';
+
+  @override
+  String get wallpaperPreviewReducedMotion =>
+      'Pratinjau · Bingkai pertama (gerakan dikurangi)';
+
+  @override
+  String get wallpaperPreviewLightweight =>
+      'Pratinjau · Bingkai pertama (mode Ringan)';
 
   @override
   String get wallpaperFooter =>
@@ -30476,7 +33307,8 @@ class L10nId extends L10n {
   String get wallpaperUnsupported => 'Gunakan PNG, JPEG, WebP, atau GIF';
 
   @override
-  String get wallpaperUnsupportedMedia => 'Gunakan PNG, JPEG, WebP, GIF, atau MP4';
+  String get wallpaperUnsupportedMedia =>
+      'Gunakan PNG, JPEG, WebP, GIF, atau MP4';
 
   @override
   String get wallpaperUnreadable => 'Gagal membaca gambar ini';
@@ -30507,7 +33339,8 @@ class L10nId extends L10n {
       'Ya. Sabtu sore cerah dengan angin sepoi-sepoi dan ombak kurang dari setengah meter, hari terbaik pekan ini.';
 
   @override
-  String get wallpaperSampleNote => 'Suhu turun cepat menjelang malam, jadi bawa jaket tipis.';
+  String get wallpaperSampleNote =>
+      'Suhu turun cepat menjelang malam, jadi bawa jaket tipis.';
 
   @override
   String get wallpaperSampleTool => 'Memeriksa 3 sumber cuaca';
@@ -30523,13 +33356,15 @@ class L10nId extends L10n {
   String get webSshAppOnly => 'Tautan tunnel SSH hanya terbuka di aplikasi';
 
   @override
-  String get webRelayUnavailable => 'DSH Web tidak tersedia melalui DSH Remote. Buka di komputer tersebut.';
+  String get webRelayUnavailable =>
+      'DSH Web tidak tersedia melalui DSH Remote. Buka di komputer tersebut.';
 
   @override
   String get webSshHost => 'Host SSH';
 
   @override
-  String get webLocalAppOnly => 'Tautan ponsel ini berisi token peluncuran dan hanya terbuka di aplikasi';
+  String get webLocalAppOnly =>
+      'Tautan ponsel ini berisi token peluncuran dan hanya terbuka di aplikasi';
 
   @override
   String get webEngineStatus => 'Status engine';
@@ -30550,7 +33385,8 @@ class L10nId extends L10n {
   String get webStartingSoon => 'DSH Web akan segera siap';
 
   @override
-  String get webStartToOpen => 'Jalankan engine ponsel ini untuk membuka DSH Web';
+  String get webStartToOpen =>
+      'Jalankan engine ponsel ini untuk membuka DSH Web';
 
   @override
   String get webRestart => 'Mulai ulang';
@@ -30610,10 +33446,12 @@ class L10nId extends L10n {
   String get webPageNotOpened => 'Gagal membuka halaman';
 
   @override
-  String get webCheckConnection => 'Periksa jaringan atau status engine lalu coba lagi';
+  String get webCheckConnection =>
+      'Periksa jaringan atau status engine lalu coba lagi';
 
   @override
-  String get webTargetSessionMissing => 'Obrolan ini tidak ditemukan di DSH Web. Sekarang berada di halaman beranda.';
+  String get webTargetSessionMissing =>
+      'Obrolan ini tidak ditemukan di DSH Web. Sekarang berada di halaman beranda.';
 
   @override
   String get webTargetNotLoaded => 'DSH Web belum selesai dimuat';
@@ -30623,19 +33461,24 @@ class L10nId extends L10n {
       'Pengaturan ini tidak ditemukan. Mungkin perlu masuk atau mengaktifkan plugin.';
 
   @override
-  String get webTargetPluginMissing => 'Plugin ini tidak ditemukan. Mungkin tidak ada di profil ini.';
+  String get webTargetPluginMissing =>
+      'Plugin ini tidak ditemukan. Mungkin tidak ada di profil ini.';
 
   @override
-  String get webTargetSidebarFailed => 'Gagal membuka bilah samping. Buka obrolan ini di DSH Web lalu coba lagi.';
+  String get webTargetSidebarFailed =>
+      'Gagal membuka bilah samping. Buka obrolan ini di DSH Web lalu coba lagi.';
 
   @override
-  String get webTargetCordisMissing => 'Panel Cordis tidak ditemukan. Plugin mungkin sudah dihapus.';
+  String get webTargetCordisMissing =>
+      'Panel Cordis tidak ditemukan. Plugin mungkin sudah dihapus.';
 
   @override
-  String get webTargetNewChatFailed => 'Gagal memulai obrolan. Sekarang berada di halaman beranda DSH Web.';
+  String get webTargetNewChatFailed =>
+      'Gagal memulai obrolan. Sekarang berada di halaman beranda DSH Web.';
 
   @override
-  String get webTargetPageFailed => 'Gagal membuka halaman ini. Sekarang berada di halaman beranda DSH Web.';
+  String get webTargetPageFailed =>
+      'Gagal membuka halaman ini. Sekarang berada di halaman beranda DSH Web.';
 
   @override
   String webConnectHostFirst(String name) {
@@ -30646,10 +33489,12 @@ class L10nId extends L10n {
   String get workshopTitle => 'Workshop';
 
   @override
-  String get workshopSubtitle => 'Tema, peliharaan, dan teman buatan orang lain. Pasang yang Anda suka';
+  String get workshopSubtitle =>
+      'Tema, peliharaan, dan teman buatan orang lain. Pasang yang Anda suka';
 
   @override
-  String get workshopEntrySubtitle => 'Temukan peliharaan dan teman buatan orang lain';
+  String get workshopEntrySubtitle =>
+      'Temukan peliharaan dan teman buatan orang lain';
 
   @override
   String get workshopTabBrowse => 'Jelajahi';
@@ -30700,7 +33545,8 @@ class L10nId extends L10n {
   String get workshopNotOpenTitle => 'Workshop belum dibuka';
 
   @override
-  String get workshopNotOpenMessage => 'Versi ini belum terhubung ke layanan Workshop.';
+  String get workshopNotOpenMessage =>
+      'Versi ini belum terhubung ke layanan Workshop.';
 
   @override
   String workshopShowingOlder(String when) {
@@ -30769,20 +33615,24 @@ class L10nId extends L10n {
   String get workshopInstallDone => 'Terpasang';
 
   @override
-  String get workshopInstallDonePet => 'Terpasang. Pilih di halaman Peliharaan.';
+  String get workshopInstallDonePet =>
+      'Terpasang. Pilih di halaman Peliharaan.';
 
   @override
-  String get workshopInstallDoneCompanion => 'Terpasang. Teman itu ada di Ruang Teman.';
+  String get workshopInstallDoneCompanion =>
+      'Terpasang. Teman itu ada di Ruang Teman.';
 
   @override
   String get workshopInstallDoneRefreshIssue =>
       'Terpasang, tetapi daftar gagal dimuat ulang. Buka halaman ini lagi untuk melihatnya.';
 
   @override
-  String get workshopInstallCancelled => 'Dibatalkan. Tidak ada yang berubah di ponsel ini.';
+  String get workshopInstallCancelled =>
+      'Dibatalkan. Tidak ada yang berubah di ponsel ini.';
 
   @override
-  String get workshopInstallBusy => 'Pemasangan atau penghapusan lain masih berjalan. Coba lagi setelah selesai.';
+  String get workshopInstallBusy =>
+      'Pemasangan atau penghapusan lain masih berjalan. Coba lagi setelah selesai.';
 
   @override
   String get workshopReplaceTitle => 'Ganti yang ada di ponsel ini?';
@@ -30802,50 +33652,64 @@ class L10nId extends L10n {
   String get workshopErrorNetwork => 'Tidak ada koneksi. Coba lagi nanti.';
 
   @override
-  String get workshopErrorTimeout => 'Tidak ada respons tepat waktu. Coba lagi nanti.';
+  String get workshopErrorTimeout =>
+      'Tidak ada respons tepat waktu. Coba lagi nanti.';
 
   @override
-  String get workshopErrorServer => 'Layanan Workshop sedang bermasalah. Coba lagi nanti.';
+  String get workshopErrorServer =>
+      'Layanan Workshop sedang bermasalah. Coba lagi nanti.';
 
   @override
-  String get workshopErrorRateLimited => 'Terlalu banyak permintaan. Coba lagi nanti.';
+  String get workshopErrorRateLimited =>
+      'Terlalu banyak permintaan. Coba lagi nanti.';
 
   @override
   String get workshopErrorBadData =>
       'Workshop mengirim sesuatu yang tidak terduga, jadi tidak dipakai. Coba lagi nanti.';
 
   @override
-  String get workshopErrorCatalogChanged => 'Item ini baru saja berubah. Muat ulang lalu lihat lagi.';
+  String get workshopErrorCatalogChanged =>
+      'Item ini baru saja berubah. Muat ulang lalu lihat lagi.';
 
   @override
-  String get workshopErrorNotFound => 'Item ini tidak ditemukan. Mungkin sudah dihapus.';
+  String get workshopErrorNotFound =>
+      'Item ini tidak ditemukan. Mungkin sudah dihapus.';
 
   @override
-  String get workshopErrorWithdrawn => 'Versi ini sudah ditarik dan tidak bisa dipasang.';
+  String get workshopErrorWithdrawn =>
+      'Versi ini sudah ditarik dan tidak bisa dipasang.';
 
   @override
-  String get workshopErrorMinApp => 'Aplikasi ini terlalu lama. Perbarui untuk memasangnya.';
+  String get workshopErrorMinApp =>
+      'Aplikasi ini terlalu lama. Perbarui untuk memasangnya.';
 
   @override
-  String get workshopErrorUnsupported => 'Versi aplikasi ini tidak mengenali jenis item ini.';
+  String get workshopErrorUnsupported =>
+      'Versi aplikasi ini tidak mengenali jenis item ini.';
 
   @override
-  String get workshopErrorCompanionOff => 'Item teman untuk sementara dimatikan.';
+  String get workshopErrorCompanionOff =>
+      'Item teman untuk sementara dimatikan.';
 
   @override
-  String get workshopErrorUploadOff => 'Workshop belum menerima unggahan sekarang.';
+  String get workshopErrorUploadOff =>
+      'Workshop belum menerima unggahan sekarang.';
 
   @override
-  String get workshopErrorNoSpace => 'Penyimpanan ponsel tidak cukup. Bebaskan ruang lalu coba lagi.';
+  String get workshopErrorNoSpace =>
+      'Penyimpanan ponsel tidak cukup. Bebaskan ruang lalu coba lagi.';
 
   @override
-  String get workshopErrorStorage => 'Gagal membaca atau menulis file di ponsel ini.';
+  String get workshopErrorStorage =>
+      'Gagal membaca atau menulis file di ponsel ini.';
 
   @override
-  String get workshopErrorIntegrity => 'Hasil unduhan tidak cocok dengan data yang terdaftar, jadi dibuang. Coba lagi.';
+  String get workshopErrorIntegrity =>
+      'Hasil unduhan tidak cocok dengan data yang terdaftar, jadi dibuang. Coba lagi.';
 
   @override
-  String get workshopErrorDowngrade => 'Versi di ponsel ini lebih baru dan tidak akan diganti dengan versi lebih lama.';
+  String get workshopErrorDowngrade =>
+      'Versi di ponsel ini lebih baru dan tidak akan diganti dengan versi lebih lama.';
 
   @override
   String get workshopErrorRuntimeMissing =>
@@ -30856,7 +33720,8 @@ class L10nId extends L10n {
       'Teman sedang dipakai. Keluar dari Ruang Teman atau tutup jendela mengambang, lalu coba lagi.';
 
   @override
-  String get workshopErrorInstallRecord => 'Catatan pemasangan di ponsel ini tidak cocok, jadi tidak ada yang diubah.';
+  String get workshopErrorInstallRecord =>
+      'Catatan pemasangan di ponsel ini tidak cocok, jadi tidak ada yang diubah.';
 
   @override
   String get workshopErrorOtherOrigin => 'Ini dipasang dari Workshop lain.';
@@ -30865,19 +33730,24 @@ class L10nId extends L10n {
   String get workshopErrorSignIn => 'Masuk dengan GitHub terlebih dahulu.';
 
   @override
-  String get workshopErrorConsent => 'Setujui agar Workshop memeriksa proses masuk Anda terlebih dahulu.';
+  String get workshopErrorConsent =>
+      'Setujui agar Workshop memeriksa proses masuk Anda terlebih dahulu.';
 
   @override
-  String get workshopErrorAccountMismatch => 'Akun yang Anda pakai bukan jenis yang dipakai Workshop ini. Masuk lagi.';
+  String get workshopErrorAccountMismatch =>
+      'Akun yang Anda pakai bukan jenis yang dipakai Workshop ini. Masuk lagi.';
 
   @override
-  String get workshopErrorAccountDown => 'GitHub belum bisa mengonfirmasi identitas Anda sekarang. Coba lagi nanti.';
+  String get workshopErrorAccountDown =>
+      'GitHub belum bisa mengonfirmasi identitas Anda sekarang. Coba lagi nanti.';
 
   @override
-  String get workshopErrorPreferences => 'Gagal menyimpan catatan di ponsel ini, jadi langkah ini tidak dilanjutkan.';
+  String get workshopErrorPreferences =>
+      'Gagal menyimpan catatan di ponsel ini, jadi langkah ini tidak dilanjutkan.';
 
   @override
-  String get workshopErrorBusy => 'Langkah sebelumnya masih berjalan. Tunggu sebentar.';
+  String get workshopErrorBusy =>
+      'Langkah sebelumnya masih berjalan. Tunggu sebentar.';
 
   @override
   String get workshopErrorCancelled => 'Dibatalkan.';
@@ -30900,7 +33770,8 @@ class L10nId extends L10n {
   }
 
   @override
-  String get workshopDisclosureTitle => 'Izinkan Workshop mengonfirmasi identitas GitHub Anda';
+  String get workshopDisclosureTitle =>
+      'Izinkan Workshop mengonfirmasi identitas GitHub Anda';
 
   @override
   String get workshopDisclosureLead =>
@@ -30910,7 +33781,8 @@ class L10nId extends L10n {
   String get workshopDisclosureWorker => 'Workshop yang menerima kredensial';
 
   @override
-  String get workshopDisclosureAccount => 'Layanan akun yang mengonfirmasi identitas Anda';
+  String get workshopDisclosureAccount =>
+      'Layanan akun yang mengonfirmasi identitas Anda';
 
   @override
   String get workshopDisclosureUse =>
@@ -30921,7 +33793,8 @@ class L10nId extends L10n {
       'Kredensial tetap di ponsel ini, yang juga mengingat bahwa Anda menyetujui dua alamat ini. Jika salah satu berubah, Anda akan diminta lagi.';
 
   @override
-  String get workshopDisclosureStale => 'Alamat baru saja berubah. Konfirmasi alamat yang tampil sekarang.';
+  String get workshopDisclosureStale =>
+      'Alamat baru saja berubah. Konfirmasi alamat yang tampil sekarang.';
 
   @override
   String get workshopDisclosureAccept => 'Setuju dan lanjutkan';
@@ -30954,7 +33827,8 @@ class L10nId extends L10n {
   String get workshopSignInCopied => 'Kode disalin';
 
   @override
-  String get workshopSignInWaiting => 'Menunggu Anda memberikan izin di GitHub…';
+  String get workshopSignInWaiting =>
+      'Menunggu Anda memberikan izin di GitHub…';
 
   @override
   String get workshopSignInExpired => 'Kode sudah kedaluwarsa.';
@@ -30963,10 +33837,12 @@ class L10nId extends L10n {
   String get workshopSignInDenied => 'Anda membatalkan izin di GitHub.';
 
   @override
-  String get workshopSignInNetwork => 'GitHub tidak dapat dijangkau. Periksa koneksi lalu coba lagi.';
+  String get workshopSignInNetwork =>
+      'GitHub tidak dapat dijangkau. Periksa koneksi lalu coba lagi.';
 
   @override
-  String get workshopSignInUnconfigured => 'Workshop ini belum menyiapkan masuk dengan GitHub.';
+  String get workshopSignInUnconfigured =>
+      'Workshop ini belum menyiapkan masuk dengan GitHub.';
 
   @override
   String get workshopSignInAgain => 'Dapatkan kode baru';
@@ -30990,22 +33866,27 @@ class L10nId extends L10n {
   String get workshopInstalledEmptyTitle => 'Belum ada apa pun dari Workshop';
 
   @override
-  String get workshopInstalledEmptyMessage => 'Peliharaan dan pendamping yang didapat di Jelajahi muncul di sini.';
+  String get workshopInstalledEmptyMessage =>
+      'Peliharaan dan pendamping yang didapat di Jelajahi muncul di sini.';
 
   @override
   String get workshopInstalledEmptyAction => 'Jelajahi';
 
   @override
-  String get workshopInstalledLoadFailedTitle => 'Tidak dapat membaca yang terpasang';
+  String get workshopInstalledLoadFailedTitle =>
+      'Tidak dapat membaca yang terpasang';
 
   @override
-  String get workshopInstalledLoadStale => 'Tidak dapat membaca ponsel ini lagi. Menampilkan hasil terakhir.';
+  String get workshopInstalledLoadStale =>
+      'Tidak dapat membaca ponsel ini lagi. Menampilkan hasil terakhir.';
 
   @override
-  String get workshopInstalledCatalogStale => 'Info pembaruan dan penarikan mungkin sudah usang.';
+  String get workshopInstalledCatalogStale =>
+      'Info pembaruan dan penarikan mungkin sudah usang.';
 
   @override
-  String get workshopInstalledCatalogUnknown => 'Info pembaruan dan penarikan tidak tersedia sekarang.';
+  String get workshopInstalledCatalogUnknown =>
+      'Info pembaruan dan penarikan tidak tersedia sekarang.';
 
   @override
   String get workshopInstalledStatusUpdate => 'Pembaruan tersedia';
@@ -31017,19 +33898,23 @@ class L10nId extends L10n {
   String get workshopInstalledStatusOtherOrigin => 'Dari Workshop lain';
 
   @override
-  String get workshopInstalledStatusNotListed => 'Tidak ada di Workshop saat ini';
+  String get workshopInstalledStatusNotListed =>
+      'Tidak ada di Workshop saat ini';
 
   @override
-  String get workshopInstalledStatusCompanionOff => 'Item pendamping dinonaktifkan untuk sementara';
+  String get workshopInstalledStatusCompanionOff =>
+      'Item pendamping dinonaktifkan untuk sementara';
 
   @override
-  String get workshopInstalledStatusRewritten => 'Berbeda dari versi yang sama di Workshop';
+  String get workshopInstalledStatusRewritten =>
+      'Berbeda dari versi yang sama di Workshop';
 
   @override
   String get workshopInstalledStatusRemoving => 'Menghapus instalan…';
 
   @override
-  String get workshopInstalledStatusRemoveFailed => 'Tidak dapat menghapus instalan';
+  String get workshopInstalledStatusRemoveFailed =>
+      'Tidak dapat menghapus instalan';
 
   @override
   String get workshopInstalledStatusRemoved => 'Instalan dihapus';
@@ -31047,10 +33932,12 @@ class L10nId extends L10n {
   String get workshopInstalledIssueOther => 'Ada masalah dengan item ini';
 
   @override
-  String get workshopInstalledNoteBroken => 'Paket ini rusak dan mungkin tidak berfungsi.';
+  String get workshopInstalledNoteBroken =>
+      'Paket ini rusak dan mungkin tidak berfungsi.';
 
   @override
-  String get workshopInstalledNoteUnreadable => 'Tidak dapat membaca file paket ini.';
+  String get workshopInstalledNoteUnreadable =>
+      'Tidak dapat membaca file paket ini.';
 
   @override
   String get workshopInstalledNoteRecord => 'Catatan instalasinya tidak cocok.';
@@ -31076,13 +33963,16 @@ class L10nId extends L10n {
       'Versi yang sama di Workshop memiliki isi yang berbeda. Salinan di ponsel ini tidak diubah.';
 
   @override
-  String get workshopInstalledNoteMinApp => 'Versi yang ada di Workshop sekarang memerlukan aplikasi yang lebih baru.';
+  String get workshopInstalledNoteMinApp =>
+      'Versi yang ada di Workshop sekarang memerlukan aplikasi yang lebih baru.';
 
   @override
-  String get workshopInstalledNoteUnavailable => 'Versi yang ada di Workshop sekarang tidak dapat dipasang saat ini.';
+  String get workshopInstalledNoteUnavailable =>
+      'Versi yang ada di Workshop sekarang tidak dapat dipasang saat ini.';
 
   @override
-  String get workshopInstalledNoteGone => 'Item ini sudah tidak ada di ponsel ini.';
+  String get workshopInstalledNoteGone =>
+      'Item ini sudah tidak ada di ponsel ini.';
 
   @override
   String get workshopInstalledNoteUnread =>
@@ -31139,7 +34029,8 @@ class L10nId extends L10n {
   String get workshopMineSignInTitle => 'Kiriman terikat pada akun GitHub';
 
   @override
-  String get workshopMineSignInMessage => 'Masuk untuk melihat apa yang sudah Anda kirim.';
+  String get workshopMineSignInMessage =>
+      'Masuk untuk melihat apa yang sudah Anda kirim.';
 
   @override
   String get workshopMineConsentTitle => 'Satu langkah lagi';
@@ -31165,7 +34056,8 @@ class L10nId extends L10n {
   String get workshopMineLoadFailed => 'Gagal memuat kiriman Anda';
 
   @override
-  String get workshopMineStale => 'Gagal mendapatkan data terbaru. Menampilkan yang dimuat sebelumnya.';
+  String get workshopMineStale =>
+      'Gagal mendapatkan data terbaru. Menampilkan yang dimuat sebelumnya.';
 
   @override
   String get workshopMineLoadMore => 'Muat lebih banyak';
@@ -31192,10 +34084,12 @@ class L10nId extends L10n {
   String get workshopMineRefreshOne => 'Segarkan yang ini';
 
   @override
-  String get workshopMineAboutPending => 'Sudah dikirim dan menunggu tinjauan. Muncul di Jelajah setelah disetujui.';
+  String get workshopMineAboutPending =>
+      'Sudah dikirim dan menunggu tinjauan. Muncul di Jelajah setelah disetujui.';
 
   @override
-  String get workshopMineAboutApproved => 'Disetujui. Status publik saat ini terlihat di Jelajah.';
+  String get workshopMineAboutApproved =>
+      'Disetujui. Status publik saat ini terlihat di Jelajah.';
 
   @override
   String get workshopMineAboutRejected => 'Tidak disetujui.';
@@ -31204,7 +34098,8 @@ class L10nId extends L10n {
   String get workshopMineAboutWithdrawn => 'Ditarik. Tidak dapat dibatalkan.';
 
   @override
-  String get workshopMineAboutDraft => 'File belum selesai diunggah, sehingga belum ditinjau.';
+  String get workshopMineAboutDraft =>
+      'File belum selesai diunggah, sehingga belum ditinjau.';
 
   @override
   String get workshopMineReviewReason => 'Catatan peninjau';
@@ -31213,7 +34108,8 @@ class L10nId extends L10n {
   String get workshopMineWithdrawReason => 'Alasan penarikan';
 
   @override
-  String get workshopMineWithdrawReasonHint => 'Misalnya: file salah, ingin mengubahnya dulu';
+  String get workshopMineWithdrawReasonHint =>
+      'Misalnya: file salah, ingin mengubahnya dulu';
 
   @override
   String get workshopMineCreatedAt => 'Dikirim';
@@ -31222,13 +34118,15 @@ class L10nId extends L10n {
   String get workshopMineUpdatedAt => 'Terakhir diperbarui';
 
   @override
-  String get workshopMineDetailStale => 'Gagal menyegarkan yang ini. Menampilkan status yang dimuat sebelumnya.';
+  String get workshopMineDetailStale =>
+      'Gagal menyegarkan yang ini. Menampilkan status yang dimuat sebelumnya.';
 
   @override
   String get workshopMineAccountChanged => 'Akun sudah berubah';
 
   @override
-  String get workshopMineAccountChangedMessage => 'Kiriman ini milik akun sebelumnya dan tidak lagi ditampilkan.';
+  String get workshopMineAccountChangedMessage =>
+      'Kiriman ini milik akun sebelumnya dan tidak lagi ditampilkan.';
 
   @override
   String get workshopMineWithdraw => 'Tarik';
@@ -31258,7 +34156,8 @@ class L10nId extends L10n {
   String get workshopMineWithdrawQuery => 'Periksa hasil';
 
   @override
-  String get workshopMineWithdrawStill => 'Kiriman belum ditarik. Anda dapat menariknya lagi jika tetap ingin.';
+  String get workshopMineWithdrawStill =>
+      'Kiriman belum ditarik. Anda dapat menariknya lagi jika tetap ingin.';
 
   @override
   String get workshopMineWithdrawReconciled => 'Kiriman sudah ditarik.';
@@ -31272,10 +34171,12 @@ class L10nId extends L10n {
   }
 
   @override
-  String get workshopMineReasonBadChars => 'Berisi karakter yang tidak diperbolehkan. Hapus lalu coba lagi.';
+  String get workshopMineReasonBadChars =>
+      'Berisi karakter yang tidak diperbolehkan. Hapus lalu coba lagi.';
 
   @override
-  String get workshopMineReasonRejected => 'Alasan ini tidak diterima. Ubah lalu coba lagi.';
+  String get workshopMineReasonRejected =>
+      'Alasan ini tidak diterima. Ubah lalu coba lagi.';
 
   @override
   String workshopReportTarget(String title, String version) {
@@ -31286,7 +34187,8 @@ class L10nId extends L10n {
   String get workshopReportReason => 'Alasan';
 
   @override
-  String get workshopReportReasonHint => 'Apa masalahnya, misalnya pelanggaran atau konten yang tidak pantas';
+  String get workshopReportReasonHint =>
+      'Apa masalahnya, misalnya pelanggaran atau konten yang tidak pantas';
 
   @override
   String get workshopReportNote =>
@@ -31299,7 +34201,8 @@ class L10nId extends L10n {
   String get workshopReportSending => 'Mengirim…';
 
   @override
-  String get workshopReportDone => 'Laporan diterima. Peninjau akan melihatnya.';
+  String get workshopReportDone =>
+      'Laporan diterima. Peninjau akan melihatnya.';
 
   @override
   String get workshopReportSignInTitle => 'Melaporkan memerlukan akun GitHub';
@@ -31330,32 +34233,39 @@ class L10nId extends L10n {
   String get workshopPublishTitle => 'Kirim';
 
   @override
-  String get workshopPublishClosedTitle => 'Workshop saat ini tidak menerima kiriman';
+  String get workshopPublishClosedTitle =>
+      'Workshop saat ini tidak menerima kiriman';
 
   @override
-  String get workshopPublishClosedMessage => 'Apa yang sudah Anda kirim tetap ada di Unggahan saya.';
+  String get workshopPublishClosedMessage =>
+      'Apa yang sudah Anda kirim tetap ada di Unggahan saya.';
 
   @override
   String get workshopPublishSignInTitle => 'Masuk dengan GitHub dulu';
 
   @override
-  String get workshopPublishSignInMessage => 'Workshop memakai akun GitHub Anda untuk mengetahui siapa yang mengirim.';
+  String get workshopPublishSignInMessage =>
+      'Workshop memakai akun GitHub Anda untuk mengetahui siapa yang mengirim.';
 
   @override
-  String get workshopPublishProfileTitle => 'Belum bisa membaca akun GitHub Anda';
+  String get workshopPublishProfileTitle =>
+      'Belum bisa membaca akun GitHub Anda';
 
   @override
-  String get workshopPublishProfileMessage => 'Pengiriman perlu mengetahui akun mana yang Anda gunakan.';
+  String get workshopPublishProfileMessage =>
+      'Pengiriman perlu mengetahui akun mana yang Anda gunakan.';
 
   @override
-  String get workshopPublishCheckFailedTitle => 'Gagal membaca catatan pengiriman terakhir';
+  String get workshopPublishCheckFailedTitle =>
+      'Gagal membaca catatan pengiriman terakhir';
 
   @override
   String get workshopPublishCheckLocked =>
       'Agar tidak mengirim dua kali, pengiriman baru tidak bisa dimulai sebelum catatan dibaca.';
 
   @override
-  String get workshopPublishWaitingPrevious => 'Langkah sebelumnya masih berjalan.';
+  String get workshopPublishWaitingPrevious =>
+      'Langkah sebelumnya masih berjalan.';
 
   @override
   String get workshopPublishChooseTitle => 'Pilih yang akan dikirim';
@@ -31364,7 +34274,8 @@ class L10nId extends L10n {
   String get workshopPublishCompanionCurrent => 'Pendamping Anda saat ini';
 
   @override
-  String get workshopPublishSourcesEmptyTitle => 'Tidak ada yang bisa dikirim di ponsel ini';
+  String get workshopPublishSourcesEmptyTitle =>
+      'Tidak ada yang bisa dikirim di ponsel ini';
 
   @override
   String get workshopPublishSourcesEmptyMessage =>
@@ -31374,31 +34285,40 @@ class L10nId extends L10n {
   String get workshopPublishFromFile => 'Pilih file';
 
   @override
-  String get workshopPublishFromFileHint => 'ZIP tema, peliharaan, atau pendamping; tidak perlu diimpor dulu';
+  String get workshopPublishFromFileHint =>
+      'ZIP tema, peliharaan, atau pendamping; tidak perlu diimpor dulu';
 
   @override
-  String get workshopPublishTitleEnHelper => 'Opsional; nama Tionghoa dipakai jika kosong';
+  String get workshopPublishTitleEnHelper =>
+      'Opsional; nama Tionghoa dipakai jika kosong';
 
   @override
-  String get workshopPublishAuthorHelper => 'Opsional; nama pengguna GitHub Anda dipakai jika kosong';
+  String get workshopPublishAuthorHelper =>
+      'Opsional; nama pengguna GitHub Anda dipakai jika kosong';
 
   @override
-  String get workshopPublishLicenseHelper => 'Opsional; Izin penulis dipakai jika tidak dipilih';
+  String get workshopPublishLicenseHelper =>
+      'Opsional; Izin penulis dipakai jika tidak dipilih';
 
   @override
-  String get workshopPublishSourcesIssue => 'Gagal membaca apa yang bisa dikirim dari ponsel ini.';
+  String get workshopPublishSourcesIssue =>
+      'Gagal membaca apa yang bisa dikirim dari ponsel ini.';
 
   @override
-  String get workshopPublishThemesIssue => 'Gagal membaca paket tema di ponsel ini.';
+  String get workshopPublishThemesIssue =>
+      'Gagal membaca paket tema di ponsel ini.';
 
   @override
-  String get workshopPublishPetsIssue => 'Gagal membaca peliharaan piksel di ponsel ini.';
+  String get workshopPublishPetsIssue =>
+      'Gagal membaca peliharaan piksel di ponsel ini.';
 
   @override
-  String get workshopPublishCompanionIssue => 'Gagal membaca pendamping di ponsel ini.';
+  String get workshopPublishCompanionIssue =>
+      'Gagal membaca pendamping di ponsel ini.';
 
   @override
-  String get workshopPublishNoCompanion => 'Belum ada pendamping di ponsel ini. Undang satu di Ruang Pendamping dulu.';
+  String get workshopPublishNoCompanion =>
+      'Belum ada pendamping di ponsel ini. Undang satu di Ruang Pendamping dulu.';
 
   @override
   String get workshopPublishSectionSource => 'Yang akan dikirim';
@@ -31422,7 +34342,8 @@ class L10nId extends L10n {
   String get workshopPublishId => 'ID item';
 
   @override
-  String get workshopPublishIdHelper => 'Opsional; dibuat dari nama jika kosong. Huruf kecil, angka, dan tanda hubung';
+  String get workshopPublishIdHelper =>
+      'Opsional; dibuat dari nama jika kosong. Huruf kecil, angka, dan tanda hubung';
 
   @override
   String get workshopPublishAuthor => 'Penulis';
@@ -31434,7 +34355,8 @@ class L10nId extends L10n {
   String get workshopPublishSourceLink => 'Tautan sumber';
 
   @override
-  String get workshopPublishSourceHelper => 'Opsional; halaman GitHub Anda dipakai jika kosong. Diawali https://';
+  String get workshopPublishSourceHelper =>
+      'Opsional; halaman GitHub Anda dipakai jika kosong. Diawali https://';
 
   @override
   String get workshopPublishSectionAbout => 'Tentang (opsional)';
@@ -31455,28 +34377,33 @@ class L10nId extends L10n {
   String get workshopPublishBadTitle => 'Masukkan nama, maksimal 120 karakter';
 
   @override
-  String get workshopPublishBadId => 'Hanya huruf kecil, angka, dan tanda hubung, maksimal 40 karakter';
+  String get workshopPublishBadId =>
+      'Hanya huruf kecil, angka, dan tanda hubung, maksimal 40 karakter';
 
   @override
   String get workshopPublishBadVersion => 'Tulis versi seperti 1.0.0';
 
   @override
-  String get workshopPublishBadAuthor => 'Masukkan penulis, maksimal 256 karakter';
+  String get workshopPublishBadAuthor =>
+      'Masukkan penulis, maksimal 256 karakter';
 
   @override
   String get workshopPublishBadLicense => 'Pilih lisensi';
 
   @override
-  String get workshopPublishBadSource => 'Masukkan tautan yang diawali https://';
+  String get workshopPublishBadSource =>
+      'Masukkan tautan yang diawali https://';
 
   @override
   String get workshopPublishBadDescription => 'Maksimal 512 karakter';
 
   @override
-  String get workshopPublishBadTags => 'Maksimal 8 tag, masing-masing 32 karakter, tanpa pengulangan';
+  String get workshopPublishBadTags =>
+      'Maksimal 8 tag, masing-masing 32 karakter, tanpa pengulangan';
 
   @override
-  String get workshopPublishBadRights => 'Konfirmasi dulu bahwa Anda berhak membagikan ini';
+  String get workshopPublishBadRights =>
+      'Konfirmasi dulu bahwa Anda berhak membagikan ini';
 
   @override
   String get workshopPublishFiles => 'File dalam paket';
@@ -31488,7 +34415,8 @@ class L10nId extends L10n {
   String get workshopPublishRights => 'Saya konfirmasi berhak membagikan ini';
 
   @override
-  String get workshopPublishReviewNote => 'Workshop meninjaunya dulu. Orang lain melihatnya setelah disetujui.';
+  String get workshopPublishReviewNote =>
+      'Workshop meninjaunya dulu. Orang lain melihatnya setelah disetujui.';
 
   @override
   String get workshopPublishSubmit => 'Kirim';
@@ -31500,13 +34428,16 @@ class L10nId extends L10n {
   String get workshopPublishPhaseUploading => 'Mengunggah';
 
   @override
-  String get workshopPublishPhaseWaiting => 'Semua terkirim. Menunggu Workshop…';
+  String get workshopPublishPhaseWaiting =>
+      'Semua terkirim. Menunggu Workshop…';
 
   @override
-  String get workshopPublishStay => 'Meninggalkan halaman ini tidak mengganggu prosesnya.';
+  String get workshopPublishStay =>
+      'Meninggalkan halaman ini tidak mengganggu prosesnya.';
 
   @override
-  String get workshopPublishDoneTitle => 'Dikirim ke Workshop, menunggu tinjauan';
+  String get workshopPublishDoneTitle =>
+      'Dikirim ke Workshop, menunggu tinjauan';
 
   @override
   String get workshopPublishDoneMessage => 'Pantau di Unggahan saya.';
@@ -31518,7 +34449,8 @@ class L10nId extends L10n {
   String get workshopPublishApprovedTitle => 'Pengiriman ini telah disetujui';
 
   @override
-  String get workshopPublishApprovedMessage => 'Apakah sudah terdaftar, lihat di Jelajah.';
+  String get workshopPublishApprovedMessage =>
+      'Apakah sudah terdaftar, lihat di Jelajah.';
 
   @override
   String get workshopPublishRejectedTitle => 'Pengiriman ini tidak disetujui';
@@ -31538,10 +34470,12 @@ class L10nId extends L10n {
   String get workshopPublishAgainMessage => 'Perbaiki lalu kirim lagi.';
 
   @override
-  String get workshopPublishRecordKept => 'Hasil sudah dikonfirmasi, tetapi catatan di ponsel ini gagal dihapus.';
+  String get workshopPublishRecordKept =>
+      'Hasil sudah dikonfirmasi, tetapi catatan di ponsel ini gagal dihapus.';
 
   @override
-  String get workshopPublishLeftovers => 'File sementara yang tertinggal di ponsel ini gagal dihapus.';
+  String get workshopPublishLeftovers =>
+      'File sementara yang tertinggal di ponsel ini gagal dihapus.';
 
   @override
   String get workshopPublishPendingTitle => 'Ada pengiriman yang belum selesai';
@@ -31581,16 +34515,20 @@ class L10nId extends L10n {
   String get workshopPublishErrorInvalid => 'Beberapa detail perlu diperbaiki.';
 
   @override
-  String get workshopPublishErrorMismatch => 'Paket tidak cocok dengan detail yang Anda isi. Coba lagi.';
+  String get workshopPublishErrorMismatch =>
+      'Paket tidak cocok dengan detail yang Anda isi. Coba lagi.';
 
   @override
-  String get workshopPublishErrorPending => 'Ada pengiriman lain yang belum selesai. Selesaikan dulu.';
+  String get workshopPublishErrorPending =>
+      'Ada pengiriman lain yang belum selesai. Selesaikan dulu.';
 
   @override
-  String get workshopPublishErrorTooLarge => 'Paket lebih besar dari batas yang diterima Workshop.';
+  String get workshopPublishErrorTooLarge =>
+      'Paket lebih besar dari batas yang diterima Workshop.';
 
   @override
-  String get workshopPublishErrorMetadata => 'Workshop tidak menerima detail ini. Ubah lalu coba lagi.';
+  String get workshopPublishErrorMetadata =>
+      'Workshop tidak menerima detail ini. Ubah lalu coba lagi.';
 
   @override
   String get workshopPublishErrorNotReady => 'Belum siap. Coba sebentar lagi.';
@@ -31618,7 +34556,8 @@ class L10nId extends L10n {
       'Mendukung JPEG, PNG, WebP, dan lain-lain, diubah ukurannya sebelum diunggah. Tanpa sampul, huruf pertama nama yang ditampilkan.';
 
   @override
-  String get workshopPublishCoverGenerating => 'Menghasilkan sampul. Anda juga bisa memilih sendiri.';
+  String get workshopPublishCoverGenerating =>
+      'Menghasilkan sampul. Anda juga bisa memilih sendiri.';
 
   @override
   String get workshopPublishCoverChosen => 'Sampul pengiriman';
@@ -31630,16 +34569,20 @@ class L10nId extends L10n {
   String get workshopPublishCoverRemove => 'Hapus';
 
   @override
-  String get workshopPublishCoverBadSize => 'Gambar ini kosong atau lebih besar dari 32 MB. Coba yang lain.';
+  String get workshopPublishCoverBadSize =>
+      'Gambar ini kosong atau lebih besar dari 32 MB. Coba yang lain.';
 
   @override
-  String get workshopPublishCoverBadPng => 'Gambar ini rusak atau formatnya tidak didukung. Coba yang lain.';
+  String get workshopPublishCoverBadPng =>
+      'Gambar ini rusak atau formatnya tidak didukung. Coba yang lain.';
 
   @override
-  String get workshopPublishCoverBadDimensions => 'Gambar ini terlalu banyak piksel. Perkecil lalu pilih lagi.';
+  String get workshopPublishCoverBadDimensions =>
+      'Gambar ini terlalu banyak piksel. Perkecil lalu pilih lagi.';
 
   @override
-  String get workshopPublishCoverUnreadable => 'Gagal membaca gambar ini. Coba yang lain.';
+  String get workshopPublishCoverUnreadable =>
+      'Gagal membaca gambar ini. Coba yang lain.';
 
   @override
   String get workshopPublishReviewPreviewIdle => 'Bingkai idle pertama';
@@ -31691,13 +34634,16 @@ class L10nId extends L10n {
   String get workshopPublishLetGoConfirm => 'Lepaskan';
 
   @override
-  String get workshopPublishLetGoDone => 'Catatan di ponsel ini telah dilepaskan';
+  String get workshopPublishLetGoDone =>
+      'Catatan di ponsel ini telah dilepaskan';
 
   @override
-  String get workshopPublishLetGoStale => 'Catatan baru saja berubah. Ketuk lagi untuk mengonfirmasi ulang.';
+  String get workshopPublishLetGoStale =>
+      'Catatan baru saja berubah. Ketuk lagi untuk mengonfirmasi ulang.';
 
   @override
-  String get workshopPublishLetGoUnsupported => 'Versi ini tidak bisa melepaskan catatan di sini.';
+  String get workshopPublishLetGoUnsupported =>
+      'Versi ini tidak bisa melepaskan catatan di sini.';
 
   @override
   String get workspaceRecoveryTitle => 'Pemulihan indeks ruang kerja';
@@ -31731,7 +34677,8 @@ class L10nId extends L10n {
   String get workspaceRecoveryEnableStart => 'Aktifkan dan mulai ulang';
 
   @override
-  String get workspaceRecoveryDisableStart => 'Gunakan indeks asli dan mulai ulang';
+  String get workspaceRecoveryDisableStart =>
+      'Gunakan indeks asli dan mulai ulang';
 
   @override
   String get workspaceRecoveryUnavailable =>
