@@ -2,6 +2,48 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.8.0 · 2026-12-08
+
+### 中文
+
+#### 新功能
+
+- **模型组合（Combo）。** 新增虚拟模型组合功能：可将多个不同提供商的模型组合成一个虚拟模型。支持 4 种策略：回退链（顺序尝试）、轮询、随机、最快优先（基于 EWMA 延迟）；自动回退覆盖所有可见输出前的错误；支持自定义冷却时间（默认 60 秒）。
+- **组合测试与诊断。** 新增组合测试按钮，可对组合内每个成员发送 `1+1=?` 探针请求，显示每个成员的响应状态、延迟、错误码与片段回复，方便排查限流或故障模型。
+- **多选与拖拽排序。** 组合成员选择支持多选（按 provider 分组勾选，按勾选顺序决定优先级）、拖拽手柄重新排序，交互更直观。
+- **提供商自动测试。** “测试并添加可用模型”现改为真实探针：对每个发现的模型发送 `1+1=?` 并解析返回内容，仅保留真正能响应的模型。
+- **自定义提供商预设。** 支持把当前填写的名称、Base URL、协议保存为用户预设（存入 SharedPreferences），下拉列表合并内置与用户预设，支持保存/删除。
+
+#### 改进与修复
+
+- **组合回退逻辑强化。** 回退不再局限于特定错误码，而是对所有“可见输出前”的错误自动回退到下一成员（调用方取消除外），冷却仅针对限流/服务端/超时等明确代码。
+- **拖拽交互优化。** 组合成员列表新增专用拖拽手柄（6 个竖点图标），拖拽区域与滚动区域完全分离，解决滚动与拖拽冲突。
+- **l10n 元数据完善。** 合并脚本现在把 `@key` 占位符元数据复制到所有语言（zh/en/id），`flutter gen-l10n` 生成的 Dart 代码能正确识别参数类型。
+
+#### 验证情况
+
+引擎层 23 项测试全部通过（策略、回退、测试路由、未知错误码、调用方取消、看门狗中止）；CI 构建通过（arm64 release，APK 233 MB）；l10n 中/英/印三语同步。
+
+### English
+
+#### New
+
+- **Model Combos.** Added virtual model combos: combine multiple models from different providers into one virtual model. Four strategies: fallback chain (sequential), round-robin, random, fastest first (EWMA latency); automatic fallback on any pre-visible error; configurable cooldown (default 60s).
+- **Combo Test & Diagnostics.** Added test button per combo; sends `1+1=?` probe to each member, shows per-member status, latency, error code and snippet for debugging rate limits or failures.
+- **Multi-select & Drag Reorder.** Member picker supports multi-select (checkboxes per provider, check order = priority) and drag handles for reordering.
+- **Provider Auto-test Real Probe.** "Test & add working" now sends real `1+1=?` probe via `ProviderModelProbe`, parses response text, only keeps actually responsive models.
+- **Custom Provider Presets.** Save current name, Base URL and protocol as user presets (SharedPreferences); dropdown merges built-in and user presets with save/delete actions.
+
+#### Improvements & Fixes
+
+- **Stronger combo fallback.** Fallback now triggers on any pre-visible error (except caller abort), not just a hardcoded retryable set; cooldown only for explicit rate-limit/server/timeout codes.
+- **Drag UX fix.** Dedicated drag handle (6-dots icon) separates drag area from scroll area, eliminating scroll-vs-drag conflict.
+- **l10n metadata propagation.** Merge script now copies `@key` placeholder metadata to all locales (zh/en/id); `flutter gen-l10n` generates correct typed getters.
+
+#### Testing
+
+Engine tests: 23 pass (strategies, fallback, test route, unknown codes, caller abort, watchdog abort); CI build passes (arm64 release, 233 MB APK); l10n zh/en/id in sync.
+
 ## 1.7.0 · 2026-12-06
 
 ### 中文
