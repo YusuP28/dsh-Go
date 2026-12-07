@@ -645,23 +645,24 @@ class _MemberTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ReorderableDragStartListener(
-      index: index,
-      child: ListTile(
-        key: ValueKey(member),
-        contentPadding: EdgeInsets.zero,
-        leading: CircleAvatar(
-          radius: 12,
-          child: Text('${index + 1}', style: Theme.of(context).textTheme.labelSmall),
+    return ListTile(
+      key: ValueKey(member),
+      contentPadding: EdgeInsets.zero,
+      leading: ReorderableDragStartListener(
+        index: index,
+        child: Icon(
+          AppIcons.dragHandle,
+          size: 20,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
-        title: Text(member.model, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text(member.provider, maxLines: 1, overflow: TextOverflow.ellipsis),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _TinyIcon(icon: AppIcons.delete, tooltip: l10n.commonDelete, onPressed: onRemove),
-          ],
-        ),
+      ),
+      title: Text(member.model, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(member.provider, maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _TinyIcon(icon: AppIcons.delete, tooltip: l10n.commonDelete, onPressed: onRemove),
+        ],
       ),
     );
   }
