@@ -124,6 +124,28 @@ class GuestSetupTest {
         } finally { root.deleteRecursively() }
     }
 
+    @Test fun githubSectionAppearsOnlyWithALogin() {
+        val root = kotlin.io.path.createTempDirectory("github-agents").toFile()
+        try {
+            GuestSetup.writeAgentsMd(root, phoneStorage = false)
+            val plain = File(root, "root/.dsh/AGENTS.md").readText()
+            assertFalse(plain.contains("## GitHub"))
+
+            GuestSetup.writeAgentsMd(root, phoneStorage = false, githubLogin = "octocat")
+            val text = File(root, "root/.dsh/AGENTS.md").readText()
+            assertTrue(text.contains("## GitHub"))
+            assertTrue(text.contains("`@octocat`"))
+            assertTrue(text.contains("`gh`"))
+
+            GuestSetup.writeAgentsMd(root, phoneStorage = false, nativeLocale = "en", githubLogin = "octocat")
+            val english = File(root, "root/.dsh/AGENTS.md").readText()
+            assertTrue(english.contains("## GitHub (signed in as @octocat)"))
+            assertTrue(english.contains("do not ask the user for a token"))
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
     @Test fun diagnosticsGuidanceFindsTheManualSiblingWithoutChangingTheMainPath() {
         val root = kotlin.io.path.createTempDirectory("diagnostics-agents").toFile()
         try {

@@ -133,6 +133,29 @@ object GuestSetup {
         |- The complete troubleshooting workflow (symptom checklist, issue template, and privacy boundaries) is in the `dsh-go-support` skill; load it before starting when the user reports a problem.
         |""".trimMargin()
 
+    /**
+     * Appended while the person lets the local agent use their GitHub account. The account is
+     * already in `~/.config/gh`; this tells the agent to use it instead of asking for a token.
+     */
+    // l10n:keep agent prompt
+    private val GITHUB_SECTION = """
+        |
+        |## GitHub（已登录 @{LOGIN}）
+        |
+        |- 这个环境里的 `git` 和 `gh` 已经用 App 里的 GitHub 账号 `@{LOGIN}` 登录：可以直接 clone / pull / push 你有权限的仓库，也可以用 `gh` 建 PR、看 issue、发 release。
+        |- 需要 GitHub 操作时直接用 `gh` 或 `git`；不要向用户索要 token，也不要自己用 `curl` 拼 API 请求。
+        |- 动别人的仓库、force push、删分支或删仓库之前，先说明并确认。
+        |""".trimMargin()
+
+    private val GITHUB_SECTION_EN = """
+        |
+        |## GitHub (signed in as @{LOGIN})
+        |
+        |- `git` and `gh` in this environment are already signed in as the app's GitHub account `@{LOGIN}`: you can clone / pull / push repositories you have access to, and use `gh` for pull requests, issues and releases.
+        |- For GitHub work use `gh` or `git` directly; do not ask the user for a token and do not build API calls with `curl` yourself.
+        |- Before touching someone else's repository, force pushing, or deleting branches or repositories, explain the change and confirm first.
+        |""".trimMargin()
+
     // l10n:keep guest path
     private const val STORAGE_GRANTED_EN = "The user has authorized access to phone storage: internal phone storage is mounted at `/sdcard` (`/root/手机存储` is a shortcut to it; photos are in `/sdcard/DCIM`, and downloads are in `/sdcard/Download`). Before modifying or deleting user files, explain the change and obtain confirmation; put files produced for the user in `/sdcard/Download/DSH-Go/`."
     private const val STORAGE_UNAVAILABLE_EN = "User files such as phone photos and downloads are not in this environment and cannot be seen here; if access is needed, ask the user to turn on \"Access phone files\" in the App's settings."
@@ -168,6 +191,7 @@ object GuestSetup {
         visualReplies: Boolean = true,
         directEngine: Boolean = false,
         nativeLocale: String = "zh-CN",
+        githubLogin: String? = null,
     ) {
         try {
             val file = File(rootfs, "root/.dsh/AGENTS.md")
@@ -213,7 +237,9 @@ object GuestSetup {
                 "{PATH}",
                 if (directEngine) "${rootfs.canonicalPath}/root/.dsh/dsh-app/diagnostics.md"
                 else "\$DSH_HOME/dsh-app/diagnostics.md",
-            )
+            ) + (if (githubLogin != null) {
+                (if (english) GITHUB_SECTION_EN else GITHUB_SECTION).replace("{LOGIN}", githubLogin)
+            } else "")
             file.parentFile?.mkdirs()
             // Resolve tawc tokens for reading only; atomic replacement keeps backups unchanged.
             if (existing != text) SafeMode.writeAtomic(file.canonicalFile, text)

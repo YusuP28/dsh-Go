@@ -134,5 +134,7 @@
   "speechCallVisualRing": "Lingkaran",
   "speechCallVisualMono": "Garis",
   "speechCallVisualGlass": "Bola",
-  "speechInsecure": "Alamat layanan itu bukan https; kunci tidak bisa dikirim begitu"
+  "speechInsecure": "Alamat layanan itu bukan https; kunci tidak bisa dikirim begitu",
+  "speechCallBackground": "Tetap panggilan di latar belakang",
+  "speechCallBackgroundHint": "Tetap bicara saat berpindah aplikasi atau mengunci layar; berakhir jika dimatikan atau dibatasi oleh sistem"
 }

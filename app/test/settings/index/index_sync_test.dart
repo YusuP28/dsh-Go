@@ -26,6 +26,7 @@ import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
 import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/background_guide_page.dart';
+import 'package:dsh_app/ui/settings/github_page.dart';
 import 'package:dsh_app/ui/settings/notification_settings.dart';
 import 'package:dsh_app/ui/settings/interface_page.dart';
 import 'package:dsh_app/ui/settings/performance_page.dart';
@@ -235,6 +236,16 @@ void main() {
 
   testWidgets('关于 DSH Go', (tester) async {
     await _check(tester, SettingsPageId.about, () => _app(tester, const AboutPage(), _running()));
+  });
+
+  testWidgets('GitHub', (tester) async {
+    await _check(
+      tester,
+      SettingsPageId.github,
+      () => _app(tester, const GitHubPage(), _running()),
+      // Agent access is Android's local engine only.
+      absent: {'github-agent'},
+    );
   });
 
   testWidgets('主题', (tester) async {

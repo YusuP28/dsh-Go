@@ -305,6 +305,27 @@
   "engineProviderFetchingModels": "Mengambil model",
   "engineProviderFetchModels": "Ambil model",
   "engineProviderAddManually": "Tambah manual",
+  "engineProviderComboTitle": "Kombinasi Model",
+  "engineProviderComboDesc": "Gabungkan beberapa model jadi satu grup fallback/ensemble/paralel",
+  "engineProviderCreateCombo": "Buat combo",
+  "engineProviderComboName": "Nama combo",
+  "engineProviderComboMode": "Mode combo",
+  "engineProviderComboModeFallback": "Rantai fallback",
+  "engineProviderComboModeParallel": "Paralel (sukses pertama)",
+  "engineProviderComboModeEnsemble": "Ensemble (gabung jawaban)",
+  "engineProviderComboModels": "Model dalam combo",
+  "engineProviderComboAddModel": "Tambah model ke combo",
+  "engineProviderComboDelete": "Hapus combo",
+  "engineProviderComboNameHint": "mis. fallback-chain, ensemble-group",
+  "engineProviderComboDeleteConfirm": "Hapus combo \"{name}\"?",
+  "@engineProviderComboDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoCombos": "Belum ada combo. Buat satu untuk gabungkan model.",
   "engineProviderManualModel": "Tambah model manual",
   "engineProviderModelId": "ID model",
   "engineProviderSelectModels": "Pilih model",
@@ -588,6 +609,20 @@
     }
   },
   "engineProviderCandidateCount": "{count, plural, =1{1 secara total} other{{count} secara total}}",
+  "engineProviderTestAndAddWorking": "Uji otomatis & tambah yang berfungsi",
+  "engineProviderTestingModels": "Menguji model…",
+  "engineProviderTestComplete": "Uji selesai: {added} ditambah, {failed} gagal",
+  "@engineProviderTestComplete": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "engineProviderNoWorkingModels": "Tidak ditemukan model yang berfungsi",
   "@engineProviderCandidateCount": {
     "placeholders": {
       "count": {
@@ -597,14 +632,6 @@
   },
   "engineProviderAddModels": "{count, plural, =1{Tambah 1 model} other{Tambah {count} model}}",
   "@engineProviderAddModels": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderModels": "{count, plural, =1{1 model} other{{count} model}}",
-  "@engineProviderModels": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -771,5 +798,156 @@
   "engineProviderPreset": "Preset",
   "engineProviderPresetNone": "Manual",
   "engineProviderPresetHint": "Mengisi nama dan Base URL. API key tetap diisi sendiri.",
-  "engineProviderPresetSearchHint": "Cari preset…"
+  "engineProviderPresetSearchHint": "Cari preset…",
+  "engineProviderSaveAsPreset": "Simpan sebagai preset",
+  "engineProviderDeletePreset": "Hapus preset",
+  "engineProviderPresetNameRequired": "Isi nama preset.",
+  "engineProviderPresetSaved": "Preset '{name}' disimpan.",
+  "engineProviderDeletePresetConfirm": "Hapus preset '{preset}'?",
+  "engineProviderPresetDeleted": "Preset dihapus.",
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": { "type": "String" }
+    }
+  },
+  "engineComboTitle": "Combo",
+  "engineComboDescription": "Combo adalah model virtual yang mencoba beberapa model secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.",
+  "engineComboCreate": "Buat combo",
+  "engineComboEdit": "Ubah combo",
+  "engineComboDelete": "Hapus combo",
+  "engineComboName": "Nama combo",
+  "engineComboNameHint": "mis. coding-combo",
+  "engineComboMembers": "Anggota (urutan prioritas)",
+  "engineComboAddMember": "Tambah anggota",
+  "engineComboMemberPreset": "Preset",
+  "engineComboMemberEnabled": "Aktif",
+  "engineComboCooldown": "Cooldown (detik)",
+  "engineComboCooldownHint": "Berapa lama anggota dilewati setelah gagal",
+  "engineComboNoMembers": "Belum ada anggota. Tambahkan minimal satu model.",
+  "engineComboDeleteConfirm": "Hapus combo ini? Obrolan yang pakai butuh model lain.",
+  "engineComboEmpty": "Belum ada combo. Buat satu untuk memulai.",
+  "engineComboResolvedAs": "Terpilih sebagai {preset}",
+  "engineComboMemberHealthy": "Sehat",
+  "engineComboMemberCooldown": "Cooldown ({seconds}ds)",
+  "@engineComboMemberCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboMemberDisabled": "Nonaktif",
+  "engineComboMemberError": "Error: {error}",
+  "@engineComboMemberError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboFallbackNotice": "Beralih ke {preset} setelah {previous} gagal",
+  "engineComboAllFailed": "Semua anggota combo gagal. Error terakhir: {error}",
+  "engineComboManage": "Kelola combo",
+  "engineComboNotFound": "Combo tidak ditemukan",
+  "engineComboGone": "Combo ini sudah tidak ada",
+  "engineProviderNoModelsForCombo": "Belum ada model dari provider. Tambah provider dan ambil model dulu.",
+  "engineProviderComboCreate": "Buat combo",
+  "engineProviderComboUpdate": "Ubah combo",
+  "engineComboReadFailed": "Gagal membaca combo",
+  "engineComboWriteFailed": "Gagal menyimpan combo: {error}",
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "engineComboUnsupported": "Bridge host ini belum mendukung combo model.",
+  "engineComboConflict": "Perangkat lain menyimpan lebih dulu. Daftar sudah dimuat ulang, coba lagi.",
+  "engineComboNameTaken": "Combo dengan nama ini sudah ada.",
+  "engineComboNameRequired": "Isi nama combo.",
+  "engineComboCooldownValue": "cooldown {seconds} dtk",
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engineComboSelectModel": "Pilih model",
+  "engineComboMoveUp": "Naikkan",
+  "engineComboMoveDown": "Turunkan",
+  "engineComboStrategy": "Strategi",
+  "engineComboStrategyFallback": "Fallback (berurutan)",
+  "engineComboStrategyRoundRobin": "Round-robin",
+  "engineComboStrategyRandom": "Acak",
+  "engineComboStrategyFastest": "Tercepat dulu",
+  "engineComboStrategyHint": "Cara mengurutkan anggota saat semua sehat",
+  "engineComboTest": "Uji combo",
+  "engineComboTesting": "Menguji…",
+  "engineComboTestResults": "Hasil uji untuk {name}",
+  "@engineComboTestResults": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "engineComboTestOk": "OK",
+  "engineComboTestFailed": "Gagal",
+  "engineComboTestLatency": "{ms} ms",
+  "@engineComboTestLatency": {
+    "placeholders": {
+      "ms": { "type": "int" }
+    }
+  },
+  "engineComboTestNoResults": "Tidak ada hasil",
+  "engineComboTestErrorCode": "Kode: {code}",
+  "@engineComboTestErrorCode": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "engineComboTestErrorMessage": "{message}",
+  "@engineComboTestErrorMessage": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "engineComboAddSelected": "Tambah terpilih ({count})",
+  "@engineComboAddSelected": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "engineComboMultiSelectHint": "Tekan untuk memilih model, lalu tekan Tambah",
+  "engineComboMultiSelectEmpty": "Tidak ada model tersedia",
+  "engineProviderModels": "{count, plural, =1{1 model} other{{count} model}}",
+  "@engineProviderModels": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "engineProviderAutoTestAndAdd": "Uji & tambah yang responsif",
+  "engineProviderAutoTestAndAddHint": "Kirim permintaan kecil ke setiap model terdeteksi dan simpan hanya yang merespons",
+  "engineProviderAutoTestProgress": "Menguji {done} dari {total}…",
+  "engineProviderAutoTestDone": "Ditambah {added} model responsif, {failed} gagal",
+  "engineProviderAutoTestNoWorking": "Tidak ada model yang merespons. Periksa API key dan Base URL.",
+  "engineProviderAutoTestRunning": "Sedang menguji…",
+  "engineProviderAutoTestConfirm": "Ini akan mengirim permintaan nyata ke setiap model dan bisa memakai kuota. Lanjutkan?",
+  "@engineProviderAutoTestProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "@engineProviderAutoTestDone": {
+    "placeholders": {
+      "added": { "type": "int" },
+      "failed": { "type": "int" }
+    }
+  }
 }

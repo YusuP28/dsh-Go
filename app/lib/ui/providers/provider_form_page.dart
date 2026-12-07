@@ -12,13 +12,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
-import '../common/app_dialog.dart';
+import '../../state/provider_response.dart';
+import '../../state/user_provider_presets.dart';
+import '../common/app_dialog.dart' show showAppDialog;
 import '../common/app_sheet.dart';
+import '../common/brief_notice.dart';
 import '../common/discard_guard.dart';
 import '../common/expand_reveal.dart';
 import '../common/field_paste.dart';
 import '../common/sheet_title_bar.dart';
 import '../common/smooth_size.dart';
+import '../settings/model_combos_page.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -257,6 +261,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   bool _obscure = true;
   bool _saving = false;
   bool _discovering = false;
+  bool _testingAuto = false;
 
   Map<_F, String> _errors = const {};
 
@@ -451,6 +456,98 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     }
   }
 
+  Future<void> _autoTestAndAddWorking() async {
+    final l10n = context.l10n;
+    final api = _api;
+    final baseUrl = _baseUrlForRequest(_baseUrl.text, api);
+    final key = normalizeProviderKey(_key.text);
+    final headers = _headersForRequest();
+
+    setState(() {
+      _testingAuto = true;
+      _modelsError = null;
+    });
+    try {
+      final result = await ref
+          .read(providerActionsProvider)
+          .discover(api: api, baseUrl: baseUrl, apiKey: key, existingId: _editing?.id, headers: headers);
+      if (!mounted) return;
+      if (result.models.isEmpty) {
+        setState(() => _modelsError = l10n.engineProviderNoDiscoveredModels);
+        return;
+      }
+      final probe = ref.read(providerModelProbeFactoryProvider)();
+      int added = 0, failed = 0;
+      for (final model in result.models) {
+        if (!mounted) break;
+        if (_models.any((m) => m.id == model.id)) continue;
+        try {
+          final probeResult = await probe.test(
+            api: api,
+            baseUrl: baseUrl,
+            modelId: model.id,
+            apiKey: key,
+            headers: headers ?? {},
+          );
+          if (probeResult.ok) {
+            setState(() {
+              _models = [..._models, _withModelDefaults(model.toSpec())];
+            });
+            added++;
+          } else {
+            failed++;
+          }
+        } catch (_) {
+          failed++;
+        }
+      }
+      if (!mounted) return;
+      if (added == 0) {
+        showBriefNotice(context, l10n.engineProviderAutoTestNoWorking);
+      } else {
+        showBriefNotice(context, l10n.engineProviderAutoTestDone(added, failed));
+      }
+    } finally {
+      if (mounted) setState(() => _testingAuto = false);
+    }
+  }
+
+  Future<void> _saveAsPreset() async {
+    final l10n = context.l10n;
+    final name = _name.text.trim();
+    if (name.isEmpty) {
+      showBriefNotice(context, l10n.engineProviderPresetNameRequired);
+      return;
+    }
+    await ref.read(userProviderPresetsProvider.notifier).addOrUpdate(name, _baseUrl.text, _api);
+    if (!mounted) return;
+    showBriefNotice(context, l10n.engineProviderPresetSaved(name));
+  }
+
+  Future<void> _deletePreset() async {
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.engineProviderDeletePreset),
+        content: Text(l10n.engineProviderDeletePresetConfirm(_preset)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonDelete)),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await ref.read(userProviderPresetsProvider.notifier).remove(_preset);
+    setState(() => _preset = 'manual');
+    if (!mounted) return;
+    showBriefNotice(context, l10n.engineProviderPresetDeleted);
+  }
+
+  Future<void> _manageCombos() async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ModelCombosPage()));
+  }
+
   Future<void> _addByHand() async {
     final id = await showAppDialog<String>(
       context: context,
@@ -513,7 +610,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
             baseUrl: draft.baseUrl,
             models: draft.models,
             headers: draft.headers ?? _editing?.headers ?? const {},
-            apiKeyEnv: deriveProviderKeyRef(id),
+            apiKeyEnv: _editing?.keyRef ?? deriveProviderKeyRef(id),
           );
         }
       });
@@ -540,11 +637,20 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     final anthropic = _api == ProviderApi.anthropicMessages;
     final busy = _saving || _discovering;
     final modelsMessage = _errors[_F.models] ?? _modelsError;
+
+    // Combine built-in and user presets.
+    final userPresets = ref.watch(userProviderPresetsProvider);
+    final allPresets = <String, ({String name, String baseUrl, ProviderApi api})>{
+      ..._providerPresets,
+      for (final p in userPresets) p.id: (name: p.name, baseUrl: p.baseUrl, api: p.api),
+    };
     // Preset keys with the names shown while searching.
     final presetLabels = <String, String>{
       'manual': l10n.engineProviderPresetNone,
-      for (final entry in _providerPresets.entries) entry.key: entry.value.name,
+      for (final entry in allPresets.entries) entry.key: entry.value.name,
     };
+    // Track which presets are user-defined.
+    final isUserPreset = <String, bool>{for (final p in userPresets) p.id: true};
 
     final page = AppPage.list(
       title: _isEdit ? l10n.engineProviderEdit : l10n.engineProviderAdd,
@@ -581,7 +687,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                                   setState(() {
                                     _preset = value;
                                     if (value == 'manual') return;
-                                    final preset = _providerPresets[value];
+                                    final preset = allPresets[value];
                                     if (preset == null) return;
                                     _name.text = preset.name;
                                     _baseUrl.text = preset.baseUrl;
@@ -603,7 +709,30 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                           },
                         ),
                       ),
-                    FormFieldBlock(
+                      if (widget.existing == null) ...[
+                        const SizedBox(height: 8),
+                        FormFieldBlock(
+                          label: '',
+                          child: Row(
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: busy ? null : _saveAsPreset,
+                                icon: const Icon(AppIcons.save),
+                                label: Text(l10n.engineProviderSaveAsPreset),
+                              ),
+                              const SizedBox(width: 8),
+                              if (_preset != 'manual' && isUserPreset[_preset] == true)
+                                OutlinedButton.icon(
+                                  onPressed: busy ? null : _deletePreset,
+                                  icon: const Icon(AppIcons.delete),
+                                  label: Text(l10n.engineProviderDeletePreset),
+                                  style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      FormFieldBlock(
                       label: l10n.commonName,
                       child: TextField(
                         controller: _name,
@@ -768,10 +897,13 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 models: _models,
                 defaults: _editing?.defaults ?? const ModelDefaults(),
                 discovering: _discovering,
+                testingAuto: _testingAuto,
                 onDiscover: backend == null || busy ? null : _discover,
+                onAutoTest: busy ? null : _autoTestAndAddWorking,
                 onAdd: busy ? null : _addByHand,
                 onOpen: busy ? null : _editModel,
                 onRemove: busy ? null : _remove,
+                onManageCombos: busy ? null : _manageCombos,
                 message: modelsMessage,
               ),
             ),
@@ -829,25 +961,32 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
 
 /// 「模型」: the fetch action, the chosen models (each opens its settings),
 /// 「手动添加」; discovery's outcome right under the card.
+/// Plus combo management (9router-style model combos).
 class _ModelsCard extends StatelessWidget {
   const _ModelsCard({
     required this.models,
     required this.defaults,
     required this.discovering,
+    required this.testingAuto,
     required this.onDiscover,
+    required this.onAutoTest,
     required this.onAdd,
     required this.onOpen,
     required this.onRemove,
+    required this.onManageCombos,
     this.message,
   });
 
   final List<ProviderModelSpec> models;
   final ModelDefaults defaults;
   final bool discovering;
+  final bool testingAuto;
   final VoidCallback? onDiscover;
+  final VoidCallback? onAutoTest;
   final VoidCallback? onAdd;
   final ValueChanged<ProviderModelSpec>? onOpen;
   final ValueChanged<ProviderModelSpec>? onRemove;
+  final VoidCallback? onManageCombos;
 
   /// An error (danger colour).
   final String? message;
@@ -876,6 +1015,30 @@ class _ModelsCard extends StatelessWidget {
                 )
               : null,
           onTap: onDiscover,
+        ),
+        SettingsTile(
+          icon: AppIcons.testConnection,
+          tinted: false,
+          title: l10n.engineProviderAutoTestAndAdd,
+          chevron: false,
+          trailing: testingAuto
+              ? Padding(
+                  padding: const EdgeInsets.only(right: SettingsMetrics.inset - SettingsMetrics.trailingPad),
+                  child: SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: colors.textTertiary),
+                  ),
+                )
+              : null,
+          onTap: onAutoTest,
+        ),
+        SettingsTile(
+          icon: AppIcons.testConnection,
+          tinted: false,
+          title: l10n.engineProviderComboTitle,
+          subtitle: l10n.engineProviderComboDesc,
+          chevron: false,
+          onTap: onManageCombos,
         ),
         for (final model in models)
           _ModelRow(
@@ -981,6 +1144,8 @@ class _ManualModelDialogState extends State<_ManualModelDialog> {
     );
   }
 }
+
+// ── Combo manager dialog ────────────────────────────────────────────────────
 
 // ── Model picker ─────────────────────────────────────────────────────────────
 

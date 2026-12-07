@@ -471,8 +471,147 @@ List<TimedChunk> expandCompactStream(Object? records) {
 // Sessions, workspaces, models, credentials
 // =============================================================================
 
+/// Strategy for combining multiple models in a combo.
+enum ComboStrategy {
+  /// Try models in order; on failure, fall back to the next one.
+  fallback,
+
+  /// Try healthy models in round-robin order; cooling members last.
+  roundRobin,
+
+  /// Try healthy models in random order; cooling members last.
+  random,
+
+  /// Try healthy models ordered by observed latency (fastest first); unknown last; cooling members last.
+  fastest,
+}
+
+/// Mode for combining multiple models in a combo (legacy, kept for wire compatibility).
+@Deprecated('Use ComboStrategy instead')
+enum ComboMode {
+  /// Try models in order; on failure, fall back to the next one.
+  fallback,
+
+  /// Send to all models in parallel; use the first successful response.
+  parallel,
+
+  /// Send to all models; combine/merge their responses.
+  ensemble,
+}
+
+/// A reference to a model (provider + model ID) for use in combos.
+class ModelRef {
+  const ModelRef({required this.provider, required this.model});
+
+  static ModelRef? fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final provider = asString(map['provider']);
+    final model = asString(map['model']);
+    if (provider == null || model == null) return null;
+    return ModelRef(provider: provider, model: model);
+  }
+
+  final String provider;
+  final String model;
+
+  Map<String, Object?> toJson() => {
+    'provider': provider,
+    'model': model,
+  };
+
+  @override
+  String toString() => '$provider/$model';
+
+  @override
+  bool operator ==(Object other) =>
+      other is ModelRef && other.provider == provider && other.model == model;
+
+  @override
+  int get hashCode => Object.hash(provider, model);
+}
+
+/// A combination of multiple models from the same or different providers.
+class ModelCombo {
+  const ModelCombo({
+    required this.name,
+    required this.strategy,
+    required this.models,
+    this.cooldownSeconds = 60,
+    // Legacy field for wire compatibility with older engine versions.
+    this.mode = ComboMode.fallback,
+  });
+
+  static ModelCombo? fromJson(Object? json) {
+    final map = asMap(json);
+    if (map == null) return null;
+    final name = asString(map['name']);
+    final strategy = switch (asString(map['strategy'])) {
+      'round-robin' => ComboStrategy.roundRobin,
+      'random' => ComboStrategy.random,
+      'fastest' => ComboStrategy.fastest,
+      _ => ComboStrategy.fallback,
+    };
+    // Legacy: also accept 'mode' field.
+    final mode = switch (asString(map['mode'])) {
+      'fallback' => ComboMode.fallback,
+      'parallel' => ComboMode.parallel,
+      'ensemble' => ComboMode.ensemble,
+      _ => ComboMode.fallback,
+    };
+    final models = (map['models'] as List? ?? [])
+        .map((e) => ModelRef.fromJson(e))
+        .whereType<ModelRef>()
+        .toList();
+    if (name == null || name.isEmpty || models.isEmpty) return null;
+    final cooldown = (asInt(map['cooldownSeconds']) ?? 60).clamp(0, 3600);
+    return ModelCombo(
+      name: name,
+      strategy: strategy,
+      models: models,
+      cooldownSeconds: cooldown,
+      mode: mode,
+    );
+  }
+
+  final String name;
+  final ComboStrategy strategy;
+  final List<ModelRef> models;
+
+  /// How long a member that failed is skipped, in seconds. 0 disables it.
+  final int cooldownSeconds;
+
+  /// Legacy mode field (deprecated, kept for wire compatibility).
+  @Deprecated('Use strategy instead')
+  final ComboMode mode;
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'strategy': _strategyWire(strategy),
+    'models': [for (final m in models) m.toJson()],
+    'cooldownSeconds': cooldownSeconds,
+    // Legacy mode for backward compatibility with older engines.
+    'mode': mode.name,
+  };
+
+  static String _strategyWire(ComboStrategy s) => switch (s) {
+    ComboStrategy.fallback => 'fallback',
+    ComboStrategy.roundRobin => 'round-robin',
+    ComboStrategy.random => 'random',
+    ComboStrategy.fastest => 'fastest',
+  };
+
+  @override
+  String toString() => 'Combo($name: ${models.map((m) => m.toString()).join(", ")})';
+}
+
+/// Single model selection (provider + model).
 class ModelSelection {
-  const ModelSelection({required this.provider, required this.model, this.reasoningEffort});
+  const ModelSelection({
+    required this.provider,
+    required this.model,
+    this.reasoningEffort,
+  });
 
   static ModelSelection? fromJson(Object? json) {
     final map = asMap(json);
@@ -480,7 +619,11 @@ class ModelSelection {
     final provider = asString(map['provider']);
     final model = asString(map['model']);
     if (provider == null || model == null) return null;
-    return ModelSelection(provider: provider, model: model, reasoningEffort: asString(map['reasoningEffort']));
+    return ModelSelection(
+      provider: provider,
+      model: model,
+      reasoningEffort: asString(map['reasoningEffort']),
+    );
   }
 
   final String provider;
@@ -519,9 +662,11 @@ class ModelDefaultSave {
   final String? code;
 }
 
+/// Result of a model selection (single model or combo).
 class ModelSelectionResult {
   const ModelSelectionResult({required this.selected, this.defaultSave});
 
+  /// The selected model.
   final ModelSelection selected;
 
   /// Null for older hosts that do not acknowledge default persistence.
@@ -740,6 +885,17 @@ class ReasoningEffort {
   final String? description;
 }
 
+/// The adapter's encoding of the lowest offered level on this exact route.
+typedef MinimumReasoning = ({String effort, int maxTokens, bool? adaptive});
+
+MinimumReasoning? _minimumReasoning(Object? value) {
+  final map = asMap(value);
+  final effort = asString(map?['effort']);
+  final maxTokens = asInt(map?['maxTokens']);
+  if (effort == null || effort.isEmpty || maxTokens == null || maxTokens <= 0) return null;
+  return (effort: effort, maxTokens: maxTokens, adaptive: asBool(map?['adaptive']));
+}
+
 class ModelInfo {
   const ModelInfo({
     required this.provider,
@@ -747,6 +903,7 @@ class ModelInfo {
     required this.name,
     this.description,
     this.efforts = const [],
+    this.minimumReasoning,
     this.defaultEffort,
   });
 
@@ -757,6 +914,7 @@ class ModelInfo {
 
   /// Selectable reasoning efforts (`off`, `low`, `high`, `max` for DeepSeek).
   final List<ReasoningEffort> efforts;
+  final MinimumReasoning? minimumReasoning;
   final String? defaultEffort;
 }
 
@@ -808,6 +966,7 @@ class ModelCatalog {
                           );
                         })
                         .toList(growable: false),
+                    minimumReasoning: _minimumReasoning(reasoning?['minimum']),
                     defaultEffort: asString(reasoning?['defaultEffort']),
                   );
                 })
@@ -1385,6 +1544,10 @@ sealed class SessionLogEvent extends DshEvent {
           turn: turn(),
           step: step(),
           message: message,
+          callSeq: switch (map['sourceEventSeqs']) {
+            [final int seq] when seq >= 0 => seq,
+            _ => null,
+          },
           failure: error == null
               ? null
               : ToolFailure(
@@ -1601,6 +1764,12 @@ final class ToolCallEvent extends SessionLogEvent {
   /// Raw JSON argument string as the model produced it.
   final String arguments;
 
+  /// Host scheduling identity, separate from the model's tool arguments.
+  String? get phoneRunId {
+    final id = data['phoneRunId'];
+    return name == 'mcp__phone__task' && id is String && id.trim().isNotEmpty ? id : null;
+  }
+
   Map<String, Object?>? get decodedArguments => asMap(tryDecodeJson(arguments));
 }
 
@@ -1621,6 +1790,7 @@ final class ToolResultEvent extends SessionLogEvent {
     required this.turn,
     required this.step,
     required this.message,
+    this.callSeq,
     this.failure,
   }) : super(seq, time, 'tool/result', data);
   final int turn;
@@ -1629,6 +1799,9 @@ final class ToolResultEvent extends SessionLogEvent {
   /// Tool-role message: [Message.toolCallId], [Message.isError], content parts.
   final Message message;
   final ToolFailure? failure;
+
+  /// The durable start explicitly referenced by this tool result.
+  final int? callSeq;
 
   String get callId => message.toolCallId ?? '';
   bool get isError => message.isError;

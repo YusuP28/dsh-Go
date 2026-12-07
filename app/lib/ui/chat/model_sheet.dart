@@ -17,6 +17,7 @@ import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+import '../common/fluid_bits.dart';
 import '../common/pressable.dart';
 import '../common/segmented_pill.dart';
 import '../common/sheet_title_bar.dart';
@@ -28,6 +29,7 @@ import '../providers/provider_form_page.dart';
 import '../providers/providers_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'composer.dart';
 
 /// 模型名的短写:去掉 "DeepSeek-" 前缀,连字符换空格,首字母大写。
 /// `DeepSeek-V4-Pro` → `V4 Pro`。
@@ -74,9 +76,14 @@ class ComposerModelPill extends ConsumerWidget {
     final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
-    final effort = effective?.reasoningEffort;
+    final isCombo = effective?.provider == 'combo';
+    final effort = isCombo ? null : effective?.reasoningEffort;
     final name = modelShortName(effective, catalog);
-    void open() => showModelSheet(context, current: effective, onSelected: onSelected);
+    final label = effort == null ? name : '$name ${effortLabel(effort)}';
+    void open() {
+      Composer.prepareFooterAction(context);
+      showModelSheet(context, current: effective, onSelected: onSelected);
+    }
     return Semantics(
       button: true,
       label: [
@@ -85,27 +92,38 @@ class ComposerModelPill extends ConsumerWidget {
       ].join(l10n.viewListSeparator),
       excludeSemantics: true,
       onTap: open,
-      child: InkResponse(
-        key: const ValueKey('composer-model'),
-        onTap: open,
-        highlightShape: BoxShape.rectangle,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
-          // As wide as its words: the row's free space stays between it and the keys.
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text(
-              effort == null ? name : '$name ${effortLabel(effort)}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelMedium?.copyWith(
-                fontSize: 12.5,
-                color: colors.onSurface,
-                fontWeight: FontWeight.w400,
+      child: Pressable(
+        behavior: HitTestBehavior.translucent,
+        child: InkResponse(
+          key: const ValueKey('composer-model'),
+          onTap: open,
+          highlightShape: BoxShape.rectangle,
+          borderRadius: AppShape.radiusLg,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 36),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
+            // As wide as its words: the row's free space stays between it and the keys.
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: SmoothSize(
+                duration: AppMotion.of(context, AppMotion.quick),
+                curve: AppMotion.std,
+                alignment: AlignmentDirectional.centerStart,
+                child: FluidTextSwap(
+                  value: label,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontSize: 12.5,
+                      color: colors.onSurface,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -143,7 +161,8 @@ class ModelChip extends ConsumerWidget {
     final theme = Theme.of(context);
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
-    final effort = effective?.reasoningEffort;
+    final isCombo = effective?.provider == 'combo';
+    final effort = isCombo ? null : effective?.reasoningEffort;
     final label = modelShortName(effective, catalog);
     final quick = AppMotion.of(context, AppMotion.quick);
     final em = MediaQuery.textScalerOf(context).scale(13);
@@ -454,14 +473,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   void _pickModel(ModelInfo model) {
     final view = ref.read(modelListViewProvider);
     if (!_active || view.readOnly) return;
-    final available = findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
-    if (available == null || !identical(available, model)) return;
+    // Combo models have provider 'combo' and no efforts
+    final isCombo = model.provider == 'combo';
+    final available = isCombo
+        ? null // Combo models aren't in the catalog, skip validation
+        : findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
+    if (!isCombo && (available == null || !identical(available, model))) return;
     final keep = _selection?.reasoningEffort;
     final supported = model.efforts.any((e) => e.id == keep);
     final next = ModelSelection(
       provider: model.provider,
       model: model.id,
-      reasoningEffort: supported ? keep : startingEffort(model),
+      reasoningEffort: isCombo ? null : (supported ? keep : startingEffort(model)),
     );
     setState(() {
       _selection = next;
@@ -475,6 +498,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     if (!_active || view.readOnly) return;
     final current = _selection;
     if (current == null) return;
+    // Combo models don't have efforts
+    if (current.provider == 'combo') return;
     final available = findModel(view.value, current);
     if (available == null || !available.efforts.any((entry) => entry.id == effort)) return;
     final next = ModelSelection(provider: current.provider, model: current.model, reasoningEffort: effort);
@@ -583,6 +608,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final efforts = selected?.efforts ?? const <ReasoningEffort>[];
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
+    // Hide effort selector for combo models (no efforts)
+    final showEffort = selected != null && selected.provider != 'combo' && efforts.length >= 2;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -626,9 +653,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             duration: quick,
             layoutBuilder: (current, previous) =>
                 Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-            child: efforts.length < 2
-                ? const SizedBox(key: ValueKey('none'), width: double.infinity)
-                : Column(
+            child: showEffort
+                ? Column(
                     key: const ValueKey('effort'),
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
@@ -640,7 +666,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         child: SegmentedPill<String>(
                           height: 40,
                           segments: [for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name))],
-                          selected: _selection?.reasoningEffort ?? selected?.defaultEffort ?? efforts.first.id,
+                          selected: _selection?.reasoningEffort ?? selected.defaultEffort ?? efforts.first.id,
                           onChanged: readOnly
                               ? null
                               : (effort) {
@@ -654,7 +680,8 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         ),
                       ),
                     ],
-                  ),
+                  )
+                : const SizedBox(key: ValueKey('none'), width: double.infinity),
           ),
         ),
       ],

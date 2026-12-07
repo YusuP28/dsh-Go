@@ -10,5 +10,6 @@
   "feelLaunchSoundHint": "Suara singkat bersama layar pembuka saat aplikasi dibuka",
   "searchKwFeelHaptics": "getaran,vibrasi,haptic,taktik,umpan balik,sentuhan",
   "searchKwFeelSounds": "suara,suara antarmuka,efek suara,dering,audio,senyap,sound",
-  "searchKwFeelLaunchSound": "suara pembuka,suara startup,layar pembuka,dering,launch sound"
+  "searchKwFeelLaunchSound": "suara pembuka,suara startup,layar pembuka,dering,launch sound",
+  "feelSoundsHintIos": "Bunyi pendek saat Anda mengirim, saat balasan selesai atau Anda menghentikannya, saat sesuatu menunggu persetujuan Anda, untuk pertanyaan, kesalahan, peralihan, tekan lama, suara, dan pergantian mode. Bunyi mengikuti volume dering dan tetap senyap dalam mode senyap"
 }

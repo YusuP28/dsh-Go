@@ -41,15 +41,17 @@ LOCKS="$HERE/locks"
 PY=(python3 -I "$HERE/lib/rtbuild.py")
 
 # ---- pinned inputs (override via environment; pinned hashes then must be updated too) ----
-RUNTIME_REVISION="${RUNTIME_REVISION:-r15}"  # r14 + per-family DNS under PRoot, input recovery, session deletion and upload resolver fixes, title and boot cache work; DSH as r12
+RUNTIME_REVISION="${RUNTIME_REVISION:-r16}"  # r15 + GitHub CLI for the agent's git/gh access
 DSH_VERSION="${DSH_VERSION:-0.2.2-rc.1}"
 NODE_VERSION="${NODE_VERSION:-24.22.1}"
+# GitHub CLI: pull requests, issues and releases for the local agent.
+GH_VERSION="${GH_VERSION:-2.106.0}"
 # pnpm runs DSH's plugin installs (pluginManager / `dsh plugin`); the version the DSH repo pins.
 PNPM_VERSION="${PNPM_VERSION:-11.28.5}"
 # dist.integrity of pnpm-$PNPM_VERSION.tgz, identical on registry.npmjs.org and npmmirror
 PNPM_INTEGRITY="${PNPM_INTEGRITY:-sha512-SEVj0wtMKtJ8tIqpT/KzAtvOvI/2vyiBbCWJiG4UbOf3bzVPO8GkOOb16XaMMCqgpvet2CMpA81M+BQmy8FNng==}"
 UBUNTU_VERSION="${UBUNTU_VERSION:-24.04.5}"
-PROOT_VERSION="5.1.107.102"
+PROOT_VERSION="5.1.107.104"
 TALLOC_VERSION="2.5.0"
 SHMEM_VERSION="0.7"
 UBUNTU_EXTRA="${UBUNTU_EXTRA:-tzdata ca-certificates git}"   # extra noble debs (+ dependency closure)
@@ -78,8 +80,8 @@ declare -A PIN=(
   [ubuntu-base-24.04.5-base-amd64.tar.gz]=e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86
   [node-v24.22.1-linux-arm64.tar.xz]=dbabf7a1cbf947e6059ffad2c27b80041db97dea1e553b62afdee7f13fca336e
   [node-v24.22.1-linux-x64.tar.xz]=6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6
-  [proot_5.1.107.102_aarch64.deb]=10a394b585c2fc2b2c8502544f4e5f1be581dc8bfff79e8ba62f16207423e030
-  [proot_5.1.107.102_x86_64.deb]=2497064226c15971be8131c7facead94a06c225347796326a383c832dca57758
+  [proot_5.1.107.104_aarch64.deb]=deecd14c8f2e05f2235d9edddc211ba288033091e10dbc06c0619a5af6f064db
+  [proot_5.1.107.104_x86_64.deb]=4d921259207f8eb12e454771de21591427233a8a06cdd1352a33673d658d0eef
   [libtalloc_2.5.0_aarch64.deb]=556591f43bb773ad8777e1a29522640866a55f95dab71914418b94a8c58ad5a7
   [libtalloc_2.5.0_x86_64.deb]=b8c6d95f20075dc1f9ec6573575b2444e8d526e48e0d8d6d5cf4e071e6e06530
   [libandroid-shmem_0.7_aarch64.deb]=0da3a24d558b93c92bcf8d611e0826a99ff96e396b148e6cdf33b47c47c57ff6
@@ -87,7 +89,10 @@ declare -A PIN=(
   [cpython-3.12.15+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz]=b4567aa5a11f51b540c4dfd9e082ebf23e554f8ac17b85caa6cea23e83693394
   [cpython-3.12.15+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz]=6d7521138fd33afddc1ccd08abb007d9a2829e38117c2576f9efdc0ec73ce772
   # GPL-2.0 source of the proot binary (same archive Termux's build recipe pins); used for COPYING.
-  [proot-v5.1.107.102.zip]=30d12a6e2cc4147123756ff58edea262d3083bbc238c12d0ab9b39e3d1c40852
+  [proot-v5.1.107.104.zip]=7d4886c519b743afcdb30a0b796038c7bf58ecd3447e9edb517062ba3ca15de8
+  # GitHub CLI release debs (official binaries; the deb has no copyright file, so the tag's MIT text ships in assets/licenses).
+  [gh_2.106.0_linux_arm64.deb]=8951c515bd53f48b5b98803441d88673651beac96cebbc07a04c3311867148e5
+  [gh_2.106.0_linux_amd64.deb]=d76d387b8fe7619b9b7bfdf40883fa2b38f6e80cf773a3f4b1fcd5e8070ab346
 )
 
 log() { printf '\033[1;34m[runtime %s]\033[0m %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
@@ -237,6 +242,17 @@ PYEOF
     fetch "$mirror/$file" "$CACHE/ubuntu/debs/$name" "$sum" "$UBUNTU_DEB_FALLBACK/$name"
     printf '%s\n' "$CACHE/ubuntu/debs/$name"
   done
+}
+
+# GitHub CLI's official .deb: a static Go binary at /usr/bin/gh. The agent's shell runs it with
+# the account the app writes at sign-in; the MIT text is copied into the license assets below.
+gh_deb() {  # $1 = arm64|amd64; echoes the .deb path
+  local arch="$1"
+  local name="gh_${GH_VERSION}_linux_${arch}.deb"
+  local dir="$CACHE/gh/$GH_VERSION" pin; pin="$(pin_of "$name")"
+  [[ -n "$pin" ]] || die "$name has no sha256 pin"
+  fetch "https://github.com/cli/cli/releases/download/v$GH_VERSION/$name" "$dir/$name" "$pin"
+  printf '%s' "$dir/$name"
 }
 
 # Relocatable CPython (python-build-standalone, install_only_stripped). Checksums come from the
@@ -398,6 +414,7 @@ build_abi() {
   local -a extra_debs=(); mapfile -t extra_debs < "$work/extra-debs.txt"
   [[ ${#extra_debs[@]} -gt 0 ]] || die "Ubuntu package resolution produced nothing"
   local python; python="$(python_dist "$termux_arch")"
+  extra_debs+=("$(gh_deb "$ubuntu_arch")")
   proot_deb="$(termux_deb proot "$PROOT_VERSION" "$termux_arch")"
   talloc_deb="$(termux_deb libtalloc "$TALLOC_VERSION" "$termux_arch")"
   shmem_deb="$(termux_deb libandroid-shmem "$SHMEM_VERSION" "$termux_arch")"
@@ -456,6 +473,8 @@ open(sys.argv[2], "wb").write(z.read(name))
 PYEOF
   cp "$debx/data/data/com.termux/files/usr/share/doc/libandroid-shmem/copyright" "$assets/licenses/libandroid-shmem-copyright.txt"
   sed -n '1,/\*\//p' "$tprefix/include/talloc.h" > "$assets/licenses/libtalloc-notice.txt"
+  # GitHub CLI's official deb carries no copyright file; ship the MIT text from the same tag.
+  cp "$HERE/licenses/gh-LICENSE.txt" "$assets/licenses/gh-LICENSE.txt"
 
   # -- DSH --
   local prefix="$work/dsh-prefix"

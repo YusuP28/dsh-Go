@@ -10,6 +10,7 @@ import 'companion/companion_initiative_owner.dart' show companionInitiativeProvi
 import 'companion/companion_always_on.dart' show companionAlwaysOnOwnerProvider;
 import 'companion/companion_residency.dart' show companionResidencyProvider;
 import 'companion/companion_state.dart' show companionPhoneSessionsBridgeProvider;
+import 'state/phone_operator_state.dart' show phoneOperatorBridgeProvider;
 import 'pets/pet_overlay_bridge.dart' show petOverlayBridgeProvider;
 import 'pets/pet_sheets.dart';
 import 'l10n/l10n.dart';
@@ -18,6 +19,7 @@ import 'performance/refresh_rate.dart';
 import 'remote/remote_background.dart';
 import 'state/app_info.dart';
 import 'state/appearance_state.dart';
+import 'state/github_engine_auth.dart';
 import 'state/locale_state.dart';
 import 'state/notify_state.dart' show notifyChannelProvider;
 import 'state/star_prompt.dart' show starPromptGateProvider, starPromptProvider;
@@ -81,6 +83,9 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     // Start loading the stored tile style now, so 全部功能 opens in it rather
     // than flashing the default first.
     ref.read(tileStyleProvider);
+    // Keep the engine's GitHub credentials in step with the account and the
+    // agent-access switch for the whole life of the app.
+    ref.read(githubEngineSyncProvider.notifier);
     // Anonymous usage statistics live as long as the app, in either 界面
     // (release builds: today is noted, and earlier days go out).
     ref.read(usageStatsProvider);
@@ -208,7 +213,10 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     ref.watch(companionAlwaysOnOwnerProvider);
     if (widget.home == null) ref.watch(remoteBackgroundProvider);
     // Only Android's native phone control knows her sessions.
-    if (Platform.isAndroid) ref.watch(companionPhoneSessionsBridgeProvider);
+    if (Platform.isAndroid) {
+      ref.watch(companionPhoneSessionsBridgeProvider);
+      ref.watch(phoneOperatorBridgeProvider);
+    }
     if (ref.watch(companionResidencyProvider).enabled) ref.watch(petOverlayBridgeProvider);
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
     unawaited(RefreshRateService.instance.setMode(ref.watch(performancePrefsProvider.select((p) => p.refreshRate))));

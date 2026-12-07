@@ -61,6 +61,7 @@
   "hubSettingsEngineExtensions": "Engine and extensions",
   "hubSettingsEngine": "Local engine",
   "hubSettingsProviders": "Models",
+  "hubSettingsModelCombos": "Model combos",
   "hubSettingsEngineSettings": "Engine parameters",
   "hubSettingsShareConfig": "Share configuration",
   "hubSettingsAllFeatures": "All features",

@@ -26,7 +26,9 @@ class AppSettings {
     this.chatTextScale = 1.0,
     this.foldCompletedTurns = true,
     this.visualReplies = true,
+    this.githubEngineAccess = false,
     this.customProviderIds = const {},
+    this.companionLightModel = 'deepseek-flash',
     this.loaded = false,
   });
 
@@ -72,6 +74,11 @@ class AppSettings {
   /// Off only drops the instructions; views that arrive are still drawn.
   final bool visualReplies;
 
+  /// The signed-in GitHub account is handed to the local engine's git and gh.
+  /// Off by default: signing in for pull requests alone does not grant the agent
+  /// access to repositories.
+  final bool githubEngineAccess;
+
   /// Custom providers created on the local engine whose key is kept on the
   /// phone ([ProviderKeyVault]). Known at launch, before the engine runs, so
   /// the first-run gate can tell "has a model to talk to" without it.
@@ -79,6 +86,9 @@ class AppSettings {
   final bool loaded;
 
   bool get hasApiKey => apiKey.trim().isNotEmpty;
+
+  /// The DeepSeek model the companion uses in light mode (伙伴小屋 → 她的模型).
+  final String companionLightModel;
 
   /// A DeepSeek key or a custom provider on the local engine.
   bool get hasModelAccess => hasApiKey || customProviderIds.isNotEmpty;
@@ -97,7 +107,9 @@ class AppSettings {
     double? chatTextScale,
     bool? foldCompletedTurns,
     bool? visualReplies,
+    bool? githubEngineAccess,
     Set<String>? customProviderIds,
+    String? companionLightModel,
     bool? loaded,
   }) => AppSettings(
     apiKey: apiKey ?? this.apiKey,
@@ -113,7 +125,9 @@ class AppSettings {
     chatTextScale: chatTextScale ?? this.chatTextScale,
     foldCompletedTurns: foldCompletedTurns ?? this.foldCompletedTurns,
     visualReplies: visualReplies ?? this.visualReplies,
+    githubEngineAccess: githubEngineAccess ?? this.githubEngineAccess,
     customProviderIds: customProviderIds ?? this.customProviderIds,
+    companionLightModel: companionLightModel ?? this.companionLightModel,
     loaded: loaded ?? this.loaded,
   );
 }
@@ -139,6 +153,8 @@ class SettingsController extends Notifier<AppSettings> {
   static const _chatTextScaleKey = 'chat_text_scale';
   static const _foldTurnsKey = 'fold_completed_turns';
   static const _visualRepliesKey = 'visual_replies';
+  static const _githubEngineAccessKey = 'github_engine_access';
+  static const _companionLightModelKey = 'companion_light_model';
   static const _secure = AppSecureStorage();
   late Future<void> _loaded;
 
@@ -187,7 +203,9 @@ class SettingsController extends Notifier<AppSettings> {
       chatTextScale: _knownScale(prefs.getDouble(_chatTextScaleKey)),
       foldCompletedTurns: prefs.getBool(_foldTurnsKey) ?? true,
       visualReplies: prefs.getBool(_visualRepliesKey) ?? true,
+      githubEngineAccess: prefs.getBool(_githubEngineAccessKey) ?? false,
       customProviderIds: providerIds,
+      companionLightModel: prefs.getString(_companionLightModelKey) ?? const AppSettings().companionLightModel,
       loaded: true,
     );
   }
@@ -279,6 +297,12 @@ class SettingsController extends Notifier<AppSettings> {
     state = state.copyWith(chatTextScale: value);
   }
 
+  Future<void> setCompanionLightModel(String model) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_companionLightModelKey, model);
+    state = state.copyWith(companionLightModel: model);
+  }
+
   Future<void> setFoldCompletedTurns(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_foldTurnsKey, value);
@@ -291,6 +315,14 @@ class SettingsController extends Notifier<AppSettings> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_visualRepliesKey, value);
     state = state.copyWith(visualReplies: value);
+  }
+
+  Future<void> setGithubEngineAccess(bool value) async {
+    await _loaded;
+    if (!ref.mounted) return;
+    state = state.copyWith(githubEngineAccess: value);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_githubEngineAccessKey, value);
   }
 
   Future<void> setWebPhoneLayout(bool value) async {
