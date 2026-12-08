@@ -137,11 +137,6 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     }
   }
 
-  /// The system's remove-animations setting changed while the app was open: page
-  /// transitions are chosen in [build], so they would keep the old answer.
-  @override
-  void didChangeAccessibilityFeatures() => setState(() {});
-
   void _themesFor(
     AppAccent accent,
     bool english,
