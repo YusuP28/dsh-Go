@@ -5607,13 +5607,16 @@
       }
     }
   },
-  "engineProviderAutoTestDone": "已添加 {added} 个可用模型，{failed} 个失败",
+  "engineProviderAutoTestDone": "已添加 {added} 个响应 ({free} 个免费)，{failed} 个失败",
   "@engineProviderAutoTestDone": {
     "placeholders": {
       "added": {
         "type": "int"
       },
       "failed": {
+        "type": "int"
+      },
+      "free": {
         "type": "int"
       }
     }

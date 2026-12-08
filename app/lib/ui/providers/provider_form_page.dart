@@ -477,7 +477,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
         return;
       }
       final probe = ref.read(providerModelProbeFactoryProvider)();
-      int added = 0, failed = 0;
+      int added = 0, failed = 0, freeAdded = 0;
       for (final model in result.models) {
         if (!mounted) break;
         if (_models.any((m) => m.id == model.id)) continue;
@@ -490,10 +490,12 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
             headers: headers ?? {},
           );
           if (probeResult.ok) {
+            final isFree = _isLikelyFreeModel(model.id, api);
             setState(() {
               _models = [..._models, _withModelDefaults(model.toSpec())];
             });
             added++;
+            if (isFree) freeAdded++;
           } else {
             failed++;
           }
@@ -505,11 +507,18 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
       if (added == 0) {
         showBriefNotice(context, l10n.engineProviderAutoTestNoWorking);
       } else {
-        showBriefNotice(context, l10n.engineProviderAutoTestDone(added, failed));
+        showBriefNotice(context, l10n.engineProviderAutoTestDone(added, failed, freeAdded));
       }
     } finally {
       if (mounted) setState(() => _testingAuto = false);
     }
+  }
+
+  /// Heuristic to detect likely free models. Currently checks for OpenRouter's `:free` suffix.
+  bool _isLikelyFreeModel(String modelId, ProviderApi api) {
+    if (api == ProviderApi.openaiCompletions && modelId.endsWith(':free')) return true;
+    // TODO: Add more provider-specific free model detection if available.
+    return false;
   }
 
   Future<void> _saveAsPreset() async {

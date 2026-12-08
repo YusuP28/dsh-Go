@@ -596,7 +596,7 @@
   "engineComboMultiSelectEmpty": "No models available",
   "engineProviderAutoTestAndAddHint": "Send a tiny request to each discovered model and keep only the ones that respond",
   "engineProviderAutoTestProgress": "Testing {done} of {total}…",
-  "engineProviderAutoTestDone": "Added {added} working models, {failed} failed",
+  "engineProviderAutoTestDone": "Added {added} responsive ({free} free), {failed} failed",
   "engineProviderAutoTestNoWorking": "No models responded. Check your API key and base URL.",
   "engineProviderAutoTestRunning": "Already testing…",
   "engineProviderAutoTestConfirm": "This will send a real request to each model and may use quota. Continue?",
@@ -609,7 +609,8 @@
   "@engineProviderAutoTestDone": {
     "placeholders": {
       "added": { "type": "int" },
-      "failed": { "type": "int" }
+      "failed": { "type": "int" },
+      "free": { "type": "int" }
     }
   }
 }

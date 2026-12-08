@@ -934,7 +934,7 @@
   "engineProviderAutoTestAndAdd": "测试并添加可用模型",
   "engineProviderAutoTestAndAddHint": "向每个发现的模型发送微小请求，仅保留有响应的模型",
   "engineProviderAutoTestProgress": "正在测试 {done}/{total}…",
-  "engineProviderAutoTestDone": "已添加 {added} 个可用模型，{failed} 个失败",
+  "engineProviderAutoTestDone": "已添加 {added} 个响应 ({free} 个免费)，{failed} 个失败",
   "engineProviderAutoTestNoWorking": "没有模型响应。请检查 API Key 和基础 URL。",
   "engineProviderAutoTestRunning": "正在测试中…",
   "engineProviderAutoTestConfirm": "这会向每个模型发送真实请求并可能消耗额度。是否继续？",
@@ -947,7 +947,8 @@
   "@engineProviderAutoTestDone": {
     "placeholders": {
       "added": { "type": "int" },
-      "failed": { "type": "int" }
+      "failed": { "type": "int" },
+      "free": { "type": "int" }
     }
   }
 }

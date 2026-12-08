@@ -934,7 +934,7 @@
   "engineProviderAutoTestAndAdd": "Uji & tambah yang responsif",
   "engineProviderAutoTestAndAddHint": "Kirim permintaan kecil ke setiap model terdeteksi dan simpan hanya yang merespons",
   "engineProviderAutoTestProgress": "Menguji {done} dari {total}…",
-  "engineProviderAutoTestDone": "Ditambah {added} model responsif, {failed} gagal",
+  "engineProviderAutoTestDone": "Ditambah {added} responsif ({free} gratis), {failed} gagal",
   "engineProviderAutoTestNoWorking": "Tidak ada model yang merespons. Periksa API key dan Base URL.",
   "engineProviderAutoTestRunning": "Sedang menguji…",
   "engineProviderAutoTestConfirm": "Ini akan mengirim permintaan nyata ke setiap model dan bisa memakai kuota. Lanjutkan?",
@@ -947,7 +947,8 @@
   "@engineProviderAutoTestDone": {
     "placeholders": {
       "added": { "type": "int" },
-      "failed": { "type": "int" }
+      "failed": { "type": "int" },
+      "free": { "type": "int" }
     }
   }
 }

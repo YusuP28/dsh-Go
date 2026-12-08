@@ -5607,13 +5607,16 @@
       }
     }
   },
-  "engineProviderAutoTestDone": "Added {added} working models, {failed} failed",
+  "engineProviderAutoTestDone": "Added {added} responsive ({free} free), {failed} failed",
   "@engineProviderAutoTestDone": {
     "placeholders": {
       "added": {
         "type": "int"
       },
       "failed": {
+        "type": "int"
+      },
+      "free": {
         "type": "int"
       }
     }

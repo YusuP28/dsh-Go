@@ -128,6 +128,20 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
   @override
   void didChangeAccessibilityFeatures() => setState(() {});
 
+  /// App lifecycle changed: dismiss keyboard when app goes to background to avoid
+  /// ghost keyboard space on resume.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.detached) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+  }
+
+  /// The system's remove-animations setting changed while the app was open: page
+  /// transitions are chosen in [build], so they would keep the old answer.
+  @override
+  void didChangeAccessibilityFeatures() => setState(() {});
+
   void _themesFor(
     AppAccent accent,
     bool english,
