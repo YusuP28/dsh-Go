@@ -40,6 +40,12 @@ abstract final class AppInfo {
   static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';
   static const remoteConsole = 'https://dsh.r2049.cn/app';
 
+  /// The upstream project page the star prompt, share cards and community feed
+  /// point at. The fork's update repository is separate; these links stay with
+  /// the project users know.
+  static const projectRepo = 'ccch1mneyyy/dsh-go';
+  static const projectUrl = 'https://github.com/$projectRepo';
+
   /// DSH Remote's upstream, credited under the DSH Remote card as its GitHub
   /// handle and name.
   static const remoteProject = 'liguobao/ds-harness-remote';
