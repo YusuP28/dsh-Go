@@ -4,6 +4,8 @@ App 以 APK 分发、不上商店，更新靠 App 自己查 GitHub Releases、�
 
 > **正式发版前必须先换成固定的发布密钥**（见「签名」）。存在 `app/android/key.properties` 时 release 使用其中的发布密钥；缺少配置时仅为本地构建回落到 debug key，不可用于正式发布。
 
+> **本 fork 的更新源不同。** 应用内更新只读 `YusuP28/dsh-Go` 的 GitHub Releases，没有 `dl.chimneys.ai` 下载桶，也没有 beta 通道。下文描述的是上游（`ccch1mneyyy/dsh-go`）的完整发版设施；在本 fork 发版时，只需在该仓库创建带 `update.json`、`SHA256SUMS` 和 APK 的 GitHub Release，`dl` 桶与 beta 相关步骤可跳过。
+
 ## 资产约定
 
 每个版本一个 GitHub Release，仓库 `ccch1mneyyy/dsh-go`，必须公开（私有仓库匿名访问一律 404，App 只会显示「暂时检查不了」）。同一组文件也放在公开下载桶：`https://dl.chimneys.ai/download/<版本>/<文件>`，最新版的清单在 `https://dl.chimneys.ai/update.json`（见「公开下载桶 dl」）。
