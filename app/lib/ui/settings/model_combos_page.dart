@@ -356,8 +356,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
                   title: combo.name,
                   subtitle:
                       '${l10n.engineProviderModels(combo.models.length)} · '
-                      '${l10n.engineComboCooldownValue(combo.cooldownSeconds)}\n'
-                      '${combo.models.map((member) => '${member.provider}/${member.model}').join('  →  ')}',
+                      '${l10n.engineComboCooldownValue(combo.cooldownSeconds)}',
                   trailing: PopupMenuButton<String>(
                     tooltip: l10n.engineComboManage,
                     onSelected: (value) {
