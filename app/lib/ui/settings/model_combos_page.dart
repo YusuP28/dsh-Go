@@ -445,7 +445,6 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
   }
 
   void _reorder(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex -= 1;
     setState(() {
       final item = _members.removeAt(oldIndex);
       _members.insert(newIndex, item);
@@ -582,7 +581,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                           physics: const NeverScrollableScrollPhysics(),
                           buildDefaultDragHandles: false,
                           itemCount: _members.length,
-                          onReorder: _reorder,
+                          onReorderItem: _reorder,
                           itemBuilder: (_, i) => _MemberTile(
                             key: ValueKey(_members[i]),
                             member: _members[i],
