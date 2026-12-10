@@ -666,7 +666,7 @@ void main() {
       final backend = FakeProviderBackend();
       await _open(tester, backend);
       for (final id in ['qwen3-coder', 'qwen3-coder']) {
-        await tester.tap(find.text('手动添加'));
+        await _tapVisible(tester, find.text('手动添加'));
         await settle(tester);
         await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), id);
         await tester.tap(find.widgetWithText(FilledButton, '添加'));
@@ -1022,7 +1022,7 @@ void main() {
   testWidgets('Gemini preset sends normalized base URL', (tester) async {
     final backend = FakeProviderBackend();
     await _open(tester, backend);
-    await _pickPreset(tester, 'Google Gemini');
+    await _pickPreset(tester, 'Gemini');
     await _type(tester, 'API Key', 'sk-gemini');
     await _tapVisible(tester, find.text('获取模型'));
     expect(
@@ -1050,7 +1050,7 @@ void main() {
     await tester.enterText(_presetField, 'deep');
     await settle(tester);
     expect(find.text('DeepSeek'), findsOneWidget);
-    expect(find.text('Deepgram'), findsOneWidget);
+    expect(find.text('DeepSeek Web'), findsOneWidget);
     expect(find.text('Groq'), findsNothing);
   });
 

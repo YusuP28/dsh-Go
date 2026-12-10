@@ -107,7 +107,8 @@ class MergeCliTest(MergeFixture):
         zh, en = [json.loads(output.read_text(encoding='utf-8')) for output in self.outputs]
         self.assertEqual(zh, {'@@locale': 'zh', 'title': '{name} 的标题',
                              '@title': {'placeholders': {'name': {'type': 'String'}}}})
-        self.assertEqual(en, {'@@locale': 'en', 'title': 'Title for {name}'})
+        self.assertEqual(en, {'@@locale': 'en', 'title': 'Title for {name}',
+                             '@title': {'placeholders': {'name': {'type': 'String'}}}})
 
     def test_duplicate_message_key_is_not_silently_overwritten(self):
         (self.parts / 'probe_en.arb').write_text('{"title":"Correct","title":"Wrong"}', encoding='utf-8')
@@ -187,7 +188,8 @@ class AdditionalLocaleTest(MergeFixture):
         result = self.run_cli('--no-gen', '--locale', 'ru')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(json.loads((self.parts.parent / 'app_ru.arb').read_text(encoding='utf-8')),
-                         {'@@locale': 'ru', 'title': ru})
+                         {'@@locale': 'ru', 'title': ru,
+                          '@title': {'placeholders': {'n': {'type': 'int'}}}})
 
     def test_four_complete_locales_are_explicitly_selected(self):
         values = {'ru': 'Заголовок', 'ja': 'タイトル', 'ko': '제목', 'es': 'Título'}

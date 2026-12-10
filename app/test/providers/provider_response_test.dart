@@ -20,7 +20,7 @@ void main() {
     final probe = HttpProviderModelProbe(
       client: MockClient((request) async {
         captured = request;
-        return http.Response('{}', 200);
+        return http.Response('{"choices":[{"message":{"content":"2"}}]}', 200);
       }),
     );
     addTearDown(probe.close);
@@ -41,9 +41,9 @@ void main() {
     expect(_header(captured, 'x-title'), 'DSH');
     final body = jsonDecode(captured.body) as Map<String, dynamic>;
     expect(body['model'], 'qwen3-coder');
-    expect(body['max_tokens'], 8);
+    expect(body['max_tokens'], 16);
     expect(body['messages'], [
-      {'role': 'user', 'content': 'Reply with OK.'},
+      {'role': 'user', 'content': 'What is 1+1? Reply with the number only.'},
     ]);
   });
 
@@ -70,7 +70,7 @@ void main() {
     expect(_header(captured, 'authorization'), isNull);
     final body = jsonDecode(captured.body) as Map<String, dynamic>;
     expect(body['model'], 'claude-sonnet-4-5');
-    expect(body['max_tokens'], 8);
+    expect(body['max_tokens'], 16);
   });
 
   test('Responses: endpoint and input body', () async {
@@ -93,8 +93,8 @@ void main() {
     expect(captured.url.toString(), 'https://api.example.com/v1/responses');
     final body = jsonDecode(captured.body) as Map<String, dynamic>;
     expect(body['model'], 'gpt-5');
-    expect(body['input'], 'Reply with OK.');
-    expect(body['max_output_tokens'], 16);
+    expect(body['input'], 'What is 1+1? Reply with the number only.');
+    expect(body['max_output_tokens'], 32);
   });
 
   test('HTTP failures keep their reason and status', () async {

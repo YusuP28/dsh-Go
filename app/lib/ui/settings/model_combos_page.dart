@@ -170,7 +170,7 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
                               radius: 14,
                               backgroundColor: r.ok ? colors.primaryContainer : colors.errorContainer,
                               child: Icon(
-                                r.ok ? Icons.check_rounded : Icons.close_rounded,
+                                r.ok ? AppIcons.done : AppIcons.close,
                                 size: 18,
                                 color: r.ok ? colors.onPrimaryContainer : colors.onErrorContainer,
                               ),
