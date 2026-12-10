@@ -1,13 +1,13 @@
 /// Where in-app updates come from. Everything network-facing about updates is
 /// configured here; the conventions and trade-offs are in `docs/release.md`.
 ///
-/// Checks compare our own release feed and GitHub's manifest. Beta builds
-/// also compare their channel ([UpdateChannel], `go.chimneys.ai/beta/update.json`).
-/// The GitHub API backs up its manifest; public accelerators are a last resort.
+/// This fork has no release bucket and no beta channel: checks read
+/// [updateRepo]'s GitHub releases only. The GitHub API backs up the manifest;
+/// public accelerators are a last resort.
 ///
 /// Build-time overrides (no code change needed):
 /// - `--dart-define=DSH_UPDATE_CHANNEL=run` locks the build to the public
-///   preview track (`dl.chimneys.ai/run/update.json`, no GitHub or mirrors);
+///   preview track (needs `DSH_UPDATE_MIRROR`; no GitHub or mirrors);
 /// - `--dart-define=DSH_BETA_CHANNEL_ORIGIN=https://example.com` moves the beta
 ///   channel;
 /// - `--dart-define=DSH_UPDATE_MIRROR=https://example.com` moves the copy of
@@ -19,7 +19,10 @@
 library;
 
 /// GitHub repository the releases live in.
-const updateRepo = 'ccch1mneyyy/dsh-go';
+///
+/// This fork's releases, not upstream's: pointing at upstream would offer an
+/// APK that replaces this build and drops the fork's features.
+const updateRepo = 'YusuP28/dsh-Go';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
@@ -36,14 +39,13 @@ Uri githubLatestAsset(String name) => Uri.parse('https://github.com/$updateRepo/
 Uri githubReleaseAsset(String tag, String name) =>
     Uri.parse('https://github.com/$updateRepo/releases/download/$tag/$name');
 
-/// The share host (services/share-worker). It serves the beta channel under
-/// `/beta/`; public files come from [updateDownloadOrigin].
-const updateMirrorOrigin = 'https://go.chimneys.ai';
+/// The beta channel host. Empty: this fork has no beta channel, so
+/// [UpdateChannel.tryCreate] returns null unless a build passes its own origin.
+const updateMirrorOrigin = '';
 
-/// Our public copy of the release files (an R2 bucket): `/update.json`, the
-/// latest public manifest with absolute asset URLs, and
-/// `/download/<version>/<file>` for every file of every release.
-const updateDownloadOrigin = 'https://dl.chimneys.ai';
+/// Our public copy of the release files. Empty: this fork has no bucket;
+/// downloads go to GitHub and then the public accelerators.
+const updateDownloadOrigin = '';
 
 /// Standalone preview track (`DSH Run`, package `...dsh_app.run`): serves its
 /// own manifest at `/run/update.json` and files under `/run/<version>/`.

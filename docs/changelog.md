@@ -19,6 +19,7 @@
 - **组合回退逻辑强化。** 回退不再局限于特定错误码，而是对所有“可见输出前”的错误自动回退到下一成员（调用方取消除外），冷却仅针对限流/服务端/超时等明确代码。
 - **拖拽交互优化。** 组合成员列表新增专用拖拽手柄（6 个竖点图标），拖拽区域与滚动区域完全分离，解决滚动与拖拽冲突。
 - **l10n 元数据完善。** 合并脚本现在把 `@key` 占位符元数据复制到所有语言（zh/en/id），`flutter gen-l10n` 生成的 Dart 代码能正确识别参数类型。
+- **模型名称精简。** 模型列表去掉与提供商重复的厂商前缀（`vendor/vendor-model` 只显示一次），伴侣页“她的模型”行限制为单行并省略，窄屏不再逐字换行。
 
 #### 验证情况
 
@@ -39,6 +40,7 @@
 - **Stronger combo fallback.** Fallback now triggers on any pre-visible error (except caller abort), not just a hardcoded retryable set; cooldown only for explicit rate-limit/server/timeout codes.
 - **Drag UX fix.** Dedicated drag handle (6-dots icon) separates drag area from scroll area, eliminating scroll-vs-drag conflict.
 - **l10n metadata propagation.** Merge script now copies `@key` placeholder metadata to all locales (zh/en/id); `flutter gen-l10n` generates correct typed getters.
+- **Shorter model names.** Model lists drop a vendor prefix that repeats the provider name (`vendor/vendor-model` shows the vendor once); the companion page's "her model" row stays on one line with an ellipsis on narrow screens.
 
 #### Testing
 
