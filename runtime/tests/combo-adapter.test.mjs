@@ -115,12 +115,21 @@ test('store validation rejects shapes the adapter cannot route', () => {
     { ...emptyStore(), combos: [combo('x', [])] },
     { ...emptyStore(), combos: [combo('x', [ref('a', 'x'), ref('a', 'x')])] },
     { ...emptyStore(), combos: [combo('x', [ref('combo', 'y')])] },
-    { ...emptyStore(), combos: [combo('x', [ref('a', 'x')], -1)] },
     { ...emptyStore(), combos: [combo('x', [ref('a', 'x')]), combo('x', [ref('b', 'y')])] },
     { ...emptyStore(), combos: [{ name: 'x', mode: 'parallel', models: [ref('a', 'x')] }] },
   ];
   for (const value of bad) assert.throws(() => normalizeStore(value), ComboStoreError);
   assert.throws(() => normalizeStore({ v: 2, combos: [] }), ComboStoreError);
+  assert.throws(() => normalizeStore({ ...emptyStore(), combos: [combo('x', [ref('a', 'x')], 1.5)] }), ComboStoreError);
+});
+
+test('a combo takes any number of members and clamps the cooldown to 5-60', () => {
+  const models = Array.from({ length: 40 }, (_, i) => ref('p', `m${i}`));
+  const many = normalizeStore({ ...emptyStore(), combos: [combo('banyak', models, 10)] });
+  assert.equal(findCombo(many, 'banyak').models.length, 40);
+  assert.equal(findCombo(many, 'banyak').cooldownSeconds, 10);
+  assert.equal(normalizeStore({ ...emptyStore(), combos: [combo('rendah', [ref('a', 'x')], 0)] }).combos[0].cooldownSeconds, 5);
+  assert.equal(normalizeStore({ ...emptyStore(), combos: [combo('tinggi', [ref('a', 'x')], 900)] }).combos[0].cooldownSeconds, 60);
 });
 
 test('catalog lists one model per combo', () => {
@@ -347,6 +356,7 @@ test('store normalizes strategy and accepts all strategies', async () => {
   write([{ name: 's3', strategy: 'fastest', cooldownSeconds: 90, models: [ref('a', 'b')] }]);
   const store3 = readStore();
   assert.equal(store3.combos[0].strategy, 'fastest');
+  assert.equal(store3.combos[0].cooldownSeconds, 60);
   
   // default fallback
   write([{ name: 's4', cooldownSeconds: 60, models: [ref('a', 'b')] }]);

@@ -542,6 +542,11 @@ class ModelCombo {
     this.mode = ComboMode.fallback,
   });
 
+  /// Cooldown bounds, in seconds: long enough to skip a failing route, short
+  /// enough to retry it soon. The settings slider and the bridge store agree.
+  static const int minCooldownSeconds = 5;
+  static const int maxCooldownSeconds = 60;
+
   static ModelCombo? fromJson(Object? json) {
     final map = asMap(json);
     if (map == null) return null;
@@ -564,7 +569,7 @@ class ModelCombo {
         .whereType<ModelRef>()
         .toList();
     if (name == null || name.isEmpty || models.isEmpty) return null;
-    final cooldown = (asInt(map['cooldownSeconds']) ?? 60).clamp(0, 3600);
+    final cooldown = (asInt(map['cooldownSeconds']) ?? 60).clamp(minCooldownSeconds, maxCooldownSeconds);
     return ModelCombo(
       name: name,
       strategy: strategy,
@@ -578,7 +583,7 @@ class ModelCombo {
   final ComboStrategy strategy;
   final List<ModelRef> models;
 
-  /// How long a member that failed is skipped, in seconds. 0 disables it.
+  /// How long a member that failed is skipped, in seconds (5-60).
   final int cooldownSeconds;
 
   /// Legacy mode field (deprecated, kept for wire compatibility).

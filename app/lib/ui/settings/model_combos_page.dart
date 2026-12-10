@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
@@ -411,7 +410,7 @@ class _ComboEditorSheet extends StatefulWidget {
 
 class _ComboEditorSheetState extends State<_ComboEditorSheet> {
   late final TextEditingController _name;
-  late final TextEditingController _cooldown;
+  late int _cooldownSeconds;
   late final List<ModelRef> _members;
   late ComboStrategy _strategy;
   String? _error;
@@ -423,7 +422,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
     super.initState();
     final initial = widget.initial;
     _name = TextEditingController(text: initial?.name ?? '');
-    _cooldown = TextEditingController(text: '${initial?.cooldownSeconds ?? 60}');
+    _cooldownSeconds = initial?.cooldownSeconds ?? ModelCombo.maxCooldownSeconds;
     _members = [...?initial?.models];
     _strategy = initial?.strategy ?? ComboStrategy.fallback;
   }
@@ -431,7 +430,6 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
   @override
   void dispose() {
     _name.dispose();
-    _cooldown.dispose();
     super.dispose();
   }
 
@@ -469,7 +467,7 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
       setState(() => _error = l10n.engineComboNoMembers);
       return;
     }
-    final seconds = (int.tryParse(_cooldown.text.trim()) ?? 60).clamp(0, 3600);
+    final seconds = _cooldownSeconds;
     setState(() {
       _saving = true;
       _error = null;
@@ -543,15 +541,29 @@ class _ComboEditorSheetState extends State<_ComboEditorSheet> {
                         ],
                       ),
                       const SizedBox(height: 12),
-                      TextField(
-                        controller: _cooldown,
-                        enabled: !_saving,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                        decoration: InputDecoration(
-                          labelText: l10n.engineComboCooldown,
-                          helperText: l10n.engineComboCooldownHint,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(l10n.engineComboCooldown, style: theme.textTheme.labelLarge),
+                          Text(
+                            l10n.engineComboCooldownValue(_cooldownSeconds),
+                            style: theme.textTheme.labelLarge?.copyWith(color: colors.primary),
+                          ),
+                        ],
+                      ),
+                      Slider(
+                        value: _cooldownSeconds.toDouble(),
+                        min: ModelCombo.minCooldownSeconds.toDouble(),
+                        max: ModelCombo.maxCooldownSeconds.toDouble(),
+                        divisions: ModelCombo.maxCooldownSeconds - ModelCombo.minCooldownSeconds,
+                        label: l10n.engineComboCooldownValue(_cooldownSeconds),
+                        onChanged: _saving
+                            ? null
+                            : (value) => setState(() => _cooldownSeconds = value.round()),
+                      ),
+                      Text(
+                        l10n.engineComboCooldownHint,
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
                       ),
                       const SizedBox(height: 16),
                       Text(l10n.engineComboMembers, style: theme.textTheme.labelLarge),

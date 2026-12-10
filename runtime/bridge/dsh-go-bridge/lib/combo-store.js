@@ -10,9 +10,9 @@ import {dirname, join} from 'node:path';
 export const COMBO_PROVIDER = 'combo';
 export const COMBO_VERSION = 1;
 export const MAX_COMBOS = 50;
-export const MAX_MEMBERS = 16;
 export const MAX_COMBO_BODY = 64 * 1024;
-export const MAX_COOLDOWN_SECONDS = 3600;
+export const MIN_COOLDOWN_SECONDS = 5;
+export const MAX_COOLDOWN_SECONDS = 60;
 export const COMBO_STRATEGIES = new Set(['fallback', 'round-robin', 'random', 'fastest']);
 
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} _.\-]{0,63}$/u;
@@ -74,11 +74,12 @@ function combo(value, index) {
     throw new ComboStoreError(`strategy must be one of ${[...COMBO_STRATEGIES].join(', ')}`, 400, 'invalid-combos');
   }
   const seconds = value.cooldownSeconds === undefined ? 60 : value.cooldownSeconds;
-  if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX_COOLDOWN_SECONDS) {
-    throw new ComboStoreError(`cooldownSeconds must be an integer 0-${MAX_COOLDOWN_SECONDS}`, 400, 'invalid-combos');
+  if (!Number.isInteger(seconds)) {
+    throw new ComboStoreError('cooldownSeconds must be an integer', 400, 'invalid-combos');
   }
-  if (!Array.isArray(value.models) || value.models.length === 0 || value.models.length > MAX_MEMBERS) {
-    throw new ComboStoreError(`a combo needs 1-${MAX_MEMBERS} models`, 400, 'invalid-combos');
+  const cooldownSeconds = Math.min(MAX_COOLDOWN_SECONDS, Math.max(MIN_COOLDOWN_SECONDS, seconds));
+  if (!Array.isArray(value.models) || value.models.length === 0) {
+    throw new ComboStoreError('a combo needs at least 1 model', 400, 'invalid-combos');
   }
   const models = value.models.map(member);
   const seen = new Set();
@@ -87,7 +88,7 @@ function combo(value, index) {
     if (seen.has(key)) throw new ComboStoreError(`combos[${index}] repeats ${entry.provider}/${entry.model}`, 400, 'invalid-combos');
     seen.add(key);
   }
-  return {name, strategy, cooldownSeconds: seconds, models};
+  return {name, strategy, cooldownSeconds, models};
 }
 
 /**

@@ -15,14 +15,17 @@ void main() {
     expect(combo.cooldownSeconds, 60);
   });
 
-  test('a stored cooldown is clamped to 0..3600', () {
+  test('a stored cooldown is clamped to 5..60', () {
     int cooldown(Object? value) =>
         ModelCombo.fromJson({'name': 'utama', 'cooldownSeconds': value, 'models': [for (final member in members()) member.toJson()]})!
             .cooldownSeconds;
-    expect(cooldown(-5), 0);
-    expect(cooldown(0), 0);
-    expect(cooldown(90), 90);
-    expect(cooldown(9999), 3600);
+    expect(cooldown(-5), 5);
+    expect(cooldown(0), 5);
+    expect(cooldown(5), 5);
+    expect(cooldown(30), 30);
+    expect(cooldown(60), 60);
+    expect(cooldown(90), 60);
+    expect(cooldown(9999), 60);
   });
 
   test('toJson keeps the cooldown and strategy for the bridge write', () {
