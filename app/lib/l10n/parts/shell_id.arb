@@ -613,5 +613,12 @@
   },
   "shellPanelTokensUsed": "{tokens} token terpakai",
   "shellPanelMore": "{count, plural, =1{1 lagi} other{{count} lagi}}",
-  "shellPanelTodosLeft": "{count, plural, =1{1 tugas lagi} other{{count} tugas lagi}}"
+  "shellPanelTodosLeft": "{count, plural, =1{1 tugas lagi} other{{count} tugas lagi}}",
+  "shellOfficialChannelsTitle": "Download only from official channels",
+  "shellOfficialChannelsMessage": "Unofficial websites and modified builds posing as DSH Go have appeared and may contain malware. Download only from the official channels below, never from third-party sources.",
+  "shellOfficialDownloadSection": "Official download channels",
+  "shellOfficialGithubRepo": "GitHub repository",
+  "shellOfficialWebsite": "Official website",
+  "shellOfficialAuthorSection": "Author profiles · {author}",
+  "shellOfficialChannelsContinue": "I understand, continue"
 }

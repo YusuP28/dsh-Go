@@ -137,5 +137,9 @@
   "workshopPublishLetGoConfirm": "Lepaskan",
   "workshopPublishLetGoDone": "Catatan di ponsel ini telah dilepaskan",
   "workshopPublishLetGoStale": "Catatan baru saja berubah. Ketuk lagi untuk mengonfirmasi ulang.",
-  "workshopPublishLetGoUnsupported": "Versi ini tidak bisa melepaskan catatan di sini."
+  "workshopPublishLetGoUnsupported": "Versi ini tidak bisa melepaskan catatan di sini.",
+  "workshopPublishCategory": "Category",
+  "workshopPublishCategoryHelper": "Optional — helps people browse by category",
+  "workshopPublishRecommendedTags": "Suggested tags",
+  "workshopPublishBadCategory": "Choose a valid category"
 }

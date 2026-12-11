@@ -627,7 +627,7 @@
   "botsPluginCatalogFailed": "Katalog plugin gagal dibuka",
   "botsTapRetry": "Ketuk untuk mencoba lagi",
   "botsFeaturedPlugins": "Plugin unggulan",
-  "botsPluginSource": "Info plugin dari dshfind",
+  "botsPluginSource": "Plugin info from {source}",
   "botsPromptIdeas": "Coba ini",
   "botsUpdates": "Yang baru",
   "botsLink": "tautan",

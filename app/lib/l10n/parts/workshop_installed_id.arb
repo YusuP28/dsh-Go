@@ -55,5 +55,7 @@
   "workshopInstalledRemoveNoReinstall": "Workshop tidak mencantumkannya saat ini, jadi Anda mungkin tidak dapat mendapatkannya kembali.",
   "workshopInstalledRemovedRefreshIssue": "Instalan dihapus, tetapi daftar tidak dapat disegarkan. Tarik ke bawah untuk menyegarkan.",
   "workshopInstalledRemovedLocalIssue": "Instalan dihapus, tetapi beberapa tempat belum diperbarui. Buka ulang aplikasi untuk memperbaruinya.",
-  "workshopInstalledDismissFailure": "Mengerti"
+  "workshopInstalledDismissFailure": "Mengerti",
+  "workshopInstalledShareSetup": "Share my setup",
+  "workshopInstalledShareSetupHint": "Share installed Workshop items and plugins as one code"
 }

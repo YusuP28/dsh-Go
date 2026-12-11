@@ -2229,5 +2229,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tavernSetupDeepSeek": "Add a DeepSeek API key",
+  "tavernSetupChannelNote": "A third-party, relay or local model",
+  "tavernChannelFromApp": "The tavern now uses “{name}” from the app"
 }

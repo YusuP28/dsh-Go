@@ -185,5 +185,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "workshopKindTheme": "Themes",
+  "workshopCategoryAll": "All categories",
+  "workshopCategoryAi": "AI",
+  "workshopCategoryGame": "Games",
+  "workshopCategoryAnimal": "Animals",
+  "workshopCategoryAnime": "Anime",
+  "workshopCategoryDsh": "DSH",
+  "workshopCategoryFandom": "Fandom",
+  "workshopCategoryMinimal": "Minimal",
+  "workshopCategoryGlass": "Glass",
+  "workshopCategoryRetro": "Retro",
+  "workshopCategoryOriginal": "Original",
+  "workshopCategoryOther": "Other",
+  "workshopResetFilters": "Reset filters",
+  "workshopStatUpdated": "Updated",
+  "workshopInstallDoneTheme": "Installed! Switch to it under Appearance.",
+  "workshopThemePreviewAction": "Preview theme",
+  "workshopThemePreviewTitle": "Theme preview",
+  "workshopThemePreviewLoading": "Preparing preview…",
+  "workshopThemePreviewTabChat": "Chat",
+  "workshopThemePreviewTabNew": "New chat",
+  "workshopThemePreviewLight": "Light",
+  "workshopThemePreviewDark": "Dark",
+  "workshopThemePreviewApplyApp": "Try across the app",
+  "workshopThemePreviewApplyHint": "In-memory preview only — exiting restores your current theme.",
+  "workshopThemePreviewStop": "Exit preview",
+  "workshopThemePreviewInstall": "Install now",
+  "workshopThemePreviewActiveBanner": "Previewing across the app — closes cleanly on exit"
 }

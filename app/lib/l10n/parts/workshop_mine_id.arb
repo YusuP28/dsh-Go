@@ -93,5 +93,9 @@
       }
     }
   },
-  "workshopReportUnknownAgain": "Saya mengerti, tulis lagi"
+  "workshopReportUnknownAgain": "Saya mengerti, tulis lagi",
+  "workshopMineCreatorStats": "Creator stats",
+  "workshopMineCreatorWorks": "Approved works",
+  "workshopMineCreatorDownloads": "Total installs",
+  "workshopMineCreatorLikes": "Total likes"
 }

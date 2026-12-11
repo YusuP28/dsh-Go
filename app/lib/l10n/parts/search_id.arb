@@ -126,5 +126,11 @@
   "searchKwWebBusySend": "kirim,antrean,saat AI bekerja",
   "searchKwPluginsMarket": "pasar plugin,pasang plugin,pasar",
   "searchKwUsageStats": "statistik,stat,data penggunaan,analitik,telemetri,anonim,privasi,data",
-  "searchKwQuickPanel": "geser,geser ke kiri,pintasan,gestur,panel cepat,akses cepat"
+  "searchKwQuickPanel": "geser,geser ke kiri,pintasan,gestur,panel cepat,akses cepat",
+  "searchKwMotionDetails": "motion details,progressive blur,shimmer,scramble,toolbar",
+  "searchKwWorkspaceShare": "workspace sharing,SAF,DocumentsProvider,folder,MT Manager,external access",
+  "searchKwRootMaintenance": "rootfs,maintenance mode,repair,libc,SAF,lock startup,chroot",
+  "searchKwOpenDocumentsUi": "file manager,mount,SAF,Material Files,MT Manager,DocumentsUI",
+  "searchNeedsSlimShown": "Put away in Simple mode",
+  "searchKwSlimMode": "simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum"
 }

@@ -23,5 +23,15 @@
   "performanceRefreshHintOhos": "Otomatis: tercepat saat ada gerakan, dikembalikan saat diam; Maksimum: selalu tercepat, lebih boros baterai dan lebih panas; Sistem: tidak meminta tambahan apa pun.",
   "performanceFrameCache": "Cache bingkai",
   "performanceFrameCacheHint": "Lebih halus, dengan sedikit tambahan jeda sentuhan",
-  "searchKwRefreshRate": "refresh rate refresh tinggi 120Hz 90Hz mulus lancar"
+  "searchKwRefreshRate": "refresh rate refresh tinggi 120Hz 90Hz mulus lancar",
+  "performanceMotionDetails": "Motion details",
+  "performanceMotionDetailsHint": "Tune progressive blur, shimmer, and text reveal",
+  "performanceProgressiveBlur": "Progressive edge blur",
+  "performanceProgressiveBlurHint": "Soften content fading under top and bottom bars",
+  "performanceTextShimmer": "Thinking text shimmer",
+  "performanceTextShimmerHint": "Subtle sheen across thinking and active status labels",
+  "performanceTextScramble": "Text scramble reveal",
+  "performanceTextScrambleHint": "Decode-style character transition on status and title changes",
+  "performanceDynamicToolbar": "Dynamic toolbar motion",
+  "performanceDynamicToolbarHint": "Spring transitions when toolbars expand and settle"
 }
