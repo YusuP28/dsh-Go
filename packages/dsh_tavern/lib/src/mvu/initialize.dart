@@ -57,7 +57,11 @@ Future<MvuResult> initializeMvu(
     data['stat_data'] = defaults;
   } else {
     final current = data['stat_data'];
+<<<<<<< HEAD
     if (current is MvuJson) {
+=======
+    if (defaults.isNotEmpty && current is MvuJson) {
+>>>>>>> upstream/main
       data['stat_data'] = _mvuMerge(defaults, current, replaceArrays: true);
     }
   }

@@ -7,6 +7,10 @@ import 'dart:math';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
+<<<<<<< HEAD
+=======
+import 'package:path_provider/path_provider.dart';
+>>>>>>> upstream/main
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/l10n.dart';
@@ -18,8 +22,15 @@ import 'android_features.dart';
 import 'app_info.dart';
 import 'connection_state.dart';
 import 'market_sidecar.dart';
+<<<<<<< HEAD
 
 export 'market_sidecar.dart';
+=======
+import 'market_stats.dart';
+
+export 'market_sidecar.dart';
+export 'market_stats.dart' show MarketSort;
+>>>>>>> upstream/main
 import 'read_list_cache.dart';
 import 'read_list_identity.dart';
 import 'runtime_capabilities_state.dart';
@@ -38,7 +49,14 @@ part 'plugins/plugin_install_queue.dart';
 /// it works on hosts without the experimental `pluginMarket` bundle and over
 /// the relay.
 
+<<<<<<< HEAD
 /// Default market: dshfind's format-1 index (attribution "数据来自 dshfind").
+=======
+/// Default community discovery index: DSH Market Pro (MIT, Bruce Van).
+const dshMarketProIndexUrl = 'https://dsh-market-pro.com/index.json';
+
+/// Alternate community discovery index: dshfind's format-1 index.
+>>>>>>> upstream/main
 const dshfindIndexUrl = 'https://api.dshfind.com/market/dsh-index.json';
 
 /// Profile `dsh web` runs with; the app starts every host it drives that way.

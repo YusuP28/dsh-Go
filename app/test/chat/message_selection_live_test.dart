@@ -4,7 +4,11 @@
 // make the region sort the whole reply's pieces again.
 
 import 'package:dsh_app/ui/chat/widgets/message_selection.dart';
+<<<<<<< HEAD
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
+=======
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout, kLongPressTimeout;
+>>>>>>> upstream/main
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -14,7 +18,11 @@ import 'support/harness.dart';
 
 const _words = 'alpha beta gamma';
 
+<<<<<<< HEAD
 Widget _message(String text, {required bool live}) => testApp(
+=======
+Widget _message(String text, {required bool live, VoidCallback? onTap}) => testApp(
+>>>>>>> upstream/main
   Scaffold(
     body: Padding(
       padding: const EdgeInsets.all(24),
@@ -22,6 +30,10 @@ Widget _message(String text, {required bool live}) => testApp(
         text: text,
         live: live,
         onMore: () {},
+<<<<<<< HEAD
+=======
+        onTap: onTap,
+>>>>>>> upstream/main
         child: Text(text, key: const ValueKey('text')),
       ),
     ),
@@ -188,6 +200,30 @@ void main() {
     expect(paragraph.selections.single, selected);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
+<<<<<<< HEAD
+=======
+  testWidgets('with a tap of its own (the time line): a tap is that, a double tap still selects a word', (
+    tester,
+  ) async {
+    final copied = _clipboard(tester);
+    var taps = 0;
+    await tester.pumpWidget(_message(_words, live: false, onTap: () => taps++));
+    await tester.pump();
+    final at = tester.getCenter(find.byKey(const ValueKey('text')));
+
+    await tester.tapAt(at);
+    await tester.pump(kDoubleTapTimeout + const Duration(milliseconds: 50));
+    expect(taps, 1);
+
+    await tester.tapAt(at);
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tapAt(at);
+    await _copyFromToolbar(tester);
+    expect(copied, ['beta']);
+    expect(taps, 2, reason: 'the second tap selects the word, it is not a tap of its own');
+  });
+
+>>>>>>> upstream/main
   testWidgets('a finished message is selectable from the start', (tester) async {
     final copied = _clipboard(tester);
     await tester.pumpWidget(_message(_words, live: false));

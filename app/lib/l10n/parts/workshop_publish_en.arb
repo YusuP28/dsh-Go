@@ -36,8 +36,16 @@
   "workshopPublishSourceLink": "Source link",
   "workshopPublishSourceHelper": "Optional; your GitHub page is used if empty. Starts with https://",
   "workshopPublishSectionAbout": "About (optional)",
+<<<<<<< HEAD
   "workshopPublishTags": "Tags",
   "workshopPublishTagsHelper": "Separate with commas, up to 8",
+=======
+  "workshopPublishCategory": "Category",
+  "workshopPublishCategoryHelper": "Optional — helps people browse by category",
+  "workshopPublishTags": "Tags",
+  "workshopPublishTagsHelper": "Separate with commas, up to 8",
+  "workshopPublishRecommendedTags": "Suggested tags",
+>>>>>>> upstream/main
   "workshopPublishNext": "Next",
   "workshopPublishPreparing": "Packing…",
   "workshopPublishBadTitle": "Enter a name, up to 120 characters",
@@ -47,6 +55,10 @@
   "workshopPublishBadLicense": "Choose a license",
   "workshopPublishBadSource": "Enter a link starting with https://",
   "workshopPublishBadDescription": "Up to 512 characters",
+<<<<<<< HEAD
+=======
+  "workshopPublishBadCategory": "Choose a valid category",
+>>>>>>> upstream/main
   "workshopPublishBadTags": "Up to 8 tags of 32 characters each, with no repeats",
   "workshopPublishBadRights": "Confirm that you have the right to share this first",
   "workshopPublishFiles": "Files in the package",

@@ -266,7 +266,11 @@
   "botsPluginCatalogFailed": "Couldn’t open the plugin catalog",
   "botsTapRetry": "Tap to retry",
   "botsFeaturedPlugins": "Featured plugins",
+<<<<<<< HEAD
   "botsPluginSource": "Plugin info from dshfind",
+=======
+  "botsPluginSource": "Plugin info from {source}",
+>>>>>>> upstream/main
   "botsPromptIdeas": "Try this",
   "botsUpdates": "What’s new",
   "botsLink": "link",

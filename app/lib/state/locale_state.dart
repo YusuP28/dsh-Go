@@ -11,15 +11,22 @@ import 'notify_state.dart';
 enum AppLanguage {
   system,
   zh,
+<<<<<<< HEAD
   en,
   id;
+=======
+  en;
+>>>>>>> upstream/main
 
   /// The fixed locale, or null to follow the system languages.
   Locale? get locale => switch (this) {
     AppLanguage.system => null,
     AppLanguage.zh => AppLocale.zhCN,
     AppLanguage.en => AppLocale.en,
+<<<<<<< HEAD
     AppLanguage.id => AppLocale.id,
+=======
+>>>>>>> upstream/main
   };
 
   static AppLanguage parse(String? v) =>

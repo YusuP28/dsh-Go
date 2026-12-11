@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Which profile entries are plugins the person may configure here
 // (docs/design/plugin-config.md §7). An allowlist, denied by default: the
 // plugin settings page lists, reads and writes an entry only when both of
@@ -47,6 +48,21 @@
 // the App does not know, another `bundle` — refused. A list without these
 // fields (an older bridge) is scoped exactly as before. Measured on real r13
 // and r14 Hosts (app/test/plugin_config/fixtures/).
+=======
+// Deny-by-default allowlist of profile entries configurable as user plugins.
+// An entry is listed/read/written only when BOTH sources agree (either refusing
+// is a refusal); DSH core rows, app-mounted rows, and unknown rows are excluded:
+//
+//   * Confirmed plugin list (`pluginManager/listBundles`): only the Host's last
+//     confirmed answer on this connection counts ([PluginScopeStatus]); stale,
+//     refreshing, failed, or optimistic lists admit nothing. A bundle owns its
+//     uniquely declared rows when enabled, error-free, and optional or installed.
+//   * Host entry list (`GET /dsh-go/v1/plugin-config`): `package` must match the
+//     row's module; when present, `owner` must be `optional` or `installed`,
+//     `kind` must be `plugin`, and `bundle` must match the owning bundle.
+//     Older bridges omitting ownership metadata fall back to bundle-list scoping;
+//     `writable == false` (e.g. host/CLI overlay) keeps the entry read-only.
+>>>>>>> upstream/main
 
 import 'package:dsh_client/dsh_client.dart' show PluginBundle;
 import 'package:flutter/foundation.dart';
@@ -127,12 +143,21 @@ class PluginConfigScope {
       bundle.error == null &&
       ((bundle.official && bundle.optional) || (bundle.installed && bundle.source != null));
 
+<<<<<<< HEAD
   /// The R7 owners whose entries can be a plugin's. `core` and `overlay`
   /// never are; neither is an owner the App does not know.
   static const pluginOwners = {'optional', 'installed'};
 
   /// What the Host says of an entry (bridge R7) leaves it a plugin's: no
   /// [owner] or [kind] at all (an older bridge), or a plugin's.
+=======
+  /// Host `owner` values eligible as user plugins (`core`, `overlay`, and
+  /// unknown values are rejected).
+  static const pluginOwners = {'optional', 'installed'};
+
+  /// Whether Host ownership metadata permits this entry as a plugin (null
+  /// values come from older bridges and defer to bundle-list scoping).
+>>>>>>> upstream/main
   static bool hostAllows({String? owner, String? kind}) =>
       (owner == null || pluginOwners.contains(owner)) && (kind == null || kind == 'plugin');
 

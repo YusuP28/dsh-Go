@@ -1,6 +1,10 @@
 // 凭据说明: what leaves the phone when the person acts as their GitHub account
 // (投稿, 我的投稿, 举报), shown before anything is sent
+<<<<<<< HEAD
 // (docs/design/workshop-app.md「投稿与凭据」).
+=======
+// (docs/design/workshop.md).
+>>>>>>> upstream/main
 //
 // The workshop checks who is asking by receiving the GitHub token (no scopes:
 // public profile only) and asking GitHub whose it is. The two

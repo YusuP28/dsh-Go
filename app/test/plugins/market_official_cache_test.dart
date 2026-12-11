@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // The official market's copy on the phone (docs/design/plugin-market.md §6):
+=======
+// The official market's copy on the phone (docs/design/plugin-seams.md):
+>>>>>>> upstream/main
 // read from the public bucket first, then the Worker; kept six hours without
 // asking, then revalidated with its ETags (304); a pull or 重试 always asks;
 // offline uses the copy. And over real HTTP: a 304, and the 302 that sends

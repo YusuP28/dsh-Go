@@ -1,6 +1,10 @@
 # Reporting security issues
 
+<<<<<<< HEAD
 [中文](SECURITY.md) · [Bahasa Indonesia](SECURITY.id.md)
+=======
+[中文](SECURITY.md)
+>>>>>>> upstream/main
 
 Keep exploit details, credentials, private keys, real user data and complete diagnostic archives out of public issues, comments and pull requests.
 

@@ -734,7 +734,11 @@ void main() {
     );
     restoreOldMemorySchema(database, 12);
     reopen();
+<<<<<<< HEAD
     expect(database.select('PRAGMA user_version').single['user_version'], 24);
+=======
+    expect(database.select('PRAGMA user_version').single['user_version'], 25);
+>>>>>>> upstream/main
     expect(store.task(reminder['task_id']! as String), reminder);
     expect(database.select('SELECT * FROM companion_host_tasks'), isEmpty);
     expect(database.select('SELECT * FROM companion_host_commands'), isEmpty);

@@ -9,7 +9,11 @@
 
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/engine_settings_state.dart';
+<<<<<<< HEAD
 import 'package:dsh_app/state/plugin_config/plugin_config_memory.dart';
+=======
+import 'plugin_config_memory.dart';
+>>>>>>> upstream/main
 import 'package:dsh_app/state/plugin_config/plugin_config_state.dart';
 import 'package:dsh_app/ui/engine_settings/schema_documentation.dart';
 import 'package:dsh_app/ui/engine_settings/schema_form.dart';

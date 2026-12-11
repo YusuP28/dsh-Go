@@ -12,8 +12,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support.dart';
 
 const _name = 'dsh-go-1.2.0-arm64.apk';
+<<<<<<< HEAD
 const _manifest = 'https://github.com/YusuP28/dsh-Go/releases/latest/download/update.json';
 const _asset = 'https://github.com/YusuP28/dsh-Go/releases/download/v1.2.0/$_name';
+=======
+const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
+const _asset = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/$_name';
+>>>>>>> upstream/main
 final _bytes = utf8.encode('PK fixed startup-cleanup regression payload');
 
 Map<String, Object?> _release({String version = '1.2.0'}) => {

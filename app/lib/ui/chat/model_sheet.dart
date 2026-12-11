@@ -17,11 +17,18 @@ import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+<<<<<<< HEAD
 import '../common/fluid_bits.dart';
+=======
+>>>>>>> upstream/main
 import '../common/pressable.dart';
 import '../common/segmented_pill.dart';
 import '../common/sheet_title_bar.dart';
 import '../common/smooth_size.dart';
+<<<<<<< HEAD
+=======
+import '../common/text_scramble.dart';
+>>>>>>> upstream/main
 import '../common/read_list_status.dart';
 import '../common/ui_trace.dart';
 import '../onboarding/api_key_page.dart';
@@ -82,14 +89,22 @@ class ComposerModelPill extends ConsumerWidget {
     final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
+<<<<<<< HEAD
     final isCombo = effective?.provider == 'combo';
     final effort = isCombo ? null : effective?.reasoningEffort;
+=======
+    final effort = effective?.reasoningEffort;
+>>>>>>> upstream/main
     final name = modelShortName(effective, catalog);
     final label = effort == null ? name : '$name ${effortLabel(effort)}';
     void open() {
       Composer.prepareFooterAction(context);
       showModelSheet(context, current: effective, onSelected: onSelected);
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> upstream/main
     return Semantics(
       button: true,
       label: [
@@ -117,6 +132,7 @@ class ComposerModelPill extends ConsumerWidget {
                 duration: AppMotion.of(context, AppMotion.quick),
                 curve: AppMotion.std,
                 alignment: AlignmentDirectional.centerStart,
+<<<<<<< HEAD
                 child: FluidTextSwap(
                   value: label,
                   child: Text(
@@ -128,6 +144,16 @@ class ComposerModelPill extends ConsumerWidget {
                       color: colors.onSurface,
                       fontWeight: FontWeight.w400,
                     ),
+=======
+                child: TextScramble(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontSize: 12.5,
+                    color: colors.onSurface,
+                    fontWeight: FontWeight.w400,
+>>>>>>> upstream/main
                   ),
                 ),
               ),
@@ -167,6 +193,7 @@ class ModelChip extends ConsumerWidget {
     final theme = Theme.of(context);
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
+<<<<<<< HEAD
     final isCombo = effective?.provider == 'combo';
     final effort = isCombo ? null : effective?.reasoningEffort;
     final label = modelShortName(effective, catalog);
@@ -174,6 +201,80 @@ class ModelChip extends ConsumerWidget {
     final em = MediaQuery.textScalerOf(context).scale(13);
     final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
     void open() => showModelSheet(context, current: effective, onSelected: onSelected);
+=======
+    final effort = effective?.reasoningEffort;
+    final label = modelShortName(effective, catalog);
+    final quick = AppMotion.of(context, AppMotion.quick);
+    final scramble = AppMotion.textScramble(context);
+    final em = MediaQuery.textScalerOf(context).scale(13);
+    final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
+    void open() => showModelSheet(context, current: effective, onSelected: onSelected);
+    final chipLabel = scramble
+        ? _ChipLabel(
+            gap: 5,
+            minTextWidth: em * 2.5,
+            maxTextWidth: em * 10,
+            children: [
+              if (effort != null)
+                Row(
+                  key: const ValueKey('chip-name-effort'),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: TextScramble(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                    ),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: em * 4.5),
+                      child: TextScramble(
+                        ' · ${effortLabel(effort)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                  ],
+                ),
+              TextScramble(
+                label,
+                key: const ValueKey('chip-name'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style,
+              ),
+            ],
+          )
+        : AnimatedSwitcher(
+            duration: quick,
+            layoutBuilder: (current, previous) =>
+                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+            child: _ChipLabel(
+              key: ValueKey('$label\u0000$effort'),
+              gap: 5,
+              // About two letters and an ellipsis; a long name
+              // stops at ten characters' width.
+              minTextWidth: em * 2.5,
+              maxTextWidth: em * 10,
+              children: [
+                if (effort != null)
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: label),
+                        TextSpan(
+                          text: ' · ${effortLabel(effort)}',
+                          style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+              ],
+            ),
+          );
+>>>>>>> upstream/main
     return GlassSurface(
       tier: GlassTier.chrome,
       // Built by the screen, not by the header, so it asks for the header's glass itself.
@@ -200,6 +301,7 @@ class ModelChip extends ConsumerWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+<<<<<<< HEAD
                   Flexible(
                     child: AnimatedSwitcher(
                       duration: quick,
@@ -236,6 +338,9 @@ class ModelChip extends ConsumerWidget {
                       ),
                     ),
                   ),
+=======
+                  Flexible(child: chipLabel),
+>>>>>>> upstream/main
                   Icon(AppIcons.expand, size: _chevron, color: theme.colorScheme.onSurfaceVariant),
                 ],
               ),
@@ -479,18 +584,27 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   void _pickModel(ModelInfo model) {
     final view = ref.read(modelListViewProvider);
     if (!_active || view.readOnly) return;
+<<<<<<< HEAD
     // Combo models have provider 'combo' and no efforts
     final isCombo = model.provider == 'combo';
     final available = isCombo
         ? null // Combo models aren't in the catalog, skip validation
         : findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
     if (!isCombo && (available == null || !identical(available, model))) return;
+=======
+    final available = findModel(view.value, ModelSelection(provider: model.provider, model: model.id));
+    if (available == null || !identical(available, model)) return;
+>>>>>>> upstream/main
     final keep = _selection?.reasoningEffort;
     final supported = model.efforts.any((e) => e.id == keep);
     final next = ModelSelection(
       provider: model.provider,
       model: model.id,
+<<<<<<< HEAD
       reasoningEffort: isCombo ? null : (supported ? keep : startingEffort(model)),
+=======
+      reasoningEffort: supported ? keep : startingEffort(model),
+>>>>>>> upstream/main
     );
     setState(() {
       _selection = next;
@@ -504,8 +618,11 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     if (!_active || view.readOnly) return;
     final current = _selection;
     if (current == null) return;
+<<<<<<< HEAD
     // Combo models don't have efforts
     if (current.provider == 'combo') return;
+=======
+>>>>>>> upstream/main
     final available = findModel(view.value, current);
     if (available == null || !available.efforts.any((entry) => entry.id == effort)) return;
     final next = ModelSelection(provider: current.provider, model: current.model, reasoningEffort: effort);
@@ -614,8 +731,11 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final efforts = selected?.efforts ?? const <ReasoningEffort>[];
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
+<<<<<<< HEAD
     // Hide effort selector for combo models (no efforts)
     final showEffort = selected != null && selected.provider != 'combo' && efforts.length >= 2;
+=======
+>>>>>>> upstream/main
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -659,8 +779,14 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             duration: quick,
             layoutBuilder: (current, previous) =>
                 Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
+<<<<<<< HEAD
             child: showEffort
                 ? Column(
+=======
+            child: efforts.length < 2
+                ? const SizedBox(key: ValueKey('none'), width: double.infinity)
+                : Column(
+>>>>>>> upstream/main
                     key: const ValueKey('effort'),
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
@@ -672,7 +798,11 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         child: SegmentedPill<String>(
                           height: 40,
                           segments: [for (final e in efforts) PillSegment(e.id, effortLabel(e.id, e.name))],
+<<<<<<< HEAD
                           selected: _selection?.reasoningEffort ?? selected.defaultEffort ?? efforts.first.id,
+=======
+                          selected: _selection?.reasoningEffort ?? selected?.defaultEffort ?? efforts.first.id,
+>>>>>>> upstream/main
                           onChanged: readOnly
                               ? null
                               : (effort) {
@@ -686,8 +816,12 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                         ),
                       ),
                     ],
+<<<<<<< HEAD
                   )
                 : const SizedBox(key: ValueKey('none'), width: double.infinity),
+=======
+                  ),
+>>>>>>> upstream/main
           ),
         ),
       ],

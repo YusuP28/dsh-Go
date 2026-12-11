@@ -458,6 +458,17 @@ class DshConnection {
     Duration timeout = const Duration(seconds: 30),
   }) => _getBounded(resolve(path, query), maxBytes: maxBytes, autoUncompress: autoUncompress, timeout: timeout);
 
+<<<<<<< HEAD
+=======
+  /// Reads one bounded response, closing only this GET when its owner retires.
+  Future<DshHttpResponse> getBoundedCancellable(
+    String path, {
+    required DshHttpAbort abort,
+    required int maxBytes,
+    required Duration timeout,
+  }) => _getBounded(resolve(path), maxBytes: maxBytes, autoUncompress: false, timeout: timeout, abort: abort);
+
+>>>>>>> upstream/main
   /// [getBounded] for a whole [url] that [ownUri] accepts. Anything else is
   /// refused here, before a socket opens, so the cookie can't leave this engine.
   Future<DshHttpResponse> getBoundedOwn(
@@ -476,11 +487,22 @@ class DshConnection {
     required int maxBytes,
     required bool autoUncompress,
     required Duration timeout,
+<<<<<<< HEAD
   }) async {
     if (maxBytes < 1) throw ArgumentError.value(maxBytes, 'maxBytes');
     final http = HttpClient()
       ..connectionTimeout = connectTimeout
       ..autoUncompress = autoUncompress;
+=======
+    DshHttpAbort? abort,
+  }) async {
+    if (maxBytes < 1) throw ArgumentError.value(maxBytes, 'maxBytes');
+    if (abort?.isAborted == true) throw const DshClosedException('HTTP request cancelled');
+    final http = HttpClient()
+      ..connectionTimeout = connectTimeout
+      ..autoUncompress = autoUncompress;
+    final unsubscribe = abort?._listen(() => http.close(force: true));
+>>>>>>> upstream/main
     var timedOut = false;
     // One deadline for connecting, headers and body: closing the client
     // fails whichever await is pending.
@@ -519,12 +541,20 @@ class DshConnection {
     } on DshException {
       rethrow;
     } catch (error) {
+<<<<<<< HEAD
+=======
+      if (abort?.isAborted == true) throw const DshClosedException('HTTP request cancelled');
+>>>>>>> upstream/main
       if (timedOut || error is TimeoutException) throw DshTransportException('GET ${uri.path} timed out', error);
       if (error is SocketException) throw DshTransportException('GET ${uri.path} failed: ${error.message}', error);
       if (error is HttpException) throw DshTransportException('GET ${uri.path} failed: ${error.message}', error);
       if (error is HandshakeException) throw DshTransportException('TLS handshake failed: ${error.message}', error);
       rethrow;
     } finally {
+<<<<<<< HEAD
+=======
+      unsubscribe?.call();
+>>>>>>> upstream/main
       deadline.cancel();
       http.close(force: true);
     }
@@ -604,13 +634,21 @@ class DshConnection {
     var settled = false;
     final unsubscribe = abort?._listen(() {
       if (settled) return;
+<<<<<<< HEAD
+=======
+      // Cancelling a pending moveNext can look like normal EOF to run().
+      cancelled.completeError(const DshClosedException('HTTP request cancelled'));
+>>>>>>> upstream/main
       unawaited(responseBody?.cancel().catchError((Object _) {}));
       try {
         request?.abort(const DshClosedException('HTTP request cancelled'));
       } catch (_) {
         /* Already closed. */
       }
+<<<<<<< HEAD
       if (!cancelled.isCompleted) cancelled.completeError(const DshClosedException('HTTP request cancelled'));
+=======
+>>>>>>> upstream/main
     });
     Future<DshHttpResponse> run() async {
       request = await _http.openUrl(method, uri);
@@ -640,6 +678,15 @@ class DshConnection {
         req.add(body);
       }
       final response = await req.close();
+<<<<<<< HEAD
+=======
+      if (expired != null || abort?.isAborted == true) {
+        // close() can deliver headers after the caller has already left. The
+        // response now owns the socket, even if the request was aborted.
+        await response.listen(null, onError: (Object _, StackTrace _) {}).cancel();
+        throw expired ?? const DshClosedException('HTTP request cancelled');
+      }
+>>>>>>> upstream/main
       final setCookies = response.headers[HttpHeaders.setCookieHeader] ?? const <String>[];
       final builder = BytesBuilder(copy: false);
       final chunks = responseBody = StreamIterator(response);

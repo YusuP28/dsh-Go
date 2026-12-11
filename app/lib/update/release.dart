@@ -298,7 +298,11 @@ Map<String, String> parseSha256Sums(String text) {
 /// `### 中文 … ### English …` (the changelog's form); Chinese when there is
 /// nothing in [language]; the notes as they are when they have no sections.
 String releaseNotesFor(ReleaseInfo release, String language) {
+<<<<<<< HEAD
   final lang = language == 'zh' ? 'zh' : 'en';
+=======
+  final lang = language == 'en' ? 'en' : 'zh';
+>>>>>>> upstream/main
   final split = release.notesByLocale;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
   if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;

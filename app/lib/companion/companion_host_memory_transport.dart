@@ -65,6 +65,10 @@ class CompanionHostMemoryTransport implements CompanionAgentModelTransport {
   @override
   Future<CompanionAuxiliaryReply> call({
     required String requestId,
+<<<<<<< HEAD
+=======
+    String? reservedModel,
+>>>>>>> upstream/main
     required String category,
     required String system,
     required String input,
@@ -99,6 +103,11 @@ class CompanionHostMemoryTransport implements CompanionAgentModelTransport {
           configuration: _configuration(result.errorCode, result.httpStatus),
           notSent: result.dispatched == false,
           terminal: result.terminal,
+<<<<<<< HEAD
+=======
+          code: result.errorCode,
+          httpStatus: result.httpStatus,
+>>>>>>> upstream/main
         );
       }
       // A complete refusal, truncation or empty answer belongs to the common
@@ -109,6 +118,11 @@ class CompanionHostMemoryTransport implements CompanionAgentModelTransport {
         configuration: _configuration(error.code, error.httpStatus),
         notSent: error.notSent,
         terminal: error.terminal,
+<<<<<<< HEAD
+=======
+        code: error.code,
+        httpStatus: error.httpStatus,
+>>>>>>> upstream/main
       );
     } finally {
       abort.abort();

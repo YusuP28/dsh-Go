@@ -1,6 +1,10 @@
 --- a/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
 +++ b/node_modules/@deepseek-ai/dsh-api-session-controller/lib/index.js
+<<<<<<< HEAD
 @@ -4117,6 +4117,18 @@
+=======
+@@ -4117,6 +4117,24 @@
+>>>>>>> upstream/main
  		*/
  		async prompt(request, signal) {
  			signal.throwIfAborted();
@@ -12,7 +16,17 @@
 +				const screenLines = this.ctx.get("dshGoCompanionScreenLines");
 +				if (screenLines === void 0) throw new RemoteError("gateway/service-unavailable", "Companion screen lines are unavailable", {});
 +				const { kind, ...line } = request;
+<<<<<<< HEAD
 +				const result = await screenLines.append(line, () => !signal.aborted && !peer.signal.aborted);
+=======
++				let result;
++				try {
++					result = await screenLines.append(line, () => !signal.aborted && !peer.signal.aborted);
++				} catch (error) {
++					if (error?.code === "companion/invalid-request" && error.status === 400) throw new RemoteError(error.code, error.message, { status: 400 });
++					throw error;
++				}
+>>>>>>> upstream/main
 +				if (result.status === "dropped") throw new RemoteError("companion/screen-line-dropped", "Companion screen line was dropped", {});
 +				return { accepted: true };
 +			}

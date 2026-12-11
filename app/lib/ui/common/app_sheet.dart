@@ -123,8 +123,16 @@ Future<T?> showAppSheet<T>(
         ],
       );
       Widget surface([Animation<double>? held]) => glass
+<<<<<<< HEAD
           ? _SheetGlass(
               held: held,
+=======
+          ? SlidingGlass(
+              motion: ModalRoute.of(context)!.animation!,
+              held: held,
+              tier: GlassTier.sheet,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(AppShape.xl)),
+>>>>>>> upstream/main
               child: Material(type: MaterialType.transparency, child: content),
             )
           : content;
@@ -167,6 +175,7 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T> {
   }
 }
 
+<<<<<<< HEAD
 /// A sheet's glass, which blurs only at rest. A moving blur re-samples what is
 /// behind it every frame, far over the frame budget on some GPUs; so while the
 /// route's animation runs or a finger has the sheet, the glass is an opaque
@@ -228,6 +237,8 @@ class _SheetGlassState extends State<_SheetGlass> with SingleTickerProviderState
   );
 }
 
+=======
+>>>>>>> upstream/main
 /// A draggable sheet's drag while one of its [SheetDragHolds] is on.
 ///
 /// It sits inside the sheet's own drag, so it takes the gesture first (as an

@@ -8,7 +8,10 @@ import 'package:dsh_app/ui/bots/bot_chat_kit.dart' show BotReplyText;
 import 'package:dsh_app/ui/bots/bot_chat_page.dart';
 import 'package:dsh_app/ui/bots/bot_details_page.dart';
 import 'package:dsh_app/ui/bots/bots_page.dart';
+<<<<<<< HEAD
 import 'package:dsh_app/ui/bots/drawer_row.dart';
+=======
+>>>>>>> upstream/main
 import 'package:dsh_app/ui/bots/new_bot_page.dart';
 import 'package:dsh_app/ui/bots/new_room_sheet.dart';
 import 'package:dsh_app/ui/bots/room_chat_page.dart';
@@ -340,6 +343,7 @@ void main() {
     expect(find.text('安装 DS Bot'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, '安装'), findsOneWidget);
   });
+<<<<<<< HEAD
 
   testWidgets('the drawer folds the team into one 「DS Bot」 row that opens the Bots home', (tester) async {
     await open(tester, const Scaffold(body: Column(children: [DsBotDrawerRow()])));
@@ -361,4 +365,6 @@ void main() {
     );
     expect(find.byKey(const ValueKey('dsbot-drawer-row')), findsNothing);
   });
+=======
+>>>>>>> upstream/main
 }

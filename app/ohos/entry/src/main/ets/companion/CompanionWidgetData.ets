@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 // 未经目标 SDK / 真机核实；页面与资源接线见 companion-widget.md。
+=======
+>>>>>>> upstream/main
 export type WidgetValue = string | number | null;
 
 export class WidgetValues {
@@ -11,6 +14,11 @@ export class WidgetValues {
   bond?: number;
   line?: string;
   saidAt?: number;
+<<<<<<< HEAD
+=======
+  memoryArchiveId?: string;
+  memoryControlRevision?: number;
+>>>>>>> upstream/main
 }
 
 export interface WidgetView {
@@ -32,6 +40,19 @@ export function widgetPatch(raw: Object | null | undefined): Map<string, WidgetV
   if (!(raw instanceof Map)) return undefined;
   const result: Map<string, WidgetValue> = new Map<string, WidgetValue>();
   const values: Map<Object, Object | null> = raw as Map<Object, Object | null>;
+<<<<<<< HEAD
+=======
+  if (values.has('memoryArchiveId') || values.has('memoryControlRevision')) {
+    const archive: Object | null | undefined = values.get('memoryArchiveId');
+    const revision: Object | null | undefined = values.get('memoryControlRevision');
+    if (typeof archive !== 'string' || archive.length === 0 ||
+        typeof revision !== 'number' || !Number.isSafeInteger(revision) || revision < 0) {
+      throw new Error('Invalid companion widget memory binding');
+    }
+    result.set('memoryArchiveId', archive);
+    result.set('memoryControlRevision', revision);
+  }
+>>>>>>> upstream/main
   values.forEach((value: Object | null, key: Object): void => {
     if (typeof key !== 'string') return;
     const text: boolean = TEXT_KEYS.includes(key);
@@ -47,7 +68,30 @@ export function widgetPatch(raw: Object | null | undefined): Map<string, WidgetV
   return result;
 }
 
+<<<<<<< HEAD
 export function widgetMerge(values: WidgetValues, patch: Map<string, WidgetValue>): WidgetValues {
+=======
+export function widgetAccepts(values: WidgetValues, patch: Map<string, WidgetValue>): boolean {
+  const archive: WidgetValue | undefined = patch.get('memoryArchiveId');
+  if (typeof archive !== 'string') {
+    return values.memoryArchiveId === undefined || (!patch.has('line') && !patch.has('saidAt'));
+  }
+  return (values.memoryArchiveId === undefined || values.memoryArchiveId === archive) &&
+    (patch.get('memoryControlRevision') as number) >= (values.memoryControlRevision ?? -1);
+}
+
+export function widgetMerge(values: WidgetValues, patch: Map<string, WidgetValue>): WidgetValues {
+  const archive: WidgetValue | undefined = patch.get('memoryArchiveId');
+  if (typeof archive === 'string') {
+    const revision: number = patch.get('memoryControlRevision') as number;
+    if (revision > (values.memoryControlRevision ?? -1)) {
+      values.line = undefined;
+      values.saidAt = undefined;
+    }
+    values.memoryArchiveId = archive;
+    values.memoryControlRevision = revision;
+  }
+>>>>>>> upstream/main
   patch.forEach((value: WidgetValue, key: string): void => {
     switch (key) {
       case 'name': values.name = value === null ? undefined : value as string; break;
@@ -82,6 +126,11 @@ export function widgetDecode(text: string): WidgetValues {
     if (typeof value !== 'number' || !Number.isSafeInteger(value)) throw new Error('Invalid widget snapshot number');
     fields.set(NUMBER_KEYS[index], value);
   }
+<<<<<<< HEAD
+=======
+  if (raw.memoryArchiveId !== undefined) fields.set('memoryArchiveId', raw.memoryArchiveId);
+  if (raw.memoryControlRevision !== undefined) fields.set('memoryControlRevision', raw.memoryControlRevision);
+>>>>>>> upstream/main
   return widgetMerge(new WidgetValues(), widgetPatch(fields)!);
 }
 

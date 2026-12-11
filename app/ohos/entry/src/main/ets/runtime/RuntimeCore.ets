@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // 未经 HarmonyOS SDK 编译、未在真机核实；本文件的纯逻辑另由 Linux 测试执行。
+=======
+// Pure runtime-channel logic shared with Linux unit tests.
+>>>>>>> upstream/main
 export class RuntimeChannelError extends Error {
   code: string;
 

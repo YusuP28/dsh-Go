@@ -23,7 +23,10 @@
 	<array>
 		<string>en</string>
 		<string>zh-Hans</string>
+<<<<<<< HEAD
 		<string>id</string>
+=======
+>>>>>>> upstream/main
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>DSH Go</string>

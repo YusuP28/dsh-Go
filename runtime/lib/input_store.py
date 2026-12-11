@@ -129,9 +129,12 @@ def inventory(repo, npm_locks=None, all_locks=False):
                                            ("libandroid-shmem", "SHMEM_VERSION", "liba")):
             name = package + "_" + values[version_key] + "_" + termux + ".deb"
             pinned(name, [values["TERMUX_REPO"] + "/pool/main/" + pool + "/" + package + "/" + name], abi, "termux_jni")
+<<<<<<< HEAD
         name = "gh_" + values["GH_VERSION"] + "_linux_" + ubuntu + ".deb"
         pinned(name, ["https://github.com/cli/cli/releases/download/v" + values["GH_VERSION"] + "/" + name],
                abi, "github_cli")
+=======
+>>>>>>> upstream/main
         lock = repo / ("runtime/locks/ubuntu-noble-" + ubuntu + ".json")
         mirror = values["UBUNTU_ARCHIVE_" + ("AMD64" if ubuntu == "amd64" else "ARM64")]
         for index, package in enumerate(json.loads(lock.read_text(encoding="utf-8"))["packages"]):

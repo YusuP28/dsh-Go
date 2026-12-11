@@ -47,7 +47,12 @@ export 'src/crypto/noise_ik.dart'
         createNoisePrologue,
         formatFingerprint,
         identityFingerprint,
+<<<<<<< HEAD
         noiseIkProtocol;
+=======
+        noiseIkProtocol,
+        x25519;
+>>>>>>> upstream/main
 export 'src/pairing/device_pairing.dart';
 export 'src/protocol/control.dart' show ControlFrame, ControlFrameLimits, ProtocolError, protocolVersion;
 export 'src/protocol/messages.dart' show RemoteMessage, SecureMessageCodec, maxSecureMessageBytes;

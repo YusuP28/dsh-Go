@@ -3,7 +3,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+<<<<<<< HEAD
 import '../../state/bots_state.dart';
+=======
+import '../../state/bot_draft_quote.dart';
+import '../../state/bots_state.dart';
+import '../../state/composer_quote.dart';
+>>>>>>> upstream/main
 
 Future<void> sendBotDraft(
   BuildContext context,
@@ -32,12 +38,26 @@ Future<void> sendBotDraft(
   final subscription = ref.listenManual<DsBotStatus>(dsBotProvider, (_, status) {
     if (!sameTarget(status)) retired = true;
   });
+<<<<<<< HEAD
   input.clear();
   try {
     final ok = await send(text);
     if (!ok && context.mounted && !retired && sameTarget(ref.read(dsBotProvider)) && input.text.isEmpty) {
       input.text = text;
     }
+=======
+  try {
+    final draft = ref.read(botDraftQuoteProvider((host: origin.host, botId: botId, roomId: roomId)).notifier);
+    final sent = draft.take();
+    var block = withQuote(sent.quote ?? '', '');
+    // The group router scans even blockquotes for @mentions. Escape them after
+    // formatting so invisible word joiners don't spend the quote's length budget.
+    if (roomId != null) block = block.replaceAll(RegExp(r'@(?!\u2060)'), '@\u2060');
+    input.clear();
+    final ok = await send(block.isEmpty ? text : '$block\n\n$text');
+    if (ok || !context.mounted || retired || !sameTarget(ref.read(dsBotProvider)) || input.text.isNotEmpty) return;
+    if (draft.restore(sent)) input.text = text;
+>>>>>>> upstream/main
   } finally {
     subscription.close();
   }

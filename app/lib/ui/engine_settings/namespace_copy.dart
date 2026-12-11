@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // SPDX-FileCopyrightText: 2026 DeepSeek
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
@@ -185,3 +186,6 @@ Map<String, Map<String, FieldCopy>> get namespaceCopy => <String, Map<String, Fi
 
 /// The copy of one field; empty when none is written.
 FieldCopy copyOf(String ns, List<String> path) => namespaceCopy[ns]?[path.join('.')] ?? const FieldCopy();
+=======
+export '../../state/engine_settings/namespace_copy.dart';
+>>>>>>> upstream/main

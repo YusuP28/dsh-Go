@@ -31,6 +31,7 @@ class SecureProviderKeyVault implements ProviderKeyVault {
   final FlutterSecureStorage? _injected;
   AppSecureStorage get _storage => AppSecureStorage(_injected);
 
+<<<<<<< HEAD
   @override
   Future<Map<String, String>> readAll() async {
     final all = await _storage.readAll();
@@ -40,6 +41,22 @@ class SecureProviderKeyVault implements ProviderKeyVault {
           entry.key.substring(ProviderKeyVault.prefix.length): entry.value,
     };
   }
+=======
+  /// True when backed by the app's default [AppSecureStorage] (no test
+  /// injection), so callers reading other keys from the same store can reuse
+  /// one `readAll()` call.
+  bool get sharesAppSecureStorage => _injected == null;
+
+  /// Extracts non-empty custom provider keys from a raw secure-storage map.
+  static Map<String, String> extractProviderKeys(Map<String, String> all) => {
+    for (final entry in all.entries)
+      if (entry.key.startsWith(ProviderKeyVault.prefix) && entry.value.isNotEmpty)
+        entry.key.substring(ProviderKeyVault.prefix.length): entry.value,
+  };
+
+  @override
+  Future<Map<String, String>> readAll() async => extractProviderKeys(await _storage.readAll());
+>>>>>>> upstream/main
 
   @override
   Future<void> write(String id, String key) => _storage.write(key: '${ProviderKeyVault.prefix}$id', value: key);

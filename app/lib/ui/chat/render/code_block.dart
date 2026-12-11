@@ -209,6 +209,12 @@ const _aliases = <String, String>{
   'sqlite': 'sql',
 };
 
+<<<<<<< HEAD
+=======
+final Set<String> _registeredLanguages = _hl.listLanguages().toSet();
+final _topLevel = RegExp(r'^[A-Za-z0-9_]');
+
+>>>>>>> upstream/main
 /// [language] as the highlighter knows it (`ts` → `typescript`); null when
 /// it has no grammar for it.
 String? normalizedLanguage(String? language) => _normalizeLanguage(language);
@@ -218,7 +224,11 @@ String? _normalizeLanguage(String? language) {
   final lower = language.trim().toLowerCase();
   if (lower.isEmpty) return null;
   final resolved = _aliases[lower] ?? lower;
+<<<<<<< HEAD
   return _hl.listLanguages().contains(resolved) ? resolved : null;
+=======
+  return _registeredLanguages.contains(resolved) ? resolved : null;
+>>>>>>> upstream/main
 }
 
 /// 按文件扩展名推断高亮语言;未知返回 null。
@@ -301,7 +311,10 @@ List<String> codeChunks(String code) {
     lines.add(code.substring(at, next));
     at = next;
   }
+<<<<<<< HEAD
   final topLevel = RegExp(r'^[A-Za-z0-9_]');
+=======
+>>>>>>> upstream/main
   final chunks = <String>[];
   var start = 0;
   var comments = 0;
@@ -310,7 +323,11 @@ List<String> codeChunks(String code) {
     final text = lines[line];
     final count = line - start;
     if (count >= 400 ||
+<<<<<<< HEAD
         (count >= 200 && comments == 0 && quote == null && lines[line - 1].trim().isEmpty && topLevel.hasMatch(text))) {
+=======
+        (count >= 200 && comments == 0 && quote == null && lines[line - 1].trim().isEmpty && _topLevel.hasMatch(text))) {
+>>>>>>> upstream/main
       chunks.add(lines.sublist(start, line).join());
       start = line;
     }
@@ -478,7 +495,13 @@ class _CodeBlockState extends State<CodeBlock> {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final brightness = Theme.of(context).brightness;
+<<<<<<< HEAD
     final accent = DshSurfaces.of(context).accent;
+=======
+    final surfaces = DshSurfaces.of(context);
+    final accent = surfaces.accent;
+    final hasWallpaper = surfaces.hasWallpaper;
+>>>>>>> upstream/main
     final code = _trimmedCode;
     final themeStyle = DshThemeStyle.of(context);
     final syntax = themeStyle.syntax;
@@ -607,6 +630,7 @@ class _CodeBlockState extends State<CodeBlock> {
         (themeStyle.components.assistantStyle == ThemeAssistantStyle.card ||
             themeStyle.components.assistantStyle == ThemeAssistantStyle.quote ||
             themeStyle.components.assistantStyle == ThemeAssistantStyle.glass);
+<<<<<<< HEAD
     final boxFill = switch (codeStyle) {
       ThemeCodeBlockStyle.well => dsh.codeWellBg,
       ThemeCodeBlockStyle.outlined when framed => dsh.codeWellBg,
@@ -620,6 +644,24 @@ class _CodeBlockState extends State<CodeBlock> {
       ThemeCodeBlockStyle.card => dsh.codeWellHeader.withValues(alpha: 0.7),
     };
     final boxBorderColor = codeStyle == ThemeCodeBlockStyle.outlined ? colors.outlineVariant : dsh.codeWellBorder;
+=======
+    final wellBg = hasWallpaper ? dsh.codeWellBg.withValues(alpha: 0.72) : dsh.codeWellBg;
+    final wellHeader = hasWallpaper ? dsh.codeWellHeader.withValues(alpha: 0.72) : dsh.codeWellHeader;
+    final wellBorder = hasWallpaper ? dsh.codeWellBorder.withValues(alpha: 0.55) : dsh.codeWellBorder;
+    final boxFill = switch (codeStyle) {
+      ThemeCodeBlockStyle.well => wellBg,
+      ThemeCodeBlockStyle.outlined when framed => wellBg,
+      ThemeCodeBlockStyle.outlined => colors.surface.withValues(alpha: 0.72),
+      ThemeCodeBlockStyle.card => surfaces.card.fallbackFill,
+    };
+    final headerFill = switch (codeStyle) {
+      _ when themeStyle.components.codeHeaderStyle == ThemeCodeHeaderStyle.plain => Colors.transparent,
+      ThemeCodeBlockStyle.well => wellHeader,
+      ThemeCodeBlockStyle.outlined => dsh.codeWellHeader.withValues(alpha: 0.45),
+      ThemeCodeBlockStyle.card => dsh.codeWellHeader.withValues(alpha: hasWallpaper ? 0.50 : 0.7),
+    };
+    final boxBorderColor = codeStyle == ThemeCodeBlockStyle.outlined ? colors.outlineVariant : wellBorder;
+>>>>>>> upstream/main
     final boxBorderWidth = themeStyle.pack == null
         ? 0.5
         : (codeStyle == ThemeCodeBlockStyle.outlined
@@ -764,12 +806,22 @@ class _DiffLines extends StatelessWidget {
   Widget build(BuildContext context) {
     final dsh = DshColors.of(context);
     final colors = Theme.of(context).colorScheme;
+<<<<<<< HEAD
     final lines = parseUnifiedDiff(code);
     Widget row(String text, DiffLineKind kind) {
       final (bg, fg) = switch (kind) {
         DiffLineKind.add => (dsh.diffAddBg, dsh.diffAddFg),
         DiffLineKind.del => (dsh.diffDelBg, dsh.diffDelFg),
         DiffLineKind.hunk => (dsh.codeWellHeader, dsh.diffHunkFg),
+=======
+    final hasWallpaper = DshSurfaces.maybeOf(context)?.hasWallpaper ?? false;
+    final lines = parseUnifiedDiff(code);
+    Widget row(String text, DiffLineKind kind) {
+      final (bg, fg) = switch (kind) {
+        DiffLineKind.add => (hasWallpaper ? dsh.diffAddBg.withValues(alpha: 0.78) : dsh.diffAddBg, dsh.diffAddFg),
+        DiffLineKind.del => (hasWallpaper ? dsh.diffDelBg.withValues(alpha: 0.78) : dsh.diffDelBg, dsh.diffDelFg),
+        DiffLineKind.hunk => (hasWallpaper ? dsh.codeWellHeader.withValues(alpha: 0.72) : dsh.codeWellHeader, dsh.diffHunkFg),
+>>>>>>> upstream/main
         DiffLineKind.meta => (null, colors.onSurfaceVariant),
         DiffLineKind.context => (null, dsh.codeWellFg),
       };

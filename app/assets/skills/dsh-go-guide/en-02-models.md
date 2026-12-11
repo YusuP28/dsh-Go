@@ -6,7 +6,11 @@ Providers are stored in the current host's engine. On a remote host, you manage 
 
 ## Switch models and thinking effort
 
+<<<<<<< HEAD
 Tap the model capsule at the top right of a chat to open **Choose model**:
+=======
+On a phone, tap into the composer and tap the model under it; on a tablet or wider screen, tap the model capsule at the top right; or type `/model` to open **Choose model**:
+>>>>>>> upstream/main
 
 - With several providers, pick a provider at the top, then a model. Switching providers alone doesn't change the current model.
 - Tapping a model takes effect at once. If the model has more than one level, **Thinking effort** appears below.
@@ -34,7 +38,11 @@ Switching hosts or reconnecting reads that host's defaults again; unsubmitted ch
 Providers come in three groups:
 
 - **Official**: DeepSeek. Tap it to open your account, where you sign in or enter an API key. On a remote host, this only shows whether that host is set up; configure it on that host.
+<<<<<<< HEAD
 - OpenAI under **Official**: shown only on a supported local Android engine. Sign in with ChatGPT in your browser and allow subscription usage, then choose a model available to that account. This is separate from ChatGPT (Codex) under Subscriptions; existing sign-ins and chats are not migrated. Manage usage and app access in [ChatGPT usage settings](https://chatgpt.com/settings/usage). After signing out, reconnect the same account to keep its app limits, or choose another account. Resetting the local engine does not sign you out of OpenAI; use this provider’s sign-out control to disconnect.
+=======
+- OpenAI under **Official**: shown when the local engine supports official ChatGPT sign-in. Sign in with ChatGPT in your browser and allow subscription usage, then choose a model available to that account. This is separate from ChatGPT (Codex) under Subscriptions; existing sign-ins and chats are not migrated. Manage usage and app access in [ChatGPT usage settings](https://chatgpt.com/settings/usage). After signing out, reconnect the same account to keep its app limits, or choose another account. Resetting the local engine does not sign you out of OpenAI; use this provider’s sign-out control to disconnect.
+>>>>>>> upstream/main
 - **Subscriptions**: shown when the engine supports them and is connected. Tap **Sign in** and follow the steps in your browser. Open a signed-in subscription to see its models or **Sign out**, which removes its models from the model list.
 - **Custom**: providers you add, plus ones configured in DSH Web or the engine's config file. Connect to the engine to add one.
 
@@ -67,7 +75,10 @@ On the provider's page, tap **Save** to apply right away. While adding or editin
 Tap a provider in the list to open it:
 
 - **Test connection**: reads the model list with the saved key. Uses no tokens.
+<<<<<<< HEAD
 - **Response test**: sends one small request to each model. A response means the model can be used; no response means it can't. This spends the provider's quota or credit, and an answer does not prove the model is free.
+=======
+>>>>>>> upstream/main
 - To edit, tap the pencil at the top right, or the API key row. Leave the API key blank to keep the saved one.
 - **Delete provider**: deletes the provider and its API key. Chats using it will need another model.
 
@@ -75,7 +86,11 @@ Providers configured in DSH Web can only be viewed or deleted here. Providers fr
 
 ## DeepSeek account and API key
 
+<<<<<<< HEAD
 Tap DeepSeek under **Official**, or the account card at the top of Settings:
+=======
+Tap DeepSeek under **Official**, or the account card at the top of Settings ([Open](dshgo://open/account)):
+>>>>>>> upstream/main
 
 - **Sign in with DeepSeek**: sign in with your browser. Needs DSH installed on this phone.
 - **DeepSeek API key**: enter one if you haven't; otherwise **Replace key** or **Clear**. Clearing while this phone's engine is running deletes the engine's key too. If the engine isn't running, the engine keeps its key; remove it in DSH Web's model settings.

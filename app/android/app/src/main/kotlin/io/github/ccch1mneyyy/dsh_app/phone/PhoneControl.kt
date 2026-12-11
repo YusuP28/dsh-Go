@@ -12,6 +12,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+<<<<<<< HEAD
+=======
+import android.database.ContentObserver
+>>>>>>> upstream/main
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -53,6 +57,10 @@ import java.io.File
 import java.time.ZoneId
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
+<<<<<<< HEAD
+=======
+import java.util.concurrent.ScheduledFuture
+>>>>>>> upstream/main
 import java.util.concurrent.TimeUnit
 
 /**
@@ -404,6 +412,10 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         if (!state.active) sessions.onInactive(record, state)
         updateTaskUi(task, state)
         emitStatus()
+<<<<<<< HEAD
+=======
+        scheduleSyncTicker()
+>>>>>>> upstream/main
     }
 
     @Volatile private var logger: (String) -> Unit = {}
@@ -411,6 +423,12 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     @Volatile private var lastStatus: Map<String, Any?>? = null
     // Only the process-lifetime ticker capture lane reads or increments this value.
     private var statusRevision = 0L
+<<<<<<< HEAD
+=======
+    // Only accessed on the single-threaded `ticker` executor.
+    private var tickFuture: ScheduledFuture<*>? = null
+    private var stableKeepFuture: ScheduledFuture<*>? = null
+>>>>>>> upstream/main
     @Volatile private var keptTask = 0L
     private var screenReceiver: BroadcastReceiver? = null
     private val sinks = CopyOnWriteArraySet<(Map<String, Any?>) -> Unit>()
@@ -471,10 +489,29 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         }
         (app as? Application)?.let { AppVisibility.register(it) }
         tasks.addListener { onTask(it) }
+<<<<<<< HEAD
         ticker.scheduleWithFixedDelay({ tick() }, 2, 2, TimeUnit.SECONDS)
         // The app's start: a force stop took the accessibility service out of the settings.
         cleanupIo.execute { taskJournal.load(); emitStatus() }
         ticker.execute(::keep)
+=======
+        runCatching {
+            val uri = Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            app.contentResolver.registerContentObserver(uri, false, object : ContentObserver(main) {
+                override fun onChange(selfChange: Boolean) {
+                    if (isEnabled()) ticker.execute(::keep)
+                    emitStatus()
+                    scheduleSyncTicker()
+                }
+            })
+        }
+        // The app's start: a force stop took the accessibility service out of the settings.
+        cleanupIo.execute { taskJournal.load(); emitStatus() }
+        ticker.execute {
+            keep()
+            syncTicker()
+        }
+>>>>>>> upstream/main
     }
 
     // ── Switch and app lists ────────────────────────────────────────────────────────
@@ -493,11 +530,24 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
             sessions.stopAll("手机操控已关闭")
             retireSkills()
             stopBridge(stopTransport = false)
+<<<<<<< HEAD
+=======
+            // Let A11yKeeper reset its backoff counter when control is switched off.
+            ticker.execute {
+                stableKeepFuture?.cancel(false)
+                stableKeepFuture = null
+                keep()
+            }
+>>>>>>> upstream/main
         } else {
             tasks.clearStop()
             ticker.execute(::keep)
         }
         emitStatus()
+<<<<<<< HEAD
+=======
+        scheduleSyncTicker()
+>>>>>>> upstream/main
         return true
     }
 
@@ -876,6 +926,10 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         if (!s.active && record != null) sessions.onInactive(record, s)
         updateTaskUi(tasks, s)
         emitStatus()
+<<<<<<< HEAD
+=======
+        scheduleSyncTicker()
+>>>>>>> upstream/main
     }
 
     private fun selectExecution(task: PhoneTasks, owner: PhoneTasks.Owner): (((() -> Unit) -> Boolean)?) {
@@ -936,6 +990,10 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
             screenReceiver?.let { runCatching { app.unregisterReceiver(it) } }
             screenReceiver = null
         }
+<<<<<<< HEAD
+=======
+        scheduleSyncTicker()
+>>>>>>> upstream/main
     }
 
     /** The local start method runs on main and requires registration before taking a lease. */
@@ -1177,6 +1235,10 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
                 val ok = A11yKeeper.granted(app)
                 if (ok) ticker.execute(::keep)
                 emitStatus()
+<<<<<<< HEAD
+=======
+                scheduleSyncTicker()
+>>>>>>> upstream/main
                 val failed = SecureSettingsGrant.failureReason(ok, attempt)
                 mapOf("ok" to ok, "reason" to failed?.let { AppStrings.get(app, it) })
             }
@@ -1194,6 +1256,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         runCatching { A11yKeeper.check(app) }
     }
 
+<<<<<<< HEAD
     /** Installed from a browser or file manager rather than a store (Android 13+ restricted settings apply). */
     private fun sideloaded(): Boolean? = try {
         val installer = if (Build.VERSION.SDK_INT >= 30) {
@@ -1209,10 +1272,44 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     fun addSink(sink: (Map<String, Any?>) -> Unit) {
         sinks += sink
         ticker.execute { pushIfChanged(force = true) }
+=======
+    private val sideloadedCached: Boolean? by lazy {
+        try {
+            val installer = if (Build.VERSION.SDK_INT >= 30) {
+                app.packageManager.getInstallSourceInfo(app.packageName).installingPackageName
+            } else {
+                @Suppress("DEPRECATION") app.packageManager.getInstallerPackageName(app.packageName)
+            }
+            installer == null || installer !in STORES
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** Installed from a browser or file manager rather than a store (Android 13+ restricted settings apply). */
+    private fun sideloaded(): Boolean? = sideloadedCached
+
+    fun addSink(sink: (Map<String, Any?>) -> Unit) {
+        sinks += sink
+        ticker.execute {
+            pushIfChanged(force = true)
+            syncTicker()
+        }
+>>>>>>> upstream/main
     }
 
     fun removeSink(sink: (Map<String, Any?>) -> Unit) {
         sinks -= sink
+<<<<<<< HEAD
+=======
+        scheduleSyncTicker()
+    }
+
+    /** Called by MainActivity on resume/pause/stop to refresh status and stop idle foreground polling. */
+    fun onAppVisibilityChanged(resumed: Boolean) {
+        if (resumed) emitStatus()
+        scheduleSyncTicker()
+>>>>>>> upstream/main
     }
 
     /** Recomputes the status off the main thread and pushes it if it changed. */
@@ -1240,7 +1337,43 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         }
     }
 
+<<<<<<< HEAD
     /** Every 2 s: end idle tasks; 自动恢复无障碍; push status changes we can't observe (accessibility connecting). */
+=======
+    private fun needsPeriodicTick(): Boolean {
+        if (sessions.all().any { it.tasks.activeOwner() != null }) return true
+        if (sessions.backgroundHeldSlots() > 0 || sessions.parkedDisplays().isNotEmpty()) return true
+        if (isEnabled() && !PhoneA11yService.isConnected() && A11yKeeper.granted(app)) return true
+        if (isEnabled() && AppVisibility.visible && sinks.isNotEmpty()) return true
+        return false
+    }
+
+    private fun scheduleSyncTicker() {
+        ticker.execute(::syncTicker)
+    }
+
+    private fun syncTicker() {
+        runCatching { sessions.all().forEach { it.tasks.expireIdle() } }
+        val want = runCatching { needsPeriodicTick() }.getOrDefault(false)
+        if (want && tickFuture == null) {
+            tickFuture = ticker.scheduleWithFixedDelay({ tick() }, 2, 2, TimeUnit.SECONDS)
+        } else if (!want && tickFuture != null) {
+            tickFuture?.cancel(false)
+            tickFuture = null
+        }
+    }
+
+    private fun scheduleStableKeepReset() {
+        stableKeepFuture?.cancel(false)
+        // One-shot check slightly after KeeperPlan.STABLE_MS (60 s) so backoff resets even when backgrounded.
+        stableKeepFuture = ticker.schedule({
+            stableKeepFuture = null
+            keep()
+        }, 61, TimeUnit.SECONDS)
+    }
+
+    /** Demand-driven 2 s tick while active tasks, parked displays, A11y recovery, or enabled foreground UI need it. */
+>>>>>>> upstream/main
     private fun tick() {
         try {
             sessions.all().forEach { it.tasks.expireIdle() }
@@ -1250,9 +1383,17 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
                 try { lost.forEach(sessions::backgroundPeerDied) }
                 finally { checkingDeadPeer.set(false) }
             }
+<<<<<<< HEAD
             A11yKeeper.check(app)
             pushIfChanged(force = false)
         } catch (_: Exception) {
+=======
+            if (isEnabled()) A11yKeeper.check(app)
+            pushIfChanged(force = false)
+        } catch (_: Exception) {
+        } finally {
+            syncTicker()
+>>>>>>> upstream/main
         }
     }
 
@@ -1266,7 +1407,25 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         sessions.stopAll(reason, source)
     }
 
+<<<<<<< HEAD
     override fun onAccessibilityChanged(connected: Boolean) = emitStatus()
+=======
+    override fun onAccessibilityChanged(connected: Boolean) {
+        if (isEnabled()) {
+            ticker.execute {
+                keep()
+                if (connected) {
+                    scheduleStableKeepReset()
+                } else {
+                    stableKeepFuture?.cancel(false)
+                    stableKeepFuture = null
+                }
+            }
+        }
+        emitStatus()
+        scheduleSyncTicker()
+    }
+>>>>>>> upstream/main
 
     // ── PhoneEnv ────────────────────────────────────────────────────────────────────
 

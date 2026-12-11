@@ -80,7 +80,11 @@ void main() {
     });
     tearDown(() => client.close());
 
+<<<<<<< HEAD
     Future<void> openShare(WidgetTester tester, String title) async {
+=======
+    Future<void> openShare(WidgetTester tester, String title, {bool community = false}) async {
+>>>>>>> upstream/main
       usePhoneView(tester);
       await tester.pumpWidget(
         testApp(
@@ -93,6 +97,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+<<<<<<< HEAD
+=======
+      if (community) {
+        await tester.tap(find.text('社区目录'));
+        await tester.pumpAndSettle();
+      }
+>>>>>>> upstream/main
       final card = find.widgetWithText(MarketCard, title);
       final scroll = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
       for (var i = 0; i < 15 && card.hitTestable().evaluate().isEmpty; i++) {
@@ -115,8 +126,13 @@ void main() {
       expect(out.sharedText.single, endsWith('\nhttps://go.chimneys.ai/p/%40someone%2Fdsh-weather'));
     });
 
+<<<<<<< HEAD
     testWidgets('a plugin only dshfind lists keeps the share-code link', (tester) async {
       await openShare(tester, 'novel-writer');
+=======
+    testWidgets('a plugin only community lists keeps the share-code link', (tester) async {
+      await openShare(tester, 'novel-writer', community: true);
+>>>>>>> upstream/main
       await tester.tap(find.byKey(const ValueKey('share-code-copy')));
       await tester.pumpAndSettle();
       expect(out.copied.single, startsWith('https://go.chimneys.ai/share/#p='));

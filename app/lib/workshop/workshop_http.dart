@@ -1,5 +1,8 @@
 import 'dart:async';
+<<<<<<< HEAD
 import 'dart:developer' as dev;
+=======
+>>>>>>> upstream/main
 import 'dart:io';
 
 import '../update/update_http.dart';
@@ -32,8 +35,13 @@ abstract interface class WorkshopUploadHttp {
 
 class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
   IoWorkshopHttp(Uri origin, {HttpClient? client}) : origin = workshopOrigin(origin), _client = (client ?? HttpClient())
+<<<<<<< HEAD
     ..connectionTimeout = const Duration(seconds: 30)
     ..idleTimeout = const Duration(seconds: 15)
+=======
+    ..connectionTimeout = const Duration(seconds: 10)
+    ..idleTimeout = const Duration(seconds: 5)
+>>>>>>> upstream/main
     ..autoUncompress = false
     ..userAgent = 'dsh-app-workshop';
 
@@ -105,6 +113,7 @@ class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
       response.headers.forEach((name, values) => responseHeaders[name.toLowerCase()] = values.join(', '));
       return UpdateHttpResponse(status: response.statusCode, headers: responseHeaders,
         contentLength: response.contentLength >= 0 ? response.contentLength : null, body: response);
+<<<<<<< HEAD
     } on Object catch (error, stack) {
       abandoned = true;
       request?.abort();
@@ -115,6 +124,14 @@ class IoWorkshopHttp extends WorkshopHttp implements WorkshopUploadHttp {
     }
   }
 
+=======
+    } on Object {
+      abandoned = true;
+      request?.abort();
+      rethrow;
+    }
+  }
+>>>>>>> upstream/main
   @override
   void close() => _client.close(force: true);
 }

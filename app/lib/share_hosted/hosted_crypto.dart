@@ -1,5 +1,9 @@
 // End-to-end encryption of hosted conversation links
+<<<<<<< HEAD
 // (docs/design/share-links.md).
+=======
+// (docs/design/sharing.md).
+>>>>>>> upstream/main
 //
 //   blob = "DSG1" ‖ IV (12 bytes) ‖ AES-256-GCM(gzip(file), no AAD) incl. 16-byte tag
 //

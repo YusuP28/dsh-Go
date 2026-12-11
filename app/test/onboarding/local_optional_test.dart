@@ -55,8 +55,13 @@ Future<void> _frames(WidgetTester tester, [int n = 10]) async {
 
 void main() {
   group('initialOnboardingStep without the runtime', () {
+<<<<<<< HEAD
     const seen = OnboardingPrefs(loaded: true, welcomeSeen: true);
     const declined = OnboardingPrefs(loaded: true, welcomeSeen: true, localDeclined: true);
+=======
+    const seen = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true);
+    const declined = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, localDeclined: true);
+>>>>>>> upstream/main
 
     test('a phone that runs on a remote host goes straight home', () {
       expect(initialOnboardingStep(status: missingStatus, hasApiKey: false, prefs: declined), isNull);
@@ -123,7 +128,11 @@ void main() {
       VoidCallback? onRemote,
       bool choose = true,
       bool available = true,
+<<<<<<< HEAD
       OnboardingPrefs prefs = const OnboardingPrefs(loaded: true, welcomeSeen: true),
+=======
+      OnboardingPrefs prefs = const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true),
+>>>>>>> upstream/main
     }) async {
       final runtime = RecordingLocalRuntime(LocalRuntimeState(loaded: true, status: status, available: available));
       usePhoneSurface(tester);
@@ -244,7 +253,11 @@ void main() {
       final (_, container) = await pump(
         tester,
         onRemote: () {},
+<<<<<<< HEAD
         prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, localDeclined: true),
+=======
+        prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, localDeclined: true),
+>>>>>>> upstream/main
       );
       await tester.tap(find.widgetWithText(FilledButton, '继续'));
       await tester.pump();
@@ -302,7 +315,11 @@ void main() {
     Future<(RecordingLocalRuntime, ProviderContainer)> pumpGate(
       WidgetTester tester, {
       RuntimeStatus status = missingStatus,
+<<<<<<< HEAD
       OnboardingPrefs prefs = const OnboardingPrefs(loaded: true, welcomeSeen: true),
+=======
+      OnboardingPrefs prefs = const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true),
+>>>>>>> upstream/main
       AppSettings settings = const AppSettings(loaded: true),
     }) async {
       final runtime = RecordingLocalRuntime(LocalRuntimeState(loaded: true, status: status));
@@ -331,7 +348,11 @@ void main() {
       await _frames(tester);
     }
 
+<<<<<<< HEAD
     testWidgets('远程主机 → pick a host → home, nothing installed', (tester) async {
+=======
+    testWidgets('远程主机 → pick a host → 要精简一点吗 → home, nothing installed', (tester) async {
+>>>>>>> upstream/main
       final (runtime, container) = await pumpGate(tester);
       expect(find.text('想怎么用 dsh-Go？'), findsOneWidget);
       await chooseRemote(tester);
@@ -340,6 +361,12 @@ void main() {
       await tester.tap(find.text('电脑'));
       await _frames(tester);
       expect(find.byType(RemoteScreen), findsNothing);
+<<<<<<< HEAD
+=======
+      expect(find.text('要精简一点吗？'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('slim-continue')));
+      await _frames(tester);
+>>>>>>> upstream/main
       expect(find.text('home'), findsOneWidget);
       expect(container.read(activeHostProvider), HostRef.ssh(sampleSsh.id));
       expect(container.read(onboardingPrefsProvider).localDeclined, isTrue);
@@ -372,7 +399,11 @@ void main() {
     testWidgets('a phone without the runtime opens home and starts nothing', (tester) async {
       final (runtime, _) = await pumpGate(
         tester,
+<<<<<<< HEAD
         prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, localDeclined: true),
+=======
+        prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, localDeclined: true),
+>>>>>>> upstream/main
       );
       expect(find.text('home'), findsOneWidget);
       expect(runtime.calls, isEmpty);

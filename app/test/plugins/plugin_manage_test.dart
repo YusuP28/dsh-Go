@@ -23,6 +23,11 @@ void main() {
         testApp(const PluginsScreen(initialTab: PluginsTab.market), overrides: pluginOverrides(fakeHost(client))),
       );
       await tester.pumpAndSettle();
+<<<<<<< HEAD
+=======
+      await tester.tap(find.text('社区目录'));
+      await tester.pumpAndSettle();
+>>>>>>> upstream/main
       await tester.tap(
         find.descendant(
           of: find.widgetWithText(MarketCard, 'Approval Gate'),

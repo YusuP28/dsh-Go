@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // The star prompt (docs/design/star-prompt.md): after half an hour with the
 // app in front, the whale girl asks for a star on GitHub, in a dialog, when
+=======
+// The star prompt: after half an hour with the app in front, the whale girl asks for a star on GitHub, in a dialog, when
+>>>>>>> upstream/main
 // the person is idle in the chat; 「下次再说」 asks again at 2, 5, 10 and 20
 // hours of use, each time in other words (the last says it is the last), and
 // that is all. Apart from those, the public beta's first month is marked once
@@ -20,7 +24,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../phone/phone_channel.dart' show PhoneTaskStatus;
 import '../pets/pet_signals.dart' show petFocusProvider, petPendingProvider;
+<<<<<<< HEAD
 import 'app_info.dart';
+=======
+import '../update/update_config.dart' show updateRepo;
+>>>>>>> upstream/main
 import 'draft_store.dart';
 import 'notify_state.dart' show appForegroundProvider, chatOnScreenProvider;
 import 'phone_state.dart' show phoneChannelProvider;
@@ -35,7 +43,11 @@ final starPromptGateProvider = Provider<bool>((ref) => starPromptEnabled);
 
 /// Where 「去 GitHub 点 Star」 goes: the public repository's page (its releases
 /// are the app's updates).
+<<<<<<< HEAD
 final starProjectPage = Uri.parse(AppInfo.projectUrl);
+=======
+final starProjectPage = Uri.https('github.com', '/$updateRepo');
+>>>>>>> upstream/main
 
 /// The numbers behind the prompt, with their reasons in the design note.
 abstract final class StarPromptRules {

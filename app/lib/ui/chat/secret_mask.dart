@@ -4,6 +4,7 @@
 // Local changes: one forward pass over the whole text; Flutter rendering (an
 // inline mono chip per value, marks painted at the middle of the line).
 
+<<<<<<< HEAD
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -614,6 +615,16 @@ class _Scanner {
     return out.toString();
   }
 }
+=======
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+
+import '../../diagnostics/secret_mask.dart';
+import '../../l10n/l10n.dart';
+import '../theme/theme.dart';
+
+export '../../diagnostics/secret_mask.dart';
+>>>>>>> upstream/main
 
 // ---------------------------------------------------------------------------
 // 显示

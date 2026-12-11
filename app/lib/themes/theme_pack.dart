@@ -111,7 +111,11 @@ String? _imageAsset(Object? value, String path) {
 }
 
 /// Short copy a pack supplies itself. Packs only carry zh and en, so every
+<<<<<<< HEAD
 /// other locale reads en first.
+=======
+/// other locale reads zh first.
+>>>>>>> upstream/main
 @immutable
 class ThemeLocalizedText {
   const ThemeLocalizedText({this.zh, this.en});
@@ -119,7 +123,11 @@ class ThemeLocalizedText {
   final String? zh;
   final String? en;
 
+<<<<<<< HEAD
   String? resolve(String? languageCode) => languageCode == 'zh' ? (zh ?? en) : (en ?? zh);
+=======
+  String? resolve(String? languageCode) => languageCode == 'en' ? (en ?? zh) : (zh ?? en);
+>>>>>>> upstream/main
 
   static ThemeLocalizedText? parse(Object? raw, String path, int maxRunes) {
     if (raw == null) return null;
@@ -1606,12 +1614,21 @@ class ThemePack {
   String get publicId => folderPath != null ? publicThemeIdFor(id) : id;
 
   String displayName([String? languageCode]) {
+<<<<<<< HEAD
     if (languageCode == 'zh' && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
     }
     if (languageCode != 'zh' && titleEn != null && titleEn!.trim().isNotEmpty) {
       return titleEn!.trim();
     }
+=======
+    if (languageCode == 'en' && titleEn != null && titleEn!.trim().isNotEmpty) {
+      return titleEn!.trim();
+    }
+    if (languageCode == 'zh' && titleZh != null && titleZh!.trim().isNotEmpty) {
+      return titleZh!.trim();
+    }
+>>>>>>> upstream/main
     return name;
   }
 

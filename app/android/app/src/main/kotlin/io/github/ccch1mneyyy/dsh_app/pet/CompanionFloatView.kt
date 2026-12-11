@@ -42,6 +42,10 @@ internal class CompanionFloatView(
     private var seenBounds = false
     private var state = PetPack.IDLE
     private var reduced = false
+<<<<<<< HEAD
+=======
+    private var webPaused = false
+>>>>>>> upstream/main
     private val freezing = CompanionFloatFreeze()
     private val timeout = Runnable { fail("companion_start_timeout") }
 
@@ -154,7 +158,24 @@ internal class CompanionFloatView(
     }
 
     private fun freezeCommand(type: String?) {
+<<<<<<< HEAD
         if (type != null) command(JSONObject().put("type", type))
+=======
+        if (type == null || closed) return
+        if (type == "thaw") {
+            if (webPaused) {
+                webPaused = false
+                if (!rendererGone) runCatching { view.onResume() }
+            }
+            command(JSONObject().put("type", type))
+        } else if (type == "freeze") {
+            command(JSONObject().put("type", type))
+            if (!webPaused) {
+                webPaused = true
+                if (!rendererGone) runCatching { view.onPause() }
+            }
+        }
+>>>>>>> upstream/main
     }
 
     private fun command(value: JSONObject) {

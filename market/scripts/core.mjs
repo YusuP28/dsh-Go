@@ -11,8 +11,24 @@ import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index';
 import { scanOhos, ohosSummary } from './ohos-scan.mjs';
 
 export const MAX_BYTES = 50 * 1024 * 1024;
+<<<<<<< HEAD
 export const REGISTRY = 'https://registry.npmjs.org/';
 export const INDEX_URL = 'https://go.chimneys.ai/market/index.json';
+=======
+export const PACKUMENT_MAX_BYTES = 25 * 1024 * 1024;
+export const REGISTRY = 'https://registry.npmjs.org/';
+export const INDEX_URL = 'https://go.chimneys.ai/market/index.json';
+export const NATIVE_SURFACES = [
+  'composer.actions',
+  'message.actions',
+  'composer.strip',
+  'panels',
+  'composer.tools',
+  'session.actions',
+  'turn.note',
+];
+export const CONTRIBUTION_SURFACES = [...NATIVE_SURFACES, 'media', 'micro', 'overlays'];
+>>>>>>> upstream/main
 export const LEVELS = {
   'install-scripts': 'high',
   'native-code': 'high',
@@ -22,7 +38,18 @@ export const LEVELS = {
   obfuscated: 'medium',
   'not-adapted': 'low',
 };
+<<<<<<< HEAD
 const json = async (url) => JSON.parse(await readFile(url, 'utf8'));
+=======
+const RETRY_DELAYS = [400, 1200];
+const sleep = (ms) => (ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve());
+const retryableStatus = (status) => status === 429 || (status >= 500 && status <= 599);
+
+const json = async (url) => JSON.parse(await readFile(url, 'utf8'));
+const taxonomy = await json(new URL('../schema/taxonomy.json', import.meta.url));
+export const CATEGORIES = taxonomy.categories;
+export const TAGS = taxonomy.tags;
+>>>>>>> upstream/main
 const schema = await json(new URL('../schema/plugin.schema.json', import.meta.url));
 const validate = new Ajv({ allErrors: true }).compile(schema);
 const nativeAjv = new Ajv2020({ strict: false, allErrors: true });
@@ -74,12 +101,31 @@ export async function boundedBody(response, max = MAX_BYTES) {
   return Buffer.concat(chunks);
 }
 export async function request(url, options = {}) {
+<<<<<<< HEAD
   return fetch(url, { signal: AbortSignal.timeout(30_000), ...options, redirect: 'error' });
+=======
+  const { retries = RETRY_DELAYS.length, retryDelays = RETRY_DELAYS, fetchImpl = fetch, ...init } = options;
+  const maxRetries = Math.max(0, Math.min(retries, 3));
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(30_000), ...init, redirect: 'error' });
+      if (!retryableStatus(response.status) || attempt >= maxRetries) return response;
+      void response.body?.cancel().catch(() => {});
+    } catch (err) {
+      if (attempt >= maxRetries || init.signal?.aborted) throw err;
+    }
+    await sleep(retryDelays[attempt] ?? retryDelays.at(-1) ?? 400);
+  }
+>>>>>>> upstream/main
 }
 export async function metadata(name, fetcher = request) {
   const response = await fetcher(REGISTRY + encodeURIComponent(name));
   if (response.status === 404) throw new Error('version-not-found');
+<<<<<<< HEAD
   return JSON.parse((await boundedBody(response, 10 * 1024 * 1024)).toString());
+=======
+  return JSON.parse((await boundedBody(response, PACKUMENT_MAX_BYTES)).toString());
+>>>>>>> upstream/main
 }
 export function verifyIntegrity(bytes, integrity) {
   if (typeof integrity !== 'string' || !/^sha512-[A-Za-z0-9+/]{86}==$/.test(integrity)) return false;
@@ -205,6 +251,7 @@ export function scan(files, pkg) {
   }
   const manifest = pkg.dshGo;
   let manifestOk = !!manifest && Buffer.byteLength(JSON.stringify(manifest)) <= 16384 && nativeValidate(manifest);
+<<<<<<< HEAD
   const items = manifestOk
     ? ['composer.actions', 'message.actions', 'composer.strip', 'panels'].flatMap(
         (surface) => manifest.contributes[surface] ?? [],
@@ -212,6 +259,16 @@ export function scan(files, pkg) {
     : [];
   if (new Set(items.map((item) => item.id)).size !== items.length) manifestOk = false;
   const slots = manifestOk && items.length > 0;
+=======
+  const slotItems = manifestOk
+    ? NATIVE_SURFACES.flatMap((surface) => manifest.contributes[surface] ?? [])
+    : [];
+  const allItems = manifestOk
+    ? CONTRIBUTION_SURFACES.flatMap((surface) => manifest.contributes[surface] ?? [])
+    : [];
+  if (new Set(allItems.map((item) => item.id)).size !== allItems.length) manifestOk = false;
+  const slots = manifestOk && slotItems.length > 0;
+>>>>>>> upstream/main
   const adapted = !!manifestOk && !!(slots || media || card);
   const features = adapted
     ? [
@@ -238,18 +295,44 @@ export function scan(files, pkg) {
   };
 }
 export function makeIndex(rows) {
+<<<<<<< HEAD
   const categories = {};
   for (const { entry } of rows) categories[entry.category] = { title: { en: entry.category } };
   const index = {
     format: 1,
     title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },
     metadata: { categories },
+=======
+  const usedCategories = new Set(rows.map(({ entry }) => entry.category));
+  const categories = {};
+  for (const [id, decl] of Object.entries(CATEGORIES)) {
+    if (usedCategories.has(id)) categories[id] = decl;
+  }
+  const usedLabels = new Set(rows.flatMap(({ entry }) => entry.tags ?? []));
+  const labels = {};
+  for (const [id, decl] of Object.entries(TAGS)) {
+    if (usedLabels.has(id)) labels[id] = decl;
+  }
+  const index = {
+    format: 1,
+    title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },
+    metadata: { categories, ...(Object.keys(labels).length ? { labels } : {}) },
+>>>>>>> upstream/main
     plugins: rows.map(({ entry, report }) => ({
       name: entry.name,
       title: entry.title,
       description: entry.summary,
       ...(entry.homepage ? { homepage: entry.homepage } : {}),
+<<<<<<< HEAD
       metadata: { category: entry.category, platforms: { ohos: ohosSummary(report.platforms.ohos) } },
+=======
+      metadata: {
+        category: entry.category,
+        ...(entry.tags?.length ? { labels: entry.tags } : {}),
+        ...(entry.keywords?.length ? { keywords: entry.keywords } : {}),
+        platforms: { ohos: ohosSummary(report.platforms.ohos) },
+      },
+>>>>>>> upstream/main
       versions: [
         {
           version: entry.version,
@@ -298,7 +381,17 @@ export async function inspect(
     const pkg = JSON.parse(files.get('package.json')?.toString() ?? 'null');
     if (pkg?.name !== entry.name || pkg?.version !== entry.version) throw new Error('manifest-identity-mismatch');
     if (!osiLicense(pkg.license)) report.denials.push('license-not-osi');
+<<<<<<< HEAD
     if (typeof pkg.dsh?.bundle?.patch !== 'string' || !files.has(pkg.dsh.bundle.patch.replace(/^\.\//, '')))
+=======
+    const declaredPatch = pkg.dsh?.bundle?.patch;
+    const patchFiles =
+      typeof declaredPatch === 'string' ? [declaredPatch] : Array.isArray(declaredPatch) ? declaredPatch : [];
+    if (
+      !patchFiles.length ||
+      !patchFiles.every((file) => typeof file === 'string' && file.length > 0 && files.has(file.replace(/^\.\//, '')))
+    )
+>>>>>>> upstream/main
       report.denials.push('not-dsh-bundle');
     report.engines = pkg.engines?.dsh ? { dsh: pkg.engines.dsh } : {};
     Object.assign(report, scan(files, pkg));

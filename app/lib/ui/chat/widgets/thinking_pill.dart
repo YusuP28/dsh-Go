@@ -16,6 +16,10 @@ import '../../../state/sessions_state.dart';
 import '../../common/expand_reveal.dart';
 import '../../common/pressable.dart';
 import '../../common/smooth_size.dart';
+<<<<<<< HEAD
+=======
+import '../../common/text_shimmer.dart';
+>>>>>>> upstream/main
 import '../../common/think_glyph.dart';
 import '../../engine_settings/engine_settings_page.dart' show openSettingsPage;
 import '../../fx/orbs/thinking_orb.dart';
@@ -250,7 +254,11 @@ class _ThinkingPillState extends State<ThinkingPill> {
 ///
 /// 一起动的还有转圈的图形和滚动的实时窗口。三样同时抢眼就廉价了:窗口是信息,
 /// 不能动它;这道扫光是这一行的主角;图形退一步,转得很慢(见 [ThinkGlyph])。
+<<<<<<< HEAD
 class ThinkingLabel extends StatefulWidget {
+=======
+class ThinkingLabel extends StatelessWidget {
+>>>>>>> upstream/main
   const ThinkingLabel(this.text, {super.key, this.active = false});
 
   final String text;
@@ -261,6 +269,7 @@ class ThinkingLabel extends StatefulWidget {
   static const period = Duration(seconds: 4);
 
   @override
+<<<<<<< HEAD
   State<ThinkingLabel> createState() => _ThinkingLabelState();
 }
 
@@ -346,6 +355,30 @@ class _ThinkingLabelState extends State<ThinkingLabel> with SingleTickerProvider
         },
       ),
     );
+=======
+  Widget build(BuildContext context) {
+    final style = StreamRow.label(context);
+    final scheme = Theme.of(context).colorScheme;
+    final muted = style?.color ?? scheme.onSurfaceVariant;
+    final bright = scheme.onSurface;
+    final shimmer = TextShimmer(
+      text,
+      style: style,
+      active: active,
+      exclusive: true,
+      lead: lead,
+      sweep: sweep,
+      period: period,
+      baseColor: muted,
+      highlightColor: bright,
+    );
+    // 树上存在 AppMotionScope（正常应用与设置开关测试）时直接遵循 AppMotion.textShimmer；
+    // 独立预览或未挂 AppMotionScope 的既有单测默认启用扫光，仍受系统 reduced 门控。
+    if (context.dependOnInheritedWidgetOfExactType<AppMotionScope>() == null) {
+      return AppMotionScope(fluid: false, textShimmer: true, child: shimmer);
+    }
+    return shimmer;
+>>>>>>> upstream/main
   }
 }
 

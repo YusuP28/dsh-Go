@@ -68,6 +68,10 @@ enum _Phase { planning, ready, running, done }
 
 class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
   ImportTarget? _target;
+<<<<<<< HEAD
+=======
+  bool _plannedWithoutTarget = false;
+>>>>>>> upstream/main
   ImportPlan? _plan;
   Object? _planError;
   int _planSeq = 0;
@@ -78,18 +82,41 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
   bool _restarting = false;
 
   bool get _isProfile => widget.payload is ProfileShare;
+<<<<<<< HEAD
 
   Future<void> _planFor(ImportTarget target) async {
     final seq = ++_planSeq;
     setState(() {
       _target = target;
+=======
+  bool get _hasWorkshop => widget.payload is ProfileShare && (widget.payload as ProfileShare).workshop.isNotEmpty;
+
+  Future<void> _planFor(ImportTarget? target) async {
+    final seq = ++_planSeq;
+    setState(() {
+      _target = target;
+      _plannedWithoutTarget = target == null;
+>>>>>>> upstream/main
       _plan = null;
       _planError = null;
       _phase = _Phase.planning;
     });
     try {
+<<<<<<< HEAD
       final fs = target.isLocal ? await ref.read(guestFsProvider.future) : null;
       final plan = await planImport(widget.payload, target, net: ref.read(shareNetProvider), fs: fs);
+=======
+      final container = ProviderScope.containerOf(context, listen: false);
+      final fs = target != null && target.isLocal ? await ref.read(guestFsProvider.future) : null;
+      final workshopRunner = _hasWorkshop ? container.read(workshopRunnerFactoryProvider)(container) : null;
+      final plan = await planImport(
+        widget.payload,
+        target,
+        net: ref.read(shareNetProvider),
+        fs: fs,
+        workshopRunner: workshopRunner,
+      );
+>>>>>>> upstream/main
       if (!mounted || seq != _planSeq) return;
       setState(() {
         _plan = plan;
@@ -108,10 +135,18 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
   Future<void> _run() async {
     final plan = _plan;
     final target = _target;
+<<<<<<< HEAD
     if (plan == null || target == null || _phase != _Phase.ready) return;
     final container = ProviderScope.containerOf(context, listen: false);
     final runner = container.read(pluginRunnerFactoryProvider)(container, target);
     final fs = target.isLocal ? await container.read(guestFsProvider.future) : null;
+=======
+    if (plan == null || (target == null && !_hasWorkshop) || _phase != _Phase.ready) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final runner = target == null ? null : container.read(pluginRunnerFactoryProvider)(container, target);
+    final workshopRunner = _hasWorkshop ? container.read(workshopRunnerFactoryProvider)(container) : null;
+    final fs = target != null && target.isLocal ? await container.read(guestFsProvider.future) : null;
+>>>>>>> upstream/main
     setState(() {
       _phase = _Phase.running;
       _steps.clear();
@@ -120,6 +155,10 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
       plan,
       _selected,
       runner: runner,
+<<<<<<< HEAD
+=======
+      workshopRunner: workshopRunner,
+>>>>>>> upstream/main
       fs: fs,
       onStep: (id, status) {
         if (mounted) setState(() => _steps[id] = status);
@@ -156,6 +195,15 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
             unawaited(_planFor(targets.first));
           }
         });
+<<<<<<< HEAD
+=======
+      } else if (targets.isEmpty && _hasWorkshop && (!_plannedWithoutTarget || current != null)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && ref.read(importTargetsProvider).isEmpty && (!_plannedWithoutTarget || _target != null)) {
+            unawaited(_planFor(null));
+          }
+        });
+>>>>>>> upstream/main
       }
     }
     final title = switch (widget.payload) {
@@ -282,6 +330,10 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
   static Map<ImportSection, String> get _sectionTitles => {
     ImportSection.plugins: appL10n.pluginsTitle,
     ImportSection.presets: appL10n.pluginsPresets,
+<<<<<<< HEAD
+=======
+    ImportSection.workshop: appL10n.pluginsWorkshopSection,
+>>>>>>> upstream/main
     ImportSection.settings: appL10n.commonSettings,
     ImportSection.skills: appL10n.pluginsSkills,
     ImportSection.agentsMd: appL10n.pluginsPersonalPreferences,
@@ -417,7 +469,11 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
       ),
     );
 
+<<<<<<< HEAD
     if (targets.isEmpty) {
+=======
+    if (targets.isEmpty && !_hasWorkshop) {
+>>>>>>> upstream/main
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -438,7 +494,11 @@ class _ShareImportSheetState extends ConsumerState<ShareImportSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               note(appL10n.pluginsHostPluginsReadFailed, danger: true),
+<<<<<<< HEAD
               primary(appL10n.commonRetry, () => _planFor(_target!)),
+=======
+              primary(appL10n.commonRetry, () => _planFor(_target)),
+>>>>>>> upstream/main
             ],
           );
         }

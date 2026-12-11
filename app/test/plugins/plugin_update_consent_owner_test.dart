@@ -61,11 +61,20 @@ void main() {
             activeConnectionProvider.overrideWith((ref) => ref.watch(switchConnectionProvider)),
             readListIdentityProvider.overrideWithValue(null),
             localSafeModeProvider.overrideWithValue(false),
+<<<<<<< HEAD
+=======
+            officialMarketFetcherProvider.overrideWithValue(() async => emptyOfficialMarket),
+>>>>>>> upstream/main
             marketIndexFetcherProvider.overrideWithValue((url) async => parseMarketIndex(sampleIndex, url)),
           ],
         ),
       );
       await tester.pumpAndSettle();
+<<<<<<< HEAD
+=======
+      await tester.tap(find.text('社区目录'));
+      await tester.pumpAndSettle();
+>>>>>>> upstream/main
       final c = ProviderScope.containerOf(tester.element(find.byType(PluginsScreen)));
       await tester.tap(
         find.descendant(

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // 未编译、未在真机核实。Only the system picker supplies result URIs.
+=======
+// Only the system picker supplies result URIs.
+>>>>>>> upstream/main
 // Dart owns page/navigation validity; this layer cannot prove WebView visibility.
 import picker from '@ohos.file.picker';
 import uniformTypeDescriptor from '@ohos.data.uniformTypeDescriptor';

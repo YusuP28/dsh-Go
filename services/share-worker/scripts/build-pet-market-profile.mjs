@@ -2,8 +2,14 @@
 // A staging receipt is valid only for the source that performed its checks.
 // Hash all Worker TS source, rather than a manually maintained list of validator
 // helpers: vocabulary, limits, JSON IO, ordering and future helpers are covered.
+<<<<<<< HEAD
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+=======
+import { writeGenerated } from './write-generated.mjs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+>>>>>>> upstream/main
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,7 +40,11 @@ export function writePetMarketProfile(worker = workerRoot, check = false) {
       throw new Error('pet-market profile is stale: run npm run build');
   } else {
     mkdirSync(dirname(target), { recursive: true });
+<<<<<<< HEAD
     writeFileSync(target, result.text);
+=======
+    writeGenerated(target, result.text);
+>>>>>>> upstream/main
   }
   return result;
 }

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // UNCOMPILED_HMS / 未在真机核实。纯协议与预算；HMS 边界见 hms-share.md。
+=======
+// Pure share protocol and size/item budgets (no HMS Kit calls).
+>>>>>>> upstream/main
 import util from '@ohos.util';
 import uniformTypeDescriptor from '@ohos.data.uniformTypeDescriptor';
 import fileUri from '@ohos.file.fileuri';

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // The plugin configuration through the dsh-go bridge (PLUGIN-CONFIG-CONTRACT
 // R1 §4–§6): the profile's entries from `GET /dsh-go/v1/plugin-config`, one
 // entry's complete form from `GET …/<entryId>`, writes as `{revision, ops}`
@@ -16,6 +17,20 @@
 // `owner` — fails here, before a request goes out, whatever the list or the
 // page asked for. A credential is described, set or cleared only when a
 // plugin entry in scope declares it, in a form read here.
+=======
+// Bridge-backed plugin configuration (`/dsh-go/v1/plugin-config`):
+// lists entries, reads full forms, applies `{revision, ops}`, and routes bound
+// secrets through `credentials/*` (bare secrets are never written here).
+//
+// Fallback: Hosts without these routes (404) or unreachable over relay fall
+// back to [fallback] (volatile `settings/describe` fields); re-probed on restart.
+//
+// Scope invariant: only entries admitted by [PluginConfigScope] are read or
+// written. Both the confirmed bundle list and Host ownership metadata must
+// permit the entry (refused locally before sending requests so older bridges
+// cannot be mutated outside plugin scope). Credentials are touched only when
+// declared by an in-scope entry's form.
+>>>>>>> upstream/main
 
 import 'dart:async';
 
@@ -49,8 +64,12 @@ class BridgePluginConfigApi implements PluginConfigApi {
   /// Whether the Host has the routes: null until asked.
   bool? _supported;
 
+<<<<<<< HEAD
   /// Each entry as the Host listed it last: its package, and from bridge R7
   /// its owner, bundle and kind.
+=======
+  /// Each entry as last listed by the Host (package plus optional owner/bundle/kind).
+>>>>>>> upstream/main
   final Map<String, PluginConfigEntry> _listed = {};
 
   /// The credentials each entry's form declared, as last read here.

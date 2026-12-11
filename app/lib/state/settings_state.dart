@@ -26,7 +26,10 @@ class AppSettings {
     this.chatTextScale = 1.0,
     this.foldCompletedTurns = true,
     this.visualReplies = true,
+<<<<<<< HEAD
     this.githubEngineAccess = false,
+=======
+>>>>>>> upstream/main
     this.customProviderIds = const {},
     this.companionLightModel = 'deepseek-flash',
     this.loaded = false,
@@ -74,11 +77,14 @@ class AppSettings {
   /// Off only drops the instructions; views that arrive are still drawn.
   final bool visualReplies;
 
+<<<<<<< HEAD
   /// The signed-in GitHub account is handed to the local engine's git and gh.
   /// Off by default: signing in for pull requests alone does not grant the agent
   /// access to repositories.
   final bool githubEngineAccess;
 
+=======
+>>>>>>> upstream/main
   /// Custom providers created on the local engine whose key is kept on the
   /// phone ([ProviderKeyVault]). Known at launch, before the engine runs, so
   /// the first-run gate can tell "has a model to talk to" without it.
@@ -107,7 +113,10 @@ class AppSettings {
     double? chatTextScale,
     bool? foldCompletedTurns,
     bool? visualReplies,
+<<<<<<< HEAD
     bool? githubEngineAccess,
+=======
+>>>>>>> upstream/main
     Set<String>? customProviderIds,
     String? companionLightModel,
     bool? loaded,
@@ -125,7 +134,10 @@ class AppSettings {
     chatTextScale: chatTextScale ?? this.chatTextScale,
     foldCompletedTurns: foldCompletedTurns ?? this.foldCompletedTurns,
     visualReplies: visualReplies ?? this.visualReplies,
+<<<<<<< HEAD
     githubEngineAccess: githubEngineAccess ?? this.githubEngineAccess,
+=======
+>>>>>>> upstream/main
     customProviderIds: customProviderIds ?? this.customProviderIds,
     companionLightModel: companionLightModel ?? this.companionLightModel,
     loaded: loaded ?? this.loaded,
@@ -153,7 +165,10 @@ class SettingsController extends Notifier<AppSettings> {
   static const _chatTextScaleKey = 'chat_text_scale';
   static const _foldTurnsKey = 'fold_completed_turns';
   static const _visualRepliesKey = 'visual_replies';
+<<<<<<< HEAD
   static const _githubEngineAccessKey = 'github_engine_access';
+=======
+>>>>>>> upstream/main
   static const _companionLightModelKey = 'companion_light_model';
   static const _secure = AppSecureStorage();
   late Future<void> _loaded;
@@ -167,6 +182,7 @@ class SettingsController extends Notifier<AppSettings> {
     return const AppSettings(autoStartLocalExplicit: false);
   }
 
+<<<<<<< HEAD
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     if (!ref.mounted) return;
@@ -206,6 +222,68 @@ class SettingsController extends Notifier<AppSettings> {
       githubEngineAccess: prefs.getBool(_githubEngineAccessKey) ?? false,
       customProviderIds: providerIds,
       companionLightModel: prefs.getString(_companionLightModelKey) ?? const AppSettings().companionLightModel,
+=======
+  Future<({String apiKey, Set<String> providerIds})> _readCredentials(ProviderKeyVault vault) async {
+    if (vault is SecureProviderKeyVault && vault.sharesAppSecureStorage) {
+      try {
+        final all = await _secure.readAll();
+        return (
+          apiKey: all[_apiKeyKey] ?? '',
+          providerIds: SecureProviderKeyVault.extractProviderKeys(all).keys.toSet(),
+        );
+      } catch (_) {
+        // Keystore `readAll` failed (e.g. a corrupted entry); still try the
+        // primary API key alone so the user does not lose access unnecessarily.
+        var apiKey = '';
+        try {
+          apiKey = await _secure.read(key: _apiKeyKey) ?? '';
+        } catch (_) {
+          // Keystore unavailable or corrupted; the user can re-enter the key.
+        }
+        return (apiKey: apiKey, providerIds: const <String>{});
+      }
+    }
+    final results = await Future.wait<Object?>([
+      _secure.read(key: _apiKeyKey).then<String>((v) => v ?? '', onError: (Object _) => ''),
+      vault.readAll().then<Set<String>>((m) => m.keys.toSet(), onError: (Object _) => const <String>{}),
+    ]);
+    return (apiKey: results[0]! as String, providerIds: results[1]! as Set<String>);
+  }
+
+  Future<void> _load() async {
+    final vault = ref.read(providerKeyVaultProvider);
+    final credsFuture = _readCredentials(vault);
+    final perfFuture = performanceReady(ref).catchError((Object _) {});
+    final prefsFuture = SharedPreferences.getInstance().then<SharedPreferences?>(
+      (p) => p,
+      // Preferences unavailable or corrupted; defaults still let the app finish startup.
+      onError: (Object _) => null,
+    );
+    final results = await Future.wait<Object?>([credsFuture, prefsFuture, perfFuture]);
+    if (!ref.mounted) return;
+    final creds = results[0]! as ({String apiKey, Set<String> providerIds});
+    final prefs = results[1] as SharedPreferences?;
+    final explicitAutoStart = prefs?.containsKey(_autoStartKey) ?? false;
+    state = AppSettings(
+      apiKey: creds.apiKey,
+      themeMode: ThemeMode.values.firstWhere(
+        (m) => m.name == prefs?.getString(_themeKey),
+        orElse: () => ThemeMode.system,
+      ),
+      autoStartLocal: prefs?.getBool(_autoStartKey) ?? ref.read(performanceDefaultsProvider).autoStartLocal,
+      autoStartLocalExplicit: explicitAutoStart,
+      autoApproveCommands: prefs?.getBool(_autoApproveKey) ?? false,
+      automaticDiagnostics: prefs?.getBool(_automaticDiagnosticsKey) ?? false,
+      phoneStorage: prefs?.getBool(_phoneStorageKey) ?? false,
+      webPhoneLayout: prefs?.getBool(_webPhoneLayoutKey) ?? true,
+      chatSuggestions: prefs?.getBool(_chatSuggestionsKey) ?? true,
+      hardwareEnterSends: prefs?.getBool(_hardwareEnterKey) ?? false,
+      chatTextScale: _knownScale(prefs?.getDouble(_chatTextScaleKey)),
+      foldCompletedTurns: prefs?.getBool(_foldTurnsKey) ?? true,
+      visualReplies: prefs?.getBool(_visualRepliesKey) ?? true,
+      customProviderIds: creds.providerIds,
+      companionLightModel: prefs?.getString(_companionLightModelKey) ?? const AppSettings().companionLightModel,
+>>>>>>> upstream/main
       loaded: true,
     );
   }
@@ -216,6 +294,7 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> reloadCredentials() async {
     await _loaded;
     if (!ref.mounted) return;
+<<<<<<< HEAD
     var apiKey = '';
     var providerIds = const <String>{};
     try {
@@ -226,6 +305,11 @@ class SettingsController extends Notifier<AppSettings> {
     }
     if (!ref.mounted) return;
     state = state.copyWith(apiKey: apiKey, customProviderIds: providerIds);
+=======
+    final creds = await _readCredentials(ref.read(providerKeyVaultProvider));
+    if (!ref.mounted) return;
+    state = state.copyWith(apiKey: creds.apiKey, customProviderIds: creds.providerIds);
+>>>>>>> upstream/main
   }
 
   /// Keeps [key] for the local engine's custom provider [id] (see
@@ -317,6 +401,7 @@ class SettingsController extends Notifier<AppSettings> {
     state = state.copyWith(visualReplies: value);
   }
 
+<<<<<<< HEAD
   Future<void> setGithubEngineAccess(bool value) async {
     await _loaded;
     if (!ref.mounted) return;
@@ -325,6 +410,8 @@ class SettingsController extends Notifier<AppSettings> {
     await prefs.setBool(_githubEngineAccessKey, value);
   }
 
+=======
+>>>>>>> upstream/main
   Future<void> setWebPhoneLayout(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_webPhoneLayoutKey, value);

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // 检视 (docs/design/roleplay-ui.md §9): what one turn actually sent. Every part
+=======
+// 检视 (docs/design/roleplay.md): what one turn actually sent. Every part
+>>>>>>> upstream/main
 // of the prompt with where it came from and how many tokens it took, the
 // lorebook entries that matched and why, what was left out and why, and the
 // usage the model reported. Read from the engine's record (Tavern.inspectTurn);
@@ -131,8 +135,12 @@ class _Body extends StatelessWidget {
   /// The turn before, to compare prompts with; null when there is none.
   final TavernTurnInspection? previous;
 
+<<<<<<< HEAD
   /// What the turn's requests reported, when it asked the model as a tool
   /// turn (STAGE1-APP-INTEGRATION §7).
+=======
+  /// Aggregated usage across requests when the turn used tools.
+>>>>>>> upstream/main
   final TavernUsageSummary? summary;
 
   @override

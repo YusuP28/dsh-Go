@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // dsh-go conversation viewer (docs/design/share-codes.md). One source,
+=======
+// dsh-go conversation viewer (docs/design/sharing.md). One source,
+>>>>>>> upstream/main
 // three ways a conversation arrives ([boot]):
 //
 //   - a `.dshgo` file picked or dropped on the landing page (site/share/);
@@ -18,8 +22,13 @@
 (function (root) {
   // A non-browser runtime may expose a default navigator; keep tests in Chinese.
   var browserLanguage = typeof document !== 'undefined' && typeof navigator !== 'undefined' ? navigator.language || '' : '';
+<<<<<<< HEAD
   var lang = !browserLanguage ? 'zh' : /^zh/i.test(browserLanguage) ? 'zh' : /^id/i.test(browserLanguage) ? 'id' : 'en';
   if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'id' ? 'id' : 'en';
+=======
+  var lang = !browserLanguage || /^zh/i.test(browserLanguage) ? 'zh' : 'en';
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+>>>>>>> upstream/main
   var I18N = {
     "zh": {
       "chat": "对话",
@@ -157,6 +166,7 @@
         "other": "{count} tokens"
       },
       "viewerTitle": "View chat · dsh-go"
+<<<<<<< HEAD
     },
     "id": {
       "chat": "Obrolan",
@@ -233,6 +243,8 @@
         "other": "{count} token"
       },
       "viewerTitle": "Lihat obrolan · dsh-go"
+=======
+>>>>>>> upstream/main
     }
   };
 
@@ -278,8 +290,15 @@
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
+<<<<<<< HEAD
   async function inflate(bytes, limit) {
     var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+=======
+  async function inflate(bytes, limit, format) {
+    var decoder;
+    try { decoder = new DecompressionStream(format || 'deflate-raw'); } catch (e) { throw new Error('browser'); }
+    var stream = new Blob([bytes]).stream().pipeThrough(decoder);
+>>>>>>> upstream/main
     var reader = stream.getReader();
     var chunks = [];
     var total = 0;
@@ -477,12 +496,19 @@
     }
     var text;
     try {
+<<<<<<< HEAD
       var stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
       text = await new Response(stream).text();
     } catch (e) {
       throw new Error('format');
     }
     if (text.length > 64 * 1024 * 1024) throw new Error('format');
+=======
+      text = new TextDecoder().decode(await inflate(plain, 64 * 1024 * 1024, 'gzip'));
+    } catch (e) {
+      throw new Error('format');
+    }
+>>>>>>> upstream/main
     return text;
   }
 
@@ -498,7 +524,13 @@
     }
     if (res.status === 404 || res.status === 410) throw new Error('gone');
     if (!res.ok) throw new Error('network');
+<<<<<<< HEAD
     var text = await decryptHosted(await res.arrayBuffer(), keyText);
+=======
+    var bytes;
+    try { bytes = await res.arrayBuffer(); } catch (e) { throw new Error('network'); }
+    var text = await decryptHosted(bytes, keyText);
+>>>>>>> upstream/main
     var opened = await openFile(text);
     opened.fileText = text;
     return opened;
@@ -516,7 +548,15 @@
   };
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+<<<<<<< HEAD
   function chars(s) { return s ? Array.from(s).length : 0; }
+=======
+  function chars(s) {
+    var n = 0;
+    for (var i = 0; s && i < s.length; n++) i += s.codePointAt(i) > 0xffff ? 2 : 1;
+    return n;
+  }
+>>>>>>> upstream/main
 
   function gap(g, cap) {
     if (g <= 0) return 0;
@@ -635,7 +675,12 @@
 
   function inline(text, parent) {
     // Code spans first, then emphasis / links in the rest.
+<<<<<<< HEAD
     var re = /(`+)([\s\S]*?[^`])\1(?!`)|\*\*([^*\n]+)\*\*|__([^_\n]+)__|~~([^~\n]+)~~|\*([^*\s][^*\n]*?)\*|(?:^|(?<=[\s(]))_([^_\s][^_\n]*?)_(?=$|[\s).,!?;:])|\[([^\]\n]+)\]\(([^()\s]+)(?:\s+"[^"]*")?\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])|\$([^$\n]+)\$/g;
+=======
+    // Avoid lookbehind so older browsers can reach the compatibility message.
+    var re = /(`+)([\s\S]*?[^`])\1(?!`)|\*\*([^*\n]+)\*\*|__([^_\n]+)__|~~([^~\n]+)~~|\*([^*\s][^*\n]*?)\*|(?:^|[\s(])_([^_\s][^_\n]*?)_(?=$|[\s).,!?;:])|\[([^\]\n]+)\]\(([^()\s]+)(?:\s+"[^"]*")?\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])|\$([^$\n]+)\$/g;
+>>>>>>> upstream/main
     var at = 0;
     var m;
     while ((m = re.exec(text))) {
@@ -643,7 +688,14 @@
       if (m[1]) parent.appendChild(el('code', null, m[2]));
       else if (m[3] || m[4]) { var b = el('strong'); inline(m[3] || m[4], b); parent.appendChild(b); }
       else if (m[5]) { var s = el('del'); inline(m[5], s); parent.appendChild(s); }
+<<<<<<< HEAD
       else if (m[6] || m[7]) { var i = el('em'); inline(m[6] || m[7], i); parent.appendChild(i); }
+=======
+      else if (m[6] || m[7]) {
+        if (m[7] && m[0].charAt(0) !== '_') parent.appendChild(document.createTextNode(m[0].charAt(0)));
+        var i = el('em'); inline(m[6] || m[7], i); parent.appendChild(i);
+      }
+>>>>>>> upstream/main
       else if (m[8]) {
         if (SAFE_URL.test(m[9])) {
           var a = el('a');
@@ -671,14 +723,31 @@
     var p = el('p');
     lines.forEach(function (l, i) {
       if (i > 0) p.appendChild(/ {2,}$|\\$/.test(lines[i - 1]) ? el('br') : document.createTextNode('\n'));
+<<<<<<< HEAD
       inline(l.replace(/\\$/, '').replace(/ {2,}$/, ''), p);
+=======
+      if (i + 1 < lines.length) l = l.replace(/\\$/, '');
+      inline(l.replace(/ {2,}$/, ''), p);
+>>>>>>> upstream/main
     });
     parent.appendChild(p);
   }
 
   function splitRow(row) {
     var t = row.trim().replace(/^\|/, '').replace(/\|$/, '');
+<<<<<<< HEAD
     return t.split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, '|'); });
+=======
+    var cells = [], at = 0;
+    for (var i = 0; i < t.length; i++) {
+      if (t.charAt(i) === '|' && t.charAt(i - 1) !== '\\') {
+        cells.push(t.slice(at, i));
+        at = i + 1;
+      }
+    }
+    cells.push(t.slice(at));
+    return cells.map(function (c) { return c.trim().replace(/\\\|/g, '|'); });
+>>>>>>> upstream/main
   }
 
   function table(rows, parent) {
@@ -718,6 +787,15 @@
     });
   }
 
+<<<<<<< HEAD
+=======
+  /** What closes the code fence [line] opens (same marker, at least as long), or null. */
+  function fenceCloser(line) {
+    var fence = /^\s{0,3}(`{3,}|~{3,})/.exec(line);
+    return fence && new RegExp('^' + fence[1].charAt(0) + '{' + fence[1].length + ',}$');
+  }
+
+>>>>>>> upstream/main
   function markdown(src, parent) {
     var lines = String(src).replace(/\r\n?/g, '\n').split('\n');
     var i = 0;
@@ -728,11 +806,19 @@
       var fence = /^\s{0,3}(`{3,}|~{3,})\s*([^`\s]*)?.*$/.exec(l);
       if (fence) {
         flush();
+<<<<<<< HEAD
         var mark = fence[1];
         var lang = (fence[2] || '').toLowerCase();
         var body = [];
         i++;
         while (i < lines.length && !(lines[i].trim().indexOf(mark.charAt(0) === '`' ? '```' : '~~~') === 0 && lines[i].trim().replace(/[`~]/g, '') === '')) {
+=======
+        var closing = fenceCloser(l);
+        var lang = (fence[2] || '').toLowerCase();
+        var body = [];
+        i++;
+        while (i < lines.length && !closing.test(lines[i].trim())) {
+>>>>>>> upstream/main
           body.push(lines[i]);
           i++;
         }
@@ -798,9 +884,17 @@
   /** Text cut mid-stream, closed for display: an open code span or bold. */
   function repairStream(text) {
     var lines = text.split('\n');
+<<<<<<< HEAD
     var fences = 0;
     lines.forEach(function (l) { if (/^\s{0,3}(```|~~~)/.test(l)) fences++; });
     if (fences % 2) return text; // inside a code block: shown as code already
+=======
+    var closing = null;
+    lines.forEach(function (l) {
+      if (closing) { if (closing.test(l.trim())) closing = null; } else closing = fenceCloser(l);
+    });
+    if (closing) return text; // inside a code block: shown as code already
+>>>>>>> upstream/main
     var last = lines[lines.length - 1];
     var ticks = (last.match(/`/g) || []).length;
     if (ticks % 2) last += '`';
@@ -836,13 +930,22 @@
     css: 'important',
     yaml: 'true false null yes no on off'
   };
+<<<<<<< HEAD
   var LIT = { 'true': 1, 'false': 1, 'null': 1, 'undefined': 1, 'None': 1, 'True': 1, 'False': 1, 'nil': 1 };
   var ALIAS = {
+=======
+  var LIT = Object.assign(Object.create(null), { 'true': 1, 'false': 1, 'null': 1, 'undefined': 1, 'None': 1, 'True': 1, 'False': 1, 'nil': 1 });
+  var ALIAS = Object.assign(Object.create(null), {
+>>>>>>> upstream/main
     javascript: 'js', jsx: 'js', ts: 'js', typescript: 'js', tsx: 'js', mjs: 'js', cjs: 'js', json: 'js', jsonc: 'js',
     python: 'py', py3: 'py', bash: 'sh', shell: 'sh', zsh: 'sh', console: 'sh', sh: 'sh', fish: 'sh', ps1: 'sh', powershell: 'sh',
     golang: 'go', rs: 'rust', cpp: 'c', 'c++': 'c', h: 'c', hpp: 'c', cs: 'c', csharp: 'c', java: 'c', kotlin: 'c', kt: 'c', swift: 'c', scala: 'c', php: 'c',
     yml: 'yaml', scss: 'css', less: 'css', postgres: 'sql', mysql: 'sql', sqlite: 'sql', dart: 'dart', go: 'go', rust: 'rust', c: 'c', sql: 'sql', css: 'css', yaml: 'yaml', js: 'js'
+<<<<<<< HEAD
   };
+=======
+  });
+>>>>>>> upstream/main
 
   function highlight(code, lang, parent) {
     var family = ALIAS[lang] || null;
@@ -857,7 +960,11 @@
     if (!family || code.length > 60000) { parent.textContent = code; return; }
     var hash = family === 'py' || family === 'sh' || family === 'yaml';
     var slash = family !== 'py' && family !== 'sh' && family !== 'yaml' && family !== 'sql';
+<<<<<<< HEAD
     var words = {};
+=======
+    var words = Object.create(null);
+>>>>>>> upstream/main
     (KW[family] || '').split(' ').forEach(function (w) { words[w] = 1; });
     var ci = family === 'sql';
     var re = new RegExp([
@@ -956,8 +1063,15 @@
   function prefix(text, f) {
     if (f >= 1) return text;
     if (f <= 0 || !text) return '';
+<<<<<<< HEAD
     var a = Array.from(text);
     return a.slice(0, Math.floor(a.length * f)).join('');
+=======
+    var n = Math.floor(chars(text) * f);
+    var end = 0;
+    for (var i = 0; i < n; i++) end += text.codePointAt(end) > 0xffff ? 2 : 1;
+    return text.slice(0, end);
+>>>>>>> upstream/main
   }
 
   function modelName(id) {
@@ -993,7 +1107,11 @@
     var sub = el('div', 'dv-sub');
     var subParts = [];
     var started = new Date(conv.start);
+<<<<<<< HEAD
     subParts.push(lang === 'zh' ? tr('date', {year: started.getFullYear(), month: started.getMonth() + 1, day: started.getDate()}) : started.toLocaleDateString(lang === 'id' ? 'id' : 'en', {year: 'numeric', month: 'short', day: 'numeric'}));
+=======
+    subParts.push(lang === 'zh' ? tr('date', {year: started.getFullYear(), month: started.getMonth() + 1, day: started.getDate()}) : started.toLocaleDateString('en', {year: 'numeric', month: 'short', day: 'numeric'}));
+>>>>>>> upstream/main
     if (conv.model) subParts.push(modelName(conv.model));
     var last = 0;
     entries.forEach(function (e) { last = Math.max(last, e.t + (e.d || 0)); });
@@ -1077,6 +1195,10 @@
     var now = 0;
     var speed = 1;
     var playing = false;
+<<<<<<< HEAD
+=======
+    var autoplayTimer = 0;
+>>>>>>> upstream/main
     var raf = 0;
     var lastTick = 0;
     var follow = true;
@@ -1149,7 +1271,11 @@
       g.appendChild(icon('think'));
       ln.appendChild(g);
       ln.appendChild(el('span', 'dv-label', active ? tr('thinkingActive') : tr('thinking')));
+<<<<<<< HEAD
       ln.appendChild(el('span', 'dv-detail', text.replace(/\s+/g, ' ').slice(0, 160)));
+=======
+      ln.appendChild(el('span', 'dv-detail', textPrefix(text.replace(/\s+/g, ' '), 160)));
+>>>>>>> upstream/main
       if (active) ln.appendChild(el('span', 'dv-spin'));
       ln.appendChild(icon('chevron', 'dv-chev'));
       row.appendChild(ln);
@@ -1218,9 +1344,17 @@
     }
 
     function toggle(ln, row, body, key) {
+<<<<<<< HEAD
       function flip() {
         var open = body.hidden;
         body.hidden = !open;
+=======
+      ln.setAttribute('aria-expanded', String(!body.hidden));
+      function flip() {
+        var open = body.hidden;
+        body.hidden = !open;
+        ln.setAttribute('aria-expanded', String(open));
+>>>>>>> upstream/main
         row.classList.toggle('dv-open', open);
         if (open) { openKeys[key] = 1; delete closedKeys[key]; } else { delete openKeys[key]; closedKeys[key] = 1; }
       }
@@ -1383,6 +1517,10 @@
         if (answer >= 0) {
           if (answerThink) out.push(thinkPart(answer));
           out.push(answerPart(answer, foot));
+<<<<<<< HEAD
+=======
+          liveRange(out, answer + 1, to);
+>>>>>>> upstream/main
         } else if (foot) out.push(footPart(ti, foot));
         return;
       }
@@ -1395,8 +1533,15 @@
         }
       });
       keptParts.forEach(function (x) { out.push(x); });
+<<<<<<< HEAD
       if (answer >= 0) out.push(answerPart(answer, foot));
       else if (foot) out.push(footPart(ti, foot));
+=======
+      if (answer >= 0) {
+        out.push(answerPart(answer, foot));
+        liveRange(out, answer + 1, to);
+      } else if (foot) out.push(footPart(ti, foot));
+>>>>>>> upstream/main
     }
 
     function thinkPart(i) {
@@ -1506,6 +1651,11 @@
     }
 
     function play() {
+<<<<<<< HEAD
+=======
+      clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
+>>>>>>> upstream/main
       if (now >= duration) { now = 0; follow = true; window.scrollTo(0, 0); }
       playing = true;
       lastTick = 0;
@@ -1514,6 +1664,11 @@
     }
 
     function pause() {
+<<<<<<< HEAD
+=======
+      clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
+>>>>>>> upstream/main
       playing = false;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
@@ -1546,6 +1701,10 @@
       follow = gapPx < 80;
     }, { passive: true });
     function onKey(ev) {
+<<<<<<< HEAD
+=======
+      if (ev.defaultPrevented) return;
+>>>>>>> upstream/main
       if (ev.target && /INPUT|TEXTAREA|BUTTON|A/.test(ev.target.tagName)) return;
       if (ev.key === ' ') { ev.preventDefault(); if (playing) pause(); else play(); }
     }
@@ -1553,7 +1712,11 @@
 
     setPlayIcon();
     render();
+<<<<<<< HEAD
     if (opts.autoplay !== false && duration > 0) setTimeout(play, 500);
+=======
+    if (opts.autoplay !== false && duration > 0) autoplayTimer = setTimeout(play, 500);
+>>>>>>> upstream/main
     else if (duration <= 0) showAll();
 
     return {
@@ -1569,8 +1732,15 @@
     im.src = url;
     im.alt = '';
     box.appendChild(im);
+<<<<<<< HEAD
     box.addEventListener('click', function () { box.remove(); });
     document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); } });
+=======
+    function close() { box.remove(); document.removeEventListener('keydown', esc); }
+    function esc(ev) { if (ev.key === 'Escape') close(); }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', esc);
+>>>>>>> upstream/main
     (document.querySelector('.dv') || document.body).appendChild(box);
   }
 
@@ -1595,6 +1765,10 @@
   /** 「查看对话」: pick a `.dshgo` file or drop one anywhere on the page. */
   function opener(host, opts) {
     opts = opts || {};
+<<<<<<< HEAD
+=======
+    var selection = 0;
+>>>>>>> upstream/main
     var input = el('input');
     input.type = 'file';
     input.accept = '.dshgo,application/vnd.dshgo+json,application/json';
@@ -1609,14 +1783,26 @@
     c.appendChild(error);
     async function take(file) {
       if (!file) return;
+<<<<<<< HEAD
+=======
+      var selected = ++selection;
+>>>>>>> upstream/main
       if (file.size > 32 * 1024 * 1024) { error.textContent = tr('fileTooLarge'); error.hidden = false; return; }
       try {
         var text = await file.text();
         var opened = await openFile(text);
+<<<<<<< HEAD
+=======
+        if (selected !== selection) return;
+>>>>>>> upstream/main
         mount(host, opened.conversation, { assets: opened.assets, fileText: text, download: opts.download });
         document.title = opened.conversation.title + ' · dsh-go';
         detachDrop();
       } catch (e) {
+<<<<<<< HEAD
+=======
+        if (selected !== selection) return;
+>>>>>>> upstream/main
         error.textContent = errorText(e);
         error.hidden = false;
       }
@@ -1710,6 +1896,10 @@
     timeline: timeline,
     mount: mount,
     markdown: markdown,
+<<<<<<< HEAD
+=======
+    repairStream: repairStream,
+>>>>>>> upstream/main
     errorText: errorText,
     PACE: PACE
   };

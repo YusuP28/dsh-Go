@@ -17,9 +17,15 @@ const sansFamily = 'Roboto';
 
 bool _loaded = false;
 
+<<<<<<< HEAD
 /// Loads the app icons (DshIcons), Material Icons, JetBrains Mono and Noto Sans
 /// CJK. Strict: a missing font fails the run rather than quietly drawing the
 /// test engine's boxes.
+=======
+/// Loads the app icons (DshIcons), Material Icons, JetBrains Mono, the Whale
+/// Island card's serif and italic, and Noto Sans CJK. Strict: a missing font
+/// fails the run rather than quietly drawing the test engine's boxes.
+>>>>>>> upstream/main
 Future<void> loadTestFonts() async {
   if (_loaded) return;
   _loaded = true;
@@ -44,6 +50,13 @@ Future<void> loadTestFonts() async {
   for (final style in ['Regular', 'Medium', 'Bold', 'Italic']) {
     await face('assets/fonts/JetBrainsMono-$style.ttf', const ['JetBrainsMono']);
   }
+<<<<<<< HEAD
+=======
+  for (final weight in ['Regular', 'SemiBold']) {
+    await face('assets/fonts/WhaleIslandSerif-$weight.ttf', const ['WhaleIslandSerif']);
+  }
+  await face('assets/fonts/WhaleIslandItalic.ttf', const ['WhaleIslandItalic']);
+>>>>>>> upstream/main
   final fontDir = Platform.environment['DSH_TEST_FONT_DIR'] ?? '/usr/share/fonts/noto-cjk';
   // Display sizes are w300: the light face, as on ROMs whose system sans has one.
   // `AppType.mono` falls back through `monospace` and `Noto Sans Mono CJK SC`, which the

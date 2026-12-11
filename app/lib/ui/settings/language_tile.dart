@@ -8,8 +8,13 @@ import '../../state/locale_state.dart';
 import '../theme/app_icons.dart';
 import 'settings_widgets.dart';
 
+<<<<<<< HEAD
 /// 设置 → 外观: 语言 (跟随系统 / 简体中文 / English / Indonesia).
 /// Language names are written in their own language, the way system pickers show them.
+=======
+/// 设置 → 外观: 语言 (跟随系统 / 简体中文 / English). Language names are
+/// written in their own language, the way system pickers show them.
+>>>>>>> upstream/main
 class LanguageSettingsTile extends ConsumerWidget {
   const LanguageSettingsTile({super.key, this.tint = 0});
 
@@ -28,7 +33,10 @@ class LanguageSettingsTile extends ConsumerWidget {
         PillSegment(AppLanguage.system, l10n.localeSystem),
         PillSegment(AppLanguage.zh, l10n.localeZh),
         PillSegment(AppLanguage.en, l10n.localeEn),
+<<<<<<< HEAD
         PillSegment(AppLanguage.id, l10n.localeId),
+=======
+>>>>>>> upstream/main
       ],
       selected: language,
       onChanged: (v) => unawaited(ref.read(appLanguageProvider.notifier).set(v)),

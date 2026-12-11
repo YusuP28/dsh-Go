@@ -277,8 +277,19 @@ final class RegexEngine {
     var result = input;
     var replacements = 0;
     var rules = 0;
+<<<<<<< HEAD
     RegexDisplayResult finish({bool cancelled = false}) =>
         RegexDisplayResult(text: result, warnings: warnings, replacements: replacements, cancelled: cancelled);
+=======
+    final depthLimits = <RegexDepthLimit>{};
+    RegexDisplayResult finish({bool cancelled = false}) => RegexDisplayResult(
+      text: result,
+      warnings: warnings,
+      replacements: replacements,
+      cancelled: cancelled,
+      depthLimits: List.unmodifiable(depthLimits),
+    );
+>>>>>>> upstream/main
     void warn(RegexScript script, int index, String code, String message) {
       warnings.add(
         RegexDisplayWarning(
@@ -298,7 +309,11 @@ final class RegexEngine {
       return finish();
     }
     final limits = worker.limits;
+<<<<<<< HEAD
     if (regexUtf8Length(input, stopAfter: limits.maxInputBytes) > limits.maxInputBytes) {
+=======
+    if (regexExceedsUtf8Limit(input, limits.maxInputBytes)) {
+>>>>>>> upstream/main
       warnings.add(
         const RegexDisplayWarning(
           ruleId: '',
@@ -323,6 +338,7 @@ final class RegexEngine {
           result.isEmpty) {
         continue;
       }
+<<<<<<< HEAD
       if (depth != null) {
         final minimum = script.minDepth;
         final maximum = script.maxDepth;
@@ -331,6 +347,15 @@ final class RegexEngine {
           continue;
         }
       }
+=======
+      final min = script.minDepth;
+      final max = script.maxDepth;
+      final limit = (min: min != null && min >= -1 ? min : null, max: max != null && max >= 0 ? max : null);
+      // Stored display depths start at zero. A minimum of -1 or 0 alone
+      // cannot change which rules apply as their floors move.
+      if ((min != null && min > 0) || limit.max != null) depthLimits.add(limit);
+      if (!limit.allows(depth)) continue;
+>>>>>>> upstream/main
       if (!script._valid) {
         warn(script, index, 'invalid-script', '正则条目的已知字段类型不兼容，已跳过。');
         continue;
@@ -383,6 +408,7 @@ final class RegexEngine {
           // Attempted replacements also count when a later macro/output check
           // fails. Effects already run remain in the detached display context.
           replacements++;
+<<<<<<< HEAD
           final replacement = _replaceDisplayTemplate(
             script,
             replacementPlan,
@@ -391,6 +417,18 @@ final class RegexEngine {
             characterOverride,
             limits.maxOutputBytes,
           );
+=======
+          final replacement = referenceKeys.isEmpty
+              ? replacementPlan.template
+              : _replaceDisplayTemplate(
+                  script,
+                  replacementPlan,
+                  (reference) => _captured(match, result, reference),
+                  substitute,
+                  characterOverride,
+                  limits.maxOutputBytes,
+                );
+>>>>>>> upstream/main
           output.add(substitute(replacement));
           previousEnd = match.end;
         }

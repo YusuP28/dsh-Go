@@ -36,7 +36,16 @@ void main() {
           goldenApp(
             home: const EngineScreen(),
             brightness: Brightness.light,
+<<<<<<< HEAD
             prefs: OnboardingPrefs(loaded: true, welcomeSeen: true, localDeclined: declined),
+=======
+            prefs: OnboardingPrefs(
+              loaded: true,
+              welcomeSeen: true,
+              officialChannelsSeen: true,
+              localDeclined: declined,
+            ),
+>>>>>>> upstream/main
             overrides: [
               operatingSystemProvider.overrideWithValue(os),
               localRuntimeProvider.overrideWith(_Runtime.new),

@@ -1,5 +1,9 @@
 // The GitHub account a person publishes to the Creative Workshop as
+<<<<<<< HEAD
 // (docs/design/workshop-app.md「作者登录」). Only this file touches the token:
+=======
+// (docs/design/workshop.md). Only this file touches the token:
+>>>>>>> upstream/main
 // it lives in secure storage and reaches workshopAccessProvider as an opaque
 // credential object, never as text a page could show.
 //
@@ -14,7 +18,10 @@
 // pull requests are read with (state/pull_request/): that token never goes to
 // the Worker, only to api.github.com.
 
+<<<<<<< HEAD
 import 'dart:async';
+=======
+>>>>>>> upstream/main
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -94,9 +101,18 @@ class WorkshopAccountController extends Notifier<WorkshopAccountState> {
 
   static const _signedOut = WorkshopAccountState(phase: WorkshopAccountPhase.signedOut);
 
+<<<<<<< HEAD
   @override
   WorkshopAccountState build() {
     unawaited(_restore(ref.read(workshopAccountStoreProvider), _attempt));
+=======
+  Future<void>? _restoring;
+  Future<void> get ready => _restoring ?? Future<void>.value();
+
+  @override
+  WorkshopAccountState build() {
+    _restoring = _restore(ref.read(workshopAccountStoreProvider), _attempt);
+>>>>>>> upstream/main
     return const WorkshopAccountState(phase: WorkshopAccountPhase.restoring);
   }
 
@@ -216,6 +232,7 @@ class WorkshopAccountController extends Notifier<WorkshopAccountState> {
     if (ref.mounted) state = _signedOut;
   }
 
+<<<<<<< HEAD
   /// Submits manually entered GitHub credentials (email, username, PAT).
   /// Used when the automatic device-code request fails (network error).
   Future<void> submitManualCredentials(String email, String username, String pat) async {
@@ -269,6 +286,8 @@ class WorkshopAccountController extends Notifier<WorkshopAccountState> {
     }
   }
 
+=======
+>>>>>>> upstream/main
   /// The Worker answered account_auth_invalid: GitHub no longer accepts this
   /// token (revoked, or the App's access removed), so ask for a new sign-in.
   Future<void> markInvalid() async {

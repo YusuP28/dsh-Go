@@ -319,7 +319,11 @@ void main() {
     reopen();
     expect(create('source'), task);
     expect(store.hostTaskCommands(id).single, command);
+<<<<<<< HEAD
     expect(database.select('PRAGMA user_version').single['user_version'], 24);
+=======
+    expect(database.select('PRAGMA user_version').single['user_version'], 25);
+>>>>>>> upstream/main
     expect(store.hostTaskDirectories(hostKey: 'ssh:original-host'), isEmpty);
   });
 

@@ -1,5 +1,9 @@
 // 她会留意你的通知: the switch, the system grant, and which apps she reads
+<<<<<<< HEAD
 // (docs/design/companion-notices.md §1.1). The Android listener owns all of it;
+=======
+// (docs/design/companion.md). The Android listener owns all of it;
+>>>>>>> upstream/main
 // this page only mirrors CompanionNotices and sends changes back.
 import 'dart:async';
 

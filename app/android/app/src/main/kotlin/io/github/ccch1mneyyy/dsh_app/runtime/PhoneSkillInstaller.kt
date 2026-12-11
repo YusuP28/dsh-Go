@@ -23,7 +23,11 @@ internal class PhoneSkillWrite(val document: PhoneSkillDraft.Ready,
         val descriptors: Map<String, io.github.ccch1mneyyy.dsh_app.phone.skills.PhoneSkillRoute.Descriptor>)
     private var binding = bundle?.let { SaveBinding(it.identity, null, it.descriptors) }
     @Synchronized fun bindSaveOrigin(origin: RuntimeController.PhoneSkillOrigin): RuntimeController.PhoneSkillOrigin {
+<<<<<<< HEAD
         val current = binding ?: return origin // Phase1 has no bundle query.
+=======
+        val current = binding ?: return origin // Single-document write has no bundle query.
+>>>>>>> upstream/main
         current.origin?.let { return it } // Never borrow a later Runtime/root for this write.
         binding = current.copy(origin = origin)
         return origin

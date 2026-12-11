@@ -23,6 +23,10 @@ import '../../common/empty_view.dart';
 import '../../plugins/islands/island_platform.dart';
 import '../../shell/page_frame.dart';
 import '../../theme/app_icons.dart';
+<<<<<<< HEAD
+=======
+import '../../theme/glass.dart';
+>>>>>>> upstream/main
 import '../../web/web_view_guard.dart';
 import 'remote_web_error.dart';
 
@@ -78,6 +82,10 @@ class _RemoteWebView extends ConsumerStatefulWidget {
 class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
   late final RemoteDshWeb _web;
   late final WebViewGuard _guard;
+<<<<<<< HEAD
+=======
+  late final AppLifecycleListener _lifecycle;
+>>>>>>> upstream/main
   StreamSubscription<RemoteConnectionState>? _states;
   StreamSubscription<RemoteHostSession>? _sessions;
   WebViewController? _controller;
@@ -86,6 +94,11 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
   bool _openRequested = false;
   bool _ended = false;
   bool _ready = false;
+<<<<<<< HEAD
+=======
+  bool _routeVisible = true;
+  bool _appHidden = false;
+>>>>>>> upstream/main
   String? _errorCode;
 
   /// The session was still live when the page failed: 重试 can open again.
@@ -101,6 +114,23 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
     super.initState();
     _web = RemoteDshWeb(_session, trustedTunnelDomains: widget.page.trustedTunnelDomains);
     _guard = WebViewGuard(onGone: (_) => _end('WEB_RENDERER_GONE'));
+<<<<<<< HEAD
+=======
+    _appHidden = switch (WidgetsBinding.instance.lifecycleState) {
+      AppLifecycleState.hidden || AppLifecycleState.paused => true,
+      _ => false,
+    };
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        _appHidden = true;
+        _syncPause();
+      },
+      onShow: () {
+        _appHidden = false;
+        _syncPause();
+      },
+    );
+>>>>>>> upstream/main
     ref.listenManual(readListLiveConnectionProvider, (_, next) {
       if (!identical(next?.client.carrier, _carrier)) _end('CONNECTION_NOT_FOUND');
     });
@@ -116,11 +146,25 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+<<<<<<< HEAD
+=======
+    _routeVisible = TickerMode.valuesOf(context).enabled;
+    _syncPause();
+>>>>>>> upstream/main
     if (_started) return;
     _started = true;
     unawaited(_start(Theme.of(context).brightness == Brightness.dark));
   }
 
+<<<<<<< HEAD
+=======
+  void _syncPause() {
+    if (_ended) return;
+    final pause = !_routeVisible || _appHidden;
+    unawaited(pause ? _guard.pause() : _guard.resume());
+  }
+
+>>>>>>> upstream/main
   /// The Noise session this page opened on is still the live one.
   bool get _live {
     final connection = ref.read(readListLiveConnectionProvider);
@@ -321,7 +365,11 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
     unawaited(_sessions?.cancel());
     unawaited(_closeLease());
     _retireView();
+<<<<<<< HEAD
     _guard.dispose();
+=======
+    _lifecycle.dispose();
+>>>>>>> upstream/main
     super.dispose();
   }
 
@@ -335,6 +383,7 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
         // the old page's cleanup and then have its new lease revoked.
         if (didPop) _end('WEB_SESSION_ENDED');
       },
+<<<<<<< HEAD
       child: AppPage(
         title: l10n.remoteWebTitle,
         showLargeTitle: false,
@@ -384,6 +433,59 @@ class _RemoteWebViewState extends ConsumerState<_RemoteWebView> {
             ),
           ),
         ],
+=======
+      child: GlassOverNativeView(
+        child: AppPage(
+          title: l10n.remoteWebTitle,
+          showLargeTitle: false,
+          padBottom: false,
+          leading: widget.page.leading,
+          actions: [
+            GlassIconButton(
+              icon: AppIcons.refresh,
+              tooltip: l10n.remoteWebRefresh,
+              onPressed: _ready && !_ended ? () => unawaited(_refresh()) : null,
+            ),
+          ],
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: _errorCode == null,
+              child: SafeArea(
+                top: false,
+                child: _errorCode != null
+                    ? Padding(
+                        padding: const EdgeInsets.only(bottom: 80),
+                        child: Center(
+                          child: EmptyView(
+                            icon: AppIcons.webApp,
+                            title: l10n.remoteWebFailed,
+                            message: remoteWebErrorText(l10n, _errorCode!),
+                            actionLabel: _canRetry ? l10n.commonRetry : null,
+                            onAction: _canRetry ? widget.onRetry : null,
+                          ),
+                        ),
+                      )
+                    : Stack(
+                        children: [
+                          if (controller != null && _root != null) WebViewWidget(controller: controller),
+                          if (!_ready)
+                            Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const CircularProgressIndicator(),
+                                  const SizedBox(height: 16),
+                                  Text(l10n.remoteWebOpening),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+              ),
+            ),
+          ],
+        ),
+>>>>>>> upstream/main
       ),
     );
   }

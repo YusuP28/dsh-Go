@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // Fitting a model to her with the person's own AI (docs/design/companion-adapt.md).
+=======
+// Fitting a model to her with the person's own AI (docs/design/companion.md).
+>>>>>>> upstream/main
 //
 // The stage reports what the model is (its probe: parameters with the names
 // the editor gave them, expressions, motions, what the rules already linked).

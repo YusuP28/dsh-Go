@@ -13,7 +13,11 @@
 // - Pictures in replies (`![alt](…)`) become their alt text: a viewer must
 //   not fetch anything, and local paths mean nothing elsewhere.
 
+<<<<<<< HEAD
 import '../ui/chat/secret_mask.dart' show maskSecrets;
+=======
+import '../diagnostics/secret_mask.dart' show maskSecrets;
+>>>>>>> upstream/main
 
 /// How masked characters are drawn: `•` survives Markdown (a `*` run would
 /// turn into emphasis).
@@ -70,15 +74,27 @@ final _fence = RegExp(r'^\s{0,3}(`{3,}|~{3,})');
 String markdownWithoutImages(String markdown) {
   if (!markdown.contains('![')) return markdown;
   final out = <String>[];
+<<<<<<< HEAD
   String? fence;
   for (final line in markdown.split('\n')) {
     if (fence != null) {
       if (line.trimLeft().startsWith(fence)) fence = null;
+=======
+  RegExp? fence;
+  for (final line in markdown.split('\n')) {
+    if (fence != null) {
+      if (fence.hasMatch(line.trim())) fence = null;
+>>>>>>> upstream/main
       out.add(line);
       continue;
     }
     if (_fence.firstMatch(line) case final open?) {
+<<<<<<< HEAD
       fence = open.group(1)!.substring(0, 3);
+=======
+      final mark = open.group(1)!;
+      fence = RegExp('^${mark[0]}{${mark.length},}\$');
+>>>>>>> upstream/main
       out.add(line);
       continue;
     }

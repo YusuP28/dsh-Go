@@ -13,6 +13,10 @@ import '../../l10n/l10n.dart';
 import '../../state/chat_state.dart';
 import '../common/app_sheet.dart';
 import '../common/expand_reveal.dart';
+<<<<<<< HEAD
+=======
+import '../common/scroll_edge_fade.dart';
+>>>>>>> upstream/main
 import '../common/sheet_title_bar.dart';
 import '../common/think_glyph.dart';
 import '../common/tool_glyph.dart';
@@ -91,7 +95,11 @@ class TrajectorySheet extends ConsumerWidget {
                   _Header(trace: trace, total: total),
                   _Composition(trace: trace, total: total),
                   Expanded(
+<<<<<<< HEAD
                     child: _EdgeFade(
+=======
+                    child: ScrollEdgeFade(
+>>>>>>> upstream/main
                       child: _FollowTail(
                         controller: controller,
                         follow: trace.running,
@@ -188,6 +196,7 @@ class _FollowTailState extends State<_FollowTail> {
   Widget build(BuildContext context) => widget.child;
 }
 
+<<<<<<< HEAD
 /// 滚动区上下各 12dp 渐隐:内容从卡片底下"沉"下去,不是被一刀切断。
 class _EdgeFade extends StatelessWidget {
   const _EdgeFade({required this.child});
@@ -212,6 +221,8 @@ class _EdgeFade extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> upstream/main
 /// 标题行:左上角关闭,"本轮轨迹 · 47 秒";没正常结束时下面一行说明。
 class _Header extends StatelessWidget {
   const _Header({required this.trace, required this.total});

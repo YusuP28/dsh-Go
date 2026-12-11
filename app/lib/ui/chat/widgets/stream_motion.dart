@@ -1,10 +1,14 @@
+<<<<<<< HEAD
 // TODO: replace [StreamPress] / [StreamFadeIn] with the shared Pressable /
 // FadeSlideIn (`ui/common/`) and delete this file.
 
+=======
+>>>>>>> upstream/main
 import 'package:flutter/widgets.dart';
 
 import '../../theme/motion.dart';
 
+<<<<<<< HEAD
 /// 按压反馈:按下缩到 0.97,松手回到 1(不越过 1)。
 ///
 /// 走手势竞技场里的点按识别(不是裸指针):在列表里滑动时不会每次手指一碰
@@ -46,6 +50,8 @@ class _StreamPressState extends State<StreamPress> {
   }
 }
 
+=======
+>>>>>>> upstream/main
 /// 第一次出现:淡入 + 上移 8,高度从 0 长到全高,只播一次;[index] 每项晚
 /// 30ms(最多 8 项)。[enabled] 为 false 时直接是终态。
 ///

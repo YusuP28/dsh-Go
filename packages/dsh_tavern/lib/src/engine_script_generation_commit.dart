@@ -5,11 +5,15 @@ extension _ScriptGenerationCommit on _ScriptCoordinator {
     try {
       final chat = engine._store.chat(chatId);
       if (field == 'selection') {
+<<<<<<< HEAD
         return _scriptRuntimeFingerprint([
           chat.selectedRootId,
           chat.currentLeafId,
           for (final node in engine._historyTo(chatId, chat.currentLeafId)) node.message.nodeId,
         ]);
+=======
+        return _selectionFingerprint(chat, engine._store.ancestorIds(chatId, chat.currentLeafId));
+>>>>>>> upstream/main
       }
       if (field == 'metadataSource') {
         return _scriptRuntimeFingerprint(_slashMetadataSource(chat).source);
@@ -54,6 +58,12 @@ extension _ScriptGenerationCommit on _ScriptCoordinator {
     }
   }
 
+<<<<<<< HEAD
+=======
+  String _selectionFingerprint(StoredChat chat, Iterable<String> path) =>
+      _scriptRuntimeFingerprint([chat.selectedRootId, chat.currentLeafId, ...path]);
+
+>>>>>>> upstream/main
   String _generationFieldVersion(String chatId, String field) =>
       _generationFieldVersionForFingerprint(chatId, field, _generationFieldFingerprint(chatId, field));
 
@@ -187,7 +197,17 @@ extension _ScriptGenerationCommit on _ScriptCoordinator {
         const TavernVariableTarget(scope: TavernVariableScope.global),
         _fieldVariable(engine._document, 'globalVariables'),
       ),
+<<<<<<< HEAD
       selection: stateNeeded && chat != null ? _generationFieldVersion(chat.id, 'selection') : null,
+=======
+      selection: stateNeeded && chat != null
+          ? _generationFieldVersionForFingerprint(
+              chat.id,
+              'selection',
+              _selectionFingerprint(chat, history.map((node) => node.message.nodeId)),
+            )
+          : null,
+>>>>>>> upstream/main
       targets: {
         if (stateNeeded && chat != null)
           for (final target in const [

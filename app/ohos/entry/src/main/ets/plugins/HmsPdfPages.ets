@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // UNCOMPILED_HMS. PDFKit signatures follow hms-contracts.md D; scaling still needs device evidence.
+=======
+// HMS PDFKit page renderer (compiled via --hms-stubs; scaling behavior requires device verification).
+>>>>>>> upstream/main
 import type { pdfService } from '@kit.PDFKit';
 import { PdfKit, loadPdfKit } from './HmsKits';
 import image from '@ohos.multimedia.image';

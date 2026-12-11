@@ -5,11 +5,14 @@
       name: dsh-go-bridge
     # rtbuild.py copies the rows below this line into that overlay too, so both get them.
     # --- shared rows ---
+<<<<<<< HEAD
     # Model combos: one virtual provider (`combo`) whose models try several
     # provider/model routes in order. The adapter reads $DSH_HOME/combos.json;
     # the bridge edits it at GET/POST /dsh-go/v1/combos.
     - id: dsh-llm-combo
       name: dsh-go-bridge/combo
+=======
+>>>>>>> upstream/main
     # 伙伴小屋's conversation (app/lib/companion/companion_state.dart, docs/design/companion.md):
     # the persona owns the whole system prompt and there are no tools. Keep the persona in step
     # with companionPersonaCore there, which reaches hosts that don't have this preset yet.
