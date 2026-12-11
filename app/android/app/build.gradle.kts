@@ -137,7 +137,6 @@ android {
     productFlavors {
         create("arm64") {
             dimension = "abi"
-            ndk { abiFilters += "arm64-v8a" }
         }
         create("x64") {
             dimension = "abi"
