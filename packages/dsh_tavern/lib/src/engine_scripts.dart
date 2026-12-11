@@ -1,10 +1,6 @@
 part of 'engine.dart';
 
-<<<<<<< HEAD
 typedef _ScriptBuiltView = ({TavernScriptSnapshot snapshot, String resourceKey});
-=======
-typedef _ScriptBuiltView = ({TavernScriptSnapshot snapshot, String resourceKey, Object? displayVersion});
->>>>>>> upstream/main
 
 class _ScriptContextState {
   _ScriptContextState(this.value);
@@ -1039,18 +1035,7 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
       // Body checkpoints do not advance tree_revision. Capture that separate
       // read token and recheck it after the projection yields between batches.
       final displayVersion = latest == null ? null : engine._store.displayVersion(latest.chatId);
-<<<<<<< HEAD
       final messages = latest == null ? <TavernScriptMessage>[] : await _projectMessages(latest, includeSwipes: true);
-=======
-      // Full message and swipe projections depend only on this committed
-      // chat view. Variables, card files and other resources are checked separately.
-      final messageView = context.resourceView;
-      final messages = latest == null
-          ? <TavernScriptMessage>[]
-          : messageView != null && identical(messageView.displayVersion, displayVersion)
-          ? messageView.snapshot.messages
-          : await _projectMessages(latest, includeSwipes: true);
->>>>>>> upstream/main
       if (context.closed) return null;
       if (messages == null ||
           latest != null && !identical(displayVersion, engine._store.displayVersion(latest.chatId))) {
@@ -1121,19 +1106,11 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
             previous.snapshot,
             lastSeq: context.seq,
             pathRevision: capture?.revision ?? '$epoch:path:none',
-<<<<<<< HEAD
             messages: messages,
-=======
-            messages: identical(messages, previous.snapshot.messages) ? null : messages,
->>>>>>> upstream/main
             variableSnapshots: variables,
             capabilities: capabilities,
           ),
           resourceKey: resourceKey,
-<<<<<<< HEAD
-=======
-          displayVersion: displayVersion,
->>>>>>> upstream/main
         );
       }
       final snapshot = TavernScriptSnapshot(
@@ -1168,11 +1145,7 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
         },
         capabilities: capabilities,
       );
-<<<<<<< HEAD
       return context.resourceView = (snapshot: snapshot, resourceKey: resourceKey);
-=======
-      return context.resourceView = (snapshot: snapshot, resourceKey: resourceKey, displayVersion: displayVersion);
->>>>>>> upstream/main
     }
   }
 
@@ -1213,7 +1186,6 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
         if (before == null) {
           continue;
         }
-<<<<<<< HEAD
         final oldById = {for (final message in before.messages) message.ref.nodeId: message};
         final newById = {for (final message in after.messages) message.ref.nodeId: message};
         final changed = [
@@ -1226,28 +1198,6 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
         ];
         final index = <int, TavernScriptMessageRef?>{};
         for (var i = 0; i < max(before.messages.length, after.messages.length); i++) {
-=======
-        final changed = <TavernScriptMessage>[];
-        var shared = 0;
-        while (shared < before.messages.length && shared < after.messages.length) {
-          final old = before.messages[shared];
-          final next = after.messages[shared];
-          if (old.ref != next.ref) break;
-          if (!_sameScriptMessage(old, next)) changed.add(next);
-          shared++;
-        }
-        // Each physical node occurs once in the selected path. Only overlapping
-        // tails need a lookup; the remaining entries retain the old removal order.
-        final unmatched = shared < before.messages.length && shared < after.messages.length
-            ? {for (final message in before.messages.skip(shared)) message.ref.nodeId: message}
-            : null;
-        for (final message in after.messages.skip(shared)) {
-          if (!_sameScriptMessage(unmatched?.remove(message.ref.nodeId), message)) changed.add(message);
-        }
-        final removed = [for (final message in unmatched?.values ?? before.messages.skip(shared)) message.ref];
-        final index = <int, TavernScriptMessageRef?>{};
-        for (var i = shared; i < max(before.messages.length, after.messages.length); i++) {
->>>>>>> upstream/main
           final old = i < before.messages.length ? before.messages[i].ref : null;
           final next = i < after.messages.length ? after.messages[i].ref : null;
           if (old != next) {
@@ -1336,17 +1286,6 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
     }
   }
 
-<<<<<<< HEAD
-=======
-  ({int? messageId, int? swipeId, String? pathRevision}) _eventLocation(
-    TavernScriptSnapshot? view,
-    TavernScriptMessageRef? ref,
-  ) {
-    final message = ref == null ? null : view?.messages.where((item) => item.ref == ref).firstOrNull;
-    return (messageId: message?.messageId, swipeId: message?.swipeId, pathRevision: view?.pathRevision);
-  }
-
->>>>>>> upstream/main
   TavernScriptDispatch _dispatch(
     _ScriptContextState context, {
     required TavernScriptDispatchKind kind,
@@ -1361,19 +1300,12 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
   }) {
     context.seq++;
     final view = context.view;
-<<<<<<< HEAD
     final message = view?.messages.where((item) => item.ref == ref).firstOrNull;
     if (view != null) {
       context.view = TavernScriptSnapshot.withState(view, lastSeq: context.seq, capabilities: capabilities);
     }
     final captured =
         location ?? (messageId: message?.messageId, swipeId: message?.swipeId, pathRevision: view?.pathRevision);
-=======
-    if (view != null) {
-      context.view = TavernScriptSnapshot.withState(view, lastSeq: context.seq, capabilities: capabilities);
-    }
-    final captured = location ?? _eventLocation(view, ref);
->>>>>>> upstream/main
     return TavernScriptDispatch(
       kind: kind,
       eventId: eventId ?? 'event-${_newStateId()}',
@@ -1715,14 +1647,10 @@ class _ScriptCoordinator implements TavernScriptBridge, TavernHelperGenerationCo
     bool serialized = false,
   }) {
     final eventId = 'event-${_newStateId()}';
-<<<<<<< HEAD
     final message = context.view?.messages.where((item) => item.ref == event.nodeRef).firstOrNull;
     final location =
         event.location ??
         (messageId: message?.messageId, swipeId: message?.swipeId, pathRevision: context.view?.pathRevision);
-=======
-    final location = event.location ?? _eventLocation(context.view, event.nodeRef);
->>>>>>> upstream/main
     final token = _ScriptCancellation();
     context.pending[eventId] = token;
     if (cancellation != null) {

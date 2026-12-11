@@ -1,9 +1,4 @@
 import 'dart:async';
-<<<<<<< HEAD
-=======
-import 'dart:convert';
-import 'dart:io';
->>>>>>> upstream/main
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:test/test.dart';
@@ -202,39 +197,6 @@ void main() {
     await _eventually(() => carrier.links.single.uplinked.length == 2);
     await duplex.cancel();
   });
-<<<<<<< HEAD
-=======
-
-  test('DshHttpCarrier decodes >= 1 MiB JSON responses directly from UTF-8 bytes in a worker isolate', () async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(() => server.close(force: true));
-    final largeText = '中文-payload-${'x' * (1100 * 1024)}';
-    server.listen((request) async {
-      final bodyText = await utf8.decoder.bind(request).join();
-      final body = jsonDecode(bodyText) as Map<String, dynamic>;
-      final responseBytes = utf8.encode(
-        jsonEncode({
-          'type': 'server-response',
-          'rpcId': body['rpcId'],
-          'result': {
-            'ok': true,
-            'value': {'blob': largeText},
-          },
-        }),
-      );
-      expect(responseBytes.length, greaterThan(1024 * 1024));
-      request.response.headers.contentType = ContentType.json;
-      request.response.add(responseBytes);
-      await request.response.close();
-    });
-    final connection = DshConnection(Uri.parse('http://127.0.0.1:${server.port}'));
-    final carrier = DshHttpCarrier(connection);
-    addTearDown(carrier.close);
-    final result = await carrier.call('session/page', const {});
-    expect(result, isA<RpcOk>());
-    expect(((result as RpcOk).value! as Map)['blob'], largeText);
-  });
->>>>>>> upstream/main
 }
 
 Future<void> _eventually(bool Function() condition) async {

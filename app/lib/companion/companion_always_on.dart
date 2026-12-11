@@ -101,10 +101,6 @@ class CompanionAlwaysOnOwner {
   String? _reply;
   String? _sentText;
   String? _sentWords;
-<<<<<<< HEAD
-=======
-  bool _sentHardLine = false;
->>>>>>> upstream/main
   bool? _sentRunning;
   int _sentSteps = 0;
   CompanionPhoneLines _phoneLines = CompanionPhoneLines();
@@ -279,32 +275,17 @@ class CompanionAlwaysOnOwner {
       actions: moves.actionLabels,
     );
     final activity = agent.sessionActivity;
-<<<<<<< HEAD
     final visible = parsed == null ? raw.trim() : activity ??
         (parsed.words.isEmpty && !agent.replyRunning && _sentText != null
             ? agent.error == null ? appL10n.stateAlertPublicDone : appL10n.stateAlertPublicFailed
             : parsed.words);
     final words = parsed?.words;
-=======
-    final words = parsed?.words ?? companionWithoutMarks(raw, streaming: agent.replyRunning);
-    final visible = parsed == null ? words : activity ??
-        (words.isEmpty && !agent.replyRunning && _sentText != null
-            ? agent.error == null ? appL10n.stateAlertPublicDone : appL10n.stateAlertPublicFailed
-            : words);
->>>>>>> upstream/main
     final steps = agent.phoneSteps;
     _watchPhoneStops(_onPhone);
     if (reply == null || visible.isEmpty) return;
     // Her status can stay put while her words go on: those are still heard.
     final fresh = visible != _sentText || _sentRunning != agent.replyRunning || steps != _sentSteps;
-<<<<<<< HEAD
     if (!fresh && words == _sentWords) return;
-=======
-    final hardLine = steps > 0 &&
-        (parsed ?? parseCompanionReply(raw, streaming: agent.replyRunning)).endsHardLine;
-    if (!fresh && words == _sentWords && hardLine == _sentHardLine) return;
-    _sentHardLine = hardLine;
->>>>>>> upstream/main
     _sentText = visible;
     _sentWords = words;
     _sentRunning = agent.replyRunning;
@@ -317,16 +298,9 @@ class CompanionAlwaysOnOwner {
     if (steps > 0) {
       // On the phone: her latest line in the bubble, and heard as she goes.
       final read = _phoneLines.read(
-<<<<<<< HEAD
         words ?? companionWithoutMarks(visible, streaming: agent.replyRunning),
         steps: steps,
         running: agent.replyRunning,
-=======
-        words,
-        steps: steps,
-        running: agent.replyRunning,
-        endsHardLine: hardLine,
->>>>>>> upstream/main
       );
       // No new words since her last step: her status (waiting for you to
       // confirm) holds the bubble instead.
@@ -335,11 +309,7 @@ class CompanionAlwaysOnOwner {
     }
     final speak = steps == 0 &&
         voiced &&
-<<<<<<< HEAD
         (parsed?.words ?? raw.trim()).isNotEmpty &&
-=======
-        words.isNotEmpty &&
->>>>>>> upstream/main
         !agent.replyRunning &&
         _fromFloat &&
         resident.ownsCurrentRun &&
@@ -505,11 +475,7 @@ class CompanionAlwaysOnOwner {
     );
     // Notice-derived words stay on the already-authorized text surface. A
     // voice model warm-up cannot retain authority across a later lock.
-<<<<<<< HEAD
     if (!shown || noticeEpoch != null || !speak || !ref.read(petOverlayProvider).showing) return shown;
-=======
-    if (!shown || _closed || noticeEpoch != null || !speak || !ref.read(petOverlayProvider).showing) return shown;
->>>>>>> upstream/main
     final speech = _speak(id, text, generation, ambient: ambient);
     if (ambient) {
       // The screen line is already shown, even while her voice warms up.
@@ -557,13 +523,7 @@ class CompanionAlwaysOnOwner {
     // A screen line never waits behind her reply; it only replaces another screen line.
     if (ambient && _voices.values.any((line) => !line.ambient)) return;
     // Counted in sentences: a long one split into parts is still one.
-<<<<<<< HEAD
     if (keepUp && _voices.values.map((line) => line.utterance).toSet().length > 1 || ambient && _voices.isNotEmpty) {
-=======
-    final replaceQueue = keepUp && companionSpokenContent.hasMatch(words) &&
-        _voices.values.map((line) => line.utterance).toSet().length > 1;
-    if (replaceQueue || ambient && _voices.isNotEmpty) {
->>>>>>> upstream/main
       _hush();
     }
     // The phone's own synthesizer takes only so much at once, as in her room.

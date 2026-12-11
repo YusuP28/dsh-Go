@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # O4a：鸿蒙批量虚拟进程后端
 
 **本项是 O4 的可复核子集，不代表 O4 全部完成。未在真机核实。** 历史 O4a 固定基底 `afb5cdd`、DSH `0.2.1-rc.4`、Node `24.22.1`。**历史 v3 完整替代 v1/v2，不叠加应用。** 第二波 `c818155` 后续增加了 [外层语句分段输出](O4-statement-output.md)：`bash` / `sh` 完成一个外层语句即交付该语句的输出，单个命令、管道和复合语句内部仍有缓冲。`2c2e799` 后继按追加2提供 [Node 专属 Worker](O4-Node-Worker.md)，可用时 O6 报 worker-rebased。stdin 仍为批量，交互字节通道不可用；基底已包含 O4b 的受限 Git Worker、父线程临时文件归属和真实工作区快照，具体范围见 [GIT.md](GIT.md)。本次实际组合同时保留 Git 异步清理门与 Node 输出排空门。
@@ -121,48 +120,3 @@ v1 的独立审查 `cb25400e…` 为 BLOCKED：缺失路径和合法零宽正则
 测试先应用 M3-3 主包，以取得 `sim/marker.mjs` 与新版完整预加载器。`test.sh` 的 Android 组故意携带旧环境变量，JIT 组只加载 marker，严格组加载完整 O0。Worker 不靠环境变量建立标记，而由默认继承的 `--import` 再次运行预加载；仅显式仿真下转发平台覆写配置。没有改动 argv 校验、权限票据、命令注册、rg 搜索语义或取消实现。
 
 O4a 原有范围与限制不变；本迁移不把尚未完成的 node 脚本、实时输出或 O4b 硬取消宣布可用。
-=======
-# runtime/ohos/process
-
-HarmonyOS 无外部子进程环境下的虚拟进程、搜索、受限 Git、Node 脚本 Worker、命令路由与目录授权后端。
-
-## 架构与接入
-
-- 在 OHOS Cordis profile 中以 `ohos-subprocess`（`index.mjs`）和 `ohos-sandbox`（`sandbox.mjs`）提供 `subprocess` / `sandbox` 服务，**保留原 `dsh-bash-sandbox`、`dsh-sandbox-policy`、`dsh-user-approval` 与 `tool-bash`**，审批与策略边界不变。
-- **双 FIFO 队列**：直接 `rg` 独占搜索槽，其余虚拟命令共享执行槽（写任务串行，长 `bash` 不阻塞直接搜索；`bash` 内嵌 `rg` 走执行槽）。
-- **权限票据与隔离边界**：
-  - `sandbox.confine()` 签发随机单次 argv 票据并留在宿主 Map 中；`workspaceRoots` 与 `temporaryRoot` 仅来自可信宿主配置并经 `realpath` 规范化（拒绝 `/`）。
-  - 虚拟 FS 检查与宿主操作间非原子（`sandbox.enforcement: 'partial'`），且 JS 路径重定位不能约束原生 addon，因此**不构成完整 OS 沙箱**。
-  - `preload.mjs` 在 `openharmony` 平台封锁全局 `child_process`（`ERR_OHOS_NO_SPAWN`）；专属 Node 脚本 Worker 仍抛 `ERR_OHOS_CHILD_PROCESS_UNAVAILABLE`。
-
-## 子能力范围
-
-| 能力 | 实现与边界 |
-|---|---|
-| **虚拟 Shell** | 独立 `worker_threads` 运行私有变换后的 `just-bash@3.6.0`（`build-just-bash.py`），禁用内建 python/js；按外层语句分段输出（复合语句/管道内缓冲），仅支持批量 stdin、无 PTY；单文件与解释器输出上限 64 MiB，Worker JS 堆上限 256 MiB |
-| **虚拟 rg** | 供 `dsh-tool-fs-search` JSON 路径使用：基于 `re2js@1.3.3` 私有构建（`build-rg-regex.mjs`，许可见 [regex-src/NOTICE.md](regex-src/NOTICE.md)），支持 Unicode 16 `\w/\d/\s/\b`、正向/负向字节 glob、本地 `.gitignore`/`.rgignore`、单次文件读取与 4 MiB 单行预算、Git worktree/子模块普通 `.git` 文件边界 |
-| **受限 Git** | 基于 `isomorphic-git@1.44.9` + `diff@8.0.4`，支持 `init`、`status`、`add`、`commit`、`log`、`diff`/`diff-tree`、`branch`、`checkout`、`clone`（HTTP/HTTPS 走 OHOS `createFetch`）及工作区快照 plumbing；不支持 SSH、push/pull/fetch/merge/rebase 与 hooks；未知子命令返回 127 |
-| **Node Worker 与命令路由** | `CommandRouter` 为已登记插件 profile 的 `child_process.spawn('node', ...)` / `execFile` 及 stdio MCP Node 服务提供独立 Worker lane（支持流式 stdio 与背压；拒绝 fork/IPC/PTY/同步 API）；外部后端槽位仅由可信应用 owner 注入（已接入 `linux` 槽，转发 `gh`/`python3`/`pip`/`linux` 命令，见 [../linux/README.md](../linux/README.md)；原生 Python 声明 `confinement: 'none'`，带 policy 调用必拒） |
-| **系统选择器授权目录（`files/`）** | `preload.mjs` 通过 `libdsh_workspace_grants.so` + `RTLD_NOLOAD` 绑定主进程 `libdsh_host.so` 目录租约，逻辑根固定为完整 `/workspaces/<UUID>`（不支持子目录范围 `ERR_WORKSPACE_SCOPE_UNSUPPORTED`，无 `prepare` 报 `ERR_WORKSPACE_CONFINEMENT_REQUIRED`）；每次实际启动才消费单用 native 票据，Linux guest / Node Worker / owned-git 明确拒绝目录租约 |
-
-## 构建与测试
-
-Worker 启动前需先生成私有构建产物（不入库）：
-
-```sh
-npm ci --prefix runtime/ohos/process --ignore-scripts --omit=optional
-node runtime/ohos/process/build-rg-regex.mjs /path/to/esbuild-0.27.3-prefix
-python3 runtime/ohos/process/build-just-bash.py
-```
-
-定向测试：
-
-```sh
-NODE=/path/to/node-v24.22.1/bin/node \
-OHOS_TEST_PROCESS_PREFIX=/path/to/patched-ohos-dsh-prefix \
-OHOS_TEST_BASE_PREFIX=/path/to/unpatched-dsh-prefix \
-OHOS_SIM_PRELOAD="$PWD/runtime/ohos/sim/preload.mjs" \
-OHOS_ESBUILD_PREFIX=/path/to/esbuild-0.27.3-prefix \
-bash runtime/ohos/process/test.sh
-```
->>>>>>> upstream/main

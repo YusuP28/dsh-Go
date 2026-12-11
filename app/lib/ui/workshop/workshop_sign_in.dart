@@ -17,10 +17,7 @@ import '../../state/account_state.dart' show accountBrowserProvider;
 import '../../state/workshop_account_state.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
-<<<<<<< HEAD
 import '../theme/app_icons.dart';
-=======
->>>>>>> upstream/main
 import '../theme/theme.dart';
 
 Future<void> showWorkshopSignInSheet(BuildContext context) => showGitHubSignInSheet(
@@ -85,7 +82,6 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
     final code = account.userCode, uri = account.verificationUri;
     final error = account.error;
 
-<<<<<<< HEAD
     // Manual GitHub credentials controllers (used when network fails)
     final emailController = TextEditingController();
     final usernameController = TextEditingController();
@@ -105,8 +101,6 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
       await _account.submitManualCredentials(email, username, token);
     }
 
-=======
->>>>>>> upstream/main
     Widget quiet(String text) => Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -168,7 +162,6 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(color: colors.danger),
         ),
-<<<<<<< HEAD
         // Manual GitHub credentials input for network errors
         if (error == WorkshopAccountError.network) ...[
           const SizedBox(height: 16),
@@ -221,8 +214,6 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
             child: Text(l10n.workshopSignInManualSubmit),
           ),
         ],
-=======
->>>>>>> upstream/main
         // A deployment without a GitHub app won't have one on a second try.
         if (error != WorkshopAccountError.unconfigured) ...[
           const SizedBox(height: 16),

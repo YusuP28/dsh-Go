@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 // 酒馆's home (docs/design/roleplay-ui.md §1, roleplay-roadmap.md §4), in four
 // sections: 书架 (the chats to pick up again, then every character), 对话
-=======
-// 酒馆's home (docs/design/roleplay.md), in four sections: 书架 (the chats to pick up again, then every character), 对话
->>>>>>> upstream/main
 // (every chat, newest first), 资源库 (what a story is built with) and 我的
 // (酒馆设置). Back returns to 工作; the 模式 key switches elsewhere.
 
@@ -21,10 +17,6 @@ import '../../tavern/tavern_quick_replies.dart';
 import '../bots/bot_format.dart' show shortTime;
 import '../common/app_sheet.dart';
 import '../common/capsule_chip.dart';
-<<<<<<< HEAD
-=======
-import '../common/fluid_bits.dart';
->>>>>>> upstream/main
 import '../common/search_capsule.dart';
 import '../features/feature_kit.dart';
 import '../modes/mode_switch.dart';
@@ -456,11 +448,7 @@ class _TavernHomePageState extends ConsumerState<TavernHomePage> with SingleTick
   }
 
   /// 资源库: what stories are built with: presets, lorebooks, regex scripts,
-<<<<<<< HEAD
   /// personas and quick replies (roleplay-roadmap.md §4).
-=======
-  /// personas and quick replies.
->>>>>>> upstream/main
   Widget _library() {
     final l10n = context.l10n;
     final persona = ref.watch(tavernPersonaSelectionProvider(null)).value?.persona;
@@ -828,7 +816,6 @@ class _CharacterTile extends ConsumerWidget {
                           ),
                         ),
                       ),
-<<<<<<< HEAD
                     if (favorite)
                       Positioned(
                         key: ValueKey('tavern-favorite-${character.id}'),
@@ -845,28 +832,6 @@ class _CharacterTile extends ConsumerWidget {
                           ),
                         ),
                       ),
-=======
-                    Positioned(
-                      top: 6,
-                      right: 6,
-                      child: BounceToggleIcon(
-                        active: favorite,
-                        child: favorite
-                            ? DecoratedBox(
-                                key: ValueKey('tavern-favorite-${character.id}'),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.32),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Padding(
-                                  padding: EdgeInsets.all(5),
-                                  child: Icon(AppIcons.favoriteActive, size: 14, color: Colors.white),
-                                ),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                    ),
->>>>>>> upstream/main
                   ],
                 ),
               ),

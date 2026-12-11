@@ -53,21 +53,12 @@ class TokenRateMeter {
   final Duration stallAfter;
 
   final _samples = <({DateTime at, double tokens})>[];
-<<<<<<< HEAD
-=======
-  int _head = 0;
-  double _tokenSum = 0;
->>>>>>> upstream/main
 
   /// 这一段连续输出从什么时候开始(中间停过 [stallAfter] 就重新算)。
   DateTime? _burstStart;
 
   /// 最后一块到达的时刻;没有为 null。
-<<<<<<< HEAD
   DateTime? get lastAt => _samples.isEmpty ? null : _samples.last.at;
-=======
-  DateTime? get lastAt => _head < _samples.length ? _samples.last.at : null;
->>>>>>> upstream/main
 
   void add(DateTime at, double tokens) {
     if (tokens <= 0) return;
@@ -77,19 +68,10 @@ class TokenRateMeter {
     // a sample is never placed before the newest one.
     final when = last != null && at.isBefore(last) ? last : at;
     _samples.add((at: when, tokens: tokens));
-<<<<<<< HEAD
-=======
-    _tokenSum += tokens;
->>>>>>> upstream/main
   }
 
   void clear() {
     _samples.clear();
-<<<<<<< HEAD
-=======
-    _head = 0;
-    _tokenSum = 0;
->>>>>>> upstream/main
     _burstStart = null;
   }
 
@@ -98,7 +80,6 @@ class TokenRateMeter {
     final last = lastAt;
     if (last == null || now.difference(last) > stallAfter) return 0;
     final from = now.subtract(window);
-<<<<<<< HEAD
     _samples.removeWhere((s) => s.at.isBefore(from));
     if (_samples.isEmpty) return 0;
     final start = _burstStart != null && _burstStart!.isAfter(from) ? _burstStart! : from;
@@ -106,31 +87,6 @@ class TokenRateMeter {
     final seconds = (span < minSpan ? minSpan : span).inMicroseconds / 1e6;
     final tokens = _samples.fold<double>(0, (sum, s) => sum + s.tokens);
     return tokens / seconds;
-=======
-    while (_head < _samples.length && _samples[_head].at.isBefore(from)) {
-      _tokenSum -= _samples[_head].tokens;
-      _head++;
-    }
-    if (_head >= _samples.length) {
-      _samples.clear();
-      _head = 0;
-      _tokenSum = 0;
-      return 0;
-    }
-    if (_head >= 64 && _head * 2 >= _samples.length) {
-      _samples.removeRange(0, _head);
-      _head = 0;
-      var sum = 0.0;
-      for (final s in _samples) {
-        sum += s.tokens;
-      }
-      _tokenSum = sum;
-    }
-    final start = _burstStart != null && _burstStart!.isAfter(from) ? _burstStart! : from;
-    final span = now.difference(start);
-    final seconds = (span < minSpan ? minSpan : span).inMicroseconds / 1e6;
-    return (_tokenSum > 0 ? _tokenSum : 0.0) / seconds;
->>>>>>> upstream/main
   }
 }
 

@@ -2,10 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-<<<<<<< HEAD
-=======
-import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
->>>>>>> upstream/main
 
 import '../workshop/workshop_models.dart';
 
@@ -87,7 +83,6 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   static const _pendingKey = 'workshop.pending.v1';
   static Future<void> _tail = Future<void>.value();
 
-<<<<<<< HEAD
   static Future<T> _exclusive<T>(Future<T> Function(SharedPreferences) body) {
     final result = _tail.then((_) async {
       try {
@@ -97,20 +92,6 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
         // persisted acknowledgement/id in this or a replacement instance.
         await preferences.reload();
         return await body(preferences);
-=======
-  static Future<T> _exclusive<T>(Future<T> Function(SharedPreferences, Map<String, Object?>) body) {
-    final result = _tail.then((_) async {
-      try {
-        final preferences = await SharedPreferences.getInstance();
-        // Setters update the shared cache before platform writes complete.
-        // Read workshop values afresh without overwriting other settings.
-        final stored = await SharedPreferencesStorePlatform.instance.getAll();
-        final values = <String, Object?>{
-          for (final key in [_disclosuresKey, _requestsKey, _pendingKey])
-            if (stored.containsKey('flutter.$key')) key: stored['flutter.$key'],
-        };
-        return await body(preferences, values);
->>>>>>> upstream/main
       } on WorkshopException {
         rethrow;
       } on Object {
@@ -127,39 +108,22 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<bool> disclosureAccepted(Uri worker, Uri account) {
     final pair = _pair(worker, account);
-<<<<<<< HEAD
     return _exclusive((prefs) async => prefs.getStringList(_disclosuresKey)?.contains(pair) ?? false);
-=======
-    return _exclusive((prefs, values) async => _disclosures(values).contains(pair));
->>>>>>> upstream/main
   }
 
   @override
   Future<void> acceptDisclosure(Uri worker, Uri account) {
     final pair = _pair(worker, account);
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final pairs = {...?prefs.getStringList(_disclosuresKey), pair}.toList()..sort();
-=======
-    return _exclusive((prefs, values) async {
-      final pairs = {..._disclosures(values), pair}.toList()..sort();
->>>>>>> upstream/main
       if (!await prefs.setStringList(_disclosuresKey, pairs)) {
         throw const WorkshopException('workshop_preferences');
       }
     });
   }
 
-<<<<<<< HEAD
   static Map<String, String> _requests(SharedPreferences prefs) {
     final text = prefs.getString(_requestsKey);
-=======
-  static List<String> _disclosures(Map<String, Object?> values) =>
-      (values[_disclosuresKey] as List?)?.cast<String>().toList() ?? [];
-
-  static Map<String, String> _requests(Map<String, Object?> values) {
-    final text = values[_requestsKey] as String?;
->>>>>>> upstream/main
     if (text == null) return {};
     final decoded = jsonDecode(text);
     if (decoded is! Map<String, Object?> || decoded.entries.any((entry) {
@@ -180,13 +144,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   Future<String> reserveSubmissionRequestId(String fingerprint, String proposed) {
     _fingerprint(fingerprint);
     if (!RegExp(r'^[a-f0-9]{32}$').hasMatch(proposed)) workshopInvalid('workshop_bad_request_id');
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final requests = _requests(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final requests = _requests(values);
->>>>>>> upstream/main
       final existing = requests[fingerprint];
       if (existing != null) return existing;
       requests[fingerprint] = proposed;
@@ -200,13 +159,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<void> retireSubmissionRequestId(String fingerprint, String expectedRequestId) {
     _fingerprint(fingerprint);
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final requests = _requests(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final requests = _requests(values);
->>>>>>> upstream/main
       if (requests[fingerprint] != expectedRequestId) return;
       requests.remove(fingerprint);
       if (!await prefs.setString(_requestsKey, jsonEncode(requests))) {
@@ -215,13 +169,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
     });
   }
 
-<<<<<<< HEAD
   static Map<String, Object?> _pending(SharedPreferences prefs) {
     final raw = prefs.getString(_pendingKey);
-=======
-  static Map<String, Object?> _pending(Map<String, Object?> values) {
-    final raw = values[_pendingKey] as String?;
->>>>>>> upstream/main
     if (raw == null) return {};
     final decoded = jsonDecode(raw);
     if (decoded is! Map<String, Object?>) workshopInvalid('workshop_preferences');
@@ -231,13 +180,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<WorkshopPendingSubmission?> pendingSubmission(String scope) {
     _fingerprint(scope);
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final all = _pending(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final all = _pending(values);
->>>>>>> upstream/main
       return !all.containsKey(scope) ? null : WorkshopPendingSubmission.fromJson(all[scope]);
     });
   }
@@ -246,13 +190,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   Future<void> savePendingSubmission(String scope, WorkshopPendingSubmission pending) {
     _fingerprint(scope);
     final checked = WorkshopPendingSubmission.fromJson(pending.toJson());
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final all = _pending(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final all = _pending(values);
->>>>>>> upstream/main
       if (all.containsKey(scope)) {
         final old = WorkshopPendingSubmission.fromJson(all[scope]);
         if (old.requestId != checked.requestId) workshopInvalid('workshop_pending_submission');
@@ -268,13 +207,8 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<void> clearPendingSubmission(String scope, String expectedRequestId) {
     _fingerprint(scope);
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final all = _pending(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final all = _pending(values);
->>>>>>> upstream/main
       if (!all.containsKey(scope) || WorkshopPendingSubmission.fromJson(all[scope]).requestId != expectedRequestId) return;
       all.remove(scope);
       if (!await prefs.setString(_pendingKey, jsonEncode(all))) workshopInvalid('workshop_preferences');
@@ -285,15 +219,9 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   // SharedPreferences value types. Strings retain their exact stored value;
   // string lists have an unambiguous JSON representation. No digest collision
   // assumption is needed for the version comparison.
-<<<<<<< HEAD
   static String _pendingVersion(SharedPreferences prefs) {
     if (!prefs.containsKey(_pendingKey)) return 'absent';
     final raw = prefs.get(_pendingKey);
-=======
-  static String _pendingVersion(Map<String, Object?> values) {
-    if (!values.containsKey(_pendingKey)) return 'absent';
-    final raw = values[_pendingKey];
->>>>>>> upstream/main
     if (raw == null) return 'null';
     if (raw is String) return 'string:$raw';
     if (raw is bool) return 'bool:$raw';
@@ -305,15 +233,9 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
 
   /// A malformed entry is still removable without parsing it. A malformed
   /// container cannot be represented as a current-account-only operation.
-<<<<<<< HEAD
   static Map<String, Object?>? _recoveryContainer(SharedPreferences prefs) {
     if (!prefs.containsKey(_pendingKey)) return {};
     final raw = prefs.get(_pendingKey);
-=======
-  static Map<String, Object?>? _recoveryContainer(Map<String, Object?> values) {
-    if (!values.containsKey(_pendingKey)) return {};
-    final raw = values[_pendingKey];
->>>>>>> upstream/main
     if (raw is! String) return null;
     try {
       final decoded = jsonDecode(raw);
@@ -326,15 +248,9 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<WorkshopPendingRecoverySnapshot> pendingRecovery(String scope) {
     _fingerprint(scope);
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       final version = _pendingVersion(prefs);
       final all = _recoveryContainer(prefs);
-=======
-    return _exclusive((prefs, values) async {
-      final version = _pendingVersion(values);
-      final all = _recoveryContainer(values);
->>>>>>> upstream/main
       if (all == null) {
         return _PrefsPendingRecoverySnapshot(scope, version, WorkshopPendingAbandonRange.allLocalAccounts);
       }
@@ -348,7 +264,6 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
   @override
   Future<void> abandonPendingRecovery(WorkshopPendingRecoverySnapshot snapshot) {
     if (snapshot is! _PrefsPendingRecoverySnapshot) workshopInvalid('workshop_confirmation_stale');
-<<<<<<< HEAD
     return _exclusive((prefs) async {
       if (_pendingVersion(prefs) != snapshot.version) {
         // A platform setter may have persisted and then reported failure.
@@ -357,16 +272,6 @@ class PrefsWorkshopPreferences implements WorkshopPreferences, WorkshopPendingRe
           final all = _recoveryContainer(prefs);
           if (all != null && !all.containsKey(snapshot.scope)) return;
         } else if (!prefs.containsKey(_pendingKey)) {
-=======
-    return _exclusive((prefs, values) async {
-      if (_pendingVersion(values) != snapshot.version) {
-        // A platform setter may have persisted and then reported failure.
-        // Absence needs no write; a different live record is never removed.
-        if (snapshot.range == WorkshopPendingAbandonRange.currentAccount) {
-          final all = _recoveryContainer(values);
-          if (all != null && !all.containsKey(snapshot.scope)) return;
-        } else if (!values.containsKey(_pendingKey)) {
->>>>>>> upstream/main
           return;
         }
         workshopInvalid('workshop_confirmation_stale');

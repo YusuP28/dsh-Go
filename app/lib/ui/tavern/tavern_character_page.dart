@@ -1,11 +1,6 @@
-<<<<<<< HEAD
 // A character (docs/design/roleplay-ui.md §1): the picture and the chat to
 // pick up again on top; under it three tabs (docs/design/roleplay-roadmap.md
 // P1): 对话 (the greetings to start from, the chats so far), 设定 (what the
-=======
-// A character (docs/design/roleplay.md): the picture and the chat to pick up
-// again on top; under it three tabs: 对话 (the greetings to start from, the chats so far), 设定 (what the
->>>>>>> upstream/main
 // card says about itself) and 配置 (its lorebooks, Live2D, import report).
 
 import 'dart:async';
@@ -293,11 +288,7 @@ class _TavernCharacterPageState extends ConsumerState<TavernCharacterPage> with 
                   // What its chats are told: books and packs.
                   SettingsSection(
                     children: [
-<<<<<<< HEAD
                       // Every card: one without a book starts one here (engine T16).
-=======
-                      // Every card: one without a book starts one here.
->>>>>>> upstream/main
                       SettingsTile(
                         key: const ValueKey('tavern-lorebook'),
                         title: l10n.tavernLorebook,

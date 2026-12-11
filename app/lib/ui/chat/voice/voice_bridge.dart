@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // Dart side of the voice platform channel
 // (`android/.../voice/VoicePlugin.kt`): the system speech recognizer with
 // partial results, and a 16 kHz PCM recorder for the engine's recognizer.
@@ -205,6 +204,3 @@ class MethodChannelVoiceBridge implements VoiceBridge {
     }
   }
 }
-=======
-export '../../../voice/voice_bridge.dart';
->>>>>>> upstream/main

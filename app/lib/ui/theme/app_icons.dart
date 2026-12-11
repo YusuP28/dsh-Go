@@ -342,10 +342,7 @@ abstract final class AppIcons {
   static const skill = DshGlyphs.bookOpen;
   static const model = DshGlyphs.cpu;
   static const providers = DshGlyphs.sparkle;
-<<<<<<< HEAD
   static const combo = DshGlyphs.stack;
-=======
->>>>>>> upstream/main
 
   /// 模型列表里的一个模型。
   static const modelItem = DshGlyphs.cpu;
@@ -415,19 +412,6 @@ abstract final class AppIcons {
 
   /// 「给 dsh-go 点个 star」: the project on GitHub (ui/star/).
   static const starProject = DshGlyphs.star;
-<<<<<<< HEAD
-=======
-
-  /// 鲸屿: the little cabin a stargazer owns (ui/whale_island/).
-  static const whaleIsland = DshGlyphs.house;
-
-  /// 伙伴小屋's 门廊: neighbors, their companions' visits, her outfit card (ui/companion/social/).
-  static const porch = DshGlyphs.doorOpen;
-  static const porchActive = DshGlyphs.doorOpenFill;
-
-  /// 门廊: the postcards neighbors' companions left.
-  static const postcards = DshGlyphs.envelopeOpen;
->>>>>>> upstream/main
   static const important = DshGlyphs.sealWarning;
   static const theme = DshGlyphs.palette;
   static const textSize = DshGlyphs.textAa;
@@ -442,15 +426,6 @@ abstract final class AppIcons {
   /// 设置 › 宠物.
   static const pet = DshGlyphs.smiley;
 
-<<<<<<< HEAD
-=======
-  /// 精简模式's 伙伴小屋 (the mode keeps [pet]).
-  static const companionRoom = DshGlyphs.heart;
-
-  /// 精简模式: what is put away, swept aside.
-  static const slimMode = DshGlyphs.broom;
-
->>>>>>> upstream/main
   /// 模式 › 酒馆 (role play).
   static const tavern = DshGlyphs.bookOpen;
   static const lorebook = DshGlyphs.globe;

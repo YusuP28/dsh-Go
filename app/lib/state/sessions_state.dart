@@ -256,7 +256,6 @@ class SessionsController extends AsyncNotifier<List<SessionSummary>> {
         });
       }
     });
-<<<<<<< HEAD
     // session/list includes archived sessions; the workspace stream says which.
     final workspaces = conn.client.watchWorkspaces().listen((update) {
       if (!r.mounted) return;
@@ -270,34 +269,12 @@ class SessionsController extends AsyncNotifier<List<SessionSummary>> {
       // While a list loads, it picks the new set up itself.
       if (state.hasValue && !state.isLoading) state = AsyncData(_visible());
     }, onError: (_) {});
-=======
-    // Listening to hostEvents alone does not start the mux; ensure `$events`
-    // opens even if workspacesProvider is overridden or not yet subscribed.
-    unawaited(conn.client.mux.start().then<void>((_) {}, onError: (Object _) {}));
-    // session/list includes archived sessions; workspacesProvider owns the
-    // single workspace/follow stream and exposes archivedSessionIds.
-    void syncArchived(List<String>? archived, {required bool emit}) {
-      if (!r.mounted || archived == null) return;
-      final next = archived.toSet();
-      if (next.length == _archived.length && _archived.containsAll(next)) return;
-      _archived = next;
-      // While a list loads, it picks the new set up itself.
-      if (emit && state.hasValue && !state.isLoading) state = AsyncData(_visible());
-    }
-
-    final archivedProvider = workspacesProvider.select((w) => w.ready ? w.archivedSessionIds : null);
-    syncArchived(r.read(archivedProvider), emit: false);
-    r.listen<List<String>?>(archivedProvider, (_, next) => syncArchived(next, emit: true));
->>>>>>> upstream/main
     ref.onDispose(() {
       _debounce?.cancel();
       _titlesLanded?.cancel();
       _titlesLanded = null;
       unawaited(sub.cancel());
-<<<<<<< HEAD
       unawaited(workspaces.cancel());
-=======
->>>>>>> upstream/main
     });
     return _buildRead = _load(r, conn.client, seq, identity);
   }

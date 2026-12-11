@@ -1,35 +1,22 @@
 // The home in the chosen 界面 (lib/state/ui_mode_state.dart) — the native shell
-<<<<<<< HEAD
 // or the official web page — and the quiet switch for the drawer. A switch
-=======
-// or the official web page (switched to from 模式). A switch
->>>>>>> upstream/main
 // cross-fades and lands on the same conversation on the same host: the web page
 // opens the native conversation; the native shell opens what the page reported
 // last (WebHome keeps currentSessionProvider current).
 
-<<<<<<< HEAD
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-=======
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
->>>>>>> upstream/main
 import '../../runtime/android_background_turns.dart';
 import '../../state/sessions_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../modes/mode_switch.dart';
 import '../shell/home_shell.dart';
-<<<<<<< HEAD
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
-=======
->>>>>>> upstream/main
 import '../theme/theme.dart';
 import 'web_home.dart';
 import 'web_target.dart';
@@ -85,7 +72,6 @@ class _ModeHomeState extends ConsumerState<ModeHome> {
     );
   }
 }
-<<<<<<< HEAD
 
 /// The drawer's quiet switch to 网页模式: a round glass key the height of
 /// 新对话 beside it, with 界面's own mark (the globe at the drawer's foot
@@ -109,5 +95,3 @@ class WebModeKey extends ConsumerWidget {
     );
   }
 }
-=======
->>>>>>> upstream/main

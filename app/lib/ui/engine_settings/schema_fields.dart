@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // How an engine settings field reads: which control a schemastery node gets,
 // its Chinese label, units, value text and client-side validation. Pure (no
 // widgets) so the form engine's decisions are unit-tested on their own.
@@ -677,6 +676,3 @@ String valueLabel(Object? value, FieldCopy copy, {SchemaNode? node}) {
 
 /// The choice a stored value reads as (aliases applied).
 Object? choiceValue(Object? value, FieldCopy copy) => copy.aliases[value] ?? value;
-=======
-export '../../state/engine_settings/schema_fields.dart';
->>>>>>> upstream/main

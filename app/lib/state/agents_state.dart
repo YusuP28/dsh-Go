@@ -17,10 +17,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import 'connection_state.dart';
 import 'plugins_state.dart';
-<<<<<<< HEAD
-=======
-import 'session_control_stream.dart';
->>>>>>> upstream/main
 import 'sessions_state.dart';
 
 /// Every session of the active host by id, subagent children included.
@@ -306,10 +302,6 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
 
   int _seedTicket = 0;
   bool _hasControlCut = false;
-<<<<<<< HEAD
-=======
-  bool? _lastBundleEnabled;
->>>>>>> upstream/main
 
   @override
   AsyncValue<TeamSnapshot?> build() {
@@ -318,7 +310,6 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
     final conn = ref.watch(activeConnectionProvider).value;
     // Re-read after the bundle switches (late enabling registers the
     // projection on the open Lead).
-<<<<<<< HEAD
     ref.watch(agentTeamBundleProvider.select((b) => b.value?.enabled ?? false));
     if (conn == null) return const AsyncData(null);
     final hint = ref.read(hostSessionsProvider)[leadId]?.projections.agentTeam;
@@ -338,30 +329,6 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
     final readyGeneration = client.mux.lastReadyGenerationNumber;
     try {
       final projections = await client.projections(leadId);
-=======
-    final bundleEnabled = ref.watch(agentTeamBundleProvider.select((b) => b.value?.enabled ?? false));
-    final bundleChanged = _lastBundleEnabled != null && _lastBundleEnabled != bundleEnabled;
-    _lastBundleEnabled = bundleEnabled;
-    if (conn == null) return const AsyncData(null);
-    final hint = ref.read(hostSessionsProvider)[leadId]?.projections.agentTeam;
-    final hub = ref.watch(sessionControlHubProvider(conn.client));
-    final cancel = hub.subscribe(leadId, (update) => _onControl(update, hub));
-    ref.onDispose(cancel);
-    if (bundleChanged || !hub.hasResidentProjection(leadId, 'agentTeam')) {
-      unawaited(_seed(hub, retainOnError: hint != null, fresh: bundleChanged));
-    }
-    return hint == null ? const AsyncLoading() : AsyncData(hint);
-  }
-
-  Future<void> _seed(SessionControlHub hub, {required bool retainOnError, bool fresh = false}) async {
-    // Notifier.ref changes when dependencies rebuild; this read belongs to this build.
-    final r = ref;
-    final client = hub.client;
-    final ticket = ++_seedTicket;
-    final readyGeneration = client.mux.lastReadyGenerationNumber;
-    try {
-      final projections = await hub.projections(leadId, fresh: fresh);
->>>>>>> upstream/main
       if (!r.mounted || ticket != _seedTicket || client.mux.lastReadyGenerationNumber != readyGeneration) {
         return;
       }
@@ -376,11 +343,7 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
     }
   }
 
-<<<<<<< HEAD
   void _onControl(SessionControlUpdate update, DshClient client) {
-=======
-  void _onControl(SessionControlUpdate update, SessionControlHub hub) {
->>>>>>> upstream/main
     if (!ref.mounted) return;
     switch (update) {
       case SessionControlBaseline(:final projections):
@@ -394,13 +357,7 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
           // Cold sessions are absent from the resident baseline. Their
           // current query can replace the cache, but a failed query cannot.
           _seq = -1;
-<<<<<<< HEAD
           unawaited(_seed(client, retainOnError: state.hasValue));
-=======
-          if (!hub.hasResidentProjection(leadId, 'agentTeam')) {
-            unawaited(_seed(hub, retainOnError: state.hasValue));
-          }
->>>>>>> upstream/main
         }
       case SessionControlProjection(:final sessionId, :final key, :final value, :final seq)
           when sessionId == leadId && key == 'agentTeam':
@@ -415,13 +372,7 @@ class TeamController extends Notifier<AsyncValue<TeamSnapshot?>> {
   /// Re-reads the projection (pull to refresh, after enabling the bundle).
   Future<void> refresh() async {
     final client = ref.read(activeConnectionProvider).value?.client;
-<<<<<<< HEAD
     if (client != null) await _seed(client, retainOnError: state.hasValue);
-=======
-    if (client != null) {
-      await _seed(ref.read(sessionControlHubProvider(client)), retainOnError: state.hasValue, fresh: true);
-    }
->>>>>>> upstream/main
   }
 }
 

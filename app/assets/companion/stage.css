@@ -371,11 +371,7 @@ html[data-backdrop='custom'] body {
 }
 
 html[data-backdrop='custom'] .scene {
-<<<<<<< HEAD
   opacity: 0;
-=======
-  display: none;
->>>>>>> upstream/main
 }
 
 html[data-backdrop='custom'] .vignette {

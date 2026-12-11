@@ -248,11 +248,7 @@ class BundleTile extends ConsumerWidget {
     return Semantics(
       button: !readOnly,
       child: ListPageRow(
-<<<<<<< HEAD
         leading: PluginAvatar(name: bundle.name, title: title, icon: bundle.meta?.icon),
-=======
-        leading: ExcludeSemantics(child: PluginAvatar(name: bundle.name, title: title, icon: bundle.meta?.icon)),
->>>>>>> upstream/main
         leadingWidth: 40,
         title: title,
         titleStyle: pluginRowTitle(context),

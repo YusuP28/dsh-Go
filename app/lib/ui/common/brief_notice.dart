@@ -35,12 +35,8 @@ SnackBar briefNoticeBar(String text, {EdgeInsetsGeometry? margin}) => SnackBar(
   // Put the padding inside the tap target, including the empty space beside text.
   padding: EdgeInsets.zero,
   duration: briefNoticeDuration(text),
-<<<<<<< HEAD
   margin: margin ?? const EdgeInsets.only(bottom: 80, left: 16, right: 16),
   behavior: SnackBarBehavior.floating,
-=======
-  margin: margin,
->>>>>>> upstream/main
 );
 
 extension BriefNotice on ScaffoldMessengerState {

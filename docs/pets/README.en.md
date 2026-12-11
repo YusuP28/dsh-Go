@@ -292,7 +292,6 @@ There is currently **no** standalone author-facing validator CLI; importing in t
 - [ ] Tapping left/right, three quick taps and dragging trigger `tapLeft`/`tapRight`/`tickle`/`drag`.
 - [ ] Turn on "Show outside the app": the overlay's animations and hit area (body only) work; dragging to an edge snaps; nothing remains after turning it off.
 - [ ] Before submitting, use "look at the packed result" to confirm the final zip and preview.
-<<<<<<< HEAD
 
 ## UNVERIFIED
 
@@ -301,5 +300,3 @@ There is currently **no** standalone author-facing validator CLI; importing in t
 - The examples in `docs/design/pets.md` were not cross-checked one by one: its `states` example contains `"roam"`, which is never used (roaming only reads `roam.anim`; the state enum has no roam).
 - Codex compatibility is written from the converter code; real Codex export packages of each version were not tested.
 - Creative Workshop server behaviour (review, how the preview is actually generated) is described from the client contract and the user guide; the server implementation was not read.
-=======
->>>>>>> upstream/main

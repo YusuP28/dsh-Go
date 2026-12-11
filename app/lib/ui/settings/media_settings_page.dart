@@ -4,11 +4,7 @@
 // instance), else the plugin's own name. The schema form is not drawn here
 // any more: services, keys, defaults and the cost guard are curated rows.
 // Without the plugin on this host: 「在此主机上安装」, which installs the
-<<<<<<< HEAD
 // official market's media plugin (docs/design/plugin-market.md §6).
-=======
-// official market's media plugin (docs/design/plugin-seams.md).
->>>>>>> upstream/main
 
 import 'dart:async';
 

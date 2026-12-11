@@ -22,7 +22,6 @@ import 'dart:convert';
 import 'package:dsh_client/dsh_client.dart';
 
 import '../companion/companion_signals.dart';
-<<<<<<< HEAD
 import '../feel/feel.dart';
 import '../l10n/host_text.dart';
 import '../l10n/l10n.dart';
@@ -30,15 +29,6 @@ import '../state/hosts_state.dart';
 import '../ui/chat/media/media_format.dart' show chatTitleShown;
 import '../ui/chat/secret_mask.dart';
 import '../ui/chat/widgets/turn_failure_text.dart';
-=======
-import '../diagnostics/secret_mask.dart';
-import '../feel/feel.dart';
-import '../l10n/host_text.dart';
-import '../l10n/l10n.dart';
-import '../media/media_format.dart' show chatTitleShown;
-import '../state/hosts_state.dart';
-import '../state/turn_failure_text.dart';
->>>>>>> upstream/main
 
 /// What happened, in the order the settings page lists them.
 enum AlertKind {

@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // 未经 HarmonyOS SDK 编译、未在真机核实。公开 API 签名核对见 runtime-channel.md。
-=======
->>>>>>> upstream/main
 import fs from '@ohos.file.fs';
 import fileHash from '@ohos.file.hash';
 import resourceManager from '@ohos.resourceManager';
@@ -198,25 +195,15 @@ export class OhosRuntimeStorage implements RuntimeStorage {
     return true;
   }
 
-<<<<<<< HEAD
   async ensureDirectory(path: string): Promise<void> {
-=======
-  async ensureDirectory(path: string, durable: boolean = false): Promise<void> {
->>>>>>> upstream/main
     if (!path.startsWith(this.filesDir + '/')) {
       throw new RuntimeChannelError('ohos_path_outside', '运行时目录越过应用文件目录。');
     }
     let current = this.filesDir;
     for (const part of path.substring(this.filesDir.length + 1).split('/')) {
       current += '/' + part;
-<<<<<<< HEAD
       if (this.checkedDirectories?.has(current)) continue;
       let stat: fs.Stat | null = await this.statIfPresent(current);
-=======
-      if (!durable && this.checkedDirectories?.has(current)) continue;
-      let stat: fs.Stat | null = await this.statIfPresent(current);
-      const missing = stat === null;
->>>>>>> upstream/main
       if (stat === null) {
         try {
           await fs.mkdir(current);
@@ -224,25 +211,12 @@ export class OhosRuntimeStorage implements RuntimeStorage {
           // Another diagnostics/start call may have created the same directory.
           if ((error as BusinessError).code !== 13900015) throw error as Error;
         }
-<<<<<<< HEAD
         await this.syncParent(current);
-=======
->>>>>>> upstream/main
         stat = await fs.lstat(current);
       }
       if (!stat.isDirectory() || stat.isSymbolicLink()) {
         throw new RuntimeChannelError('ohos_path_link', '运行时目录含符号链接或非目录项。');
       }
-<<<<<<< HEAD
-=======
-      if (durable) {
-        // A previous startup may have created this entry but failed to sync it.
-        // The startup barrier is immediate, even if another caller uses batched sync.
-        await this.syncDirectory(current.substring(0, current.lastIndexOf('/')));
-      } else if (missing) {
-        await this.syncParent(current);
-      }
->>>>>>> upstream/main
       this.checkedDirectories?.add(current);
     }
   }

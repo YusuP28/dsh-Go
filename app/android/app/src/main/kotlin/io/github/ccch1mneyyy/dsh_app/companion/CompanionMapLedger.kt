@@ -167,11 +167,7 @@ internal class CompanionMapLedger(private val database: SQLiteDatabase) : Closea
                 SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
                 DatabaseErrorHandler { throw SQLiteDatabaseCorruptException("Existing companion database is corrupt") })
             try {
-<<<<<<< HEAD
                 check(database.version in 14..24) { "Map schema is not ready" }
-=======
-                check(database.version in 14..25) { "Map schema is not ready" }
->>>>>>> upstream/main
                 database.setForeignKeyConstraintsEnabled(true)
                 val ledger = CompanionMapLedger(database)
                 ledger.transaction {

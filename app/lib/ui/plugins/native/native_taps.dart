@@ -1,10 +1,6 @@
 // A tap on a plugin's native control and what it may do next
-<<<<<<< HEAD
 // (docs/design/native-plugins-protocol.md §4.4, §5; native-plugins.md §3.7),
 // plus ui.json's own actions, which run through the same hands.
-=======
-// (docs/design/native-plugins-protocol.md), plus ui.json's own actions, which run through the same hands.
->>>>>>> upstream/main
 //
 // - A control with a static effect runs it here and never asks the plugin.
 // - Otherwise the tap goes to the plugin (`invoke`); what comes back is read

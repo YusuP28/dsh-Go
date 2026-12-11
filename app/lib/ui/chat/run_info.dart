@@ -8,21 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/chat_state.dart';
-<<<<<<< HEAD
-=======
-import '../../state/run_activity.dart';
->>>>>>> upstream/main
 import '../../state/usage_state.dart';
 import '../common/tool_glyph.dart';
 import 'activity_copy.dart';
 import 'tool_view.dart';
 import 'turn_summary.dart';
 
-<<<<<<< HEAD
-=======
-export '../../state/run_activity.dart';
-
->>>>>>> upstream/main
 // -----------------------------------------------------------------------------
 // 时长与金额
 
@@ -253,7 +244,6 @@ Map<String, ToolChatItem> toolsById(List<ChatItem> items) => {
 // -----------------------------------------------------------------------------
 // 此刻在做什么
 
-<<<<<<< HEAD
 enum ActivityKind {
   /// 正在停止本轮。
   stopping,
@@ -380,8 +370,6 @@ class RunActivity {
   );
 }
 
-=======
->>>>>>> upstream/main
 /// [runActivityOf] of a conversation, worked out once per chat update for the
 /// activity strip and the pet alike. Its titles are in the language of the
 /// moment: the app invalidates it after switching [appL10n].

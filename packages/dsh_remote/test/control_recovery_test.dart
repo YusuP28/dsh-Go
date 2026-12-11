@@ -569,14 +569,6 @@ void main() {
       hostDeviceId: target.id,
     );
     addTearDown(transport.close);
-<<<<<<< HEAD
-=======
-    await _eventually(
-      () => server.clientControlFrames.any(
-        (raw) => (jsonDecode(raw) as Map<String, Object?>)['type'] == 'transport.selected',
-      ),
-    );
->>>>>>> upstream/main
     expect(server.clientHellos.single, isNot(contains('recoveryTickets')));
     expect(host.handshakes, isEmpty);
     expect(server.leaseRequests, isEmpty);

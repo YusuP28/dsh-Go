@@ -10,10 +10,6 @@ extension CompanionNoticeStore on CompanionMemoryStore {
     required String appName,
     required String text,
     required int observedAtMs,
-<<<<<<< HEAD
-=======
-    int? lifetimeStartMs,
->>>>>>> upstream/main
     required int expectedControlRevision,
     String? personId,
   }) {
@@ -33,13 +29,7 @@ extension CompanionNoticeStore on CompanionMemoryStore {
     return _transaction(() {
       final at = _checkedNow();
       if (archive['control_revision'] != expectedControlRevision) throw _conflict;
-<<<<<<< HEAD
       if (observedAtMs < 0 || observedAtMs > at || at - observedAtMs >= _noticeLifetimeMs) return null;
-=======
-      // Keep the original publication time for attribution and ordering across a phone clock correction.
-      final start = lifetimeStartMs ?? observedAtMs;
-      if (observedAtMs < 0 || start > at || at - start >= _noticeLifetimeMs) return null;
->>>>>>> upstream/main
       if (noticeSuppressed(eventId)) return null;
       final existing = _db.select('SELECT card_id FROM memory_notice_sources WHERE event_id=?', [eventId]);
       if (existing.isNotEmpty) return null;
@@ -165,11 +155,7 @@ extension CompanionNoticeStore on CompanionMemoryStore {
     // the complete rebuild and checks every foreign key before committing.
     _db.execute('PRAGMA foreign_keys=OFF');
     try {
-<<<<<<< HEAD
       _transaction(() {
-=======
-      _migrateTo(17, () {
->>>>>>> upstream/main
         final triggers = [
           for (final row in _db.select(
             "SELECT sql FROM sqlite_master WHERE type='trigger' AND tbl_name='memory_cards'",

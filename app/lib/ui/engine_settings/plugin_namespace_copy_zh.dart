@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // Chinese titles and enum labels for popular plugins, checked against the published version
 // noted on each namespace. Copy only: no defaults, aliases or units.
 import 'schema_fields.dart';
@@ -218,6 +217,3 @@ const pluginNamespaceCopyZh = <String, Map<String, FieldCopy>>{
   },
 };
 // l10n:keep-end
-=======
-export '../../state/engine_settings/plugin_namespace_copy_zh.dart';
->>>>>>> upstream/main

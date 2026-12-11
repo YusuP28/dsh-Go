@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 // 资源库 › 预设 (docs/design/roleplay-roadmap.md P0, engine T20): presets
 // exported from SillyTavern, and dsh-preset-enhance share packages, imported
-=======
-// 资源库 › 预设: presets exported from SillyTavern, and dsh-preset-enhance share packages, imported
->>>>>>> upstream/main
 // as they are; which one chats use by default; export and delete.
 
 import 'dart:async';

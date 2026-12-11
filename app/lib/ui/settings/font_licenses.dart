@@ -1,20 +1,12 @@
 import 'package:flutter/foundation.dart';
 
-<<<<<<< HEAD
 /// Registers the SIL Open Font License for the bundled JetBrains Mono.
 ///
 /// OFL 1.1 requires the licence to travel with the font; the APK bundles the font
-=======
-/// Registers the SIL Open Font License for the bundled fonts: JetBrains Mono,
-/// and the Whale Island card's Noto Serif SC and Cormorant Garamond subsets.
-///
-/// OFL 1.1 requires the licence to travel with the font; the APK bundles the fonts
->>>>>>> upstream/main
 /// (pubspec `fonts:`) but not `assets/fonts/OFL.txt`, so the text is embedded here
 /// and shown on the open-source licences page next to the other third-party
 /// notices (`registerThirdPartyLicenses()`).
 void registerFontLicenses() {
-<<<<<<< HEAD
   LicenseRegistry.addLicense(
     () => Stream<LicenseEntry>.value(const LicenseEntryWithLineBreaks(<String>['JetBrains Mono'], _jetbrainsMonoOfl)),
   );
@@ -24,27 +16,6 @@ void registerFontLicenses() {
 const _jetbrainsMonoOfl = r'''
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
-=======
-  for (final (font, copyright) in const [
-    (
-      'JetBrains Mono',
-      'Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)',
-    ),
-    (
-      'Noto Serif SC',
-      '© 2017-2023 Adobe (http://www.adobe.com/), for Noto Serif SC (https://github.com/notofonts/noto-cjk)',
-    ),
-    ('Cormorant Garamond', 'Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)'),
-  ]) {
-    LicenseRegistry.addLicense(
-      () => Stream<LicenseEntry>.value(LicenseEntryWithLineBreaks(<String>[font], '$copyright\n\n$_ofl')),
-    );
-  }
-}
-
-/// `assets/fonts/OFL.txt` after its copyright line.
-const _ofl = r'''
->>>>>>> upstream/main
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL

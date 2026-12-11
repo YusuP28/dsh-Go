@@ -82,12 +82,7 @@ class _WallpaperBackdropState extends ConsumerState<WallpaperBackdrop> with Sing
   CustomWallpaper? _shown;
 
   ThemeData? _theme;
-<<<<<<< HEAD
   ThemeData? _guarded;
-=======
-  bool? _themeGuarded;
-  ThemeData? _wallpaperTheme;
->>>>>>> upstream/main
 
   @override
   void dispose() {
@@ -223,48 +218,14 @@ class _WallpaperBackdropState extends ConsumerState<WallpaperBackdrop> with Sing
     final hasBackdrop = _image != null || videoShowing;
     final guardSource = videoShowing ? (activeWallpaper ?? shown) : (shown ?? activeWallpaper);
     final guard = hasBackdrop && (guardSource?.guard ?? true);
-<<<<<<< HEAD
     if (guard && !identical(theme, _theme)) {
       _theme = theme;
       _guarded = frame.look.guardTheme(theme);
-=======
-    if (hasBackdrop && (!identical(theme, _theme) || _themeGuarded != guard)) {
-      _theme = theme;
-      _themeGuarded = guard;
-      _wallpaperTheme = wallpaperThemeFor(guard ? frame.look.guardTheme(theme) : theme, guarded: guard);
->>>>>>> upstream/main
     }
     // Always a Theme, so the page under it keeps its state when a wallpaper comes or goes.
     return AppBackdrop(
       picture: picture,
-<<<<<<< HEAD
       child: Theme(data: guard ? _guarded! : theme, child: widget.child),
     );
   }
 }
-=======
-      child: Theme(data: hasBackdrop ? _wallpaperTheme! : theme, child: widget.child),
-    );
-  }
-}
-
-/// Returns [theme] marked with `DshSurfaces.hasWallpaper = true` and softened card/pill
-/// surfaces for a custom wallpaper, keeping any theme pack's explicit `cardFill`.
-@visibleForTesting
-ThemeData wallpaperThemeFor(ThemeData theme, {bool guarded = true}) {
-  final surfaces = theme.extension<DshSurfaces>();
-  if (surfaces == null) return theme;
-  final pack = theme.extension<DshThemeStyle>()?.pack;
-  final overrides = pack == null
-      ? null
-      : (theme.brightness == Brightness.dark ? pack.palette.dark : pack.palette.light);
-  final next = surfaces.forWallpaper(theme.brightness, preserveCardFill: overrides?.cardFill != null, guarded: guarded);
-  return theme.copyWith(
-    extensions: [
-      for (final e in theme.extensions.values)
-        if (e is! DshSurfaces) e,
-      next,
-    ],
-  );
-}
->>>>>>> upstream/main

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // Share links (docs/design/share-codes.md).
-=======
-// Share links (docs/design/sharing.md).
->>>>>>> upstream/main
 //
 //   dshgo://share/<kind>?p=<code>                app link, code inline
 //   dshgo://share/profile?gist=<id>&c=<sum>      a profile too large to inline
@@ -12,20 +8,12 @@
 // The landing page keeps everything in the fragment, so nothing reaches its
 // server. `<code>` is `<data>.<sum>` (share_codec.dart).
 
-<<<<<<< HEAD
 import '../links/app_links.dart' show appLinkScheme;
-=======
-import '../links/link_router.dart' show appLinkScheme;
->>>>>>> upstream/main
 import '../share_hosted/hosted_config.dart' show legacyShareHostOrigin, shareHostOrigin;
 import 'share_models.dart';
 
 /// The static landing page (site/share/), served by the share host next to
-<<<<<<< HEAD
 /// hosted conversation links (docs/design/share-links.md). App Links would
-=======
-/// hosted conversation links (docs/design/sharing.md). App Links would
->>>>>>> upstream/main
 /// also need the manifest and an assetlinks.json on that domain.
 const shareLandingUrl = '$shareHostOrigin/share/';
 

@@ -24,15 +24,6 @@ void main() {
       expect(h.stream.conn, 'c1');
       expect(original.closedWith, isNull);
       expect(h.host.connections.all, hasLength(1));
-<<<<<<< HEAD
-=======
-      await h.drainProbeIfSent();
-      expect(
-        original.incoming.all.where((message) => message['t'] == 'pong'),
-        hasLength(original.sent.where((message) => message['t'] == 'ping').length),
-        reason: 'every application heartbeat sent on the original socket has a reply before teardown',
-      );
->>>>>>> upstream/main
     });
   });
 

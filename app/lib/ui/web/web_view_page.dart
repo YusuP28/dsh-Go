@@ -650,29 +650,14 @@ class _WebViewPageState extends State<WebViewPage> {
   /// The app's look the WebView follows (set before the first frame).
   bool _dark = false;
   int _textZoom = 100;
-<<<<<<< HEAD
-=======
-  bool _routeVisible = true;
-  bool _appHidden = false;
->>>>>>> upstream/main
 
   @override
   void initState() {
     super.initState();
     widget.link?._attach(this);
     unawaited(WebKeyboard.restore());
-<<<<<<< HEAD
     _open();
     _lifecycle = AppLifecycleListener(onHide: _onHide, onShow: _onShow);
-=======
-    _appHidden = switch (WidgetsBinding.instance.lifecycleState) {
-      AppLifecycleState.hidden || AppLifecycleState.paused => true,
-      _ => false,
-    };
-    _open();
-    _lifecycle = AppLifecycleListener(onHide: _onHide, onShow: _onShow);
-    _syncPause();
->>>>>>> upstream/main
   }
 
   /// A new WebView for [WebViewPage.url].
@@ -908,23 +893,10 @@ class _WebViewPageState extends State<WebViewPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-<<<<<<< HEAD
-=======
-    _routeVisible = TickerMode.valuesOf(context).enabled;
-    _syncPause();
->>>>>>> upstream/main
     _syncLook();
     _followKeyboard();
   }
 
-<<<<<<< HEAD
-=======
-  void _syncPause() {
-    final pause = !_routeVisible || _appHidden;
-    unawaited(pause ? _guard.pause() : _guard.resume());
-  }
-
->>>>>>> upstream/main
   /// Hands the keyboard's height to [_keyboard] on every report; build lays
   /// the page out for [WebKeyboard.height].
   void _followKeyboard() {
@@ -985,16 +957,9 @@ class _WebViewPageState extends State<WebViewPage> {
     final js = await rootBundle.loadString('assets/web/dsh_web_phone.js', cache: false);
     return [
       '(function () {',
-<<<<<<< HEAD
       "  var s = document.getElementById('dsh-app-phone');",
       "  if (!s) { s = document.createElement('style'); s.id = 'dsh-app-phone'; document.head.appendChild(s); }",
       '  s.textContent = ${jsonEncode(css)};',
-=======
-      "  if (document.getElementById('dsh-app-phone')) return;",
-      "  var s = document.createElement('style'); s.id = 'dsh-app-phone';",
-      '  s.textContent = ${jsonEncode(css)};',
-      '  document.head.appendChild(s);',
->>>>>>> upstream/main
       '})();',
       js,
     ].join('\n');
@@ -1019,21 +984,9 @@ class _WebViewPageState extends State<WebViewPage> {
     if (mounted) setState(fn);
   }
 
-<<<<<<< HEAD
   void _onHide() => _hiddenAt = DateTime.now();
 
   Future<void> _onShow() async {
-=======
-  void _onHide() {
-    _hiddenAt = DateTime.now();
-    _appHidden = true;
-    _syncPause();
-  }
-
-  Future<void> _onShow() async {
-    _appHidden = false;
-    _syncPause();
->>>>>>> upstream/main
     final after = widget.reloadAfterBackground;
     final hidden = _hiddenAt;
     _hiddenAt = null;
@@ -1249,11 +1202,7 @@ class _WebViewPageState extends State<WebViewPage> {
         opacity: _sidebarOpen ? 0 : 1,
         duration: AppMotion.of(context, AppMotion.standard),
         curve: AppMotion.std,
-<<<<<<< HEAD
         child: BackdropGroup(child: _leading(WebChromeMetrics.seatButton, mark: true)),
-=======
-        child: GlassOverNativeView(child: _leading(WebChromeMetrics.seatButton, mark: true)),
->>>>>>> upstream/main
       ),
     ),
   );
@@ -1296,11 +1245,7 @@ class _WebViewPageState extends State<WebViewPage> {
     key: const ValueKey('web-controls-side'),
     left: padding.left + (WebChromeMetrics.rail - WebChromeMetrics.button) / 2,
     top: padding.top + (WebChromeMetrics.band - WebChromeMetrics.button) / 2,
-<<<<<<< HEAD
     child: _leading(WebChromeMetrics.button),
-=======
-    child: GlassOverNativeView(child: _leading(WebChromeMetrics.button)),
->>>>>>> upstream/main
   );
 
   /// The back button, or what [WebViewPage.leading] seats there instead.

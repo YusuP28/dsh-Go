@@ -27,10 +27,6 @@ export 'package:dsh_client/dsh_client.dart'
         piAiDefaultMaxTokens,
         piAiThinkingLevels;
 
-<<<<<<< HEAD
-=======
-export 'format_units.dart' show formatTokens;
->>>>>>> upstream/main
 export 'provider_backend.dart';
 
 // ── Model ────────────────────────────────────────────────────────────────────
@@ -381,7 +377,6 @@ String? tokenCountError(String raw) {
   return parseTokenCount(raw) == null ? appL10n.stateProviderTokenCountInvalid : null;
 }
 
-<<<<<<< HEAD
 /// `262144` → `256K`, `128000` → `128K`, `1000000` → `1M`.
 String formatTokens(int value) {
   if (value >= 1000000 && value % 1000000 == 0) return '${value ~/ 1000000}M';
@@ -391,8 +386,6 @@ String formatTokens(int value) {
   return '$value';
 }
 
-=======
->>>>>>> upstream/main
 // ── Errors ───────────────────────────────────────────────────────────────────
 
 /// A failure already worded for the user.

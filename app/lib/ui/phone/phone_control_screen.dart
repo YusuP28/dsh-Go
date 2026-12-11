@@ -1145,11 +1145,7 @@ class _YoursGroup extends ConsumerWidget {
   }
 }
 
-<<<<<<< HEAD
 /// 手机技能 · 已学会 6 项 · 2 份待确认 (docs/design/phone-skills.md §6.1).
-=======
-/// 手机技能 · 已学会 6 项 · 2 份待确认 (docs/design/phone-control.md).
->>>>>>> upstream/main
 class _SkillsRow extends ConsumerWidget {
   const _SkillsRow();
 

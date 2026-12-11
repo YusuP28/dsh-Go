@@ -2,11 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-<<<<<<< HEAD
 import '../ui/chat/voice/voice_bridge.dart';
-=======
-import '../voice/voice_bridge.dart';
->>>>>>> upstream/main
 
 final voiceBridgeProvider = Provider<VoiceBridge>((ref) => MethodChannelVoiceBridge());
 

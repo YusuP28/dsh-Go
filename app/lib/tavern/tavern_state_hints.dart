@@ -1,10 +1,5 @@
-<<<<<<< HEAD
 /// 状态 drawn the way the card asks (docs/design/roleplay-agent.md §2.2,
 /// roleplay-ui.md §8): `x-dsh-show` on a field's schema says bar, number,
-=======
-/// 状态 drawn the way the card asks (docs/design/roleplay.md): `x-dsh-show` on a
-/// field's schema says bar, number,
->>>>>>> upstream/main
 /// tags, inventory, list or line. Read from the schema the engine hands back
 /// as written; any other word, a value it does not fit, or no schema at all (a
 /// card without state) draws plainly.

@@ -17,11 +17,7 @@ const tavernAuxiliaryDeepSeek = 'deepseek';
 /// can be typed.
 const tavernModels = ['deepseek-flash', 'deepseek-v4-pro'];
 
-<<<<<<< HEAD
 /// How a chat is laid out (docs/design/roleplay-ui.md §4): bubbles, full
-=======
-/// How a chat is laid out (docs/design/roleplay.md): bubbles, full
->>>>>>> upstream/main
 /// width text under the speaker's name, or a stage with one paragraph at a
 /// time (视觉小说).
 enum TavernLayout { bubble, novel, visualNovel }
@@ -41,11 +37,7 @@ const tavernLineHeightRange = (min: 1.0, max: 3.0);
 /// an ST theme taken in (tavern_st_theme.dart); with none, 暖's.
 enum TavernPalette { plain, ember, ocean, rose, st }
 
-<<<<<<< HEAD
 /// How fast 视觉小说 types out a page (docs/design/roleplay-ui.md §4); 立即
-=======
-/// How fast 视觉小说 types out a page (docs/design/roleplay.md); 立即
->>>>>>> upstream/main
 /// shows each page whole.
 enum TavernTextSpeed {
   slow(16),
@@ -457,14 +449,9 @@ final tavernChatLayoutProvider = NotifierProvider.autoDispose.family<TavernChatL
   TavernChatLayoutController.new,
 );
 
-<<<<<<< HEAD
 /// How a character's chats show what the card writes (docs/design/
 /// roleplay-roadmap.md P1, 渲染级别): as text, HTML in islands of its own
 /// within each message, or the whole story on one page (整页画布).
-=======
-/// How a character's chats render card output (渲染级别): as text, HTML in
-/// islands of its own within each message, or the whole story on one page (整页画布).
->>>>>>> upstream/main
 enum TavernRender { text, islands, canvas }
 
 /// A character's own [TavernRender], over 酒馆设置 › 显示; null follows those.

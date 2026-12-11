@@ -4,10 +4,6 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_state.dart';
-<<<<<<< HEAD
-=======
-import 'session_control_stream.dart';
->>>>>>> upstream/main
 
 /// Token use and context pressure of one session, from DSH projections
 /// (`tokenUsage`, `contextPressure`, `contextBreakdown`, `sessionStats`).
@@ -156,7 +152,6 @@ class SessionUsageController extends Notifier<SessionUsage> {
     _keySeq.clear();
     _hasControlCut = false;
     if (conn == null) return SessionUsage.empty;
-<<<<<<< HEAD
     final sub = conn.client.watchSessionControl().listen(
       (update) => _onControl(update, conn.client),
       onError: (Object _) {},
@@ -169,30 +164,13 @@ class SessionUsageController extends Notifier<SessionUsage> {
   Future<void> _seed(DshClient client) async {
     // Notifier.ref changes when dependencies rebuild; this read belongs to this build.
     final r = ref;
-=======
-    final hub = ref.watch(sessionControlHubProvider(conn.client));
-    final cancel = hub.subscribe(sessionId, (update) => _onControl(update, hub));
-    ref.onDispose(cancel);
-    if (!hub.hasResidentBaseline(sessionId)) unawaited(_seed(hub));
-    return SessionUsage.empty;
-  }
-
-  Future<void> _seed(SessionControlHub hub) async {
-    // Notifier.ref changes when dependencies rebuild; this read belongs to this build.
-    final r = ref;
-    final client = hub.client;
->>>>>>> upstream/main
     final ticket = ++_seedTicket;
     // HTTP projections remain usable without a ready WebSocket. Retire the
     // reply if a newer mux generation became ready after this read started,
     // including before the first control baseline reached this controller.
     final readyGeneration = client.mux.lastReadyGenerationNumber;
     try {
-<<<<<<< HEAD
       final projections = await client.projections(sessionId);
-=======
-      final projections = await hub.projections(sessionId);
->>>>>>> upstream/main
       if (!r.mounted ||
           ticket != _seedTicket ||
           client.mux.lastReadyGenerationNumber != readyGeneration ||
@@ -205,11 +183,7 @@ class SessionUsageController extends Notifier<SessionUsage> {
     }
   }
 
-<<<<<<< HEAD
   void _onControl(SessionControlUpdate update, DshClient client) {
-=======
-  void _onControl(SessionControlUpdate update, SessionControlHub hub) {
->>>>>>> upstream/main
     if (!ref.mounted) return;
     switch (update) {
       case SessionControlBaseline(:final projections):
@@ -224,11 +198,7 @@ class SessionUsageController extends Notifier<SessionUsage> {
           // The control baseline enumerates resident sessions only. A cold
           // session needs a query, not deletion of its last visible values.
           _keySeq.clear();
-<<<<<<< HEAD
           unawaited(_seed(client));
-=======
-          unawaited(_seed(hub));
->>>>>>> upstream/main
         }
       case SessionControlProjection(:final sessionId, :final key, :final value, :final seq)
           when sessionId == this.sessionId && _keys.contains(key):

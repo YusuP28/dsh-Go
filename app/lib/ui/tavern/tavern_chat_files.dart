@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 // SillyTavern chat files (Pro's T9): bring a character's .jsonl chats over
 // from ST, and hand a chat back as .jsonl (the current path first, then its
-=======
-// SillyTavern chat files: bring a character's .jsonl chats over from ST, and hand a chat back as .jsonl (the current path first, then its
->>>>>>> upstream/main
 // other branches). Picking and sharing are providers so tests can swap them.
 
 import 'dart:async';

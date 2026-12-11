@@ -86,18 +86,14 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
     });
   }
 
-<<<<<<< HEAD
   String get _you =>
       ref.read(tavernPersonaSelectionProvider(widget.chatId)).value?.persona?.name ?? context.l10n.tavernYou;
 
-=======
->>>>>>> upstream/main
   String get _bookTitle {
     final typed = _title.text.trim();
     return typed.isEmpty ? context.l10n.tavernStorybookDefaultTitle(widget.character) : typed;
   }
 
-<<<<<<< HEAD
   TavernStory _story() => TavernStory.of(
     _messages ?? const [],
     title: _bookTitle,
@@ -106,8 +102,6 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
     cover: _cover,
   );
 
-=======
->>>>>>> upstream/main
   /// Runs one export; says when it didn't work.
   Future<void> _run(Future<void> Function() job, {String? done}) async {
     if (_busy) return;
@@ -124,7 +118,6 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
     }
   }
 
-<<<<<<< HEAD
   void _epub() {
     final l10n = context.l10n;
     final story = _story();
@@ -134,12 +127,6 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
         'id' => 'id',
         _ => 'en',
       },
-=======
-  void _epub(TavernStory story) {
-    final l10n = context.l10n;
-    final words = TavernBookWords(
-      language: Localizations.localeOf(context).languageCode == 'zh' ? 'zh-CN' : 'en',
->>>>>>> upstream/main
       contents: l10n.tavernStorybookContents,
       chapter: l10n.tavernStorybookChapter,
       madeWith: l10n.tavernStorybookMadeWith,
@@ -154,12 +141,8 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
     );
   }
 
-<<<<<<< HEAD
   void _text() {
     final story = _story();
-=======
-  void _text(TavernStory story) {
->>>>>>> upstream/main
     final text = buildTavernStoryText(story, madeWith: context.l10n.tavernStorybookMadeWith);
     unawaited(
       _run(
@@ -211,15 +194,7 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final messages = _messages;
-<<<<<<< HEAD
     if (messages == null) {
-=======
-    final credit = ref.watch(
-      tavernPersonaSelectionProvider(widget.chatId)
-          .select((s) => (pending: s.isLoading && !s.hasValue, name: s.value?.persona?.name)),
-    );
-    if (messages == null || credit.pending) {
->>>>>>> upstream/main
       return AppPage.list(
         title: l10n.tavernStorybook,
         children: const [
@@ -230,25 +205,11 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
         ],
       );
     }
-<<<<<<< HEAD
-=======
-    final you = credit.name ?? l10n.tavernYou;
->>>>>>> upstream/main
     // Rebuilt as the title is typed, so the card's heading follows it.
     return ListenableBuilder(
       listenable: _title,
       builder: (context, _) {
-<<<<<<< HEAD
         final story = _story();
-=======
-        final story = TavernStory.of(
-          messages,
-          title: _bookTitle,
-          byline: l10n.tavernStorybookByline(widget.character, you),
-          you: you,
-          cover: _cover,
-        );
->>>>>>> upstream/main
         final empty = story.lines.isEmpty;
         final shown = story.lines.length <= _excerpt ? story.lines : story.lines.sublist(story.lines.length - _excerpt);
         // One column, built whole: the card must exist (to be captured) however
@@ -290,20 +251,12 @@ class _TavernStorybookPageState extends ConsumerState<TavernStorybookPage> {
                       SettingsTile(
                         key: const ValueKey('tavern-book-epub'),
                         title: l10n.tavernStorybookEpub,
-<<<<<<< HEAD
                         onTap: empty || _busy ? null : _epub,
-=======
-                        onTap: empty || _busy ? null : () => _epub(story),
->>>>>>> upstream/main
                       ),
                       SettingsTile(
                         key: const ValueKey('tavern-book-text'),
                         title: l10n.tavernStorybookText,
-<<<<<<< HEAD
                         onTap: empty || _busy ? null : _text,
-=======
-                        onTap: empty || _busy ? null : () => _text(story),
->>>>>>> upstream/main
                       ),
                     ],
                   ),

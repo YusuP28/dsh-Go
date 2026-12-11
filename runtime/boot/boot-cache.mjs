@@ -13,11 +13,7 @@
 // spellings and links outside those trees fall back to node:fs.
 import fs from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
-<<<<<<< HEAD
 import { resolve } from 'node:path';
-=======
-import { posix } from 'node:path';
->>>>>>> upstream/main
 import { isMainThread } from 'node:worker_threads';
 
 export const ROOTS = ['/opt/dsh/', '/opt/node/', '/opt/dsh-go/'];
@@ -35,11 +31,6 @@ export function createBootCache({ roots = ROOTS, fsImpl = fs } = {}) {
   const logical = fsImpl.realpathSync.bind(fsImpl);
   // "<canonical parent>/<name>" -> its canonical path (key itself unless a link) | {link} | {code, at}
   const components = new Map();
-<<<<<<< HEAD
-=======
-  // Full eligible paths that resolved to an ENOENT/ENOTDIR ancestor miss, for O(1) repeat misses.
-  const missPaths = new Map();
->>>>>>> upstream/main
   const manifests = new Map(); // package.json path -> text
   const inRoots = (p) => roots.some((r) => (p + '/').startsWith(r));
   // Components inside ROOTS, and the directories above them (/opt).
@@ -49,17 +40,8 @@ export function createBootCache({ roots = ROOTS, fsImpl = fs } = {}) {
 
   function real(p) {
     const cached = components.get(p);
-<<<<<<< HEAD
     if (typeof cached === 'string') return cached;
     const parts = resolve(p).split('/');
-=======
-    if (cached !== undefined) {
-      return typeof cached === 'string' ? cached : cached.code !== undefined ? cached : cached.link;
-    }
-    const miss = missPaths.get(p);
-    if (miss !== undefined) return miss;
-    const parts = posix.resolve(p).split('/');
->>>>>>> upstream/main
     const last = parts.length - 1;
     let cur = '';
     for (let i = 1; i <= last; i++) {
@@ -72,14 +54,7 @@ export function createBootCache({ roots = ROOTS, fsImpl = fs } = {}) {
         } catch (error) {
           if (error?.code !== 'ENOENT' && error?.code !== 'ENOTDIR') return PASS;
           hit = { code: error.code, at: key };
-<<<<<<< HEAD
           if (cacheable(cur)) components.set(key, hit);
-=======
-          if (cacheable(cur)) {
-            components.set(key, hit);
-            if (key !== p) missPaths.set(p, hit);
-          }
->>>>>>> upstream/main
           return hit;
         }
         if (st.isSymbolicLink()) {
@@ -95,14 +70,7 @@ export function createBootCache({ roots = ROOTS, fsImpl = fs } = {}) {
         if (cacheable(key)) components.set(key, hit);
       }
       if (typeof hit === 'object') {
-<<<<<<< HEAD
         if (hit.code !== undefined) return hit;
-=======
-        if (hit.code !== undefined) {
-          if (key !== p) missPaths.set(p, hit);
-          return hit;
-        }
->>>>>>> upstream/main
         cur = hit.link;
         continue;
       }
@@ -128,10 +96,6 @@ export function createBootCache({ roots = ROOTS, fsImpl = fs } = {}) {
     },
     clear() {
       components.clear();
-<<<<<<< HEAD
-=======
-      missPaths.clear();
->>>>>>> upstream/main
       manifests.clear();
     },
   };
@@ -200,17 +164,9 @@ export function install({ roots = ROOTS, fsImpl = fs, stdout = process.stdout, m
   }
 
   let timer;
-<<<<<<< HEAD
   function uninstall() {
     if (!active) return;
     active = false;
-=======
-  let tail = '';
-  function uninstall() {
-    if (!active) return;
-    active = false;
-    tail = '';
->>>>>>> upstream/main
     cache.clear();
     clearTimeout(timer);
     if (fsImpl.realpathSync === realpathSync) fsImpl.realpathSync = original.realpathSync;
@@ -223,13 +179,7 @@ export function install({ roots = ROOTS, fsImpl = fs, stdout = process.stdout, m
   function watch(chunk, ...rest) {
     const result = Reflect.apply(original.write, this, [chunk, ...rest]);
     const text = typeof chunk === 'string' ? chunk : ArrayBuffer.isView(chunk) ? Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength).toString() : String(chunk);
-<<<<<<< HEAD
     if (text.includes('?token=')) uninstall();
-=======
-    const window = tail + text;
-    if (window.includes('?token=')) uninstall();
-    else tail = window.slice(-6);
->>>>>>> upstream/main
     return result;
   }
 

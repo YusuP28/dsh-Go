@@ -135,10 +135,6 @@ internal data class ManagedSkillOutcome(val result: String? = null, val reason: 
  */
 internal object ManagedSkillInstaller {
     private const val MARKER = "# dsh-go:managed"
-<<<<<<< HEAD
-=======
-    private const val MAX_LINKS = 40
->>>>>>> upstream/main
     private val frontMatter = Regex("^---\\r?\\n([\\s\\S]*?)\\r?\\n---")
 
     private fun managed(text: String): Boolean = frontMatter.find(text)?.groupValues?.get(1)
@@ -173,13 +169,7 @@ internal object ManagedSkillInstaller {
             // another writer changing symlinks concurrently; rootfs swaps are serialized above.
             if (!dirPath.startsWith(rootPath)) return ManagedSkillOutcome("userOwned")
             for (path in bytes.keys) {
-<<<<<<< HEAD
                 if (!File(dir, path).canonicalFile.toPath().startsWith(dirPath) ||
-=======
-                val file = File(dir, path)
-                if (!file.parentFile!!.canonicalFile.toPath().startsWith(dirPath) ||
-                    (!file.canonicalFile.toPath().startsWith(dirPath) && !l2sFile(root, file)) ||
->>>>>>> upstream/main
                     !File(dir, "$path.dsh-go-tmp").canonicalFile.toPath().startsWith(dirPath)) {
                     return ManagedSkillOutcome("userOwned")
                 }
@@ -222,27 +212,6 @@ internal object ManagedSkillInstaller {
         }
     }
 
-<<<<<<< HEAD
-=======
-    /** A complete PRoot pool chain is readable; publication still replaces the guest name. */
-    private fun l2sFile(root: File, file: File): Boolean {
-        val pool = File(root, "root/.l2s")
-        if (!Files.isDirectory(pool.toPath(), LinkOption.NOFOLLOW_LINKS)) return false
-        val directory = pool.canonicalFile.toPath()
-        if (!directory.startsWith(root.canonicalFile.toPath())) return false
-        var entry = file.toPath()
-        repeat(MAX_LINKS) {
-            if (!Files.isSymbolicLink(entry)) return false
-            val target = entry.resolveSibling(Files.readSymbolicLink(entry))
-            val parent = target.parent?.toFile()?.canonicalFile?.toPath() ?: return false
-            entry = parent.resolve(target.fileName)
-            if (entry.parent != directory) return false
-            if (Files.isRegularFile(entry, LinkOption.NOFOLLOW_LINKS)) return true
-        }
-        return false
-    }
-
->>>>>>> upstream/main
     /** Bounded, strict UTF-8, with the same leading-BOM behavior as Dart File.readAsString. */
     private fun readText(root: File, file: File, limit: Int): String? = try {
         // tawc hard links are unreadable to Android; resolve their bytes only.

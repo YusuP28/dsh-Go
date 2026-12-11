@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // 手机技能 (docs/design/phone-skills.md §6): the skills page, a draft's
-=======
-// 手机技能 (docs/design/phone-control.md): the skills page, a draft's
->>>>>>> upstream/main
 // 收下 / 不要, and the draft card in the chat the task ran in.
 import 'dart:async';
 

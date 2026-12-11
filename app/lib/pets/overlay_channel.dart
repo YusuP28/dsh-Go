@@ -436,15 +436,12 @@ class PetOverlayChannel {
 
 final petOverlayChannelProvider = Provider<PetOverlayChannel>((ref) => PetOverlayChannel());
 
-<<<<<<< HEAD
 /// 「宠物设置」 from the floating pet's menu. Whoever owns navigation listens
 /// and opens `PetSettingsPage`.
 final petOverlaySettingsRequestsProvider = StreamProvider<void>(
   (ref) => ref.watch(petOverlayChannelProvider).settingsRequests,
 );
 
-=======
->>>>>>> upstream/main
 /// The overlay's status and its switches, for the settings group and the
 /// restricted-settings guide.
 final petOverlayProvider = NotifierProvider<PetOverlayController, PetOverlayStatus>(PetOverlayController.new);

@@ -471,7 +471,6 @@ List<TimedChunk> expandCompactStream(Object? records) {
 // Sessions, workspaces, models, credentials
 // =============================================================================
 
-<<<<<<< HEAD
 /// Strategy for combining multiple models in a combo.
 enum ComboStrategy {
   /// Try models in order; on failure, fall back to the next one.
@@ -618,10 +617,6 @@ class ModelSelection {
     required this.model,
     this.reasoningEffort,
   });
-=======
-class ModelSelection {
-  const ModelSelection({required this.provider, required this.model, this.reasoningEffort});
->>>>>>> upstream/main
 
   static ModelSelection? fromJson(Object? json) {
     final map = asMap(json);
@@ -629,15 +624,11 @@ class ModelSelection {
     final provider = asString(map['provider']);
     final model = asString(map['model']);
     if (provider == null || model == null) return null;
-<<<<<<< HEAD
     return ModelSelection(
       provider: provider,
       model: model,
       reasoningEffort: asString(map['reasoningEffort']),
     );
-=======
-    return ModelSelection(provider: provider, model: model, reasoningEffort: asString(map['reasoningEffort']));
->>>>>>> upstream/main
   }
 
   final String provider;
@@ -676,17 +667,11 @@ class ModelDefaultSave {
   final String? code;
 }
 
-<<<<<<< HEAD
 /// Result of a model selection (single model or combo).
 class ModelSelectionResult {
   const ModelSelectionResult({required this.selected, this.defaultSave});
 
   /// The selected model.
-=======
-class ModelSelectionResult {
-  const ModelSelectionResult({required this.selected, this.defaultSave});
-
->>>>>>> upstream/main
   final ModelSelection selected;
 
   /// Null for older hosts that do not acknowledge default persistence.

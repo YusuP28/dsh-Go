@@ -172,10 +172,6 @@ export function usageReceipt(record) {
     input_cache_write: count('cache_creation_input_tokens'), output_tokens: count('output_tokens'),
     stop_reason: record.stopReason, terminal: record.terminal,
     complete: record.complete, http_status: record.httpStatus,
-<<<<<<< HEAD
-=======
-    ...(record.initialProviderRejection ? { initial_provider_rejection: record.initialProviderRejection } : {}),
->>>>>>> upstream/main
     // These are runtime-normalized observations, never provider raw JSON.
     // Retain their own event boundaries; unknown raw components stay null.
     ...record.rawUsageAvailable ? {} : {
@@ -309,10 +305,6 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
         // not send. The phone already reserved before handing this HTTP over.
         record.dispatched = null; record.handoffAtMs = event.atMs;
       } else if (event.type === 'http') record.httpStatus = event.status;
-<<<<<<< HEAD
-=======
-      else if (event.type === 'initial_provider_rejection') record.initialProviderRejection = event.kind;
->>>>>>> upstream/main
       else if (event.type === 'stop') record.stopReason = event.stopReason;
       else if (event.type === 'complete') providerComplete = true;
       else if (event.type === 'usage') {
@@ -384,15 +376,6 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
       else if (finish?.kind === 'error') {
         record.terminal = 'provider_error';
         failureCode = errorCode(finish.failure);
-<<<<<<< HEAD
-=======
-        const rejection = finish.failure?.[Symbol.for('dsh-go.initialAnthropicRejection')];
-        if (rejection === 'rate_limit_error' || rejection === 'overloaded_error') {
-          // The Messages parser verified HTTP 200 and the order of the provider's SSE frames.
-          record.httpStatus = 200;
-          record.initialProviderRejection = rejection;
-        }
->>>>>>> upstream/main
         if (body.kind === 'agent' && failureCode === 'EMPTY_RESPONSE' &&
             finish.failure?.[Symbol.for('dsh-go.emptyResponseCompleted')] === true) emptyResponseCompleted = true;
       }
@@ -408,25 +391,11 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
       // but only while this same owner/model still accepts the attempt.
       const agentEmpty = body.kind === 'agent' && errorCode(error) === 'EMPTY_RESPONSE' &&
         error?.[Symbol.for('dsh-go.emptyResponseCompleted')] === true;
-<<<<<<< HEAD
       if (agentEmpty || body.kind !== 'agent' && providerComplete && ['EMPTY_RESPONSE', 'REFUSAL'].includes(errorCode(error))) {
         try {
           guard();
           if (agentEmpty) emptyResponseCompleted = true;
           else record.complete = true;
-=======
-      const completeProposal = body.kind !== 'agent' && providerComplete && ['EMPTY_RESPONSE', 'REFUSAL'].includes(errorCode(error));
-      const reported = !record.rawUsageAvailable && error?.[Symbol.for('dsh-go.reportedResponseUsage')];
-      if (agentEmpty || completeProposal || reported) {
-        try {
-          guard();
-          if (agentEmpty) emptyResponseCompleted = true;
-          if (completeProposal) record.complete = true;
-          if (reported) {
-            record.normalizedUsage.push(reported);
-            emit({ type: 'runtime-usage', semantics: 'runtime-normalized', usage: reported });
-          }
->>>>>>> upstream/main
         } catch (stale) { error = stale; }
       }
       // An adapter may wrap cancellation in its own error. Preserve a model change observed by this Host.

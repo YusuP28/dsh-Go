@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // A tavern character's Live2D model (docs/design/roleplay-ui.md §4: a
-=======
-// A tavern character's Live2D model (docs/design/roleplay.md: a
->>>>>>> upstream/main
 // character with a Live2D pack is drawn with it, on the companion's stage).
 // One pack per character, kept the way the companion room keeps hers
 // (CompanionPackStore), and drawn by her stage without the room around it

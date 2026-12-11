@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // SPDX-FileCopyrightText: 2026 CikeSeven
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
@@ -438,6 +437,3 @@ double contrastRatio(Color a, Color b) {
   final lo = la > lb ? lb : la;
   return (hi + 0.05) / (lo + 0.05);
 }
-=======
-export '../../themes/palette.dart';
->>>>>>> upstream/main

@@ -16,10 +16,7 @@ library;
 export 'src/agents_api.dart';
 export 'src/carrier.dart';
 export 'src/client_inventory_api.dart';
-<<<<<<< HEAD
 export 'src/combos_api.dart';
-=======
->>>>>>> upstream/main
 export 'src/companion_api.dart';
 export 'src/companion_auxiliary_api.dart';
 export 'src/companion_public_lookup_api.dart';

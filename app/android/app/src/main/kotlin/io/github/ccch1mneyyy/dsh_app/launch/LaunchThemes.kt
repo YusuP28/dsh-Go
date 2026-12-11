@@ -5,22 +5,11 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
-<<<<<<< HEAD
-=======
-import android.os.Handler
-import android.os.Looper
->>>>>>> upstream/main
 import android.util.Log
 import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.icons.LauncherIconPlugin
 import io.github.ccch1mneyyy.dsh_app.icons.LauncherIcons
 import org.json.JSONObject
-<<<<<<< HEAD
-=======
-import java.lang.ref.WeakReference
-import java.util.concurrent.atomic.AtomicInteger
-import kotlin.concurrent.thread
->>>>>>> upstream/main
 
 /**
  * Which theme the system's launch window is drawn from, so that it never shows an icon other than
@@ -134,25 +123,11 @@ internal object LaunchThemeSync {
     fun dark(context: Context) =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
-<<<<<<< HEAD
     /** Brings the next launches' splash theme in line with the icon and launch screen now. Main thread. */
     fun sync(activity: Activity) {
         if (Build.VERSION.SDK_INT < 33) return
         try {
             val want = LaunchThemes.next(custom(activity), dark(activity)) { LauncherIconPlugin.current(activity) }
-=======
-    private val main by lazy { Handler(Looper.getMainLooper()) }
-    private val syncGen = AtomicInteger(0)
-
-    /** Brings the next launches' splash theme in line with the icon and launch screen now. Main thread. */
-    fun sync(activity: Activity, preReadVariant: String? = null) {
-        if (Build.VERSION.SDK_INT < 33) return
-        syncGen.incrementAndGet()
-        try {
-            val want = LaunchThemes.next(custom(activity), dark(activity)) {
-                preReadVariant ?: LauncherIconPlugin.current(activity)
-            }
->>>>>>> upstream/main
             val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (prefs.getString(KEY_APPLIED, null) == want) return
             activity.splashScreen.setSplashScreenTheme(styleOf(want))
@@ -164,43 +139,6 @@ internal object LaunchThemeSync {
         }
     }
 
-<<<<<<< HEAD
-=======
-    /** Computes the desired splash theme off the main thread and only hops back when a change is needed. */
-    fun syncAsync(activity: Activity, preReadVariant: String? = null) {
-        if (Build.VERSION.SDK_INT < 33) return
-        val gen = syncGen.incrementAndGet()
-        val app = activity.applicationContext
-        val isDark = dark(activity)
-        val ref = WeakReference(activity)
-        thread(name = "dsh-launch-theme-sync", isDaemon = true) {
-            try {
-                val want = LaunchThemes.next(custom(app), isDark) {
-                    preReadVariant ?: LauncherIconPlugin.current(app)
-                }
-                val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                if (gen != syncGen.get() || prefs.getString(KEY_APPLIED, null) == want) return@thread
-                val style = styleOf(want)
-                main.post {
-                    if (gen != syncGen.get()) return@post
-                    val host = ref.get() ?: return@post
-                    if (host.isFinishing || host.isDestroyed) return@post
-                    try {
-                        host.splashScreen.setSplashScreenTheme(style)
-                        prefs.edit().putString(KEY_APPLIED, want).apply()
-                    } catch (e: Exception) {
-                        Log.w(TAG, "splash theme: ${e.javaClass.simpleName}")
-                        prefs.edit().remove(KEY_APPLIED).apply()
-                    }
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "splash theme: ${e.javaClass.simpleName}")
-                app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_APPLIED).apply()
-            }
-        }
-    }
-
->>>>>>> upstream/main
     private fun styleOf(name: String): Int = when (name) {
         LaunchThemes.WHITE -> R.style.LaunchTheme_White
         LaunchThemes.BLACK -> R.style.LaunchTheme_Black

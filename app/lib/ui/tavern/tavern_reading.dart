@@ -82,16 +82,11 @@ class TavernReading extends ConsumerWidget {
     );
     return TavernInkScope(
       ink: ink,
-<<<<<<< HEAD
       child: MarkdownPatterns(
         patterns: _inkPatterns,
         // Drawn afresh in other colours: the text keeps the spans it made.
         child: KeyedSubtree(key: ValueKey((palette, st, theme.brightness, accent)), child: read),
       ),
-=======
-      // The inline pattern watches the ink scope when it builds its spans.
-      child: MarkdownPatterns(patterns: _inkPatterns, child: read),
->>>>>>> upstream/main
     );
   }
 }

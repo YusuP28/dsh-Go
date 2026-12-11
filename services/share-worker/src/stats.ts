@@ -1,9 +1,5 @@
 // Counting downloads and update checks without keeping anyone's IP
-<<<<<<< HEAD
 // (docs/design/share-links.md §15). Everything goes to Workers Analytics
-=======
-// (docs/design/sharing.md). Everything goes to Workers Analytics
->>>>>>> upstream/main
 // Engine; it is read only through scripts/stats.sh with an API token, never
 // through a public endpoint.
 //
@@ -81,17 +77,6 @@ interface Salt {
   salt: string;
 }
 
-<<<<<<< HEAD
-=======
-// An older deployment sees no `day` on the marker and can immediately mint
-// its own current-day salt after rollback.
-type StoredSalt = Salt | { minDay: string };
-
-function saltDay(stored: StoredSalt): string {
-  return 'minDay' in stored ? stored.minDay : stored.day;
-}
-
->>>>>>> upstream/main
 /** One object (named "salt") holds today's random salt; an alarm deletes it
  *  once the day is over, so yesterday's codes can't be recomputed. */
 export class StatsSalt {
@@ -103,15 +88,8 @@ export class StatsSalt {
     // The saved day and its expiry must agree even when storage I/O crosses midnight.
     const now = this.now();
     const day = statsDay(now);
-<<<<<<< HEAD
     let stored = await this.state.storage.get<Salt>('salt');
     if (!stored || stored.day !== day) {
-=======
-    let stored = await this.state.storage.get<StoredSalt>('salt');
-    const floor = stored && saltDay(stored);
-    const active = stored && 'salt' in stored;
-    if (!floor || floor < day || (floor === day && !active)) {
->>>>>>> upstream/main
       stored = { day, salt: base64url(crypto.getRandomValues(new Uint8Array(32))) };
       await this.state.storage.put('salt', stored);
       await this.state.storage.setAlarm(nextDayStart(now));
@@ -120,23 +98,12 @@ export class StatsSalt {
   }
 
   async alarm(): Promise<void> {
-<<<<<<< HEAD
     const stored = await this.state.storage.get<Salt>('salt');
     if (stored && stored.day === statsDay(this.now())) {
       await this.state.storage.setAlarm(nextDayStart(this.now()));
       return;
     }
     await this.state.storage.deleteAll();
-=======
-    const stored = await this.state.storage.get<StoredSalt>('salt');
-    if (!stored) return;
-    const day = statsDay(this.now());
-    if (saltDay(stored) >= day) {
-      if ('salt' in stored) await this.state.storage.setAlarm(Date.parse(stored.day) + DAY_MS - OFFSET_MS);
-      return;
-    }
-    await this.state.storage.put('salt', { minDay: day });
->>>>>>> upstream/main
   }
 }
 

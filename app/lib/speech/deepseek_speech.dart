@@ -260,10 +260,6 @@ class BridgeDeepSeekSpeech implements DeepSeekSpeech {
   BridgeDeepSeekSpeech(this._connection, this.route);
 
   final DshConnection _connection;
-<<<<<<< HEAD
-=======
-  final _ttsAbort = DshHttpAbort();
->>>>>>> upstream/main
   @override
   final DeepSeekSpeechRoute route;
   bool _closed = false;
@@ -272,28 +268,12 @@ class BridgeDeepSeekSpeech implements DeepSeekSpeech {
 
   @override
   Stream<Uint8List> synthesize(String text, {String voice = 'stella'}) async* {
-<<<<<<< HEAD
     final DshHttpResponse response;
     try {
       response = await _connection.postJson('$_bridge/tts', {
         'text': text,
         'voice': deepSeekVoices.contains(voice) ? voice : deepSeekVoices.first,
       }, timeout: const Duration(seconds: 60));
-=======
-    if (_closed) return;
-    final DshHttpResponse response;
-    try {
-      response = await _connection.postBytes(
-        '$_bridge/tts',
-        utf8.encode(jsonEncode({'text': text, 'voice': deepSeekVoices.contains(voice) ? voice : deepSeekVoices.first})),
-        contentType: 'application/json',
-        timeout: const Duration(seconds: 60),
-        abort: _ttsAbort,
-      );
-    } on DshClosedException {
-      if (_closed) return;
-      rethrow;
->>>>>>> upstream/main
     } on DshTransportException catch (error) {
       if (_closed) return;
       throw DeepSeekSpeechError(DeepSeekSpeechFailure.network, error.message);
@@ -334,14 +314,7 @@ class BridgeDeepSeekSpeech implements DeepSeekSpeech {
   }
 
   @override
-<<<<<<< HEAD
   void close() => _closed = true;
-=======
-  void close() {
-    _closed = true;
-    _ttsAbort.abort();
-  }
->>>>>>> upstream/main
 }
 
 /// What the bridge says it can pay with, read once per engine connection
@@ -358,11 +331,7 @@ _BridgeProbe? _probe;
 /// Forget what the bridge said (after signing in or out).
 void invalidateDeepSeekSpeech() => _probe = null;
 
-<<<<<<< HEAD
 Future<DeepSeekSpeechRoute?> _bridgeRoute(DshClient client) async {
-=======
-Future<DeepSeekSpeechRoute?> _bridgeRoute(DshClient client, {DshHttpAbort? abort}) async {
->>>>>>> upstream/main
   final cached = _probe;
   if (cached != null &&
       identical(cached.client, client) &&
@@ -373,18 +342,11 @@ Future<DeepSeekSpeechRoute?> _bridgeRoute(DshClient client, {DshHttpAbort? abort
   DeepSeekSpeechRoute? route;
   if (carrier is DshHttpCarrier) {
     try {
-<<<<<<< HEAD
       final response = await carrier.connection.getBounded(
         _bridge,
         maxBytes: 4096,
         timeout: const Duration(seconds: 4),
       );
-=======
-      const timeout = Duration(seconds: 4);
-      final response = abort == null
-          ? await carrier.connection.getBounded(_bridge, maxBytes: 4096, timeout: timeout)
-          : await carrier.connection.getBoundedCancellable(_bridge, abort: abort, maxBytes: 4096, timeout: timeout);
->>>>>>> upstream/main
       if (response.statusCode == 200) {
         final json = jsonDecode(utf8.decode(response.body));
         route = switch (json is Map ? json['credential'] : null) {
@@ -397,10 +359,6 @@ Future<DeepSeekSpeechRoute?> _bridgeRoute(DshClient client, {DshHttpAbort? abort
       // An engine without the speech routes (older bridge), or not reachable now.
     }
   }
-<<<<<<< HEAD
-=======
-  if (abort?.isAborted == true) return null;
->>>>>>> upstream/main
   _probe = _BridgeProbe(client, route, DateTime.now());
   return route;
 }
@@ -409,13 +367,6 @@ Future<DeepSeekSpeechRoute?> _bridgeRoute(DshClient client, {DshHttpAbort? abort
 /// (through the engine), else the API key in 设置, else the host's own key.
 typedef DeepSeekSpeechResolver = Future<DeepSeekSpeech?> Function();
 
-<<<<<<< HEAD
-=======
-/// The production resolver can retire its own credential probe. Existing
-/// callers that supply a plain resolver may still complete after a stop.
-typedef CancellableDeepSeekSpeechResolver = Future<DeepSeekSpeech?> Function({DshHttpAbort? abort});
-
->>>>>>> upstream/main
 /// The account was turned away by the speech endpoints (signed out, or they
 /// take only a platform API key): from then on, while the app runs, speech
 /// goes straight to the API key in 设置.
@@ -489,16 +440,9 @@ class AccountThenKeySpeech implements DeepSeekSpeech {
 final deepSeekSpeechHttpProvider = Provider<http.Client Function()>((ref) => http.Client.new);
 
 final deepSeekSpeechProvider = Provider<DeepSeekSpeechResolver>((ref) {
-<<<<<<< HEAD
   return () async {
     final client = ref.read(activeConnectionProvider).value?.client;
     final bridge = client == null ? null : await _bridgeRoute(client);
-=======
-  return ({DshHttpAbort? abort}) async {
-    final client = ref.read(activeConnectionProvider).value?.client;
-    final bridge = client == null ? null : await _bridgeRoute(client, abort: abort);
-    if (abort?.isAborted == true) return null;
->>>>>>> upstream/main
     final carrier = client?.carrier;
     final key = ref.read(settingsProvider).apiKey.trim();
     DeepSeekSpeech direct() => DirectDeepSeekSpeech(key, client: ref.read(deepSeekSpeechHttpProvider));

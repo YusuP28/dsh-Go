@@ -1,16 +1,10 @@
 // 创意工坊: pets and companions other people made (发现), what came from
 // there onto this phone (已安装), and what this person sent in (我的投稿).
 //
-<<<<<<< HEAD
 // A list page with a detail sheet, like the plugin market
 // (docs/design/page-design.md §1 C, §3 插件). Every state it shows comes from
 // lib/state/workshop_*.dart; nothing here decides what may be installed,
 // removed or sent (docs/design/workshop-app.md).
-=======
-// A list page with a detail sheet, like the plugin market. Every state it shows
-// comes from lib/state/workshop_*.dart; nothing here decides what may be
-// installed, removed or sent (docs/design/workshop.md).
->>>>>>> upstream/main
 
 import 'dart:async';
 
@@ -18,10 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-<<<<<<< HEAD
-=======
-import '../../state/market_stats.dart';
->>>>>>> upstream/main
 import '../../state/workshop_catalog_state.dart';
 import '../../state/workshop_dependencies.dart';
 import '../../state/workshop_installed_state.dart';
@@ -62,10 +52,6 @@ class _WorkshopScreenState extends ConsumerState<WorkshopScreen> {
       // asks the tab on screen to read again.
       switch (_tab) {
         case WorkshopTab.browse:
-<<<<<<< HEAD
-=======
-          ref.invalidate(marketStatsProvider);
->>>>>>> upstream/main
           await ref.read(workshopCatalogProvider.notifier).refresh();
         case WorkshopTab.installed:
           // The result on screen when the pull began; one that arrives during
@@ -84,10 +70,6 @@ class _WorkshopScreenState extends ConsumerState<WorkshopScreen> {
             ref.read(workshopInstalledProvider.notifier).acknowledgeRemoval();
           }
         case WorkshopTab.mine:
-<<<<<<< HEAD
-=======
-          ref.invalidate(marketStatsProvider);
->>>>>>> upstream/main
           await refreshWorkshopMine(ref);
       }
     } finally {

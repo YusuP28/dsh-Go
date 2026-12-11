@@ -6,10 +6,6 @@
 // or drop one and leave it in the index, and this fails.
 
 import 'package:dsh_app/l10n/l10n.dart';
-<<<<<<< HEAD
-=======
-import 'package:dsh_app/runtime/runtime_bridge.dart';
->>>>>>> upstream/main
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/account_state.dart';
 import 'package:dsh_app/state/balance_state.dart';
@@ -30,10 +26,7 @@ import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
 import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/background_guide_page.dart';
-<<<<<<< HEAD
 import 'package:dsh_app/ui/settings/github_page.dart';
-=======
->>>>>>> upstream/main
 import 'package:dsh_app/ui/settings/notification_settings.dart';
 import 'package:dsh_app/ui/settings/interface_page.dart';
 import 'package:dsh_app/ui/settings/performance_page.dart';
@@ -60,22 +53,8 @@ import '../../shell/golden_harness.dart';
 /// Rows that carry no spot on purpose, by page: a choice in a list (the
 /// list's spot covers it) or a row that only shows for a moment.
 final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
-<<<<<<< HEAD
   // The author's profiles are links, not settings to look up.
   SettingsPageId.about: [(_) => AppInfo.author, (l) => l.hubAboutBilibili, (l) => l.hubAboutX, (l) => l.hubAboutGithub],
-=======
-  // 鲸屿 opens a 3D keepsake, not a setting to look up.
-  SettingsPageId.hub: [(l) => l.whaleIslandSettingsEntryTitle],
-  // The author's profiles are links, not settings to look up.
-  SettingsPageId.about: [
-    (l) => l.whaleIslandSettingsEntryTitle,
-    (_) => AppInfo.author,
-    (l) => l.hubAboutWebsite,
-    (l) => l.hubAboutBilibili,
-    (l) => l.hubAboutX,
-    (l) => l.hubAboutGithub,
-  ],
->>>>>>> upstream/main
   SettingsPageId.performance: [
     (l) => l.performanceAuto,
     (l) => l.performanceFull,
@@ -101,10 +80,6 @@ const _sections = {
   'wallpaper',
   'permission-current',
   'permission-default',
-<<<<<<< HEAD
-=======
-  'slim-mode',
->>>>>>> upstream/main
   'ui-mode',
   'quick-panel',
   'table-tint',
@@ -263,7 +238,6 @@ void main() {
     await _check(tester, SettingsPageId.about, () => _app(tester, const AboutPage(), _running()));
   });
 
-<<<<<<< HEAD
   testWidgets('GitHub', (tester) async {
     await _check(
       tester,
@@ -274,8 +248,6 @@ void main() {
     );
   });
 
-=======
->>>>>>> upstream/main
   testWidgets('主题', (tester) async {
     await _check(tester, SettingsPageId.appearance, () => _app(tester, const AppearancePage(), _running()));
   });
@@ -296,11 +268,7 @@ void main() {
       SettingsPageId.performance,
       () => _app(tester, const PerformancePage(), _running()),
       // Only with animations on, which tests run without.
-<<<<<<< HEAD
       absent: {'fluid-motion'},
-=======
-      absent: {'fluid-motion', 'progressive-blur', 'text-shimmer', 'text-scramble', 'dynamic-toolbar'},
->>>>>>> upstream/main
     );
   });
 
@@ -317,29 +285,7 @@ void main() {
   });
 
   testWidgets('本机引擎', (tester) async {
-<<<<<<< HEAD
     await _check(tester, SettingsPageId.engine, () => _app(tester, const EngineScreen(), _running()));
-=======
-    final androidRunning = RuntimeStatus(
-      phase: runningStatus.phase,
-      abi: runningStatus.abi,
-      bundledVersion: runningStatus.bundledVersion,
-      installedVersion: runningStatus.installedVersion,
-      dshVersion: runningStatus.dshVersion,
-      nodeVersion: runningStatus.nodeVersion,
-      baseUrl: runningStatus.baseUrl,
-      token: runningStatus.token,
-      safShareAvailable: true,
-    );
-    await _check(
-      tester,
-      SettingsPageId.engine,
-      () => _app(tester, const EngineScreen(), [
-        localRuntimeProvider.overrideWith(() => FakeRuntime(LocalRuntimeState(loaded: true, status: androidRunning))),
-        settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
-      ]),
-    );
->>>>>>> upstream/main
   });
 
   testWidgets('手机操控', (tester) async {

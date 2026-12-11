@@ -51,24 +51,6 @@ object RestrictedSettings {
         }
     }
 
-<<<<<<< HEAD
-=======
-    @Volatile private var packageSourceRead = false
-    @Volatile private var cachedPackageSource: Int? = null
-
-    private fun readPackageSource(context: Context): Int? {
-        if (!packageSourceRead) {
-            cachedPackageSource = try {
-                context.packageManager.getInstallSourceInfo(context.packageName).packageSource
-            } catch (_: Exception) {
-                null
-            }
-            packageSourceRead = true
-        }
-        return cachedPackageSource
-    }
-
->>>>>>> upstream/main
     /** This app's state now: [GUARDED], [ACKNOWLEDGED], [CLEAR], or null when it can't be told. */
     fun read(context: Context): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return CLEAR
@@ -79,15 +61,11 @@ object RestrictedSettings {
             // Unknown op string on this ROM, or the read was refused.
             return null
         }
-<<<<<<< HEAD
         val source = try {
             context.packageManager.getInstallSourceInfo(context.packageName).packageSource
         } catch (_: Exception) {
             null
         }
-=======
-        val source = if (mode == AppOpsManager.MODE_DEFAULT) readPackageSource(context) else null
->>>>>>> upstream/main
         return state(Build.VERSION.SDK_INT, mode, source)
     }
 }

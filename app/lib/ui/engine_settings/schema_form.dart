@@ -18,10 +18,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'sequence_field.dart';
 
 import '../../l10n/l10n.dart';
-<<<<<<< HEAD
-=======
-import '../../state/engine_settings/schema_sections.dart' show SchemaFieldSpec, SchemaFormSection;
->>>>>>> upstream/main
 import '../../state/engine_settings_state.dart';
 import '../../state/settings_state.dart';
 import '../account/account_page.dart';
@@ -40,7 +36,6 @@ import 'field_sheets.dart';
 import 'schema_fields.dart';
 import 'bitset_field.dart';
 
-<<<<<<< HEAD
 export 'schema_fields.dart' show FieldCopy, FieldUnit;
 
 /// One field placed on a page.
@@ -69,12 +64,6 @@ class SchemaFieldSpec {
   String get key => path.isEmpty ? ns : path.last;
 }
 
-=======
-export '../../state/engine_settings/schema_sections.dart'
-    show SchemaFieldSpec, SchemaFormSection, hasFormFields, schemaSections;
-export 'schema_fields.dart' show FieldCopy, FieldUnit;
-
->>>>>>> upstream/main
 /// The tag a user-set field carries.
 FieldBadge get modifiedBadge => FieldBadge(appL10n.engineFieldModified);
 
@@ -608,7 +597,6 @@ class SecretFieldTile extends ConsumerWidget {
 
 /// A titled group of fields (or of ready-made rows).
 @immutable
-<<<<<<< HEAD
 class SchemaFormSection {
   const SchemaFormSection({this.title, this.fields = const [], this.children, this.footer});
 
@@ -717,8 +705,6 @@ List<SchemaFormSection> schemaSections(
   return sections;
 }
 
-=======
->>>>>>> upstream/main
 /// One unsupported item still leaves the rest of the native form available:
 /// its title over 「在网页版编辑此项」 (wrapping, never cut), the
 /// open-external glyph where a chevron would be, the row opening the item on
@@ -737,15 +723,12 @@ class SchemaUnsupportedField extends ConsumerWidget {
   );
 }
 
-<<<<<<< HEAD
 /// Whether a namespace has anything a form would show. A web fallback row
 /// alone is not a native form: such a namespace stays with the plugin's
 /// island or web page (#44), and fallback rows only fill gaps beside fields.
 bool hasFormFields(SettingsNamespaceView view) =>
     schemaSections(view).any((s) => s.fields.any((f) => f.fallbackNode == null));
 
-=======
->>>>>>> upstream/main
 /// [sections] as settings groups. With [settings], fields the engine does not
 /// serve (or would not show) are left out, and so are groups left empty.
 List<Widget> schemaFormGroups(List<SchemaFormSection> sections, {EngineSettings? settings}) {

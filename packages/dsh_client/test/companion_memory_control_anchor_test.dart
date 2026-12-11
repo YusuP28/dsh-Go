@@ -206,11 +206,7 @@ void main() {
       isNot(contains('control_anchors')),
     );
     reopen();
-<<<<<<< HEAD
     expect(database.select('PRAGMA user_version').single['user_version'], 24);
-=======
-    expect(database.select('PRAGMA user_version').single['user_version'], 25);
->>>>>>> upstream/main
     expect(store.cards(), [
       for (final card in before) {...card, 'cleanup_history_complete': 0},
     ]);
@@ -228,11 +224,7 @@ void main() {
     store.editMessage(id: 'old', expectedSourceRev: 1, text: '我周六复诊。');
     restoreOldMemorySchema(database, 8); // Real old schema has already lost the sole keyword.
     reopen();
-<<<<<<< HEAD
     expect(database.select('PRAGMA user_version').single['user_version'], 24);
-=======
-    expect(database.select('PRAGMA user_version').single['user_version'], 25);
->>>>>>> upstream/main
     expect(database.select('SELECT mode FROM memory_topics WHERE id=?', [topic]).single['mode'], 'never');
     expect(anchors(topic), isEmpty);
     expect(store.cards(), isEmpty);

@@ -25,11 +25,7 @@ import 'phone_skill_chat.dart';
 import 'phone_skill_detail_page.dart';
 import 'phone_widgets.dart';
 
-<<<<<<< HEAD
 /// 手机技能 (docs/design/phone-skills.md §6.2): 「从做过的事里学」, the skills
-=======
-/// 手机技能 (docs/design/phone-control.md): 「从做过的事里学」, the skills
->>>>>>> upstream/main
 /// DSH learned (each can be turned off, opened, edited) and the drafts waiting
 /// for the person.
 class PhoneSkillsPage extends ConsumerStatefulWidget {

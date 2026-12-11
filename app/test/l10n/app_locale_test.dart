@@ -14,10 +14,7 @@ void main() {
     test('a fixed choice wins over the system', () {
       expect(AppLocale.resolve(AppLocale.en, const [Locale('zh', 'CN')]), AppLocale.en);
       expect(AppLocale.resolve(AppLocale.zhCN, const [Locale('en', 'US')]), AppLocale.zhCN);
-<<<<<<< HEAD
       expect(AppLocale.resolve(AppLocale.id, const [Locale('zh', 'CN')]), AppLocale.id);
-=======
->>>>>>> upstream/main
     });
 
     test('any Chinese system language is Chinese', () {
@@ -30,7 +27,6 @@ void main() {
       }
     });
 
-<<<<<<< HEAD
     test('an Indonesian system language is Indonesian', () {
       for (final l in const [Locale('id'), Locale('id', 'ID')]) {
         expect(AppLocale.resolve(null, [l]), AppLocale.id, reason: '$l');
@@ -43,13 +39,6 @@ void main() {
       expect(AppLocale.resolve(null, const [Locale('fr'), Locale('en')]), AppLocale.en);
       expect(AppLocale.resolve(null, const [Locale('ja')]), AppLocale.en);
       expect(AppLocale.resolve(null, const []), AppLocale.id);
-=======
-    test('the first Chinese or English system language decides; others are English', () {
-      expect(AppLocale.resolve(null, const [Locale('ja'), Locale('zh')]), AppLocale.zhCN);
-      expect(AppLocale.resolve(null, const [Locale('fr'), Locale('en')]), AppLocale.en);
-      expect(AppLocale.resolve(null, const [Locale('ja')]), AppLocale.en);
-      expect(AppLocale.resolve(null, const []), AppLocale.zhCN);
->>>>>>> upstream/main
     });
   });
 
@@ -60,13 +49,10 @@ void main() {
     expect(appL10n.commonItemCount(1), '1 item');
     expect(appL10n.commonItemCount(3), '3 items');
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), 'Mar 5');
-<<<<<<< HEAD
     AppLocale.use(AppLocale.id);
     expect(AppLocale.current, AppLocale.id);
     expect(appL10n.commonCancel, 'Batal');
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), '5 Mar');
-=======
->>>>>>> upstream/main
     AppLocale.use(const Locale('zh'));
     expect(AppLocale.current, AppLocale.zhCN);
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), '3月5日');

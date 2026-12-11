@@ -1,10 +1,6 @@
 {
   "name": "@xmanrui/dsh-im",
-<<<<<<< HEAD
   "version": "5.8.0",
-=======
-  "version": "5.12.0",
->>>>>>> upstream/main
   "title": {
     "zh": "消息渠道",
     "en": "Messaging"
@@ -14,18 +10,5 @@
     "en": "Connect messaging channels to DSH"
   },
   "category": "communication",
-<<<<<<< HEAD
-=======
-  "tags": [
-    "im"
-  ],
-  "keywords": [
-    "飞书",
-    "微信",
-    "QQ",
-    "机器人",
-    "bot"
-  ],
->>>>>>> upstream/main
   "screenshots": []
 }

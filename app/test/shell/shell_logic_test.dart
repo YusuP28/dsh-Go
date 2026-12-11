@@ -41,13 +41,8 @@ RuntimeStatus _status(RuntimePhase phase, {String? installed, String bundled = _
 void main() {
   group('initialOnboardingStep', () {
     const fresh = OnboardingPrefs(loaded: true);
-<<<<<<< HEAD
     const seen = OnboardingPrefs(loaded: true, welcomeSeen: true);
     const skipped = OnboardingPrefs(loaded: true, welcomeSeen: true, keySkipped: true);
-=======
-    const seen = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true);
-    const skipped = OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, keySkipped: true);
->>>>>>> upstream/main
 
     test('fresh install starts at the welcome page', () {
       expect(
@@ -67,20 +62,12 @@ void main() {
       );
     });
 
-<<<<<<< HEAD
     test('an app upgrade with an older rootfs goes straight to setup', () {
-=======
-    test('an app upgrade with an older rootfs goes straight to setup after channels notice', () {
->>>>>>> upstream/main
       expect(
         initialOnboardingStep(
           status: _status(RuntimePhase.notInstalled, installed: 'r0-old'),
           hasApiKey: true,
-<<<<<<< HEAD
           prefs: fresh,
-=======
-          prefs: seen,
->>>>>>> upstream/main
         ),
         OnboardingStep.runtime,
       );
@@ -132,11 +119,7 @@ void main() {
         initialOnboardingStep(
           status: _status(RuntimePhase.running, installed: _v),
           hasApiKey: true,
-<<<<<<< HEAD
           prefs: fresh,
-=======
-          prefs: seen,
->>>>>>> upstream/main
         ),
         isNull,
       );
@@ -144,11 +127,7 @@ void main() {
         initialOnboardingStep(
           status: _status(RuntimePhase.error, installed: _v),
           hasApiKey: true,
-<<<<<<< HEAD
           prefs: fresh,
-=======
-          prefs: seen,
->>>>>>> upstream/main
         ),
         isNull,
       );

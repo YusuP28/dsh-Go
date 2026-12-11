@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // The official plugin market (docs/design/plugin-market.md): the sidecar read
-=======
-// The official plugin market (docs/design/plugin-seams.md): the sidecar read
->>>>>>> upstream/main
 // leniently, the official entry winning over dshfind's, the three sections,
 // risk tags and the confirm before a risky install, the integrity check, the
 // minimum app version, 有更新 and withdrawn versions, and 提交插件. Fixtures
@@ -319,19 +315,10 @@ void main() {
     final page = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
     final sheetList = find.descendant(of: find.byType(MarketPluginSheet), matching: find.byType(Scrollable)).first;
 
-<<<<<<< HEAD
     testWidgets('three sections; cards carry the section and the risk', (tester) async {
       await pumpScreen(tester);
       for (final title in ['官方', '适配 DSH Go', '全部']) {
         expect(find.widgetWithText(Semantics, title), findsWidgets, reason: title);
-=======
-    testWidgets('official market view: scope chips, all entries, badges and risk colours', (tester) async {
-      await pumpScreen(tester);
-      expect(find.text('DSH Go 市场'), findsOneWidget);
-      expect(find.text('社区目录'), findsOneWidget);
-      for (final label in ['全部', '官方', '适配 DSH Go']) {
-        expect(find.widgetWithText(ChoiceChip, label), findsOneWidget, reason: label);
->>>>>>> upstream/main
       }
       expect(inCard('生图生视频', '官方'), findsOneWidget);
       expect(inCard('生图生视频', '中风险'), findsNothing, reason: 'low risk shows no tag');
@@ -349,37 +336,16 @@ void main() {
 
       expect(fill('中风险'), colors.warningContainer);
       expect(fill('高风险'), colors.dangerContainer);
-<<<<<<< HEAD
       // dshfind's list follows under 全部, the official entry in place of its own.
       await tester.scrollUntilVisible(find.widgetWithText(MarketCard, '危险命令审批'), 200, scrollable: page);
       expect(inCard('危险命令审批', '更新'), findsOneWidget);
     });
 
     testWidgets('searching hides an official section with nothing to show', (tester) async {
-=======
-      // Non-adapted official-listed packages also appear under DSH Go 市场 「全部」.
-      await tester.scrollUntilVisible(find.widgetWithText(MarketCard, '危险命令审批'), 200, scrollable: page);
-      expect(inCard('危险命令审批', '更新'), findsOneWidget);
-      // Scope chips narrow to 官方 / 适配 DSH Go.
-      await tester.drag(page, const Offset(0, 600));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ChoiceChip, '官方'));
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(MarketCard, '生图生视频'), findsOneWidget);
-      expect(find.widgetWithText(MarketCard, '天气'), findsNothing);
-      await tester.tap(find.widgetWithText(ChoiceChip, '适配 DSH Go'));
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(MarketCard, '天气'), findsOneWidget);
-      expect(find.widgetWithText(MarketCard, '生图生视频'), findsNothing);
-    });
-
-    testWidgets('searching narrows the official market view', (tester) async {
->>>>>>> upstream/main
       await pumpScreen(tester);
       await tester.enterText(find.byType(TextField), '天气');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
-<<<<<<< HEAD
       expect(find.text('官方'), findsNothing);
       expect(find.text('适配 DSH Go'), findsWidgets);
       expect(card('天气'), findsOneWidget);
@@ -392,21 +358,6 @@ void main() {
     });
 
     testWidgets('unreachable: the official sections say so with 重试, 全部 works', (tester) async {
-=======
-      expect(find.widgetWithText(MarketCard, '生图生视频'), findsNothing);
-      expect(card('天气'), findsOneWidget);
-    });
-
-    testWidgets('not published yet (404): official view shows empty state, community view works', (tester) async {
-      await pumpScreen(tester, official: () async => emptyOfficialMarket);
-      expect(find.text('官方目录暂时没有插件'), findsOneWidget);
-      await tester.tap(find.text('社区目录'));
-      await tester.pumpAndSettle();
-      expect(card('novel-writer'), findsOneWidget);
-    });
-
-    testWidgets('unreachable: official view shows retry, community view still works', (tester) async {
->>>>>>> upstream/main
       var attempts = 0;
       await pumpScreen(
         tester,
@@ -415,19 +366,9 @@ void main() {
           return officialFixtureMarket();
         },
       );
-<<<<<<< HEAD
       expect(find.text('官方目录没打开'), findsNWidgets(2));
       expect(card('novel-writer'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, '重试').first);
-=======
-      expect(find.text('官方目录没打开'), findsOneWidget);
-      await tester.tap(find.text('社区目录'));
-      await tester.pumpAndSettle();
-      expect(card('novel-writer'), findsOneWidget);
-      await tester.tap(find.text('DSH Go 市场'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(OutlinedButton, '重试'));
->>>>>>> upstream/main
       await tester.pumpAndSettle();
       expect(card('生图生视频'), findsOneWidget);
     });

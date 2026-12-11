@@ -1,14 +1,8 @@
-<<<<<<< HEAD
 // 书签 (docs/design/roleplay-roadmap.md P1, 分支树和书签): lines of a chat you
 // want to find again, kept on this phone per chat. Going to one switches to
 // its branch and scrolls there (tavern_jump.dart).
 
 import 'dart:async';
-=======
-// 书签: lines of a chat you want to find again, kept on this phone per chat. Going to one switches to
-// its branch and scrolls there (tavern_jump.dart).
-
->>>>>>> upstream/main
 import 'dart:convert';
 
 import 'package:dsh_tavern/dsh_tavern.dart';
@@ -73,17 +67,12 @@ class TavernBookmarks extends Notifier<List<TavernBookmark>> {
   TavernBookmarks(this.chatId);
 
   final String chatId;
-<<<<<<< HEAD
   var _changed = false;
-=======
-  Future<void>? _loading;
->>>>>>> upstream/main
 
   String get _key => 'tavern.bookmarks.$chatId';
 
   @override
   List<TavernBookmark> build() {
-<<<<<<< HEAD
     unawaited(_load());
     return const [];
   }
@@ -95,39 +84,12 @@ class TavernBookmarks extends Notifier<List<TavernBookmark>> {
       final list = jsonDecode(stored);
       state = [for (final item in list is List ? list : const []) ?TavernBookmark.fromJson(item)];
     } catch (_) {}
-=======
-    _loading = _load(ref);
-    return const [];
-  }
-
-  Future<void> _load(Ref owner) async {
-    try {
-      final stored = (await SharedPreferences.getInstance()).getString(_key);
-      if (stored == null || !owner.mounted) return;
-      final list = jsonDecode(stored);
-      state = [for (final item in list is List ? list : const []) ?TavernBookmark.fromJson(item)];
-    } catch (_) {
-    } finally {
-      if (owner.mounted) _loading = null;
-    }
->>>>>>> upstream/main
   }
 
   bool has(String nodeId) => state.any((b) => b.nodeId == nodeId);
 
   /// Marks [m], or takes its mark off; true when it is now marked.
-<<<<<<< HEAD
   Future<bool> toggle(TavernMessage m) async {
-=======
-  /// A cold edit whose provider was disposed before loading is dropped.
-  Future<bool> toggle(TavernMessage m) async {
-    final loading = _loading;
-    if (loading != null) {
-      final owner = ref;
-      await loading;
-      if (!owner.mounted) return false;
-    }
->>>>>>> upstream/main
     final marked = !has(m.nodeId);
     await _set([
       if (marked) TavernBookmark.of(m),
@@ -137,7 +99,6 @@ class TavernBookmarks extends Notifier<List<TavernBookmark>> {
     return marked;
   }
 
-<<<<<<< HEAD
   Future<void> remove(String nodeId) => _set([
     for (final b in state)
       if (b.nodeId != nodeId) b,
@@ -145,22 +106,6 @@ class TavernBookmarks extends Notifier<List<TavernBookmark>> {
 
   Future<void> _set(List<TavernBookmark> marks) async {
     _changed = true;
-=======
-  Future<void> remove(String nodeId) async {
-    final loading = _loading;
-    if (loading != null) {
-      final owner = ref;
-      await loading;
-      if (!owner.mounted) return;
-    }
-    await _set([
-      for (final b in state)
-        if (b.nodeId != nodeId) b,
-    ]);
-  }
-
-  Future<void> _set(List<TavernBookmark> marks) async {
->>>>>>> upstream/main
     state = marks;
     try {
       final prefs = await SharedPreferences.getInstance();

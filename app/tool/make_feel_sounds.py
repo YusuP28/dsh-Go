@@ -452,17 +452,6 @@ SOUNDS = {
     "settle": settle,
 }
 
-<<<<<<< HEAD
-=======
-def sound_digest(data: bytes) -> str:
-    """FNV-1a over length and every 61st byte — matches Feel._digest in lib/feel/feel.dart."""
-    h = 0x811C9DC5 ^ len(data)
-    for i in range(0, len(data), 61):
-        h = ((h ^ data[i]) * 0x01000193) & 0xFFFFFFFF
-    return f"{h:x}"
-
-
->>>>>>> upstream/main
 if __name__ == "__main__":
     for old in OUT.glob("*.wav"):
         if old.stem not in SOUNDS:
@@ -470,9 +459,4 @@ if __name__ == "__main__":
     for name, make in SOUNDS.items():
         RNG = np.random.default_rng([20261130, zlib.crc32(name.encode())])
         write(name, make())
-<<<<<<< HEAD
         print(name)
-=======
-        digest = sound_digest((OUT / f"{name}.wav").read_bytes())
-        print(f"{name}: {digest}")
->>>>>>> upstream/main

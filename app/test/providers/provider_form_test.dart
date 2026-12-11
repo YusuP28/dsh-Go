@@ -148,7 +148,6 @@ Future<void> _manualModel(WidgetTester tester) async {
   await settle(tester);
 }
 
-<<<<<<< HEAD
 Finder get _presetField => find.descendant(
   of: find.byKey(const ValueKey('provider-preset')),
   matching: find.byType(TextField),
@@ -165,8 +164,6 @@ Future<void> _pickPreset(WidgetTester tester, String label) async {
 
 String _textOf(WidgetTester tester, Finder field) => tester.widget<TextField>(field).controller!.text;
 
-=======
->>>>>>> upstream/main
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
   testWidgets('late discovery preserves an endpoint edited while loading', (tester) async {
@@ -669,11 +666,7 @@ void main() {
       final backend = FakeProviderBackend();
       await _open(tester, backend);
       for (final id in ['qwen3-coder', 'qwen3-coder']) {
-<<<<<<< HEAD
         await _tapVisible(tester, find.text('手动添加'));
-=======
-        await tester.tap(find.text('手动添加'));
->>>>>>> upstream/main
         await settle(tester);
         await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), id);
         await tester.tap(find.widgetWithText(FilledButton, '添加'));
@@ -993,7 +986,6 @@ void main() {
       expect(find.text('m0'), findsNothing);
     });
   });
-<<<<<<< HEAD
 
   testWidgets('preset fills name and base URL but keeps the typed key', (tester) async {
     final backend = FakeProviderBackend();
@@ -1067,6 +1059,4 @@ void main() {
     expect(find.byKey(const ValueKey('provider-preset')), findsNothing);
     expect(_textOf(tester, _field('Base URL')), 'https://gw.example.com/v1');
   });
-=======
->>>>>>> upstream/main
 }

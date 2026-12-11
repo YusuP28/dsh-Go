@@ -117,13 +117,8 @@ List<PromptSegment> _mergeMessages(
         !(separateLast && index == input.length - 1) &&
         merged.last.message['role'] == message['role'] &&
         presetTruthy(text) &&
-<<<<<<< HEAD
         // W11 owner correction: ST 1.19 merges only content here and loses
         // later tool calls. Preserve their message boundary and call metadata.
-=======
-        // Unlike ST 1.19 (which merges only content and drops later tool calls),
-        // preserve the message boundary and tool_calls metadata.
->>>>>>> upstream/main
         !(tools && message['tool_calls'] is List && (message['tool_calls']! as List).isNotEmpty) &&
         message['role'] != 'tool') {
       final previous = merged.removeLast();

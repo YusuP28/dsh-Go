@@ -8,10 +8,6 @@ import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.nio.ByteBuffer
-<<<<<<< HEAD
-=======
-import java.nio.channels.FileChannel
->>>>>>> upstream/main
 import java.util.zip.GZIPInputStream
 import org.tukaani.xz.XZInputStream
 
@@ -24,10 +20,6 @@ import org.tukaani.xz.XZInputStream
  */
 class TarExtractor(
     private val root: File,
-<<<<<<< HEAD
-=======
-    private val cleanTarget: Boolean = false,
->>>>>>> upstream/main
     private val onProgress: (compressedRead: Long) -> Unit,
 ) {
     private class CountingStream(input: InputStream, private val onRead: (Long) -> Unit) : FilterInputStream(input) {
@@ -53,21 +45,8 @@ class TarExtractor(
     }
 
     private val rootCanonical: String = root.canonicalPath
-<<<<<<< HEAD
     private val deferredDirModes = ArrayList<Pair<File, Int>>()
     private val copyBuffer = ByteArray(1 shl 16)
-=======
-    private val effectiveCleanTarget: Boolean = cleanTarget && (root.list()?.isEmpty() == true)
-    private val deferredDirModes = ArrayList<Pair<File, Int>>()
-    private val copyBuffer = ByteArray(1 shl 16)
-    // Maps parent path -> verified canonical parent path under rootCanonical; cleared on symlink creation.
-    private val verifiedDirs = HashMap<String, String>()
-    private val createdDirs = HashSet<String>()
-    // Canonical target keys already populated in an empty target; avoids ~30k ENOENT Os.lstat throws.
-    private val seenTargets = HashSet<String>()
-
-    private data class Resolved(val file: File, val canonicalKey: String)
->>>>>>> upstream/main
 
     fun extract(raw: InputStream, fileName: String) {
         val counting = CountingStream(raw.buffered(1 shl 16), onProgress)
@@ -80,13 +59,7 @@ class TarExtractor(
     }
 
     fun extractDecoded(decoded: InputStream) {
-<<<<<<< HEAD
         decoded.buffered(1 shl 16).use {
-=======
-        // ParallelXZInputStream already copies directly from its decoded block array; avoid double buffering.
-        val stream = if (decoded is ParallelXZInputStream) decoded else decoded.buffered(1 shl 16)
-        stream.use {
->>>>>>> upstream/main
             readArchive(it)
             // Consume the tar's trailing padding so the whole compressed asset is read
             // (callers may be hashing the raw stream).
@@ -127,7 +100,6 @@ class TarExtractor(
             val link = paxLink ?: longLink ?: cString(header, 157, 100)
             longName = null; longLink = null; paxPath = null; paxLink = null; paxSize = null
             val mode = parseNumber(header, 100, 8).toInt() and 0xFFF
-<<<<<<< HEAD
             val target = resolve(name)
             if (target == null) {
                 skip(input, padded(size))
@@ -147,44 +119,14 @@ class TarExtractor(
                     val source = resolve(link)
                     target.parentFile?.mkdirs()
                     deleteIfExists(target)
-=======
-            val resolved = resolve(name)
-            if (resolved == null) {
-                skip(input, padded(size))
-                continue
-            }
-            val target = resolved.file
-            when (type) {
-                '5' -> {
-                    ensureDir(target)
-                    deferredDirModes += target to (if (mode == 0) 0x1ED else mode) // 0755
-                }
-                '2' -> {
-                    ensureDir(target.parentFile)
-                    deleteIfExists(resolved)
-                    // Any new symlink can redirect later lookups; force canonicalPath re-verification.
-                    verifiedDirs.clear()
-                    createdDirs.clear()
-                    Os.symlink(link, target.path)
-                }
-                '1' -> {
-                    val source = resolve(link)?.file
-                    ensureDir(target.parentFile)
-                    deleteIfExists(resolved)
->>>>>>> upstream/main
                     if (source != null && source.isFile) {
                         FileInputStream(source).use { src -> FileOutputStream(target).use { src.copyTo(it, 1 shl 16) } }
                         chmod(target, mode)
                     }
                 }
                 '0', '\u0000', '7' -> {
-<<<<<<< HEAD
                     target.parentFile?.mkdirs()
                     deleteIfExists(target)
-=======
-                    ensureDir(target.parentFile)
-                    deleteIfExists(resolved)
->>>>>>> upstream/main
                     FileOutputStream(target).use { out -> copyExactly(input, out, size) }
                     skip(input, padded(size) - size)
                     chmod(target, if (mode == 0) 0x1A4 else mode) // 0644
@@ -198,7 +140,6 @@ class TarExtractor(
     }
 
     /** Maps an archive path to a file under [root]; rejects paths escaping it. */
-<<<<<<< HEAD
     private fun resolve(name: String): File? {
         val clean = name.trimStart('/').removePrefix("./").trimEnd('/')
         if (clean.isEmpty() || clean == ".") return null
@@ -209,47 +150,6 @@ class TarExtractor(
     }
 
     private fun deleteIfExists(file: File) {
-=======
-    private fun resolve(name: String): Resolved? {
-        val clean = name.trimStart('/').removePrefix("./").trimEnd('/')
-        if (clean.isEmpty() || clean == ".") return null
-        val file = File(root, clean)
-        val leaf = file.name
-        if (leaf.isEmpty() || leaf == "." || leaf == "..") return null
-        val parent = file.parentFile ?: return null
-        val cacheable = !clean.contains("..") && !clean.contains("/./") && !clean.startsWith("./")
-        val rootPrefix = "$rootCanonical${File.separator}"
-        val parentCanonical = if (cacheable) {
-            verifiedDirs[parent.path] ?: run {
-                val resolved = parent.canonicalPath
-                if (resolved != rootCanonical && !resolved.startsWith(rootPrefix)) return null
-                verifiedDirs[parent.path] = resolved
-                resolved
-            }
-        } else {
-            val resolved = parent.canonicalPath
-            if (resolved != rootCanonical && !resolved.startsWith(rootPrefix)) return null
-            resolved
-        }
-        return Resolved(file, "$parentCanonical${File.separator}$leaf")
-    }
-
-    private fun ensureDir(dir: File?) {
-        if (dir == null) return
-        if (!createdDirs.add(dir.path)) return
-        dir.mkdirs()
-        if (effectiveCleanTarget) {
-            var cur: File? = File(dir.canonicalPath)
-            while (cur != null && cur.path != rootCanonical && seenTargets.add(cur.path)) {
-                cur = cur.parentFile
-            }
-        }
-    }
-
-    private fun deleteIfExists(resolved: Resolved) {
-        if (effectiveCleanTarget && seenTargets.add(resolved.canonicalKey)) return
-        val file = resolved.file
->>>>>>> upstream/main
         try {
             Os.lstat(file.path)
             if (file.isDirectory && !isSymlink(file)) file.deleteRecursively() else file.delete()
@@ -322,14 +222,8 @@ class TarExtractor(
     /** Writes [size] bytes; file-aligned 4 KiB runs of zeros (the blanked DWARF in node and ORT) become holes. */
     private fun copyExactly(input: InputStream, out: FileOutputStream, size: Long) {
         val buf = copyBuffer
-<<<<<<< HEAD
         val channel = out.channel
         var left = size
-=======
-        var channel: FileChannel? = null
-        var left = size
-        var trailingHole = false
->>>>>>> upstream/main
         while (left > 0) {
             val len = minOf(buf.size.toLong(), left).toInt()
             if (!readFully(input, buf, len)) throw IOException("truncated tar entry")
@@ -338,7 +232,6 @@ class TarExtractor(
             while (block + PAGE <= len) {
                 if (zeros(buf, block)) {
                     if (block > written) out.write(buf, written, block - written)
-<<<<<<< HEAD
                     channel.position(channel.position() + PAGE)
                     written = block + PAGE
                 }
@@ -348,25 +241,6 @@ class TarExtractor(
             left -= len
         }
         if (channel.size() < size) channel.write(ByteBuffer.wrap(ByteArray(1)), size - 1) // trailing hole
-=======
-                    val ch = channel ?: out.channel.also { channel = it }
-                    ch.position(ch.position() + PAGE)
-                    written = block + PAGE
-                    trailingHole = true
-                }
-                block += PAGE
-            }
-            if (len > written) {
-                out.write(buf, written, len - written)
-                trailingHole = false
-            }
-            left -= len
-        }
-        if (trailingHole) {
-            val ch = channel!!
-            if (ch.size() < size) ch.write(ByteBuffer.wrap(ByteArray(1)), size - 1) // trailing hole
-        }
->>>>>>> upstream/main
     }
 
     private fun zeros(buf: ByteArray, from: Int): Boolean {

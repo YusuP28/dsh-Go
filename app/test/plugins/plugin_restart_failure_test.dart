@@ -101,11 +101,6 @@ Future<RestartBridge> installAndOfferRestart(
     ),
   );
   await tester.pumpAndSettle();
-<<<<<<< HEAD
-=======
-  await tester.tap(find.text('社区目录'));
-  await tester.pumpAndSettle();
->>>>>>> upstream/main
   final container = ProviderScope.containerOf(tester.element(find.byType(PluginsScreen)));
   expect(container.read(localRuntimeProvider).status.phase, RuntimePhase.running);
   final card = find.widgetWithText(MarketCard, 'novel-writer');

@@ -23,10 +23,7 @@
   "searchKwSystemAccess": "permissions,grant,overlay,display over other apps,accessibility,background pop-ups,microphone,file access,notification permission,restricted settings",
   "searchKwDiagnostics": "logs,troubleshoot,report,bug,errors",
   "searchKwModels": "model providers,providers,provider,switch model,OpenRouter,ChatGPT,Claude",
-<<<<<<< HEAD
   "searchKwModelCombos": "model combo,combo,fallback,free models,rate limit",
-=======
->>>>>>> upstream/main
   "searchKwEngineParams": "engine settings,advanced,parameters,subagent,commands",
   "searchKwSubagent": "subagent settings,depth,concurrency,subtasks",
   "searchKwAgentLoop": "loop,parallel,tool calls",
@@ -35,10 +32,7 @@
   "searchKwGeneral": "general,web settings",
   "searchKwPluginInventory": "inventory,installed plugins,bundles",
   "searchKwPlugins": "extensions,market,install,marketplace",
-<<<<<<< HEAD
   "searchKwGithub": "github,git,repo,repository,clone,push,pull request,pr,gh,account",
-=======
->>>>>>> upstream/main
   "searchKwAllFeatures": "features,catalog,everything",
   "searchKwAccount": "account,balance,top up,sign in,sign out,api key,usage,DeepSeek",
   "searchKwRemote": "remote,ssh,computer,server,DSH Remote,connect",
@@ -77,10 +71,6 @@
   "searchKwBlur": "blur,glass,frosted",
   "searchKwAnimations": "animation,motion,reduce motion",
   "searchKwFluidMotion": "fluid,spring,bounce,glow,smooth",
-<<<<<<< HEAD
-=======
-  "searchKwMotionDetails": "motion details,progressive blur,shimmer,scramble,toolbar",
->>>>>>> upstream/main
   "searchKwNotifyEnabled": "notifications on,turn off notifications",
   "searchKwNotifyDone": "reply done,finished",
   "searchKwNotifyFailed": "error,failed,stopped",
@@ -99,12 +89,6 @@
   "searchKwEngineReset": "reset,wipe,restore",
   "searchKwEngineUninstall": "uninstall,remove,free space",
   "searchKwWorkspaceRecovery": "workspace,index,recovery,rescue,missing chats,chats won't open",
-<<<<<<< HEAD
-=======
-  "searchKwWorkspaceShare": "workspace sharing,SAF,DocumentsProvider,folder,MT Manager,external access",
-  "searchKwRootMaintenance": "rootfs,maintenance mode,repair,libc,SAF,lock startup,chroot",
-  "searchKwOpenDocumentsUi": "file manager,mount,SAF,Material Files,MT Manager,DocumentsUI",
->>>>>>> upstream/main
   "searchKwAddProvider": "add model,new provider,custom model,base url",
   "searchKwSubagentDepth": "depth,levels",
   "searchKwParallelCalls": "parallel,concurrent calls",
@@ -142,11 +126,5 @@
   "searchKwWebBusySend": "send,queue,while AI works",
   "searchKwPluginsMarket": "plugin market,install plugins,marketplace",
   "searchKwUsageStats": "statistics,stats,usage data,analytics,telemetry,anonymous,privacy,data",
-<<<<<<< HEAD
   "searchKwQuickPanel": "swipe,left swipe,shortcuts,gesture,quick panel,quick access"
-=======
-  "searchKwQuickPanel": "swipe,left swipe,shortcuts,gesture,quick panel,quick access",
-  "searchNeedsSlimShown": "Put away in Simple mode",
-  "searchKwSlimMode": "simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum"
->>>>>>> upstream/main
 }

@@ -29,16 +29,7 @@ class _WorkspaceRecoverySettingsState extends ConsumerState<WorkspaceRecoverySet
     final runtime = ref.watch(localRuntimeProvider);
     final status = runtime.status;
     final l10n = context.l10n;
-<<<<<<< HEAD
     final enabled = runtime.loaded && !status.phase.isBusy && status.phase != RuntimePhase.notInstalled && !_busy;
-=======
-    final enabled =
-        runtime.loaded &&
-        !status.phase.isBusy &&
-        status.phase != RuntimePhase.notInstalled &&
-        !status.rootMaintenanceEnabled &&
-        !_busy;
->>>>>>> upstream/main
     final active = status.workspaceRecovery;
     return SettingsSection(
       title: l10n.workspaceRecoveryTitle,
@@ -61,10 +52,6 @@ class _WorkspaceRecoverySettingsState extends ConsumerState<WorkspaceRecoverySet
                 PlatformException(code: 'runtime_not_stopped_after_recovery') =>
                   l10n.workspaceRecoveryRestartIncomplete,
                 PlatformException(code: 'workspace_recovery_save_failed') => l10n.workspaceRecoverySaveFailed,
-<<<<<<< HEAD
-=======
-                PlatformException(code: 'root_maintenance_active') => l10n.fileSharingEngineLocked,
->>>>>>> upstream/main
                 _ => l10n.workspaceRecoveryFailed,
               },
               key: const ValueKey('workspace-recovery-error'),
@@ -84,28 +71,12 @@ class _WorkspaceRecoverySettingsState extends ConsumerState<WorkspaceRecoverySet
       if (next != host) owned = false;
     });
     final runtimes = container.listen(
-<<<<<<< HEAD
       localRuntimeProvider.select((s) => (s.status.installedVersion, s.status.workspaceRecovery, s.status.phase)),
-=======
-      localRuntimeProvider.select(
-        (s) => (
-          s.status.installedVersion,
-          s.status.workspaceRecovery,
-          s.status.phase,
-          s.status.rootMaintenanceEnabled,
-        ),
-      ),
->>>>>>> upstream/main
       (_, next) {
         if (next.$1 != initial.installedVersion ||
             next.$2 != initial.workspaceRecovery ||
             next.$3 == RuntimePhase.installing ||
-<<<<<<< HEAD
             next.$3 == RuntimePhase.notInstalled) {
-=======
-            next.$3 == RuntimePhase.notInstalled ||
-            next.$4) {
->>>>>>> upstream/main
           owned = false;
         }
       },

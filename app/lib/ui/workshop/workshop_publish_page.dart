@@ -1,14 +1,8 @@
 // 投稿: send one of your own pixel pets, or the companion you have now, to
-<<<<<<< HEAD
 // the workshop for review (docs/design/workshop-app.md「投稿与凭据」).
 //
 // A form page (docs/design/page-design.md §1 D) that is a different step
 // depending on what the state layer says, in this order:
-=======
-// the workshop for review (docs/design/workshop.md).
-//
-// A form page that is a different step depending on what the state layer says, in this order:
->>>>>>> upstream/main
 //
 //   the workshop is not taking submissions → sign in with GitHub →
 //   the credential disclosure → is there an unfinished submission? →

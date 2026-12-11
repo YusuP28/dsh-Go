@@ -18,16 +18,9 @@ import '../state/chat_state.dart';
 import '../state/connection_state.dart';
 import '../state/hosts_state.dart';
 import '../state/notify_state.dart' show FlagController, appForegroundProvider, chatOnScreenProvider;
-<<<<<<< HEAD
 import '../state/run_pulse.dart';
 import '../state/session_attention_state.dart';
 import '../ui/chat/run_info.dart';
-=======
-import '../state/run_activity.dart';
-import '../state/run_pulse.dart';
-import '../state/session_attention_state.dart';
-import '../state/slim_mode_state.dart';
->>>>>>> upstream/main
 import 'overlay_channel.dart' show petOverlayChannelProvider;
 import 'pet_mood.dart';
 import 'pet_overlay_actions.dart';
@@ -139,15 +132,8 @@ class UserPetsController extends AsyncNotifier<List<PetPack>> {
 
 final userPetsProvider = AsyncNotifierProvider<UserPetsController, List<PetPack>>(UserPetsController.new);
 
-<<<<<<< HEAD
 /// The chosen pack; null for none (or while it loads, or when it is broken).
 final currentPetPackProvider = Provider<PetPack?>((ref) {
-=======
-/// The chosen pack; null for none (or while it loads, or when it is broken,
-/// or put away by 精简模式).
-final currentPetPackProvider = Provider<PetPack?>((ref) {
-  if (!ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.pets)))) return null;
->>>>>>> upstream/main
   final id = ref.watch(petPrefsProvider.select((p) => p.packId));
   if (id == noPetId) return null;
   return ref.watch(petPackProvider(id)).value;

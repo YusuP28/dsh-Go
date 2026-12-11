@@ -188,22 +188,12 @@ class NoConnection extends LocalConnectionController {
 
 class FakeOnboardingPrefs extends OnboardingPrefsController {
   @override
-<<<<<<< HEAD
   OnboardingPrefs build() => const OnboardingPrefs(loaded: true, welcomeSeen: true);
-=======
-  OnboardingPrefs build() => const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true);
->>>>>>> upstream/main
 
   @override
   Future<void> markWelcomeSeen() async => state = state.copyWith(welcomeSeen: true);
 
   @override
-<<<<<<< HEAD
-=======
-  Future<void> markOfficialChannelsSeen() async => state = state.copyWith(officialChannelsSeen: true);
-
-  @override
->>>>>>> upstream/main
   Future<void> setKeySkipped(bool skipped) async => state = state.copyWith(keySkipped: skipped);
 }
 

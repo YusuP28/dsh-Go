@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 // Slash commands in the composer (docs/design/roleplay-roadmap.md P2, 斜杠命令):
 // the few of SillyTavern's that map onto what the engine already does. A line
-=======
-// Slash commands in the composer: the few of SillyTavern's that map onto what the engine already does. A line
->>>>>>> upstream/main
 // that is no known command goes as written.
 
 enum TavernSlash {

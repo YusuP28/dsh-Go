@@ -33,18 +33,10 @@ class TavernBookmarksPage extends ConsumerWidget {
     final l10n = context.l10n;
     final container = ProviderScope.containerOf(context, listen: false);
     final messenger = ScaffoldMessenger.maybeOf(context);
-<<<<<<< HEAD
     final page = Navigator.of(context);
     try {
       await container.read(tavernProvider).selectSibling(chatId, mark.nodeId);
     } on Object catch (error) {
-=======
-    final page = ModalRoute.of(context);
-    try {
-      await container.read(tavernProvider).selectSibling(chatId, mark.nodeId);
-    } on Object catch (error) {
-      if (page?.isCurrent != true) return;
->>>>>>> upstream/main
       if (error case TavernModelException(kind: TavernFailure.busy, detail: 'backup_capture_in_progress')) {
         messenger?.showBriefNotice(l10n.tavernBackingUp);
         return;
@@ -53,16 +45,9 @@ class TavernBookmarksPage extends ConsumerWidget {
       await container.read(tavernBookmarksProvider(chatId).notifier).remove(mark.nodeId);
       return;
     }
-<<<<<<< HEAD
     Feel.tick();
     container.read(tavernJumpProvider(chatId).notifier).go(mark.nodeId);
     if (page.mounted) page.pop();
-=======
-    if (page == null || !page.isCurrent) return;
-    Feel.tick();
-    container.read(tavernJumpProvider(chatId).notifier).go(mark.nodeId);
-    page.navigator!.pop();
->>>>>>> upstream/main
   }
 
   @override

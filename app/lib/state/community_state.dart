@@ -5,7 +5,6 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-<<<<<<< HEAD
 import '../update/update_http.dart';
 import 'app_info.dart';
 
@@ -13,14 +12,6 @@ import 'app_info.dart';
 /// news, curated by the maintainers in `community.json` at the root of the
 /// project repository (docs/design/community.md). Nothing here is
 /// written by users and nothing is uploaded.
-=======
-import '../update/update_config.dart' show updateRepo;
-import '../update/update_http.dart';
-
-/// The 社区 hub's content: picked plugins, prompt ideas, group links and
-/// news, curated by the maintainers in `community.json` at the root of the
-/// project repository. Nothing here is written by users and nothing is uploaded.
->>>>>>> upstream/main
 ///
 /// Offline-safe: the copy bundled in `assets/community/community.json` is
 /// there from the first launch, the last good download is cached, and a
@@ -47,15 +38,9 @@ const _feedDefine = String.fromEnvironment('DSH_COMMUNITY_FEED');
 /// reachable where GitHub is not).
 List<CommunitySource> defaultCommunitySources() => [
   if (_feedDefine.isNotEmpty) ?_selfHosted(_feedDefine),
-<<<<<<< HEAD
   CommunitySource('github', Uri.parse('https://raw.githubusercontent.com/${AppInfo.projectRepo}/main/community.json')),
   CommunitySource('jsdelivr', Uri.parse('https://cdn.jsdelivr.net/gh/${AppInfo.projectRepo}@main/community.json')),
   CommunitySource('fastly', Uri.parse('https://fastly.jsdelivr.net/gh/${AppInfo.projectRepo}@main/community.json')),
-=======
-  CommunitySource('github', Uri.parse('https://raw.githubusercontent.com/$updateRepo/main/community.json')),
-  CommunitySource('jsdelivr', Uri.parse('https://cdn.jsdelivr.net/gh/$updateRepo@main/community.json')),
-  CommunitySource('fastly', Uri.parse('https://fastly.jsdelivr.net/gh/$updateRepo@main/community.json')),
->>>>>>> upstream/main
 ];
 
 CommunitySource? _selfHosted(String url) => switch (Uri.tryParse(url)) {

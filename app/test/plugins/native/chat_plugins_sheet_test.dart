@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // The chat page's 「插件」 sheet (docs/design/plugin-ui-v3.md §3.4): the
-=======
-// The chat page's 「插件」 sheet (docs/design/plugin-seams.md): the
->>>>>>> upstream/main
 // entry is the last capsule above the composer (outside the eight), there
 // only while the conversation has native chat.panel panels or web plugins'
 // chat-page parts. Native panels come first, by plugin name; the web parts

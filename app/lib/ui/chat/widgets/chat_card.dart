@@ -1,11 +1,6 @@
 // One shell for every card in the message stream (approval, question, changed
-<<<<<<< HEAD
 // files, delivered files), so they read as one family
 // (docs/design/page-design.md §4: card radius 20, no rules between rows, 4-grid).
-=======
-// files, delivered files), so they read as one family (card radius 20, no
-// rules between rows, 4-grid).
->>>>>>> upstream/main
 
 import 'package:flutter/material.dart';
 

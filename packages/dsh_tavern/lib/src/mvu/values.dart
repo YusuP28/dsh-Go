@@ -90,7 +90,6 @@ String _mvuString(Object? value) {
 }
 
 String _mvuJsonText(Object? value) {
-<<<<<<< HEAD
   if (value is num) {
     return _mvuNumberString(value);
   }
@@ -104,45 +103,6 @@ String _mvuJsonText(Object? value) {
   return jsonEncode(value);
 }
 
-=======
-  if (value is! List<Object?> && value is! MvuJson) {
-    return _mvuJsonScalar(value);
-  }
-  final output = StringBuffer();
-  void write(Object? item) {
-    if (item is List<Object?>) {
-      output.write('[');
-      var separator = '';
-      for (final element in item) {
-        output.write(separator);
-        write(element);
-        separator = ',';
-      }
-      output.write(']');
-    } else if (item is MvuJson) {
-      output.write('{');
-      var separator = '';
-      for (final key in _mvuKeys(item)) {
-        output
-          ..write(separator)
-          ..write(jsonEncode(key))
-          ..write(':');
-        write(item[key]);
-        separator = ',';
-      }
-      output.write('}');
-    } else {
-      output.write(_mvuJsonScalar(item));
-    }
-  }
-
-  write(value);
-  return output.toString();
-}
-
-String _mvuJsonScalar(Object? value) => value is num ? _mvuNumberString(value) : jsonEncode(value);
-
->>>>>>> upstream/main
 final _mvuBasedNumber = RegExp(r'^0([xbo])([0-9a-f]+)$', caseSensitive: false);
 final _mvuDecimalNumber = RegExp(r'^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$');
 

@@ -9,10 +9,6 @@ import 'package:dsh_app/workshop/workshop_models.dart';
 import 'package:dsh_app/workshop/workshop_receipt.dart';
 import 'package:dsh_app/workshop/workshop_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-<<<<<<< HEAD
-=======
-import 'package:flutter_riverpod/misc.dart' show Override;
->>>>>>> upstream/main
 import 'package:flutter_test/flutter_test.dart';
 
 final stateOrigin = Uri.parse('https://workshop.example');
@@ -163,12 +159,7 @@ ProviderContainer stateContainer({required StatePackages packages, required List
   bool configured = true, WorkshopPackageChanged? changed,
   Future<StateClient> Function(StateSource)? loadClient,
   Future<WorkshopPackages> Function()? loadPackages,
-<<<<<<< HEAD
   Future<WorkshopRepository> Function(StateSource)? loadRepository}) => ProviderContainer(overrides: [
-=======
-  Future<WorkshopRepository> Function(StateSource)? loadRepository,
-  List<Override> extraOverrides = const []}) => ProviderContainer(overrides: [
->>>>>>> upstream/main
     _sourcesProvider.overrideWithValue(sources),
     workshopClientProvider.overrideWith((ref) async {
       final source = ref.watch(_sourcesProvider)[ref.watch(stateSourceIndexProvider)];
@@ -185,10 +176,6 @@ ProviderContainer stateContainer({required StatePackages packages, required List
     workshopPackagesProvider.overrideWith((ref) async => loadPackages == null ? packages : await loadPackages()),
     workshopAppVersionProvider.overrideWithValue('2.0.0'),
     workshopPackageChangedProvider.overrideWithValue(changed ?? (item, {required removed}) async {}),
-<<<<<<< HEAD
-=======
-    ...extraOverrides,
->>>>>>> upstream/main
   ]);
 
 /// Install observers before releasing a gate, including during failed asserts.

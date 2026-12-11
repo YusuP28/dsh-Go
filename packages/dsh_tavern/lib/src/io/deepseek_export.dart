@@ -76,11 +76,7 @@ class DeepSeekSession {
   final String title;
   final List<DeepSeekMessage> messages;
 
-<<<<<<< HEAD
   /// Where the branch last on screen ends; null in an empty conversation.
-=======
-  /// The last retained message on the selected branch, or null if it has none.
->>>>>>> upstream/main
   final int? currentId;
 
   /// The branch last on screen, oldest first.
@@ -258,12 +254,7 @@ DeepSeekSession? _read(String id, ArchiveFile entry) {
       return byDepth != 0 ? byDepth : a.compareTo(b);
     });
   var current = json['current_message_id'];
-<<<<<<< HEAD
   if (current is! int || !raw.containsKey(current)) {
-=======
-  final needsFallback = current is! int || !raw.containsKey(current);
-  if (needsFallback) {
->>>>>>> upstream/main
     current = raw.keys.fold<int?>(null, (latest, id) => latest == null || id > latest ? id : latest);
   }
   if (current is int && !kept.containsKey(current)) current = keptAbove(current);
@@ -284,13 +275,7 @@ DeepSeekSession? _read(String id, ArchiveFile entry) {
           status: kept[id]!.status,
         ),
     ],
-<<<<<<< HEAD
     currentId: current is int ? current : (order.isEmpty ? null : order.last),
-=======
-    // A known selection can have no retained ancestor. Keep its path empty
-    // even when another branch contains messages.
-    currentId: current is int ? current : (needsFallback && order.isNotEmpty ? order.last : null),
->>>>>>> upstream/main
   );
 }
 

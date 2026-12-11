@@ -348,7 +348,6 @@ class CompanionReminderLedgerTest : AndroidTestCase() {
         assertEquals(1L, f.count("task_id='m'"))
     }
 
-<<<<<<< HEAD
     fun testVersion24OpensTheExistingReminderWithoutChangingItsState() {
         f.revision(1)
         f.sql.version = 24
@@ -357,28 +356,12 @@ class CompanionReminderLedgerTest : AndroidTestCase() {
         assertEquals(24, f.sql.version)
         assertEquals(0L, f.count("1=1"))
         assertEquals(0, f.effects.registered.size)
-=======
-    fun testSupportedVersionsOpenTheExistingReminderWithoutChangingItsState() {
-        f.revision(1)
-        for (version in listOf(24, 25)) {
-            f.sql.version = version
-            val opened = checkNotNull(f.probe())
-            assertEquals("queued", opened.state)
-            assertEquals(version, f.sql.version)
-            assertEquals(0L, f.count("1=1"))
-            assertEquals(0, f.effects.registered.size)
-        }
->>>>>>> upstream/main
     }
 
     fun testSchemaGateStillRejectsUnmigratedAndUnknownFutureStores() {
         f.revision(1)
         try {
-<<<<<<< HEAD
             for (version in listOf(10, 25)) {
-=======
-            for (version in listOf(10, 26)) {
->>>>>>> upstream/main
                 f.sql.version = version
                 try { f.probe(); fail("Unsupported version $version was opened") }
                 catch (_: IllegalStateException) { }

@@ -1,9 +1,5 @@
 // Where a build can be downloaded from, and which of those a visitor gets
-<<<<<<< HEAD
 // first (docs/design/share-links.md §14「下载线路」):
-=======
-// first (docs/design/sharing.md):
->>>>>>> upstream/main
 //
 //   cn      the Hong Kong bucket (CN_BASE_URL), fast from mainland China
 //   global  Cloudflare, fast everywhere else: the public bucket at DL_BASE_URL

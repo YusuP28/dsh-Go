@@ -101,13 +101,7 @@ export function createCompanionRoutes({ send, store = createCompanionStore(), si
     return promptContext.usageSnapshot(Object.fromEntries(names.map(name => [name, params.get(name)])));
   }
   async function promptRoute(req, kind) {
-<<<<<<< HEAD
     const restoringModel = kind === 'restore-model', bindingPhone = kind === 'phone-memory/bind';
-=======
-    const restoringModel = kind === 'restore-model';
-    const bindingPhone = kind === 'phone-memory/bind';
-    const rebindingPhone = kind === 'phone-memory/rebind';
->>>>>>> upstream/main
     const connection = ctx?.get('connection');
     if (!promptContext || typeof connection?.admit !== 'function') {
       throw new CompanionError(503, 'unavailable', 'Companion prompt context is unavailable');
@@ -116,11 +110,7 @@ export function createCompanionRoutes({ send, store = createCompanionStore(), si
     if (admission?.peer?.principal?.kind !== 'owner') {
       throw new CompanionError(admission?.rejection ?? 403, 'forbidden', 'Companion prompt context requires the host owner');
     }
-<<<<<<< HEAD
     if (req.method !== 'POST' && (req.method !== 'GET' || restoringModel || bindingPhone)) {
-=======
-    if (req.method !== 'POST' && (req.method !== 'GET' || restoringModel || bindingPhone || rebindingPhone)) {
->>>>>>> upstream/main
       throw new CompanionError(405, 'invalid-request', 'Use GET or POST');
     }
     let body;
@@ -133,13 +123,8 @@ export function createCompanionRoutes({ send, store = createCompanionStore(), si
         const model = body?.model;
         if (!model || !contextId(model.provider) || !contextId(model.model) ||
             (model.reasoningEffort !== undefined && !contextId(model.reasoningEffort))) throw invalid();
-<<<<<<< HEAD
       } else if (bindingPhone) {
         body = validatePhoneBinding(await readJson(req, MAX_BODY_BYTES, true));
-=======
-      } else if (bindingPhone || rebindingPhone) {
-        body = validatePhoneBinding(await readJson(req, MAX_BODY_BYTES, true), { allowIfUnowned: rebindingPhone });
->>>>>>> upstream/main
       } else {
         body = validatePromptContext(await readJson(req, 1024 * 1024));
       }
@@ -184,17 +169,9 @@ export function createCompanionRoutes({ send, store = createCompanionStore(), si
       }
       return { sessionId, model: agent.model.current() };
     }
-<<<<<<< HEAD
     if (bindingPhone) {
       const bound = promptContext.bindPhone(found.agent, body);
       await promptContext.flushPhone(found.agent);
-=======
-    if (bindingPhone || rebindingPhone) {
-      const bound = rebindingPhone
-        ? promptContext.rebindPhone(found.agent, body)
-        : promptContext.bindPhone(found.agent, body);
-      await promptContext.flushPhone(found.agent, { expected: bound });
->>>>>>> upstream/main
       if (!current()) throw new CompanionError(409, 'session-unavailable', 'Companion session changed; retry after synchronization');
       return bound;
     }
@@ -275,12 +252,7 @@ export function createCompanionRoutes({ send, store = createCompanionStore(), si
           if (!res.destroyed) send(res, 200, result);
           return true;
         }
-<<<<<<< HEAD
         if (path === `${ROOT}/prompt-context` || path === `${ROOT}/restore-model` || path === `${ROOT}/phone-memory/bind`) {
-=======
-        if (path === `${ROOT}/prompt-context` || path === `${ROOT}/restore-model` ||
-            path === `${ROOT}/phone-memory/bind` || path === `${ROOT}/phone-memory/rebind`) {
->>>>>>> upstream/main
           const result = await promptRoute(req, path.slice(ROOT.length + 1));
           req.resume();
           if (!res.destroyed) send(res, 200, result);

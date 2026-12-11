@@ -101,10 +101,6 @@ test('root or receipt capacity never evicts unfinished work and explicitly marks
   assert.equal(f.snapshot().state, 'unknown'); assert.deepEqual(f.snapshot().gaps, ['not-retained']);
 
   let now = 100;
-<<<<<<< HEAD
-=======
-  t.mock.method(performance, 'now', () => now);
->>>>>>> upstream/main
   const c = await httpFixture(t, { now: () => now, usageLimits: { roots: 4 } });
   const snapshot = (requestId, sessionId = 'session') => c.context.usageSnapshot({ instanceId: 'boot', sessionId, requestId });
   const human = rpcId => ({ role: 'user', source: { kind: 'user', rpcId }, content: [{ type: 'text', text: 'hello' }] });

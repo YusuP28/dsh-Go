@@ -129,10 +129,6 @@ class BrandLockup extends StatelessWidget {
     this.label = AppInfo.wordmark,
     this.color,
     this.glyphColor,
-<<<<<<< HEAD
-=======
-    this.word,
->>>>>>> upstream/main
   });
 
   /// The lockup's size; the word is set at 0.95 × this unless [fontSize] is given.
@@ -149,13 +145,6 @@ class BrandLockup extends StatelessWidget {
   /// A flat glyph tint instead of the colour glyph.
   final Color? glyphColor;
 
-<<<<<<< HEAD
-=======
-  /// Drawn in place of [label] at the word's size (the drawer's online count);
-  /// the glyph still centres on [label]'s band.
-  final Widget? word;
-
->>>>>>> upstream/main
   /// Glyph height / word size.
   static const glyphScale = 1.25;
 
@@ -196,18 +185,10 @@ class BrandLockup extends StatelessWidget {
           child: BrandMark(size: glyph, color: glyphColor),
         ),
         SizedBox(width: drawn * gapScale),
-<<<<<<< HEAD
         Text(
           label,
           style: AppType.wordmark(size: _size, color: color ?? scheme.onSurface),
         ),
-=======
-        word ??
-            Text(
-              label,
-              style: AppType.wordmark(size: _size, color: color ?? scheme.onSurface),
-            ),
->>>>>>> upstream/main
       ],
     );
   }

@@ -76,10 +76,6 @@ class _HostedLinksPageState extends ConsumerState<HostedLinksPage> {
   }
 
   Future<void> _copy(BuildContext context, HostedLink link) async {
-<<<<<<< HEAD
-=======
-    if (link.isExpired(widget.clock())) return setState(() {});
->>>>>>> upstream/main
     await Clipboard.setData(ClipboardData(text: link.url));
     if (context.mounted) showBriefNotice(context, context.l10n.remoteLinkCopied);
   }

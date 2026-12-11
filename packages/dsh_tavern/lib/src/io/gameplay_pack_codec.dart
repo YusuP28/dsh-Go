@@ -197,24 +197,11 @@ Uint8List encodeGameplayPack(Map<String, Object?> manifest, Map<String, Uint8Lis
 }
 
 String _contentDigest(Uint8List manifest, Map<String, Uint8List> files) {
-<<<<<<< HEAD
   final framed = BytesBuilder(copy: false);
   void frame(List<int> value) {
     final length = ByteData(8)..setUint64(0, value.length, Endian.big);
     framed.add(length.buffer.asUint8List());
     framed.add(value);
-=======
-  late Digest digest;
-  final sink = sha256.startChunkedConversion(
-    ChunkedConversionSink<Digest>.withCallback((result) {
-      digest = result.single;
-    }),
-  );
-  void frame(List<int> value) {
-    final length = ByteData(8)..setUint64(0, value.length, Endian.big);
-    sink.add(length.buffer.asUint8List());
-    sink.add(value);
->>>>>>> upstream/main
   }
 
   frame(utf8.encode('dshpack-content-v1'));
@@ -224,10 +211,5 @@ String _contentDigest(Uint8List manifest, Map<String, Uint8List> files) {
     frame(utf8.encode(path));
     frame(files[path]!);
   }
-<<<<<<< HEAD
   return sha256.convert(framed.takeBytes()).toString();
-=======
-  sink.close();
-  return digest.toString();
->>>>>>> upstream/main
 }

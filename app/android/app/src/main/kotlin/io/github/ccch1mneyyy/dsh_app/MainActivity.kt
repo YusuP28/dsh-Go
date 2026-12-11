@@ -14,10 +14,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-<<<<<<< HEAD
-=======
-import android.view.Display
->>>>>>> upstream/main
 import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.SurfaceView
@@ -30,10 +26,6 @@ import io.flutter.plugin.common.MethodChannel
 import io.github.ccch1mneyyy.dsh_app.companion.CompanionAssistant
 import io.github.ccch1mneyyy.dsh_app.launch.LaunchScreen
 import io.github.ccch1mneyyy.dsh_app.launch.LaunchThemeSync
-<<<<<<< HEAD
-=======
-import io.github.ccch1mneyyy.dsh_app.phone.PhoneControl
->>>>>>> upstream/main
 import io.github.ccch1mneyyy.dsh_app.remote.RemoteBackgroundService
 import io.github.ccch1mneyyy.dsh_app.runtime.AndroidBackgroundProtection
 import io.github.ccch1mneyyy.dsh_app.runtime.LaunchStart
@@ -71,11 +63,7 @@ class MainActivity : FlutterActivity() {
         // 「打开 App 时自动启动」: DSH boots while Flutter starts, not after its first frame.
         LaunchStart.onActivityCreate(this)
         // 启动画面: the first activity of a cold start hands the system's launch window to Dart's.
-<<<<<<< HEAD
         LaunchScreen.onActivityCreate(this, coldDart = FlutterEngineCache.getInstance().get(ENGINE_ID) == null)
-=======
-        val launchVariant = LaunchScreen.onActivityCreate(this, coldDart = FlutterEngineCache.getInstance().get(ENGINE_ID) == null)
->>>>>>> upstream/main
         // Recreated, or reopened from recents: the launch intent is an old notification tap or
         // link that was handled back then. Don't let the plugins route it again.
         if (savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) {
@@ -96,25 +84,14 @@ class MainActivity : FlutterActivity() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) volumeControlStream = AudioManager.STREAM_MUSIC
         current = WeakReference(this)
         // After LaunchScreen read what this launch's splash showed: the next ones show the icon
-<<<<<<< HEAD
         // (and launch screen) chosen now (Android 13+).
         LaunchThemeSync.sync(this)
-=======
-        // (and launch screen) chosen now (Android 13+), off the UI thread.
-        LaunchThemeSync.syncAsync(this, preReadVariant = launchVariant)
->>>>>>> upstream/main
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-<<<<<<< HEAD
         // Light / dark: a custom launch screen's plain splash colour (the page's) may change with it.
         LaunchThemeSync.sync(this)
-=======
-        cachedMaxMode = null
-        // Light / dark: a custom launch screen's plain splash colour (the page's) may change with it.
-        LaunchThemeSync.syncAsync(this)
->>>>>>> upstream/main
         // The language: other apps' text actions are named in it.
         textActions?.forget()
     }
@@ -129,10 +106,6 @@ class MainActivity : FlutterActivity() {
         RemoteBackgroundService.onHostStopped()
         AndroidBackgroundProtection.get(this).setAppVisible(false)
         super.onStop()
-<<<<<<< HEAD
-=======
-        PhoneControl.peek()?.onAppVisibilityChanged(resumed = false)
->>>>>>> upstream/main
         finishAssistantYield(true)
     }
 
@@ -140,18 +113,11 @@ class MainActivity : FlutterActivity() {
         super.onResume()
         io.github.ccch1mneyyy.dsh_app.companion.CompanionNotices.get(this).refreshBinding()
         io.github.ccch1mneyyy.dsh_app.phone.background.BackgroundControl.get(applicationContext).restoreKeptChannel()
-<<<<<<< HEAD
         inForeground = true
         // Another app may have been changed meanwhile.
         textActions?.forget()
         // Coming back counts as activity: the first frames may not be scheduled yet.
         framesActive = true
-=======
-        PhoneControl.peek()?.onAppVisibilityChanged(resumed = true)
-        inForeground = true
-        // Another app may have been changed meanwhile.
-        textActions?.forget()
->>>>>>> upstream/main
         applyRefreshRate()
     }
 
@@ -167,7 +133,6 @@ class MainActivity : FlutterActivity() {
      * max: pinned. system: never declared.
      */
     private fun applyRefreshRate() {
-<<<<<<< HEAD
         val want = if (refreshMode == "max" || (refreshMode != "system" && framesActive)) {
             @Suppress("DEPRECATION")
             val display = windowManager.defaultDisplay
@@ -175,30 +140,15 @@ class MainActivity : FlutterActivity() {
             display.supportedModes
                 .filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
                 .maxByOrNull { it.refreshRate }
-=======
-        val want = if (inForeground && (refreshMode == "max" || (refreshMode != "system" && framesActive))) {
-            maxDisplayMode()
->>>>>>> upstream/main
         } else null
         val target = want?.modeId ?: 0
         if (window.attributes.preferredDisplayModeId != target) {
             window.attributes = window.attributes.apply { preferredDisplayModeId = target }
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
-<<<<<<< HEAD
         val view = flutterSurfaceView(findViewById<View>(FlutterActivity.FLUTTER_VIEW_ID)) ?: return
         if (view !== votedView) {
             votedView = view
-=======
-        val cached = votedView?.get()
-        val view = if (cached != null && cached.isAttachedToWindow) {
-            cached
-        } else {
-            flutterSurfaceView(findViewById<View>(FlutterActivity.FLUTTER_VIEW_ID)) ?: return
-        }
-        if (view !== cached) {
-            votedView = WeakReference(view)
->>>>>>> upstream/main
             // Coming back from the background, onResume runs before the surface is made again.
             view.holder.addCallback(object : SurfaceHolder.Callback {
                 override fun surfaceCreated(holder: SurfaceHolder) = applyRefreshRate()
@@ -210,37 +160,8 @@ class MainActivity : FlutterActivity() {
         if (surface.isValid) surface.setFrameRate(want?.refreshRate ?: 0f, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT)
     }
 
-<<<<<<< HEAD
     /** Flutter's SurfaceView, which [applyRefreshRate] also votes on. */
     private var votedView: SurfaceView? = null
-=======
-    private fun maxDisplayMode(): Display.Mode? {
-        @Suppress("DEPRECATION")
-        val display = windowManager.defaultDisplay
-        val now = display.mode
-        val cached = cachedMaxMode
-        if (cached != null && display.displayId == cachedDisplayId &&
-            now.physicalWidth == cachedWidth && now.physicalHeight == cachedHeight) {
-            return cached
-        }
-        val best = display.supportedModes
-            .filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }
-            .maxByOrNull { it.refreshRate }
-        cachedDisplayId = display.displayId
-        cachedWidth = now.physicalWidth
-        cachedHeight = now.physicalHeight
-        cachedMaxMode = best
-        return best
-    }
-
-    private var cachedMaxMode: Display.Mode? = null
-    private var cachedDisplayId: Int = Display.INVALID_DISPLAY
-    private var cachedWidth: Int = 0
-    private var cachedHeight: Int = 0
-
-    /** Flutter's SurfaceView, which [applyRefreshRate] also votes on. */
-    private var votedView: WeakReference<SurfaceView>? = null
->>>>>>> upstream/main
 
     private fun flutterSurfaceView(view: View?): SurfaceView? {
         if (view is SurfaceView) return view
@@ -254,15 +175,9 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         inForeground = false
-<<<<<<< HEAD
         framesActive = false
         applyRefreshRate()
         super.onPause()
-=======
-        applyRefreshRate()
-        super.onPause()
-        PhoneControl.peek()?.onAppVisibilityChanged(resumed = false)
->>>>>>> upstream/main
     }
 
     private fun finishAssistantYield(stopped: Boolean) {
@@ -346,11 +261,6 @@ class MainActivity : FlutterActivity() {
         appChannel?.setMethodCallHandler(null)
         appChannel = null
         textActions = null
-<<<<<<< HEAD
-=======
-        votedView = null
-        cachedMaxMode = null
->>>>>>> upstream/main
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
@@ -358,13 +268,8 @@ class MainActivity : FlutterActivity() {
     // (Android 12's default for launcher roots): coming back finds it as it was.
     override fun popSystemNavigator(): Boolean = moveTaskToBack(true)
 
-<<<<<<< HEAD
     /** Flutter produced a frame recently (see RefreshRateService): auto mode follows it. */
     private var framesActive = true
-=======
-    /** Flutter produced motion frames recently (owned solely by RefreshRateService in auto mode). */
-    private var framesActive = false
->>>>>>> upstream/main
 
     companion object {
         private const val ENGINE_ID = "dsh-main"

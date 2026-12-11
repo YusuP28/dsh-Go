@@ -4,15 +4,8 @@
 // Selection order stays here; protected regex work uses a caller-owned
 // executor. IO, UI and persistence remain outside the evaluator.
 
-<<<<<<< HEAD
 import 'dart:convert';
 import 'dart:math' as math;
-=======
-import 'dart:async';
-import 'dart:convert';
-import 'dart:math' as math;
-import 'dart:typed_data';
->>>>>>> upstream/main
 
 import '../js_string.dart';
 import '../regex/regex_program.dart' show isNativeRegexLiteral;
@@ -203,16 +196,8 @@ class WorldInfoEntry {
       _copyTimedValue({if (_fields.containsKey('delay')) 'delay': _fields['delay']})! as Map<String, Object?>;
 
   WorldInfoEntryRef get identity => (book.id, uid);
-<<<<<<< HEAD
   List<String> get keys => _strings(_fields['key']);
   List<String> get secondaryKeys => _strings(_fields['keysecondary']);
-=======
-  List<String> get keys =>
-      book._shared ? (_entryKeys[this] ??= List<String>.unmodifiable(_strings(_fields['key']))) : _strings(_fields['key']);
-  List<String> get secondaryKeys => book._shared
-      ? (_entrySecondaryKeys[this] ??= List<String>.unmodifiable(_strings(_fields['keysecondary'])))
-      : _strings(_fields['keysecondary']);
->>>>>>> upstream/main
   String get content => _string(_fields['content']);
   String get comment => _string(_fields['comment']);
   bool get constant => _fields['constant'] == true;
@@ -249,11 +234,6 @@ class WorldInfoEntry {
 }
 
 final _entryHashes = Expando<int>('world info entry hashes');
-<<<<<<< HEAD
-=======
-final _entryKeys = Expando<List<String>>('world info entry keys');
-final _entrySecondaryKeys = Expando<List<String>>('world info entry secondary keys');
->>>>>>> upstream/main
 
 /// Engine-only runtime view. The stored book and all loader fields stay intact.
 WorldInfoBook remapWorldInfoBook(
@@ -1078,10 +1058,6 @@ class WorldInfoEngine {
       if (settings.maxRecursionSteps != 0 && settings.maxRecursionSteps <= rounds) break;
       rounds++;
       buffer.round = rounds;
-<<<<<<< HEAD
-=======
-      buffer.clearScanCache();
->>>>>>> upstream/main
       WorldInfoScanPhase? next;
       final candidates = <_RuntimeEntry>[];
       final reasons = <_RuntimeEntry, _MatchReason>{};
@@ -1320,22 +1296,14 @@ class WorldInfoEngine {
 }
 
 class _RuntimeEntry {
-<<<<<<< HEAD
   _RuntimeEntry(this.entry, WorldInfoInput input, this.packSource)
     : decorators = _Decorators(entry, input),
       hash = entry.stHash {
-=======
-  _RuntimeEntry(this.entry, WorldInfoInput input, this.packSource) : decorators = _Decorators(entry, input) {
->>>>>>> upstream/main
     content = decorators.content;
   }
   final WorldInfoEntry entry;
   final WorldInfoPackSource? packSource;
-<<<<<<< HEAD
   final int hash;
-=======
-  late final int hash = entry.stHash;
->>>>>>> upstream/main
   final _Decorators decorators;
   late String content;
 }
@@ -1445,11 +1413,7 @@ const _worldInfoPlainPatternLimit = 1000;
 final _worldInfoPlainPatterns = <String, RegExp>{};
 
 // The needle is already case-normalized by _plainMatches. Escaping keeps this
-<<<<<<< HEAD
 // cache separate from user regex programs, which remain in the T21 worker.
-=======
-// cache separate from user regex programs, which remain in the regex worker.
->>>>>>> upstream/main
 RegExp _worldInfoPlainPattern(String needle) {
   final cached = _worldInfoPlainPatterns.remove(needle);
   if (cached != null) {
@@ -1464,56 +1428,6 @@ RegExp _worldInfoPlainPattern(String needle) {
   return compiled;
 }
 
-<<<<<<< HEAD
-=======
-class _ScanText {
-  _ScanText(this.raw);
-  static final empty = _ScanText('');
-  final String raw;
-  String? _lower;
-  Uint32List? _rawBigrams;
-  Uint32List? _lowerBigrams;
-
-  String get lower => raw.isEmpty ? '' : (_lower ??= lowercaseWorldInfoPlain(raw));
-
-  /// Exact necessary condition: if `false`, [needle] cannot occur anywhere as a
-  /// contiguous UTF-16 substring of the target text (zero false negatives).
-  bool mayContain(String needle, {required bool caseSensitive}) {
-    final nLen = needle.length;
-    if (nLen < 2) return true;
-    final text = caseSensitive ? raw : lower;
-    if (text.length < 128) return true;
-    final bits = caseSensitive
-        ? (_rawBigrams ??= _buildBigramBits(raw))
-        : (_lowerBigrams ??= _buildBigramBits(lower));
-    var prev = needle.codeUnitAt(0);
-    for (var i = 1; i < nLen; i++) {
-      final cur = needle.codeUnitAt(i);
-      final h = _bigramHash(prev, cur);
-      if ((bits[h >> 5] & (1 << (h & 31))) == 0) return false;
-      prev = cur;
-    }
-    return true;
-  }
-
-  static int _bigramHash(int a, int b) => ((a * 31 + b) ^ (a >> 5)) & 0xffff;
-
-  static Uint32List _buildBigramBits(String s) {
-    final bits = Uint32List(2048);
-    final len = s.length;
-    if (len < 2) return bits;
-    var prev = s.codeUnitAt(0);
-    for (var i = 1; i < len; i++) {
-      final cur = s.codeUnitAt(i);
-      final h = _bigramHash(prev, cur);
-      bits[h >> 5] |= 1 << (h & 31);
-      prev = cur;
-    }
-    return bits;
-  }
-}
-
->>>>>>> upstream/main
 class _ScanBuffer {
   _ScanBuffer(this.input, this.worker, this.external) {
     var index = 0;
@@ -1527,26 +1441,12 @@ class _ScanBuffer {
       }
       index++;
     }
-<<<<<<< HEAD
   }
-=======
-    final injections = input.scanInjections.where((text) => text.isNotEmpty).toList();
-    _injectionsSuffix = injections.isEmpty ? '' : '$_scanJoiner${injections.join(_scanJoiner)}';
-  }
-  static const _scanJoiner = '\n\x01';
->>>>>>> upstream/main
   final WorldInfoInput input;
   final RegexExecutor worker;
   final _ExternalActivations external;
   final messages = <String>[];
   final recursive = <String>[];
-<<<<<<< HEAD
-=======
-  late final String _injectionsSuffix;
-  final _scanCache = <(int, int, int), _ScanText>{};
-  final _lowerNeedles = <String, String>{};
-  final _plainPatterns = <String, RegExp>{};
->>>>>>> upstream/main
   final skippedEntries = <(String, String)>{};
   final diagnostics = <WorldInfoRegexDiagnostic>[];
   final _diagnosticKeys = <(String, String, String, String)>{};
@@ -1557,13 +1457,6 @@ class _ScanBuffer {
 
   void checkCancelled() => input.checkCancelled?.call();
 
-<<<<<<< HEAD
-=======
-  /// Releases the previous round's joined scan buffers so multi-round
-  /// `minActivations` skewing retains only one round's text in memory.
-  void clearScanCache() => _scanCache.clear();
-
->>>>>>> upstream/main
   String expand(String text) {
     checkCancelled();
     final result = input.expand(text);
@@ -1615,7 +1508,6 @@ class _ScanBuffer {
     }
   }
 
-<<<<<<< HEAD
   String get(WorldInfoEntry entry, WorldInfoScanPhase phase, {int? scanDepth}) {
     final effectiveDepth = scanDepth ?? entry.scanDepth ?? depth;
     if (effectiveDepth <= 0) return '';
@@ -1642,112 +1534,20 @@ class _ScanBuffer {
 
   Future<bool> matches(
     String haystack,
-=======
-  _ScanText getText(WorldInfoEntry entry, WorldInfoScanPhase phase, {int? scanDepth}) {
-    final effectiveDepth = scanDepth ?? entry.scanDepth ?? depth;
-    if (effectiveDepth <= 0) return _ScanText.empty;
-    final clampedDepth = math.min(effectiveDepth, messages.length);
-    final fields = entry._fields;
-    var flags = 0;
-    if (fields['matchPersonaDescription'] == true && input.personaDescription.isNotEmpty) flags |= 1;
-    if (fields['matchCharacterDescription'] == true && input.characterDescription.isNotEmpty) flags |= 2;
-    if (fields['matchCharacterPersonality'] == true && input.characterPersonality.isNotEmpty) flags |= 4;
-    if (fields['matchCharacterDepthPrompt'] == true && input.characterDepthPrompt.isNotEmpty) flags |= 8;
-    if (fields['matchScenario'] == true && input.scenario.isNotEmpty) flags |= 16;
-    if (fields['matchCreatorNotes'] == true && input.creatorNotes.isNotEmpty) flags |= 32;
-    final recursiveCount = phase == WorldInfoScanPhase.minActivations ? 0 : recursive.length;
-    final key = (clampedDepth, flags, recursiveCount);
-    return _scanCache[key] ??= _buildScanText(clampedDepth, flags, recursiveCount);
-  }
-
-  _ScanText _buildScanText(int clampedDepth, int flags, int recursiveCount) {
-    final buf = StringBuffer('\x01');
-    for (var i = 0; i < clampedDepth; i++) {
-      if (i > 0) buf.write(_scanJoiner);
-      buf.write(messages[i]);
-    }
-    if ((flags & 1) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.personaDescription);
-    }
-    if ((flags & 2) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.characterDescription);
-    }
-    if ((flags & 4) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.characterPersonality);
-    }
-    if ((flags & 8) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.characterDepthPrompt);
-    }
-    if ((flags & 16) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.scenario);
-    }
-    if ((flags & 32) != 0) {
-      buf
-        ..write(_scanJoiner)
-        ..write(input.creatorNotes);
-    }
-    if (_injectionsSuffix.isNotEmpty) buf.write(_injectionsSuffix);
-    if (recursiveCount > 0) {
-      buf.write(_scanJoiner);
-      for (var i = 0; i < recursiveCount; i++) {
-        if (i > 0) buf.write(_scanJoiner);
-        buf.write(recursive[i]);
-      }
-    }
-    return _ScanText(buf.toString());
-  }
-
-  String get(WorldInfoEntry entry, WorldInfoScanPhase phase, {int? scanDepth}) =>
-      getText(entry, phase, scanDepth: scanDepth).raw;
-
-  FutureOr<bool> matches(
-    _ScanText haystack,
-    String needle,
-    WorldInfoEntry entry,
-    WorldInfoScanPhase phase,
-    String keyPath,
-  ) {
-    checkCancelled();
-    if (!entry.useRegex && !isNativeRegexLiteral(needle)) {
-      return _plainMatches(haystack, needle, entry);
-    }
-    return _matchesRegex(haystack, needle, entry, phase, keyPath);
-  }
-
-  Future<bool> _matchesRegex(
-    _ScanText haystack,
->>>>>>> upstream/main
     String needle,
     WorldInfoEntry entry,
     WorldInfoScanPhase phase,
     String keyPath,
   ) async {
-<<<<<<< HEAD
     checkCancelled();
     if (!entry.useRegex && !isNativeRegexLiteral(needle)) {
       return _plainMatches(haystack, needle, entry);
     }
-=======
->>>>>>> upstream/main
     _admitRule(entry, phase, keyPath);
     checkCancelled();
     final result = await worker.hasMatch(
       needle,
-<<<<<<< HEAD
       haystack,
-=======
-      haystack.raw,
->>>>>>> upstream/main
       dialect: entry.useRegex ? RegexDialect.v3Keyword : RegexDialect.nativeKeyword,
       caseSensitive: entry.caseSensitive ?? input.settings.caseSensitive,
     );
@@ -1767,7 +1567,6 @@ class _ScanBuffer {
     return result.status == RegexMatchStatus.matched;
   }
 
-<<<<<<< HEAD
   bool _plainMatches(String haystack, String needle, WorldInfoEntry entry) {
     if (!(entry.caseSensitive ?? input.settings.caseSensitive)) {
       haystack = lowercaseWorldInfoPlain(haystack);
@@ -1781,24 +1580,6 @@ class _ScanBuffer {
 
   Future<int> score(WorldInfoEntry entry, WorldInfoScanPhase phase, {int? scanDepth}) async {
     final text = get(entry, phase, scanDepth: scanDepth);
-=======
-  bool _plainMatches(_ScanText haystack, String needle, WorldInfoEntry entry) {
-    final caseSensitive = entry.caseSensitive ?? input.settings.caseSensitive;
-    final normalizedNeedle = caseSensitive ? needle : (_lowerNeedles[needle] ??= lowercaseWorldInfoPlain(needle));
-    if (!haystack.mayContain(normalizedNeedle, caseSensitive: caseSensitive)) {
-      return false;
-    }
-    final text = caseSensitive ? haystack.raw : haystack.lower;
-    if (!(entry.matchWholeWords ?? input.settings.matchWholeWords) || _worldInfoWhitespace.hasMatch(normalizedNeedle)) {
-      return text.contains(normalizedNeedle);
-    }
-    final pattern = _plainPatterns[normalizedNeedle] ??= _worldInfoPlainPattern(normalizedNeedle);
-    return pattern.hasMatch(text);
-  }
-
-  Future<int> score(WorldInfoEntry entry, WorldInfoScanPhase phase, {int? scanDepth}) async {
-    final text = getText(entry, phase, scanDepth: scanDepth);
->>>>>>> upstream/main
     // ST scoring does not substitute or trim keys, unlike activation matching.
     final keys = entry.keys;
     final secondaryKeys = entry.secondaryKeys;
@@ -1851,11 +1632,7 @@ Future<_MatchReason?> _keywords(
   WorldInfoScanPhase phase, {
   int? scanDepth,
 }) async {
-<<<<<<< HEAD
   final text = buffer.get(entry, phase, scanDepth: scanDepth);
-=======
-  final text = buffer.getText(entry, phase, scanDepth: scanDepth);
->>>>>>> upstream/main
   final keys = entry.keys;
   if (entry.useRegex) {
     final expanded = [for (final key in keys) buffer.expand(key)];
@@ -1874,17 +1651,9 @@ Future<_MatchReason?> _keywords(
   for (var index = 0; index < keys.length; index++) {
     final key = keys[index];
     final substituted = buffer.expand(key);
-<<<<<<< HEAD
     final found =
         substituted.isNotEmpty &&
         await buffer.matches(text, trimJsWhitespace(substituted), entry, phase, _keywordPath(entry, false, index));
-=======
-    var found = false;
-    if (substituted.isNotEmpty) {
-      final result = buffer.matches(text, trimJsWhitespace(substituted), entry, phase, _keywordPath(entry, false, index));
-      found = result is bool ? result : await result;
-    }
->>>>>>> upstream/main
     buffer.checkCancelled();
     if (found) {
       primary = key;
@@ -1892,7 +1661,6 @@ Future<_MatchReason?> _keywords(
     }
   }
   if (primary == null || primary.isEmpty) return null;
-<<<<<<< HEAD
   if (!entry.selective || entry.secondaryKeys.isEmpty) return _MatchReason('keywords', primary: primary);
   var any = false;
   var all = true;
@@ -1904,22 +1672,6 @@ Future<_MatchReason?> _keywords(
     final found =
         substituted.isNotEmpty &&
         await buffer.matches(text, trimJsWhitespace(substituted), entry, phase, _keywordPath(entry, true, index));
-=======
-  if (!entry.selective) return _MatchReason('keywords', primary: primary);
-  final secondaryKeys = entry.secondaryKeys;
-  if (secondaryKeys.isEmpty) return _MatchReason('keywords', primary: primary);
-  var any = false;
-  var all = true;
-  final matched = <String>[];
-  for (var index = 0; index < secondaryKeys.length; index++) {
-    final key = secondaryKeys[index];
-    final substituted = buffer.expand(key);
-    var found = false;
-    if (substituted.isNotEmpty) {
-      final result = buffer.matches(text, trimJsWhitespace(substituted), entry, phase, _keywordPath(entry, true, index));
-      found = result is bool ? result : await result;
-    }
->>>>>>> upstream/main
     buffer.checkCancelled();
     if (found) {
       any = true;
@@ -2217,7 +1969,6 @@ List<String> _objectKeys(Iterable<String> keys) {
   final indexes = <int>[];
   final others = <String>[];
   for (final key in keys) {
-<<<<<<< HEAD
     final value = int.tryParse(key);
     if (value != null && value >= 0 && value < 4294967295 && value.toString() == key) {
       indexes.add(value);
@@ -2225,21 +1976,6 @@ List<String> _objectKeys(Iterable<String> keys) {
       others.add(key);
     }
   }
-=======
-    if (key.isNotEmpty) {
-      final first = key.codeUnitAt(0);
-      if (first >= 0x30 && first <= 0x39) {
-        final value = int.tryParse(key);
-        if (value != null && value >= 0 && value < 4294967295 && value.toString() == key) {
-          indexes.add(value);
-          continue;
-        }
-      }
-    }
-    others.add(key);
-  }
-  if (indexes.isEmpty) return others;
->>>>>>> upstream/main
   indexes.sort();
   return [...indexes.map((value) => '$value'), ...others];
 }

@@ -20,10 +20,6 @@ internal fun noticeBinding(access: NoticeAccess, connected: Boolean): NoticeBind
 }
 
 internal object NoticeFilter {
-<<<<<<< HEAD
-=======
-    private val grapheme = "\\X".toPattern()
->>>>>>> upstream/main
     private val blocked = setOf("transport", "call", "missed_call", "alarm", "navigation", "stopwatch", "timer", "progress", "service")
     private val invisible = Regex("[\\p{Cc}\\p{Cf}&&[^\\t\\n\\r]]")
     private val whitespace = Regex("[\\s\\p{Z}]+")
@@ -54,17 +50,8 @@ internal object NoticeFilter {
         val joined = separators.replace(text, "")
         if (SensitiveWords.secretHit(text, joined, null) != null ||
             secretTerms.any { joined.contains(it) } || credential.containsMatchIn(text)) return null
-<<<<<<< HEAD
         val length = text.codePointCount(0, text.length).coerceAtMost(500)
         return text.substring(0, text.offsetByCodePoints(0, length))
-=======
-        if (text.codePointCount(0, text.length) <= 500) return text
-        val limit = text.offsetByCodePoints(0, 500)
-        val characters = grapheme.matcher(text)
-        var end = 0
-        while (characters.find() && characters.end() <= limit) end = characters.end()
-        return text.substring(0, end).ifEmpty { null }
->>>>>>> upstream/main
     }
 }
 
@@ -83,7 +70,6 @@ internal class NoticeIds(secret: ByteArray) {
 }
 
 /** Main-thread owned. No Android notification, tag, PendingIntent or original text reaches storage. */
-<<<<<<< HEAD
 internal class NoticeInbox {
     data class Segment(val text: String, val atMs: Long, val personId: String?)
     data class Entry(val pkg: String, val key: String, val queuedMs: Long, val segments: ArrayDeque<Segment> = ArrayDeque())
@@ -92,25 +78,6 @@ internal class NoticeInbox {
 
     fun add(pkg: String, key: String, queuedMs: Long, postedMs: Long, text: String, personId: String? = null): Boolean {
         val entry = entries.getOrPut(key) { Entry(pkg, key, queuedMs) }
-=======
-internal class NoticeInbox(
-    private val wallMs: () -> Long = System::currentTimeMillis,
-    private val elapsedMs: () -> Long = { System.nanoTime() / 1_000_000L },
-) {
-    data class Segment(val text: String, val atMs: Long, val personId: String?)
-    data class Entry(
-        val pkg: String, val key: String, val queuedElapsedMs: Long,
-        val segments: ArrayDeque<Segment> = ArrayDeque(),
-    )
-
-    private val entries = linkedMapOf<String, Entry>()
-
-    fun add(
-        pkg: String, key: String, queuedElapsedMs: Long = elapsedMs(),
-        postedMs: Long, text: String, personId: String? = null,
-    ): Boolean {
-        val entry = entries.getOrPut(key) { Entry(pkg, key, queuedElapsedMs) }
->>>>>>> upstream/main
         val last = entry.segments.lastOrNull()
         if (last?.text == text && last.personId == personId) return false
         entry.segments.addLast(Segment(text, postedMs, personId))
@@ -119,20 +86,7 @@ internal class NoticeInbox(
         return true
     }
 
-<<<<<<< HEAD
     fun pending() = entries.values.map { mapOf("pkg" to it.pkg, "key" to it.key, "atMs" to it.queuedMs) }
-=======
-    fun pending(): List<Map<String, Any>> {
-        // Dart batches by wall time. Express each in-memory arrival's elapsed age
-        // on the current clock, including time the phone spent asleep.
-        val elapsed = elapsedMs()
-        val wall = wallMs()
-        return entries.values.map {
-            val age = (elapsed - it.queuedElapsedMs).coerceAtLeast(0L)
-            mapOf("pkg" to it.pkg, "key" to it.key, "atMs" to wall - age, "queuedElapsedMs" to it.queuedElapsedMs)
-        }
-    }
->>>>>>> upstream/main
 
     fun take(pkg: String, keys: List<String>): List<Entry> {
         require(keys.size in 1..8)

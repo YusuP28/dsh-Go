@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // SPDX-FileCopyrightText: 2026 CikeSeven
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
@@ -472,6 +471,3 @@ class DshColors extends ThemeExtension<DshColors> {
     );
   }
 }
-=======
-export '../../themes/semantic_colors.dart';
->>>>>>> upstream/main

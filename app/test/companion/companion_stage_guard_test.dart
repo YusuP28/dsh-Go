@@ -1,9 +1,5 @@
 // The room's WebView shares its renderer with the floating window's
-<<<<<<< HEAD
 // (docs/design/companion-floating.md, 小屋接线合同): the real CompanionStage
-=======
-// (docs/design/companion.md, 小屋接线合同): the real CompanionStage
->>>>>>> upstream/main
 // guards it before loading, leaves for good when the renderer dies or the
 // pack is about to change, and closes its server before the store moves on.
 // The WebView platform is a fake; the server and the store are real.
@@ -118,12 +114,6 @@ class _Room {
       await tester.pump();
       if (until?.call() ?? i >= 2) break;
     }
-<<<<<<< HEAD
-=======
-    // The load can start during that last pump, after its build: one more
-    // frame shows the WebView it set.
-    await tester.pump();
->>>>>>> upstream/main
   }
 
   void ready() =>

@@ -35,11 +35,7 @@ data class OverlayPrefs(
         /**
          * 70 %: an idle ball still reads as there, while the page behind shows through it. Only
          * the ball fades (all of it alike); the capsule and the card stay solid, since they carry
-<<<<<<< HEAD
          * the line (docs/design/phone-overlay.md).
-=======
-         * the line (docs/design/phone-control.md).
->>>>>>> upstream/main
          */
         const val DEFAULT_OPACITY = 0.7f
         const val MIN_OPACITY = 0.3f

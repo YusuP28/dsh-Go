@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import '../../../l10n/l10n.dart';
 
 /// Codes DSH (0.2.1-rc.4+) answers before sending anything when the model
@@ -33,6 +32,3 @@ String turnFailureText(String? code, {String? message}) => switch (code) {
   'UNSUPPORTED_REASONING_EFFORT' => appL10n.chatErrReasoningEffortUnsupported,
   _ => appL10n.chatErrTurn,
 };
-=======
-export '../../../state/turn_failure_text.dart';
->>>>>>> upstream/main

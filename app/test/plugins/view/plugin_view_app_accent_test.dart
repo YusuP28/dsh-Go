@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // `accent: "app"` (docs/design/plugin-ui-v3.md §4.3): a v2 view takes the
-=======
-// `accent: "app"` (docs/design/plugin-seams.md): a v2 view takes the
->>>>>>> upstream/main
 // person's palette, still corrected to ≥ 4.5:1 on every painted background,
 // and parses again when the palette changes.
 

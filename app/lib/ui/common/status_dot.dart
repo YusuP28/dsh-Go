@@ -30,21 +30,11 @@ enum StatusTone {
 /// 颜色**不是唯一信号**:旁边总要配文字("运行中"/"已停止"),
 /// 色弱用户和读屏都靠文字。
 class StatusDot extends StatefulWidget {
-<<<<<<< HEAD
   const StatusDot({super.key, required this.tone, this.size = 8});
-=======
-  const StatusDot({super.key, required this.tone, this.size = 8, this.animateColor = false});
->>>>>>> upstream/main
 
   final StatusTone tone;
   final double size;
 
-<<<<<<< HEAD
-=======
-  /// Smoothly glides the dot colour on tone changes (used by [AnimatedStatusDot]).
-  final bool animateColor;
-
->>>>>>> upstream/main
   static Color colorFor(BuildContext context, StatusTone tone) {
     final colors = DshColors.of(context);
     return switch (tone) {
@@ -61,7 +51,6 @@ class StatusDot extends StatefulWidget {
 }
 
 class _StatusDotState extends State<StatusDot> with SingleTickerProviderStateMixin {
-<<<<<<< HEAD
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1200),
@@ -70,10 +59,6 @@ class _StatusDotState extends State<StatusDot> with SingleTickerProviderStateMix
   late final Animation<double> _opacity = _pulse.drive(
     Tween(begin: 1.0, end: 0.35).chain(CurveTween(curve: AppMotion.std)),
   );
-=======
-  AnimationController? _pulse;
-  Animation<double>? _opacity;
->>>>>>> upstream/main
 
   @override
   void didChangeDependencies() {
@@ -89,20 +74,9 @@ class _StatusDotState extends State<StatusDot> with SingleTickerProviderStateMix
 
   void _sync() {
     if (widget.tone == StatusTone.busy && !AppMotion.reduced(context)) {
-<<<<<<< HEAD
       if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
     } else {
       _pulse
-=======
-      final pulse = _pulse ??= AnimationController(
-        vsync: this,
-        duration: const Duration(milliseconds: 1200),
-      );
-      _opacity ??= pulse.drive(Tween(begin: 1.0, end: 0.35).chain(CurveTween(curve: AppMotion.std)));
-      if (!pulse.isAnimating) pulse.repeat(reverse: true);
-    } else if (_pulse case final pulse?) {
-      pulse
->>>>>>> upstream/main
         ..stop()
         ..value = 0;
     }
@@ -110,17 +84,12 @@ class _StatusDotState extends State<StatusDot> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
-<<<<<<< HEAD
     _pulse.dispose();
-=======
-    _pulse?.dispose();
->>>>>>> upstream/main
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
     return FadeTransition(
       opacity: _opacity,
       child: Container(
@@ -128,24 +97,6 @@ class _StatusDotState extends State<StatusDot> with SingleTickerProviderStateMix
         height: widget.size,
         decoration: BoxDecoration(color: StatusDot.colorFor(context, widget.tone), shape: BoxShape.circle),
       ),
-=======
-    final color = StatusDot.colorFor(context, widget.tone);
-    Widget dotFor(Color? c) {
-      final circle = DecoratedBox(
-        decoration: ShapeDecoration(color: c, shape: const CircleBorder()),
-        child: SizedBox.square(dimension: widget.size),
-      );
-      final opacity = _opacity;
-      return opacity == null ? circle : FadeTransition(opacity: opacity, child: circle);
-    }
-
-    if (!widget.animateColor) return dotFor(color);
-    return TweenAnimationBuilder<Color?>(
-      tween: ColorTween(end: color),
-      duration: AppMotion.of(context, AppMotion.standard),
-      curve: AppMotion.std,
-      builder: (context, c, _) => dotFor(c),
->>>>>>> upstream/main
     );
   }
 }

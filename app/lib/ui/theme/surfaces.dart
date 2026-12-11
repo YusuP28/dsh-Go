@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -314,6 +313,3 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     );
   }
 }
-=======
-export '../../themes/surfaces.dart';
->>>>>>> upstream/main

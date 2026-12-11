@@ -52,11 +52,7 @@ export function installModules(paths, inventory = { schema: 1, files: {} }) {
   const sameContents = (a, b) => sameIdentity(a, b) && a.size === b.size &&
     a.mtimeNs === b.mtimeNs && a.ctimeNs === b.ctimeNs;
 
-<<<<<<< HEAD
   function withFile(file, use) {
-=======
-  function withFile(file, use, { preCheck = false } = {}) {
->>>>>>> upstream/main
     const canonical = current(file);
     let fd;
     try {
@@ -65,7 +61,6 @@ export function installModules(paths, inventory = { schema: 1, files: {} }) {
       fd = openSync(canonical, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
       const fdPath = `/proc/self/fd/${fd}`;
       const before = fstatSync(fd, { bigint: true });
-<<<<<<< HEAD
       function check() {
         // The kernel's open descriptor, not another cached pathname lookup,
         // identifies the bytes. Deleted/replaced paths fail closed as well.
@@ -74,17 +69,6 @@ export function installModules(paths, inventory = { schema: 1, files: {} }) {
             !sameIdentity(before, statSync(file, { bigint: true }))) throw identityError();
       }
       check();
-=======
-      if (!before.isFile()) throw identityError();
-      function check() {
-        // The kernel's open descriptor, not another cached pathname lookup,
-        // identifies the bytes. Deleted/replaced paths fail closed as well.
-        if (allowed(readlinkSync(fdPath)) !== canonical ||
-            current(file) !== canonical || !sameContents(before, fstatSync(fd, { bigint: true })) ||
-            !sameIdentity(before, statSync(file, { bigint: true }))) throw identityError();
-      }
-      if (preCheck) check();
->>>>>>> upstream/main
       const result = use(fd, canonical);
       check();
       return result;
@@ -119,11 +103,7 @@ export function installModules(paths, inventory = { schema: 1, files: {} }) {
         // and explicitly supply the verified descriptor's source to the loader.
         const result = nextLoad(url, { ...context, source });
         return { ...result, source };
-<<<<<<< HEAD
       });
-=======
-      }, { preCheck: context.format === 'addon' });
->>>>>>> upstream/main
     },
   });
 
@@ -141,11 +121,7 @@ export function installModules(paths, inventory = { schema: 1, files: {} }) {
       const expected = nativeFiles.get(canonical);
       if (!expected || createHash('sha256').update(readFileSync(fd)).digest('hex') !== expected) throw identityError();
       return Reflect.apply(dlopen, this, [module, nativeDescriptorAlias(fd, threadId, ++nativeLoadSerial), ...args]);
-<<<<<<< HEAD
     });
-=======
-    }, { preCheck: true });
->>>>>>> upstream/main
   };
   return hooks;
 }

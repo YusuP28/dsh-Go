@@ -2,11 +2,7 @@
 // syncMesToSwipe, syncSwipeToMes, saveChat; public/scripts/bookmarks.js
 // createBranch/createNewBookmark, SillyTavern 1.19.0 (AGPL-3.0), commit
 // 7e8663cd9c184a550b37238218bdd32c6efc68e9. Message variables[] are mapped
-<<<<<<< HEAD
 // from this project's roleplay-compat.md §7; no JS-Slash-Runner source is used.
-=======
-// from docs/design/roleplay.md; no JS-Slash-Runner source is used.
->>>>>>> upstream/main
 import 'dart:convert';
 import 'dart:isolate';
 import 'dart:math';
@@ -584,7 +580,6 @@ final class _ExportTree {
   }
 
   Map<String, Object?> _messageFields(StoredNode node) {
-<<<<<<< HEAD
     final result = _clone(node.original)..removeWhere((key, _) => _messageContainers.contains(key));
     final message = node.message;
     result.addAll({
@@ -593,17 +588,6 @@ final class _ExportTree {
       'is_system': message.hidden || message.role == TavernRole.system,
     });
     return result;
-=======
-    final message = node.message;
-    // Both public projections detach the assembled row at their boundary.
-    return {
-      for (final entry in node.original.entries)
-        if (!_messageContainers.contains(entry.key)) entry.key: entry.value,
-      'name': message.speaker,
-      'is_user': message.role == TavernRole.user,
-      'is_system': message.hidden || message.role == TavernRole.system,
-    };
->>>>>>> upstream/main
   }
 
   Map<String, Object?> _dates(StoredNode node) => {
@@ -936,12 +920,7 @@ final class _Variant {
         _error(file.document, number, 'Portable $key must be boolean.');
       }
     }
-<<<<<<< HEAD
     original = _clone(raw);
-=======
-    // Each swipe owns its top-level fields. StChatDocument freezes nested JSON.
-    original = Map.of(raw);
->>>>>>> upstream/main
     if (!isSelected && own['message'] is Map<String, Object?>) {
       original.removeWhere((key, _) => !_messageContainers.contains(key));
       for (final entry in portable.entries) {
@@ -1146,21 +1125,11 @@ final class _ImportTree {
     for (var index = 0; index < file.lines.length; index++) {
       final line = file.lines[index];
       final candidates = siblings.putIfAbsent(parent, () => []);
-<<<<<<< HEAD
-=======
-      // Only earlier source rows can supply reusable swipe occurrences.
-      final priorCount = candidates.length;
->>>>>>> upstream/main
       final used = <String>{};
       final family = <_ImportNode>[];
       for (final variant in line.variants) {
         _ImportNode? node;
-<<<<<<< HEAD
         for (final candidate in candidates) {
-=======
-        for (var i = 0; i < priorCount; i++) {
-          final candidate = candidates[i];
->>>>>>> upstream/main
           if (!used.contains(candidate.id) && _compatible(candidate, variant)) {
             node = candidate;
             break;
@@ -1173,10 +1142,6 @@ final class _ImportTree {
           choices[node.id] = null;
           candidates.add(node);
         } else {
-<<<<<<< HEAD
-=======
-          used.add(node.id);
->>>>>>> upstream/main
           for (final entry in variant.state.entries) {
             if (entry.key != _sourceKey) {
               node.state.putIfAbsent(entry.key, () => entry.value);
@@ -1184,10 +1149,7 @@ final class _ImportTree {
           }
           _mergeNavigation(node.extra, variant.extra);
         }
-<<<<<<< HEAD
         used.add(node.id);
-=======
->>>>>>> upstream/main
         family.add(node);
         final token = variant.token;
         if (token != null) {

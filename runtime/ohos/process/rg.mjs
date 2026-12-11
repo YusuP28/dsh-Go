@@ -79,11 +79,7 @@ async function executeRgBody(args, ctx) {
   }
   return result;
 }
-<<<<<<< HEAD
 // 仅本 OHOS rg 使用的私有源码构建；不改原 npm 包或其他使用者，见 M4-1.md。
-=======
-// 仅本 OHOS rg 使用的私有源码构建；不改原 npm 包或其他使用者，见 runtime/ohos/process/README.md。
->>>>>>> upstream/main
 import { RE2JS } from './build/re2js-unicode.mjs';
 
 

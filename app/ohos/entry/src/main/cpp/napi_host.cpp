@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // 未编译 OpenHarmony SDK、未在真机核实。
-=======
->>>>>>> upstream/main
 // This translation unit uses genuine Ark N-API; never force-include the Node
 // rename header here. The runner inside libnode crosses only a C ABI.
 #include "host_core.h"

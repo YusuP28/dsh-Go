@@ -5,12 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// - [welcomeSeen]: the user tapped "开始" once. If the process dies mid-unpack, the
 ///   next launch resumes at the setup screen instead of showing the welcome again.
-<<<<<<< HEAD
-=======
-/// - [officialChannelsSeen]: the user acknowledged the official download channels
-///   and anti-tampering notice once (fresh installs after welcome, and existing
-///   installs on their first launch after upgrading).
->>>>>>> upstream/main
 /// - [keySkipped]: the user chose "稍后设置" on the API key step. We don't nag on
 ///   every launch after that (they may have configured the key inside DSH's own
 ///   Web UI); settings shows the key as missing instead.
@@ -25,10 +19,6 @@ class OnboardingPrefs {
   const OnboardingPrefs({
     this.loaded = false,
     this.welcomeSeen = false,
-<<<<<<< HEAD
-=======
-    this.officialChannelsSeen = false,
->>>>>>> upstream/main
     this.keySkipped = false,
     this.localDeclined = false,
     this.setupStep,
@@ -36,20 +26,12 @@ class OnboardingPrefs {
 
   final bool loaded;
   final bool welcomeSeen;
-<<<<<<< HEAD
-=======
-  final bool officialChannelsSeen;
->>>>>>> upstream/main
   final bool keySkipped;
   final bool localDeclined;
   final SetupStep? setupStep;
 
   OnboardingPrefs copyWith({
     bool? welcomeSeen,
-<<<<<<< HEAD
-=======
-    bool? officialChannelsSeen,
->>>>>>> upstream/main
     bool? keySkipped,
     bool? localDeclined,
     SetupStep? setupStep,
@@ -57,27 +39,15 @@ class OnboardingPrefs {
   }) => OnboardingPrefs(
     loaded: loaded,
     welcomeSeen: welcomeSeen ?? this.welcomeSeen,
-<<<<<<< HEAD
-=======
-    officialChannelsSeen: officialChannelsSeen ?? this.officialChannelsSeen,
->>>>>>> upstream/main
     keySkipped: keySkipped ?? this.keySkipped,
     localDeclined: localDeclined ?? this.localDeclined,
     setupStep: clearSetupStep ? null : (setupStep ?? this.setupStep),
   );
 }
 
-<<<<<<< HEAD
 /// The first-run pages that run while the runtime unpacks
 /// (docs/design/onboarding-parallel-setup.md), in order.
 enum SetupStep {
-=======
-/// The first-run pages that run while the runtime unpacks, in order.
-enum SetupStep {
-  /// 要精简一点吗 (精简模式).
-  slim,
-
->>>>>>> upstream/main
   /// 选择外观.
   appearance,
 
@@ -95,10 +65,6 @@ enum SetupStep {
 
 class OnboardingPrefsController extends Notifier<OnboardingPrefs> {
   static const _welcomeKey = 'onboarding_welcome_seen';
-<<<<<<< HEAD
-=======
-  static const _officialChannelsKey = 'onboarding_official_channels_seen';
->>>>>>> upstream/main
   static const _skippedKey = 'onboarding_key_skipped';
   static const _declinedKey = 'onboarding_local_declined';
   static const _setupStepKey = 'onboarding_setup_step';
@@ -116,10 +82,6 @@ class OnboardingPrefsController extends Notifier<OnboardingPrefs> {
       state = OnboardingPrefs(
         loaded: true,
         welcomeSeen: prefs.getBool(_welcomeKey) ?? false,
-<<<<<<< HEAD
-=======
-        officialChannelsSeen: prefs.getBool(_officialChannelsKey) ?? false,
->>>>>>> upstream/main
         keySkipped: prefs.getBool(_skippedKey) ?? false,
         localDeclined: prefs.getBool(_declinedKey) ?? false,
         setupStep: SetupStep.parse(prefs.getString(_setupStepKey)),
@@ -138,17 +100,6 @@ class OnboardingPrefsController extends Notifier<OnboardingPrefs> {
     } catch (_) {}
   }
 
-<<<<<<< HEAD
-=======
-  Future<void> markOfficialChannelsSeen() async {
-    state = state.copyWith(officialChannelsSeen: true);
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_officialChannelsKey, true);
-    } catch (_) {}
-  }
-
->>>>>>> upstream/main
   Future<void> setKeySkipped(bool skipped) async {
     state = state.copyWith(keySkipped: skipped);
     try {

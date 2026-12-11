@@ -1,6 +1,5 @@
 # iOS 工程
 
-<<<<<<< HEAD
 Flutter 3.47.7，Xcode 26（CI 用 26.6），最低 iOS 15。插件走 Swift Package Manager，这个工程没有 CocoaPods 的 `Podfile`。
 
 ## 在 Mac 上编译
@@ -32,30 +31,10 @@ flutter run --release -d <设备>
 不签名只看能不能编过，和 CI 一样：
 
 ```sh
-=======
-Flutter 3.47.7，Xcode 26（CI 用 26.6），最低 iOS 15。依赖走 Swift Package Manager（无 CocoaPods `Podfile`）。原生通道覆盖核对见 [tooling/ios/CHANNEL_COVERAGE.md](../../tooling/ios/CHANNEL_COVERAGE.md)，手机操控契约见 [tooling/ios/phone-control/UI-CONTRACT.md](../../tooling/ios/phone-control/UI-CONTRACT.md)。
-
-## 在 Mac 上编译
-
-需要本机引擎时先准备一次（需 Python 3.11+ 与网络，产物写入被忽略的 `app/ios/Engine/`；跳过也能编，但仅可连远程主机）：
-
-```sh
-tooling/ios/prepare-engine.sh
-cd app && flutter pub get && open ios/Runner.xcworkspace
-```
-
-- **签名与 App Group**：在 Xcode 中为 `Runner` 与 `ShareExtension` 选择同一 Team（自动签名会自动注册 App Group）。免费 Personal Team（7 天有效期、最多 3 台设备、无推送）若无法注册 App Group，可临时移除 `ShareExtension` 与两份 `.entitlements`。
-- **修改 Bundle ID**：需同步修改三处——两个 target 的 `PRODUCT_BUNDLE_IDENTIFIER`、两份 `.entitlements` 的 App Group、`ShareExtension/ShareInbox.swift` 的 `group`（扩展 ID 须以主应用 ID 开头）。
-- **真机与无签名编译**：
-
-```sh
-flutter run --release -d <设备>
->>>>>>> upstream/main
 flutter build ios --simulator --debug
 flutter build ios --release --no-codesign
 ```
 
-<<<<<<< HEAD
 分支上的推送也会跑 `iOS compile`。它失败时不用登录也能看原因：Xcode 的报错会列在运行页的 Annotations 里（`tooling/ios/build.sh`）。其中 `engine` 任务在模拟器上真跑引擎：一轮写、改、读、搜、bash 加审批，对着假模型，然后原地停止再启动（`tooling/ios/engine-smoke/`）。
 
 ## 引擎 addon 的 framework 布局
@@ -94,19 +73,6 @@ iSH 构建脚本兼容 Python 3.9+；固定源码包使用先验证全部路径�
 - 静态明确的 `node script.mjs` 等仍用引擎 Node Worker，可配合简单的虚拟管道命令；含 guest 命令、动态或不透明执行的 Node 混合脚本先拒绝，不执行前半段。脚本文件、stdin 及未选择 Worker 的动态命令或 `source`/`eval` 都只在 Linux 内执行，其中的 `node` 是 guest 程序，不会切回引擎 Worker。
 
 本机可运行的回归检查（不启动 iSH）：
-=======
-## 引擎 Framework 与 iSH 客体布局
-
-- **Node Addon Framework**：`build-engine-native.sh` 将两份 addon 输出为 `DshFlock.framework/DshFlock` 与 `DshRequireBuiltin.framework/DshRequireBuiltin`，连同 `DshNodeHost.framework` 嵌入 `Frameworks/`。`embed-engine.sh` 会核对预准备 ZIP 的布局，旧布局或缺件直接失败并要求重跑 `prepare-engine.sh`；`CODE_SIGNING_ALLOWED=NO` 产出的未签名 framework 安装前须完整重签。
-- **iSH 可选 Linux（`DshGuest.framework`）**：由 `tooling/ios/build-ish.sh <iphoneos|iphonesimulator> <out>` 从固定 `OpenMinis/ish-arm64` 构建（首次需 `brew install llvm lld meson ninja` 并将 LLVM/lld 放进 `PATH`，详情见 [tooling/ios/ish/README.md](../../tooling/ios/ish/README.md)）。缓存在 `Engine/build/<sdk>/guest`，按输入与工具链 SHA-256 命中；Archive 拒绝 framework 外的裸原生代码。
-
-### 可选 Linux 的 Shell 契约
-
-- 未安装 Linux 时由 `just-bash` + 引擎 Node Worker 处理命令；已安装且接入可信原生 owner 后，普通脚本整段交给 iSH（`/bin/sh` Alpine ash，`git`/`rg`/`jq` 等按客体实际安装为准），缺包或故障直接报错、不静默回退虚拟后端。
-- 仅 `/workspace` 与私有 `/tmp` 挂载宿主目录，`danger-full-access` 也不能突破 iOS 沙箱；静态明确的 `node script.mjs` 仍走引擎 Node Worker，混用 guest 命令或动态执行的脚本直接拒绝。
-
-离线回归检查（不启动 iSH）：
->>>>>>> upstream/main
 
 ```sh
 npm ci --ignore-scripts --prefix runtime/ohos/process
@@ -115,7 +81,6 @@ node --test tooling/ios/guest-tests/route.test.mjs runtime/tests/ios-guest-polic
 python3 tooling/ios/tests/guest-admission.test.py -v
 ```
 
-<<<<<<< HEAD
 票据与真实 worker 集成测试另需从 `runtime/locks/dsh-0.2.2-rc.1/` 安装的独立 npm 前缀；先安装 `runtime/ohos/node/build-tools` 的锁定依赖并运行 `node runtime/ohos/process/build-rg-regex.mjs`，再按 [runtime.test.mjs](../../tooling/ios/guest-tests/runtime.test.mjs) 的启动说明运行。该测试使用真实工具、审批、Worker 和生成的 override，但 native 通道只记录请求，不运行 iSH；JIT 与 `--jitless` 分别验证。真机还应分别在只读、工作区可写和完全权限会话里测试独立环境探测、包管理、普通管道、Node Worker 及混合脚本拒绝。
 
 Python 的原生文件系统回归见 [guest-mmap.md](../../tooling/ios/engine-smoke/guest-mmap.md)。2026-11-11 已在 iOS 模拟器的真实 DshGuest 内核、独立 Alpine 3.24.4 根目录验证 Python 3.14.10 和 pip 26.1.2：普通安装、从 `/workspace` 加载 libpython/扩展模块、文件与目录复制、权限/时间戳、跨挂载移动、临时目录清理，以及离线 pip 安装并导入 six 1.17.0。修复涵盖 musl 的超出文件长度预留映射、guest EOF 页面 SIGBUS，以及这些文件系统操作；仍保留只读挂载、硬链接和特殊权限位限制。模拟器结果不等于上述操作已在 iPhone 真机全部复验。
@@ -191,29 +156,3 @@ Python 的原生文件系统回归见 [guest-mmap.md](../../tooling/ios/engine-s
 | 中文 | 系统语言切中文和英文 | 权限说明和快捷操作跟随系统语言 |
 | 图标 | 桌面、设置页 | 显示品牌图标，不是 Flutter 默认图标 |
 | 换图标 | 外观页依次选四款图标 | 系统提示后桌面图标跟着变，重开应用仍选中当前这款 |
-=======
-## 当前平台架构与限制
-
-- **本机引擎**：与鸿蒙共用 `runtime/ohos/` 基础层（同进程 NodeMobile 24.22.1 `--jitless`，首次加载按需启动，解压约 160 MB）；与鸿蒙不同，iOS 支持停止后原地重启（`runtime/ios/host/node_runner.cc`），且通过系统 ImageIO（`runtime/ios/image/ios-sharp.cjs` + `image_binding.cc`）提供本机图片缩放/校验（透明图存 PNG）。
-- **堆与 FD 边界**：堆上限 `--max-old-space-size=256 --max-semi-space-size=4`，逼近上限时 runner 以退出码 70 停止引擎保留 App 存活；因 NodeMobile fd 跟踪哈希不匹配，主线程与 Worker 关闭 fd 跟踪（已打开原始 fd 随 App 退出释放）。
-- **后台与通知**：退后台后系统很快暂停引擎，回前台监听失效则自动重启；iOS 26+ 支持 `BGContinuedProcessingTask` 延长运行中回合。未接 APNs，通知仅在 App 运行时送达。
-- **宠物 PiP、小组件与实时活动**：App 外宠物走系统画中画（[tooling/ios/pet-overlay-tests/README.md](../../tooling/ios/pet-overlay-tests/README.md)）；`CompanionWidget` 扩展提供桌面小组件与锁屏/灵动岛实时活动（iOS 16.2+），经专用共享 Keychain 组传递只读快照（与凭据/配对隔离）。
-- **工具能力**：
-  - `mcp__phone__*`（13 项共用目录，[tooling/ios/phone/README.md](../../tooling/ios/phone/README.md)）：默认本机 CoreDevice（查询/启动应用 + OCR 读屏），XCTest 为可选增强（[tooling/ios/phone-self-runner/README.md](../../tooling/ios/phone-self-runner/README.md)）；首次 30 分钟任务授权 + 逐次原生前台确认，敏感输入交还用户。
-  - `mcp__browser__*`：独立 `WKWebView` 与 content world，按站点首次批准，拒绝填充密码/支付框。
-  - `mcp__system__*`：提醒事项、联系人、选图、定位与图片 OCR，仅前台且逐次确认。
-  - Siri/快捷指令（iOS 16+）：唤起并聚焦输入框，不自动发送。
-- **平台差异**：不提供 `dsh/native-media` 语音、`dsh/dynamic_color`、`dsh/picture_shortcut`、Android 悬浮窗与 APK 应用内更新；设备内存 < 3.5 GiB 划为低档（其余中档，不用 `high`）；凭据存本机 Keychain（不随备份迁移，重装清除）；分享扩展通过响应链唤起主应用（失败留收件箱待下次打开送达）。
-
-## 真机验收清单
-
-| 场景 | 验证要点 |
-|---|---|
-| 首次引导与权限 | 全新安装仅提示通知与语音权限；拒通知后设置页可跳转系统设置 |
-| 远程与语音 | 远程主机流式对话、局域网权限提示、中英文系统听写及来电打断恢复 |
-| 快捷操作与分享 | 长按图标（含冷启动）、Safari 分享文字/HEIC 转 JPEG/超 9 项截断、`.dshgo` 与 `dshgo://` 深链、相册保存与 PDF/文件预览 |
-| 重装与凭据 | 卸载重装后不残留旧登录态 |
-| 本机引擎 | 安装断点续传、写/搜/bash 审批回合、原地重启、退后台恢复与中途强杀后「结果未知」横幅、大像素/透明图处理、重置保留技能与卸载回收空间 |
-| 系统工具与操控 | Siri、内置浏览器站点批准与密码拦截、提醒/联系人/定位/OCR 逐次确认、CoreDevice 连续读屏与 XCTest 增强点击及返回主 App |
-| 外观与适配 | 深色启动屏无闪白、中英文切换、4 款桌面图标切换与插件小窗主题跟随 |
->>>>>>> upstream/main

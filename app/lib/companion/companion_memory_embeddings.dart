@@ -4,10 +4,6 @@ import 'dart:io';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-<<<<<<< HEAD
-=======
-import 'package:sqlite3/sqlite3.dart' show SqlError, SqliteException;
->>>>>>> upstream/main
 
 import 'companion_memory_model_download.dart';
 
@@ -238,7 +234,6 @@ class CompanionMemoryEmbeddings extends ChangeNotifier {
         sameModel();
         for (var i = 0; i < batch.length; i++) {
           final card = batch[i];
-<<<<<<< HEAD
           store.saveMemoryEmbedding(
             characterId: characterId,
             cardId: card['id']! as String,
@@ -246,23 +241,6 @@ class CompanionMemoryEmbeddings extends ChangeNotifier {
             modelKey: modelKey,
             vector: vectors[i],
           );
-=======
-          try {
-            store.saveMemoryEmbedding(
-              characterId: characterId,
-              cardId: card['id']! as String,
-              rowRevision: card['row_rev']! as int,
-              modelKey: modelKey,
-              vector: vectors[i],
-            );
-          } on SqliteException catch (error) {
-            if (!const [SqlError.SQLITE_BUSY, SqlError.SQLITE_FULL, SqlError.SQLITE_READONLY].contains(error.resultCode)) {
-              rethrow;
-            }
-            // The vectors are optional. The caller can still select from the current character's cards.
-            return null;
-          }
->>>>>>> upstream/main
         }
       }
       sameModel();

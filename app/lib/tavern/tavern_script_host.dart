@@ -1,10 +1,5 @@
-<<<<<<< HEAD
 // The App's TavernScriptHost (P2 B1): what the engine delivers to a script
 // context goes to the page holding that context.
-=======
-// The App's TavernScriptHost: routes engine deliveries for a script context
-// to the page holding that context.
->>>>>>> upstream/main
 //
 // - cache: the change (variables, messages, revisions) is put into the page
 //   for its own copy, at once; it never waits on any script's handler, as the
@@ -195,23 +190,6 @@ class TavernScriptPages
     );
   }
 
-<<<<<<< HEAD
-=======
-  /// The bridge can report an ACK, callback answer, or renderer loss before
-  /// its native evaluation future settles. Preserve that terminal outcome,
-  /// including a completed error, even if the later transport result is false.
-  Future<bool> _deliverWithAnswer<T>(Completer<T> answer, Future<bool> Function() send) async {
-    final settled = answer.future.then((_) => true, onError: (Object _) => true);
-    try {
-      final delivered = await Future.any([settled, Future<bool>.sync(send)]);
-      return delivered || answer.isCompleted;
-    } on Object {
-      if (answer.isCompleted) return true;
-      rethrow;
-    }
-  }
-
->>>>>>> upstream/main
   @override
   Future<TavernScriptDispatchAck> dispatch(TavernScriptDispatch request, TavernScriptCancellation cancellation) async {
     final page = _pages[request.contextId];
@@ -230,11 +208,7 @@ class TavernScriptPages
     _waiting[request.eventId] = (contextId: request.contextId, answer: answer);
     final bool delivered;
     try {
-<<<<<<< HEAD
       delivered = await page(tavernScriptDeliveryJson(request));
-=======
-      delivered = await _deliverWithAnswer(answer, () => page(tavernScriptDeliveryJson(request)));
->>>>>>> upstream/main
     } on Object {
       _waiting.remove(request.eventId);
       return _failed(request.eventId, request.contextId, 'pageGone', 'The page could not take the event.');
@@ -311,11 +285,7 @@ class TavernScriptPages
     _invoking[request.requestId] = (contextId: contextId, request: request, answer: answer);
     final bool delivered;
     try {
-<<<<<<< HEAD
       delivered = await page({
-=======
-      delivered = await _deliverWithAnswer(answer, () => page({
->>>>>>> upstream/main
         'kind': 'invoke',
         'requestId': request.requestId,
         'contextId': contextId,
@@ -323,11 +293,7 @@ class TavernScriptPages
         'callbackId': request.ref.callbackId,
         'callbackKind': request.kind,
         'args': request.args,
-<<<<<<< HEAD
       });
-=======
-      }));
->>>>>>> upstream/main
     } on Object {
       _invoking.remove(request.requestId);
       throw _unavailable(request, 'The page could not take the call.');
@@ -397,11 +363,7 @@ class TavernScriptPages
     final page = _pages[contextId]!;
     final bool delivered;
     try {
-<<<<<<< HEAD
       delivered = await page({'kind': 'spreset', 'request': request.toJson()});
-=======
-      delivered = await _deliverWithAnswer(answer, () => page({'kind': 'spreset', 'request': request.toJson()}));
->>>>>>> upstream/main
     } on Object {
       _evaluating.remove(request.requestId);
       throw _spresetGone('The page could not take the evaluation.');

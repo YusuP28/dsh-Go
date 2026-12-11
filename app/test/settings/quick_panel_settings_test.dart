@@ -24,12 +24,7 @@ Future<void> _pump(WidgetTester tester) => engine.pumpPage(
   tester,
   const InterfacePage(),
   overrides: engine.engineOverrides(DshClient.withCarrier(engine.FakeSettingsHost())),
-<<<<<<< HEAD
   height: 1600,
-=======
-  // Tall enough for the rows under 精简模式 to be built.
-  height: 2200,
->>>>>>> upstream/main
 );
 
 ProviderContainer _container(WidgetTester tester) =>

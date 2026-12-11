@@ -124,7 +124,6 @@ class GuestSetupTest {
         } finally { root.deleteRecursively() }
     }
 
-<<<<<<< HEAD
     @Test fun githubSectionAppearsOnlyWithALogin() {
         val root = kotlin.io.path.createTempDirectory("github-agents").toFile()
         try {
@@ -147,8 +146,6 @@ class GuestSetupTest {
         }
     }
 
-=======
->>>>>>> upstream/main
     @Test fun diagnosticsGuidanceFindsTheManualSiblingWithoutChangingTheMainPath() {
         val root = kotlin.io.path.createTempDirectory("diagnostics-agents").toFile()
         try {

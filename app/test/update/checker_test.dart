@@ -10,13 +10,8 @@ const _mirrors = [
   UpdateMirror(id: 'm2', label: 'mirror-two.example', prefix: 'https://mirror-two.example/'),
 ];
 
-<<<<<<< HEAD
 const _api = 'https://api.github.com/repos/YusuP28/dsh-Go/releases/latest';
 const _manifest = 'https://github.com/YusuP28/dsh-Go/releases/latest/download/update.json';
-=======
-const _api = 'https://api.github.com/repos/ccch1mneyyy/dsh-go/releases/latest';
-const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
->>>>>>> upstream/main
 const _m1 = 'https://mirror-one.example/$_manifest';
 const _m2 = 'https://mirror-two.example/$_manifest';
 const _feed = 'https://update.example.com/dsh/update.json';
@@ -51,11 +46,7 @@ void main() {
     });
 
     test('downloads: each GitHub URL through every mirror, preferred mirror first, others as they are', () {
-<<<<<<< HEAD
       final asset = Uri.parse('https://github.com/YusuP28/dsh-Go/releases/download/v1.2.0/a.apk');
-=======
-      final asset = Uri.parse('https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/a.apk');
->>>>>>> upstream/main
       final cdn = Uri.parse('https://cdn.example.com/a.apk');
       final urls = sources.downloadUrls([cdn, asset, asset], preferredMirror: 'm1');
       expect(urls.map((u) => u.url.toString()), [

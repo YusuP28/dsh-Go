@@ -43,17 +43,5 @@ void main() {
         'bare': '1',
       });
     });
-<<<<<<< HEAD
-=======
-
-    test('Android lightweight devices also receive the low GPU budget', () {
-      expect(companionStageQuery(ios: false, totalMem: 8 * _gb, lightweight: true), {
-        'maxTexture': '2048',
-        'antialias': '0',
-        'dpr': '1.5',
-        'gpuBudget': 'low',
-      });
-    });
->>>>>>> upstream/main
   });
 }

@@ -452,11 +452,7 @@ Future<void> _sessionReadWorker(_WorkerInput input) async {
       }
       decoded = decodeBinaryResponse(data, boundary);
     } else {
-<<<<<<< HEAD
       decoded = asMap(tryDecodeJson(utf8.decode(data, allowMalformed: true)));
-=======
-      decoded = asMap(_parseUtf8Json(data));
->>>>>>> upstream/main
     }
     _checkStructure(decoded, endpoint);
     final result = readRpcEnvelope(decoded, request.rpcId, endpoint);
@@ -484,19 +480,6 @@ Future<void> _sessionReadWorker(_WorkerInput input) async {
   Isolate.exit(input.reply, outcome);
 }
 
-<<<<<<< HEAD
-=======
-final _utf8Json = const Utf8Decoder(allowMalformed: true).fuse(json.decoder);
-
-Object? _parseUtf8Json(Uint8List bytes) {
-  try {
-    return _utf8Json.convert(bytes);
-  } on FormatException {
-    return null;
-  }
-}
-
->>>>>>> upstream/main
 void _checkStructure(Object? root, String endpoint) {
   var nodes = 0;
   void visit(Object? value, int depth) {

@@ -92,7 +92,6 @@ void main() {
     await pump(tester);
     expect(find.text('ctx Cancel'), findsOneWidget);
   });
-<<<<<<< HEAD
 
   testWidgets('Indonesian takes over the screen and is stored', (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -109,6 +108,4 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString(AppLanguageController.prefsKey), 'id');
   });
-=======
->>>>>>> upstream/main
 }

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // 草稿 (STAGE2-IMPLEMENTATION-R3 §6): the drafts kept so far, newest first.
-=======
-// 草稿: the drafts kept so far, newest first.
->>>>>>> upstream/main
 // From a character's page, its own drafts and 新草稿; from 资源库, all of
 // them and 从文件起稿, which keeps a file as a draft without importing it.
 

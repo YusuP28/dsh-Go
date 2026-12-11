@@ -5,11 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
-<<<<<<< HEAD
 import '../../state/engine_settings_state.dart' show SettingsNamespaceView;
-=======
-import '../../state/engine_settings/schema_sections.dart' show namespaceTitle;
->>>>>>> upstream/main
 
 import '../features/feature_widgets.dart' show FeatureMessage;
 import '../plugins/config/plugin_config_page.dart';
@@ -19,20 +15,11 @@ import 'general_settings_page.dart';
 import 'namespace_copy.dart';
 import 'runtime_settings_pages.dart';
 import 'schema_documentation.dart';
-<<<<<<< HEAD
 import 'schema_fields.dart' show humanizeKey;
-=======
->>>>>>> upstream/main
 import 'schema_form.dart';
 import 'subagent_settings_page.dart';
 import 'web_search_page.dart';
 
-<<<<<<< HEAD
-=======
-export '../../state/engine_settings/schema_sections.dart'
-    show curatedNamespaces, internalNamespaces, isPluginForm, namespaceTitle;
-
->>>>>>> upstream/main
 /// The generated form of one namespace, live fields only
 /// (`settings/describe`); plugins open [PluginConfigPage].
 class EngineSettingsPage extends StatelessWidget {
@@ -66,7 +53,6 @@ class EngineSettingsPage extends StatelessWidget {
   }
 }
 
-<<<<<<< HEAD
 /// A namespace's page title.
 String namespaceTitle(String ns) => namespaceTitles[ns] ?? humanizeKey(ns);
 
@@ -115,8 +101,6 @@ bool isPluginForm(SettingsNamespaceView view) =>
     (view.autoGenerate || namespaceCopy.containsKey(view.ns)) &&
     hasFormFields(view);
 
-=======
->>>>>>> upstream/main
 /// The page for [ns]: curated when there is one, the plugin's
 /// configuration otherwise.
 Widget settingsPageFor(String ns, {String? title}) => switch (ns) {

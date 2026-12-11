@@ -21,10 +21,6 @@ import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';
 import '../state/android_features.dart';
 import '../state/connection_state.dart';
-<<<<<<< HEAD
-=======
-import '../state/notify_state.dart' show appForegroundProvider;
->>>>>>> upstream/main
 import '../state/phone_state.dart' show phoneChannelProvider;
 import '../state/update_state.dart';
 import 'usage_ledger.dart';
@@ -101,13 +97,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
   static const retryGap = Duration(minutes: 10);
   static const timeout = Duration(seconds: 10);
 
-<<<<<<< HEAD
-=======
-  /// Hot incremental count / token updates coalesce disk writes over this window;
-  /// foreground, background pause, send, and opt-out flush immediately.
-  static const saveDebounce = Duration(seconds: 2);
-
->>>>>>> upstream/main
   var _ledger = UsageLedger();
   var _v4 = UsageV4Ledger();
   String? _v4Saved;
@@ -116,11 +105,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
   String? _v4ClosedDay;
   Future<void> _engineUsageQueue = Future.value();
   Timer? _usageTimer;
-<<<<<<< HEAD
-=======
-  Timer? _saveTimer;
-  Timer? _v4SaveTimer;
->>>>>>> upstream/main
   String? _iid;
   DateTime? _iidSince;
   DateTime? _failedAt;
@@ -220,51 +204,10 @@ class UsageStatsController extends Notifier<UsageStatsState> {
     ref.listen(localRuntimeProvider.select(_engineMode), (_, mode) {
       if (mode != null) _record((ledger, now) => ledger.engine(mode, now));
     }, fireImmediately: true);
-<<<<<<< HEAD
-=======
-    void syncLocal() {
-      if (!observesChatLogUsage) return;
-      final client = ref.read(localConnectionProvider).value?.client;
-      if (client != null) unawaited(_syncEngineUsage(client, true));
-    }
-
-    void stopUsageTimer() {
-      _usageTimer?.cancel();
-      _usageTimer = null;
-    }
-
-    void syncUsageTimer() {
-      if (!_v4Platform) return;
-      final localEngineRunning = ref.read(localRuntimeProvider).status.phase == RuntimePhase.running;
-      if (ref.read(appForegroundProvider) || localEngineRunning) {
-        _usageTimer ??= Timer.periodic(const Duration(minutes: 1), (_) => syncLocal());
-      } else {
-        stopUsageTimer();
-      }
-    }
-
-    ref.listen(localRuntimeProvider.select((s) => s.status.phase == RuntimePhase.running), (_, _) {
-      syncUsageTimer();
-    });
-    ref.listen(appForegroundProvider, (previous, foreground) {
-      syncUsageTimer();
-      if (foreground) {
-        if (_v4Platform && previous == false) syncLocal();
-      } else {
-        if (_v4Platform) syncLocal();
-        _flushSaves();
-      }
-    }, fireImmediately: true);
-    ref.onDispose(() {
-      stopUsageTimer();
-      _cancelSaveTimers();
-    });
->>>>>>> upstream/main
     if (_v4Platform) {
       ref.listen(localConnectionProvider.select((s) => s.value?.client), (_, client) {
         if (client != null && observesChatLogUsage) unawaited(_syncEngineUsage(client, true));
       });
-<<<<<<< HEAD
       _usageTimer = Timer.periodic(const Duration(minutes: 1), (_) {
         if (observesChatLogUsage) {
           final client = ref.read(localConnectionProvider).value?.client;
@@ -272,8 +215,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
         }
       });
       ref.onDispose(() => _usageTimer?.cancel());
-=======
->>>>>>> upstream/main
       void Function(UsageOutcome, {UsageOperation? actual})? download;
       void Function(UsageOutcome, {UsageOperation? actual})? install;
       ref.listen(appUpdateProvider, (previous, next) {
@@ -346,17 +287,7 @@ class UsageStatsController extends Notifier<UsageStatsState> {
   }
 
   /// One more [c] today.
-<<<<<<< HEAD
   void count(UsageCount c) => _record((ledger, now) => ledger.count(c, now));
-=======
-  void count(UsageCount c) {
-    _record((ledger, now) => ledger.count(c, now));
-    if (c == UsageCount.turns && _v4Platform && observesChatLogUsage) {
-      final client = ref.read(localConnectionProvider).value?.client;
-      if (client != null) unawaited(_syncEngineUsage(client, true));
-    }
-  }
->>>>>>> upstream/main
 
   /// A model reply reported its tokens: [input] (cached input included) and
   /// [output]. Only what the provider said; nothing is estimated.
@@ -406,11 +337,7 @@ class UsageStatsController extends Notifier<UsageStatsState> {
     final now = _now();
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) _v4.foreground(now);
     _v4.token(now, source, rawUsage, partial: partial);
-<<<<<<< HEAD
     unawaited(_saveV4());
-=======
-    _scheduleV4Save();
->>>>>>> upstream/main
   }
 
   void Function(UsageOutcome, {UsageOperation? actual})? beginOperation(UsageOperation kind) {
@@ -422,11 +349,7 @@ class UsageStatsController extends Notifier<UsageStatsState> {
       clock.stop();
       if (!ref.mounted || !observesChatLogUsage || !identical(ledger, _v4)) return;
       _v4.operation(_now(), actual ?? kind, outcome, clock.elapsed);
-<<<<<<< HEAD
       unawaited(_saveV4());
-=======
-      _scheduleV4Save();
->>>>>>> upstream/main
     };
   }
 
@@ -441,11 +364,7 @@ class UsageStatsController extends Notifier<UsageStatsState> {
       _loaded.then((_) {
         if (!ref.mounted || !state.collecting) return;
         change(_ledger, at);
-<<<<<<< HEAD
         _save();
-=======
-        _scheduleSave();
->>>>>>> upstream/main
       }),
     );
   }
@@ -475,10 +394,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
     state = state.copyWith(enabled: enabled, noticed: true);
     String? daily;
     if (!enabled) {
-<<<<<<< HEAD
-=======
-      _cancelSaveTimers();
->>>>>>> upstream/main
       _ledger = UsageLedger();
       _iid = null;
       _iidSince = null;
@@ -569,49 +484,7 @@ class UsageStatsController extends Notifier<UsageStatsState> {
     }
   }
 
-<<<<<<< HEAD
   Future<void> _saveV4() {
-=======
-  void _cancelSaveTimers() {
-    _saveTimer?.cancel();
-    _saveTimer = null;
-    _v4SaveTimer?.cancel();
-    _v4SaveTimer = null;
-  }
-
-  void _scheduleSave() {
-    if (_saveTimer != null) return;
-    _saveTimer = Timer(saveDebounce, () {
-      _saveTimer = null;
-      if (ref.mounted && state.collecting) _save();
-    });
-  }
-
-  void _scheduleV4Save() {
-    if (_v4SaveTimer != null) return;
-    _v4SaveTimer = Timer(saveDebounce, () {
-      _v4SaveTimer = null;
-      if (ref.mounted) unawaited(_saveV4());
-    });
-  }
-
-  void _flushSaves() {
-    if (_saveTimer != null) {
-      _saveTimer!.cancel();
-      _saveTimer = null;
-      if (ref.mounted && state.collecting) _save();
-    }
-    if (_v4SaveTimer != null) {
-      _v4SaveTimer!.cancel();
-      _v4SaveTimer = null;
-      if (ref.mounted) unawaited(_saveV4());
-    }
-  }
-
-  Future<void> _saveV4() {
-    _v4SaveTimer?.cancel();
-    _v4SaveTimer = null;
->>>>>>> upstream/main
     final snapshot = _v4.encode();
     if (snapshot == _v4Saved) return _writes;
     _v4Saved = snapshot;
@@ -753,11 +626,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
   }
 
   void _save() {
-<<<<<<< HEAD
-=======
-    _saveTimer?.cancel();
-    _saveTimer = null;
->>>>>>> upstream/main
     final days = _ledger.encode();
     final iid = _iid;
     final since = _iidSince;

@@ -2,11 +2,7 @@
 // person may look for, in one table. A row takes its title from here (the
 // `spot:` of SettingsTile and friends), so the page and the index can't drift
 // apart; search, page links (`dshgo://open/<id>`) and the guide's paths all
-<<<<<<< HEAD
 // read the same entries. docs/design/settings-ia.md §4.5.
-=======
-// read the same entries.
->>>>>>> upstream/main
 //
 // Pure data: no page widgets here (they are in settings_pages.dart), so any
 // row can import it.
@@ -50,17 +46,7 @@ enum SpotCondition {
   animationsOn,
 
   /// Only in builds that come with a Workshop.
-<<<<<<< HEAD
   workshopBuilt;
-=======
-  workshopBuilt,
-
-  /// Only while 精简模式 hasn't put the pet away.
-  petsShown,
-
-  /// Only while 精简模式 hasn't put 社区 away.
-  communityShown;
->>>>>>> upstream/main
 
   String label(L10n l10n) => switch (this) {
     localHost => l10n.searchNeedsLocal,
@@ -70,10 +56,6 @@ enum SpotCondition {
     openChat => l10n.searchNeedsChat,
     animationsOn => l10n.searchNeedsAnimations,
     workshopBuilt => l10n.searchNeedsWorkshop,
-<<<<<<< HEAD
-=======
-    petsShown || communityShown => l10n.searchNeedsSlimShown,
->>>>>>> upstream/main
   };
 }
 
@@ -81,10 +63,7 @@ enum SpotCondition {
 enum SettingsPageId {
   hub,
   models,
-<<<<<<< HEAD
   modelCombos,
-=======
->>>>>>> upstream/main
   permission,
   personalization,
   replyPrefs,
@@ -101,10 +80,7 @@ enum SettingsPageId {
   webSearch,
   media,
   plugins,
-<<<<<<< HEAD
   github,
-=======
->>>>>>> upstream/main
   appearance,
   pets,
   interface,
@@ -396,11 +372,7 @@ const pluginFormPrefix = 'plugin:';
 
 // ── Pages ────────────────────────────────────────────────────────────────────
 
-<<<<<<< HEAD
 // The hub's groups, by intent (docs/design/settings-ia.md §4.2).
-=======
-// The hub's groups, by intent.
->>>>>>> upstream/main
 String _ai(L10n l) => l.hubGroupAi;
 String _abilities(L10n l) => l.hubGroupCapabilities;
 String _look(L10n l) => l.hubSettingsAppearance;
@@ -420,7 +392,6 @@ final _pages = <SettingsPageMeta>[
     links: const ['models'],
   ),
   SettingsPageMeta(
-<<<<<<< HEAD
     SettingsPageId.modelCombos,
     title: (l) => l.hubSettingsModelCombos,
     group: _ai,
@@ -429,8 +400,6 @@ final _pages = <SettingsPageMeta>[
     links: const ['model-combos'],
   ),
   SettingsPageMeta(
-=======
->>>>>>> upstream/main
     SettingsPageId.permission,
     title: (l) => l.featuresPermissions,
     group: _ai,
@@ -552,7 +521,6 @@ final _pages = <SettingsPageMeta>[
     freq: Freq.medium,
     links: const ['plugins'],
   ),
-<<<<<<< HEAD
   SettingsPageMeta(
     SettingsPageId.github,
     title: (l) => l.githubTitle,
@@ -561,8 +529,6 @@ final _pages = <SettingsPageMeta>[
     freq: Freq.medium,
     links: const ['github'],
   ),
-=======
->>>>>>> upstream/main
   // 外观
   SettingsPageMeta(
     SettingsPageId.appearance,
@@ -580,10 +546,6 @@ final _pages = <SettingsPageMeta>[
     ohosKeywords: (l) => l.harmonyKwPets,
     freq: Freq.medium,
     links: const ['pets'],
-<<<<<<< HEAD
-=======
-    condition: SpotCondition.petsShown,
->>>>>>> upstream/main
   ),
   // 通用
   SettingsPageMeta(
@@ -781,10 +743,6 @@ abstract final class Spots {
     group: _help,
     title: (l) => l.hubSettingsCommunity,
     keywords: (l) => l.searchKwCommunity,
-<<<<<<< HEAD
-=======
-    condition: SpotCondition.communityShown,
->>>>>>> upstream/main
   );
 
   // 模型.
@@ -898,7 +856,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwPluginsMarket,
   );
 
-<<<<<<< HEAD
   // GitHub (the account and the local agent's access to it).
   static final githubAccount = SettingSpot(
     'github-account',
@@ -915,8 +872,6 @@ abstract final class Spots {
     androidOnly: true,
   );
 
-=======
->>>>>>> upstream/main
   // 联网搜索 (drawn from the engine's schema).
   static final webSearchKey = SettingSpot(
     'web-search-key',
@@ -1033,16 +988,6 @@ abstract final class Spots {
   );
 
   // 界面.
-<<<<<<< HEAD
-=======
-  static final slimMode = SettingSpot(
-    'slim-mode',
-    page: SettingsPageId.interface,
-    title: (l) => l.slimTitle,
-    keywords: (l) => l.searchKwSlimMode,
-    link: 'slim-mode',
-  );
->>>>>>> upstream/main
   static final uiMode = SettingSpot(
     'ui-mode',
     page: SettingsPageId.interface,
@@ -1174,37 +1119,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwFluidMotion,
     condition: SpotCondition.animationsOn,
   );
-<<<<<<< HEAD
-=======
-  static final progressiveBlur = SettingSpot(
-    'progressive-blur',
-    page: SettingsPageId.performance,
-    title: (l) => l.performanceProgressiveBlur,
-    keywords: (l) => l.searchKwMotionDetails,
-    condition: SpotCondition.animationsOn,
-  );
-  static final textShimmer = SettingSpot(
-    'text-shimmer',
-    page: SettingsPageId.performance,
-    title: (l) => l.performanceTextShimmer,
-    keywords: (l) => l.searchKwMotionDetails,
-    condition: SpotCondition.animationsOn,
-  );
-  static final textScramble = SettingSpot(
-    'text-scramble',
-    page: SettingsPageId.performance,
-    title: (l) => l.performanceTextScramble,
-    keywords: (l) => l.searchKwMotionDetails,
-    condition: SpotCondition.animationsOn,
-  );
-  static final dynamicToolbar = SettingSpot(
-    'dynamic-toolbar',
-    page: SettingsPageId.performance,
-    title: (l) => l.performanceDynamicToolbar,
-    keywords: (l) => l.searchKwMotionDetails,
-    condition: SpotCondition.animationsOn,
-  );
->>>>>>> upstream/main
 
   // 通知.
   static final notifyEnabled = SettingSpot(
@@ -1304,30 +1218,6 @@ abstract final class Spots {
     altTitle: (l) => l.workspaceRecoveryDisable,
     keywords: (l) => l.searchKwWorkspaceRecovery,
   );
-<<<<<<< HEAD
-=======
-  static final workspaceShare = SettingSpot(
-    'saf-workspace-share',
-    page: SettingsPageId.engine,
-    title: (l) => l.fileSharingWorkspaceTitle,
-    keywords: (l) => l.searchKwWorkspaceShare,
-    androidOnly: true,
-  );
-  static final rootMaintenance = SettingSpot(
-    'saf-root-maintenance',
-    page: SettingsPageId.engine,
-    title: (l) => l.fileSharingRootMaintenanceTitle,
-    keywords: (l) => l.searchKwRootMaintenance,
-    androidOnly: true,
-  );
-  static final openDocumentsUi = SettingSpot(
-    'saf-open-documents-ui',
-    page: SettingsPageId.engine,
-    title: (l) => l.fileSharingOpenFilesTitle,
-    keywords: (l) => l.searchKwOpenDocumentsUi,
-    androidOnly: true,
-  );
->>>>>>> upstream/main
   static final engineReset = SettingSpot(
     'engine-reset',
     page: SettingsPageId.engine,
@@ -1449,11 +1339,8 @@ final _rows = <SettingSpot>[
   Spots.phoneReturn,
   Spots.phoneBackgroundGuide,
   Spots.pluginsMarket,
-<<<<<<< HEAD
   Spots.githubAccount,
   Spots.githubAgent,
-=======
->>>>>>> upstream/main
   Spots.webSearchKey,
   Spots.darkMode,
   Spots.accent,
@@ -1470,10 +1357,6 @@ final _rows = <SettingSpot>[
   Spots.petOverlayFraming,
   Spots.petMake,
   Spots.workshop,
-<<<<<<< HEAD
-=======
-  Spots.slimMode,
->>>>>>> upstream/main
   Spots.uiMode,
   Spots.hardwareEnterSends,
   Spots.chatSuggestions,
@@ -1493,13 +1376,6 @@ final _rows = <SettingSpot>[
   Spots.blur,
   Spots.animations,
   Spots.fluidMotion,
-<<<<<<< HEAD
-=======
-  Spots.progressiveBlur,
-  Spots.textShimmer,
-  Spots.textScramble,
-  Spots.dynamicToolbar,
->>>>>>> upstream/main
   Spots.notifyEnabled,
   Spots.notifyDone,
   Spots.notifyFailed,
@@ -1514,12 +1390,6 @@ final _rows = <SettingSpot>[
   Spots.autoSafe,
   Spots.safeMode,
   Spots.workspaceRecovery,
-<<<<<<< HEAD
-=======
-  Spots.workspaceShare,
-  Spots.rootMaintenance,
-  Spots.openDocumentsUi,
->>>>>>> upstream/main
   Spots.engineReset,
   Spots.engineUninstall,
   Spots.addSshHost,

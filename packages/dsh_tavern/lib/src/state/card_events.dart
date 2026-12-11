@@ -454,11 +454,7 @@ class _EventHandler {
   bool get hasState => actions.any((action) => action['type'] == 'state');
 }
 
-<<<<<<< HEAD
 // Exactly the literal action wire used by ordinary T17 rules.
-=======
-// Uses the same literal action wire format as ordinary card-state rules.
->>>>>>> upstream/main
 bool _eventActionValid(_Json action) {
   if (!_finiteJson(action)) {
     return false;

@@ -7,10 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-<<<<<<< HEAD
-=======
-import '../../state/chat_reveal.dart';
->>>>>>> upstream/main
 import '../../state/quick_panel_state.dart';
 import '../common/pressable.dart';
 import '../session/conversation_overview.dart' show ConversationPanelClose;
@@ -73,14 +69,6 @@ class QuickPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final items = ref.watch(quickPanelProvider.select((p) => p.items));
-<<<<<<< HEAD
-=======
-    // A turn picked in its trajectory (here, or on the page opened over it):
-    // the chat is where it is read.
-    ref.listen(chatRevealProvider, (_, reveal) {
-      if (reveal != null && reveal.toTurn && reveal.sessionId == sessionId) onClose?.call();
-    });
->>>>>>> upstream/main
     final content = Material(
       type: MaterialType.transparency,
       child: SafeArea(

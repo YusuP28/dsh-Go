@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // The parameter header generation mode puts on the first line of an ordinary
 // chat message — grammar v1, docs/design/media-generation.md §4.6:
 //
@@ -503,6 +502,3 @@ class GenerateHeader {
   @override
   String toString() => jsonEncode(wire(''));
 }
-=======
-export '../../../media/generate_header.dart';
->>>>>>> upstream/main

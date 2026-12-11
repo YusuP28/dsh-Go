@@ -3,38 +3,10 @@ part of 'companion_agent.dart';
 /// The id prefix of her screen lines, shared by the phone and host copies.
 const companionScreenLinePrefix = 'screen:';
 
-<<<<<<< HEAD
 /// The conversations a screen line of hers belongs to (see `screenLinePlace`).
 typedef CompanionScreenLinePlace = ({String? phone, String? host});
 typedef _ShownScreenOrigin = ({
   CompanionScreenLinePlace place,
-=======
-/// The conversations a screen line of hers belongs to.
-typedef CompanionScreenLinePlace = ({String? phone, String? host});
-
-typedef CompanionScreenHistoryScope = ({
-  CompanionMemoryOwner owner, String? characterId, String sessionId,
-  int controlRevision, int historyAfterSeq, int nextSeq,
-});
-
-bool companionScreenHistoryMatches(CompanionScreenHistoryScope? before, CompanionScreenHistoryScope? after) {
-  if (before == null || after == null) return before == after;
-  if (before.owner != after.owner || before.characterId != after.characterId ||
-      before.sessionId != after.sessionId || before.historyAfterSeq != after.historyAfterSeq) {
-    return false;
-  }
-  // An unrelated card can change memory control without changing what she said.
-  // A correction to this conversation's screen originals still invalidates the cache.
-  return before.controlRevision == after.controlRevision || !after.owner.store.hasScreenEditSince(
-    sessionId: after.sessionId, characterId: after.characterId, fromSeq: before.nextSeq,
-  );
-}
-
-typedef _ShownScreenOrigin = ({
-  CompanionScreenLinePlace place,
-  int displayGrant,
-  CompanionScreenOrigins? origins,
->>>>>>> upstream/main
   CompanionMemoryOwner? owner,
   String? role,
   bool light,
@@ -59,7 +31,6 @@ List<MemoryRow> _recentScreenRows(
   int? limit = 8,
 }) {
   if (role == null) return const [];
-<<<<<<< HEAD
   final lines = [
     for (final row in owner.store.modelMessages(
       sessionId: owner.store.lightSessionId,
@@ -70,24 +41,6 @@ List<MemoryRow> _recentScreenRows(
       if (row['role'] == 'assistant')
         row,
   ];
-=======
-  final since = now - companionScreenRepeatWindow;
-  final candidates = owner.store.modelMessages(
-    sessionId: owner.store.lightSessionId,
-    characterId: role,
-    idPrefix: companionScreenLinePrefix,
-    sinceUtcMs: since,
-  );
-  final bounds = owner.store.screenHistoryTimeBounds(candidates);
-  final lines = <MemoryRow>[];
-  for (final row in candidates) {
-    if (row['role'] != 'assistant') continue;
-    final at = bounds[row['id']] ?? row['said_at_utc']! as int;
-    if (at < since) continue;
-    final words = companionScreenLineWords(row['text']! as String);
-    if (words.isNotEmpty) lines.add({...row, 'text': words, 'screen_history_at': at});
-  }
->>>>>>> upstream/main
   return limit != null && lines.length > limit ? lines.sublist(lines.length - limit) : lines;
 }
 
@@ -95,23 +48,14 @@ List<CompanionScreenLine> companionScreenLinesLately(
   CompanionMemoryOwner owner, String? role, {required int now, int? limit = 8}
 ) => [
   for (final row in _recentScreenRows(owner, role, now: now, limit: limit))
-<<<<<<< HEAD
     (text: companionScreenLineWords(row['text']! as String), at: row['said_at_utc']! as int),
-=======
-    (text: row['text']! as String, at: row['screen_history_at']! as int),
->>>>>>> upstream/main
 ];
 
 List<Map<String, Object?>> _recentScreenInput(CompanionMemoryOwner owner, String? role, {required int now}) => [
   for (final row in _recentScreenRows(owner, role, now: now))
     {
-<<<<<<< HEAD
       'text': companionScreenLineWords(row['text']! as String),
       'minutes_ago': now > (row['said_at_utc']! as int) ? (now - (row['said_at_utc']! as int)) ~/ 60000 : 0,
-=======
-      'text': row['text']! as String,
-      'minutes_ago': now > (row['screen_history_at']! as int) ? (now - (row['screen_history_at']! as int)) ~/ 60000 : 0,
->>>>>>> upstream/main
       'answered': owner.store.screenMessageAnswered(row['id']! as String),
       if (row['screen_saw'] case final String saw when saw.isNotEmpty) 'saw': saw,
     },
@@ -138,11 +82,7 @@ abstract interface class CompanionAgentNotificationUi {
 
 extension CompanionAgentAmbient on CompanionAgent {
   /// The phone history that a local screen repeat belongs to.
-<<<<<<< HEAD
   ({CompanionMemoryOwner owner, String? characterId, String sessionId, int controlRevision})? get screenHistoryScope {
-=======
-  CompanionScreenHistoryScope? get screenHistoryScope {
->>>>>>> upstream/main
     final visit = _visit;
     final owner = visit?.memory;
     if (visit == null || !visit.active || owner == null) return null;
@@ -152,16 +92,10 @@ extension CompanionAgentAmbient on CompanionAgent {
       characterId: visit.characterId,
       sessionId: archive['light_session_id']! as String,
       controlRevision: archive['control_revision']! as int,
-<<<<<<< HEAD
-=======
-      historyAfterSeq: archive['history_after_seq']! as int,
-      nextSeq: archive['next_seq']! as int,
->>>>>>> upstream/main
     );
   }
 
   /// Whether [text] says again what she said about the screen lately.
-<<<<<<< HEAD
   bool screenLineRepeats(String text) {
     final visit = _visit;
     final owner = visit?.memory;
@@ -171,17 +105,6 @@ extension CompanionAgentAmbient on CompanionAgent {
       companionScreenLineWords(text),
       companionScreenLinesLately(owner, visit.characterId, now: visit.screenClock.wallMs, limit: null),
     );
-=======
-  bool screenLineRepeats(String text, {List<CompanionDisplayedScreenLine> displayed = const []}) {
-    final visit = _visit;
-    final owner = visit?.memory;
-    owner?.flushShownScreenLines();
-    return companionOrderedScreenLineRepeats(companionScreenLineWords(text), displayed, [
-      if (visit != null && owner != null)
-        for (final row in _recentScreenRows(owner, visit.characterId, now: visit.screenClock.wallMs, limit: null))
-          (id: row['id']! as String, text: row['text']! as String, seq: row['first_seq']! as int),
-    ]);
->>>>>>> upstream/main
   }
 
   /// Said aloud when her voice is on, then kept in her conversation.
@@ -195,10 +118,6 @@ extension CompanionAgentAmbient on CompanionAgent {
     String? scene,
     String? saw,
     void Function(String)? onShown,
-<<<<<<< HEAD
-=======
-    void Function(String text, String id)? onShownOriginal,
->>>>>>> upstream/main
   }) async {
     text = companionScreenLineWords(text);
     final visit = _visit;
@@ -213,16 +132,8 @@ extension CompanionAgentAmbient on CompanionAgent {
     final id = sampleId == null || sampleId.isEmpty ? 'screen-quip:$observedAtMs' : 'screen-quip:$observedAtMs:$sampleId';
     return visit.presentScreenLine(origin, (sourceId) async {
       final shown = await ui.presentLine(id: id, text: text, emotion: emotion, speak: true);
-<<<<<<< HEAD
       if (shown) onShown?.call(text);
       if (shown && visit.active) {
-=======
-      if (shown) {
-        onShown?.call(text);
-        onShownOriginal?.call(text, sourceId);
-      }
-      if (shown && (visit.active || origin.owner != null)) {
->>>>>>> upstream/main
         try {
           await visit.rememberScreenLine(text, id: sourceId, origin: origin, source: source, app: app, scene: scene, saw: saw);
         } on Object catch (error) {
@@ -241,10 +152,6 @@ extension CompanionAgentAmbient on CompanionAgent {
     required Future<bool> Function() isCurrentObservation,
     bool Function(String)? lineRepeats,
     void Function(String)? onShown,
-<<<<<<< HEAD
-=======
-    void Function(String text, String id)? onShownOriginal,
->>>>>>> upstream/main
     void Function(String reason)? onFailure,
   }) async {
     final visit = _visit;
@@ -358,29 +265,17 @@ extension CompanionAgentAmbient on CompanionAgent {
       onFailure?.call('no_model');
       return false;
     }
-<<<<<<< HEAD
     final id = owner.store.reserveRequest(
       category: 'chat',
       provider: route.provider,
       model: route.model,
-=======
-    final source = ModelSelection(provider: agentRoute.provider, model: agentRoute.model);
-    final id = owner.store.reserveRequest(
-      category: 'chat',
-      provider: source.provider,
-      model: source.model,
->>>>>>> upstream/main
       inputTokens: estimateTokens(
         jsonEncode(companionAgentRequestBody(system: system, messages: messages, maxTokens: 800)),
       ).ceil(),
       outputTokens: 800,
     );
     if (id == null) return false;
-<<<<<<< HEAD
     final request = _asideRequest = CompanionAgentModelRequest(id);
-=======
-    final request = _asideRequest = CompanionAgentModelRequest(id, lightModel: source.model);
->>>>>>> upstream/main
     owner.retainReceipt(request.settled.future);
     int? pendingHostSentAt;
     void recordHostDispatch() {
@@ -398,13 +293,8 @@ extension CompanionAgentAmbient on CompanionAgent {
         journaled = owner.store.deferScreenUsage(
           archiveId: archive['id']! as String,
           requestId: id,
-<<<<<<< HEAD
           provider: agentRoute.provider,
           model: agentRoute.model,
-=======
-          provider: source.provider,
-          model: source.model,
->>>>>>> upstream/main
           usage: usage,
           observedSentAtMs: pendingHostSentAt,
         );
@@ -490,13 +380,8 @@ extension CompanionAgentAmbient on CompanionAgent {
       );
       final said = companionScreenLineWords(request.text);
       if (!current() || message == null || message.calls.isNotEmpty || said.isEmpty) return false;
-<<<<<<< HEAD
       if (lineRepeats?.call(said) ?? screenLineRepeats(said)) return false;
       if (!await isCurrentObservation() || !current()) return false;
-=======
-      if (!await isCurrentObservation() || !current()) return false;
-      if (lineRepeats?.call(said) ?? screenLineRepeats(said)) return false;
->>>>>>> upstream/main
       final origin = visit.screenLineOrigin;
       return await visit.presentScreenLine(origin, (sourceId) async {
         final reply = parseCompanionReply(request.text, emotions: visit.moves.emotionLabels);
@@ -506,25 +391,13 @@ extension CompanionAgentAmbient on CompanionAgent {
           emotion: reply.marks.where((mark) => mark.kind == CompanionMarkKind.emotion).lastOrNull?.name ?? 'calm',
           speak: true,
         );
-<<<<<<< HEAD
         if (shown) onShown?.call(said);
         if (shown && visit.active) {
-=======
-        if (shown) {
-          onShown?.call(said);
-          onShownOriginal?.call(said, sourceId);
-        }
-        if (shown && (visit.active || origin.owner != null)) {
->>>>>>> upstream/main
           await visit.rememberScreenLine(
             said,
             id: sourceId,
             origin: origin,
-<<<<<<< HEAD
             source: ModelSelection(provider: agentRoute.provider, model: agentRoute.model),
-=======
-            source: source,
->>>>>>> upstream/main
             app: context['app_label'] as String?,
             // The classifier's detail describes its quip; she can change the subject in an aside.
             saw: said == companionScreenLineWords(quip) ? companionScreenSaw(context['saw']) : null,

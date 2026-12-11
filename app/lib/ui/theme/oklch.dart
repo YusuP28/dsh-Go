@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // The colour maths behind the palettes (accent.dart,
 // palette.dart). OKLab after Björn Ottosson (2020), public domain matrices.
 
@@ -108,6 +107,3 @@ Color retint(Color color, {required double hueShift, required double chromaScale
   final o = Oklch.fromColor(color);
   return o.copyWith(c: o.c * chromaScale, h: (o.h + hueShift) % 360).toColor(alpha: color.a);
 }
-=======
-export '../../themes/oklch.dart';
->>>>>>> upstream/main

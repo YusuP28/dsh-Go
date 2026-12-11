@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // The share host's API (services/share-worker, docs/design/share-links.md).
-=======
-// The share host's API (services/share-worker, docs/design/sharing.md).
->>>>>>> upstream/main
 // Everything is encrypted here before it leaves the phone; the host only
 // stores ciphertext.
 

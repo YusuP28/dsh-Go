@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // The state a card pins (docs/design/roleplay-ui.md §8: 顶栏那行小字放卡钉住的
-=======
-// The state a card pins (docs/design/roleplay.md: 顶栏那行小字放卡钉住的
->>>>>>> upstream/main
 // 状态；没钉的卡不显示): its pinPaths read out of the current message's state,
 // for the chat's header line.
 

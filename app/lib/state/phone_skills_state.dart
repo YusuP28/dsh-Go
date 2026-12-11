@@ -13,11 +13,7 @@ final _skillOutcomesProvider = Provider<StreamController<PhoneSkillOutcomeEvent>
   return outcomes;
 });
 
-<<<<<<< HEAD
 /// 手机技能 (docs/design/phone-skills.md §6): the learned skills, the drafts
-=======
-/// 手机技能 (docs/design/phone-control.md): the learned skills, the drafts
->>>>>>> upstream/main
 /// waiting for the person, and the 「从做过的事里学」 switch, as the native side
 /// keeps them. A new draft or a promotion / suspension reloads the listing.
 class PhoneSkillsController extends AsyncNotifier<PhoneSkillListing> {

@@ -96,20 +96,12 @@ class CompanionPanelHeader extends StatelessWidget {
                   ),
                   child: ClipOval(
                     child: switch (cover) {
-<<<<<<< HEAD
                       final file? when file.existsSync() => Image(
-=======
-                      final file? => Image(
->>>>>>> upstream/main
                         image: companionRosterCover(file),
                         fit: BoxFit.cover,
                         errorBuilder: (_, _, _) => _AvatarMonogram(initial),
                       ),
-<<<<<<< HEAD
                       _ => _AvatarMonogram(initial),
-=======
-                      null => _AvatarMonogram(initial),
->>>>>>> upstream/main
                     },
                   ),
                 ),
@@ -274,45 +266,16 @@ typedef CompanionSectionItem = ({IconData icon, IconData? activeIcon, String lab
 /// sliding active pill (liquid spring in fluid tier, smooth glide in standard),
 /// horizontal drag-to-scrub with haptics, active Fill icons, and press spring.
 class CompanionSectionNav extends StatefulWidget {
-<<<<<<< HEAD
   const CompanionSectionNav({super.key, required this.items, required this.selected, required this.onSelect});
-=======
-  const CompanionSectionNav({
-    super.key,
-    required this.items,
-    required this.selected,
-    required this.onSelect,
-    this.overNativeView = false,
-    this.dots = const {},
-  });
-
-  /// Pages with something new on them: a small dot by the icon.
-  final Set<int> dots;
->>>>>>> upstream/main
 
   /// How tall the bar is; pages keep this much clear above the bottom edge.
   static const height = 62.0;
   static const _inset = 5.0;
 
-<<<<<<< HEAD
-=======
-  /// Goo blur tuned for this 52 px pill so cross-slot drags bridge smoothly.
-  static const _liquidBlur = 4.9;
-
->>>>>>> upstream/main
   final List<CompanionSectionItem> items;
   final int selected;
   final ValueChanged<int> onSelect;
 
-<<<<<<< HEAD
-=======
-  /// True while floating over a native platform view (the room WebView): keeps
-  /// the glass unsampled via [GlassSurface.settled] = 0 without swapping the
-  /// widget tree, so switching to/from the room tab preserves the liquid pill
-  /// state and spring motion.
-  final bool overNativeView;
-
->>>>>>> upstream/main
   @override
   State<CompanionSectionNav> createState() => _CompanionSectionNavState();
 }
@@ -350,10 +313,6 @@ class _CompanionSectionNavState extends State<CompanionSectionNav> {
         child: GlassSurface(
           tier: GlassTier.chrome,
           stadium: true,
-<<<<<<< HEAD
-=======
-          settled: widget.overNativeView ? 0 : 1,
->>>>>>> upstream/main
           child: SizedBox(
             height: CompanionSectionNav.height,
             child: LayoutBuilder(
@@ -396,11 +355,7 @@ class _CompanionSectionNavState extends State<CompanionSectionNav> {
                         Positioned.fill(
                           child: IgnorePointer(
                             child: Liquid(
-<<<<<<< HEAD
                               blur: LiquidTabs.blur,
-=======
-                              blur: CompanionSectionNav._liquidBlur,
->>>>>>> upstream/main
                               fill: pillFill,
                               shadows: dark ? const [] : LiquidShadows.tabPill(Brightness.light),
                               child: Stack(
@@ -450,10 +405,6 @@ class _CompanionSectionNavState extends State<CompanionSectionNav> {
                               Expanded(
                                 child: _NavTabButton(
                                   item: item,
-<<<<<<< HEAD
-=======
-                                  dot: widget.dots.contains(index),
->>>>>>> upstream/main
                                   selected: index == activeSlot,
                                   activeColor: activeColor,
                                   idleColor: idleColor,
@@ -478,10 +429,6 @@ class _CompanionSectionNavState extends State<CompanionSectionNav> {
 class _NavTabButton extends StatelessWidget {
   const _NavTabButton({
     required this.item,
-<<<<<<< HEAD
-=======
-    required this.dot,
->>>>>>> upstream/main
     required this.selected,
     required this.activeColor,
     required this.idleColor,
@@ -489,10 +436,6 @@ class _NavTabButton extends StatelessWidget {
   });
 
   final CompanionSectionItem item;
-<<<<<<< HEAD
-=======
-  final bool dot;
->>>>>>> upstream/main
   final bool selected;
   final Color activeColor;
   final Color idleColor;
@@ -501,10 +444,6 @@ class _NavTabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-<<<<<<< HEAD
-=======
-    final fluid = AppMotion.fluid(context);
->>>>>>> upstream/main
     final duration = AppMotion.of(context, AppMotion.quick);
     final icon = selected ? (item.activeIcon ?? item.icon) : item.icon;
     final color = selected ? activeColor : idleColor;
@@ -525,33 +464,11 @@ class _NavTabButton extends StatelessWidget {
           children: [
             AnimatedScale(
               scale: selected ? 1.07 : 1.0,
-<<<<<<< HEAD
               duration: duration,
               curve: AppMotion.enter,
               child: AnimatedSwitcher(
                 duration: duration,
                 child: Icon(icon, key: ValueKey((icon, selected)), size: 20, color: color),
-=======
-              duration: fluid ? AppMotion.popCurve.duration : duration,
-              curve: fluid ? AppMotion.popCurve : AppMotion.enter,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  AnimatedSwitcher(
-                    duration: duration,
-                    child: Icon(icon, key: ValueKey((icon, selected)), size: 20, color: color),
-                  ),
-                  if (dot)
-                    PositionedDirectional(
-                      top: -1,
-                      end: -3,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(color: activeColor, shape: BoxShape.circle),
-                        child: const SizedBox.square(dimension: 6),
-                      ),
-                    ),
-                ],
->>>>>>> upstream/main
               ),
             ),
             const SizedBox(height: 3),

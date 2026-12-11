@@ -1,9 +1,5 @@
 // One icon table for a plugin's manifest and its views
-<<<<<<< HEAD
 // (docs/design/plugin-ui-v3.md §4.3): every name draws, the SDK lists the
-=======
-// (docs/design/plugin-seams.md): every name draws, the SDK lists the
->>>>>>> upstream/main
 // same names, and nothing reads as the app asking for trust.
 
 import 'dart:convert';

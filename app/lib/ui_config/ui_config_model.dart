@@ -17,15 +17,12 @@ sealed class UiAction {
 
   /// The canonical JSON form (also what [UiConfigEntry.hash] is taken of).
   Map<String, Object?> toJson();
-<<<<<<< HEAD
 
   @override
   bool operator ==(Object other) => other is UiAction && jsonEncode(other.toJson()) == jsonEncode(toJson());
 
   @override
   int get hashCode => jsonEncode(toJson()).hashCode;
-=======
->>>>>>> upstream/main
 }
 
 /// Puts [text] into the composer; the person still taps send.
@@ -36,15 +33,6 @@ final class UiSendAction extends UiAction {
 
   @override
   Map<String, Object?> toJson() => {'type': 'send', 'text': text};
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) => other is UiSendAction && other.text == text;
-
-  @override
-  int get hashCode => Object.hash(UiSendAction, text);
->>>>>>> upstream/main
 }
 
 /// Opens a native page: a feature-catalog id, `new-chat` or `settings`.
@@ -55,15 +43,6 @@ final class UiOpenAction extends UiAction {
 
   @override
   Map<String, Object?> toJson() => {'type': 'open', 'page': page};
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) => other is UiOpenAction && other.page == page;
-
-  @override
-  int get hashCode => Object.hash(UiOpenAction, page);
->>>>>>> upstream/main
 }
 
 /// Runs `/name args` in the current conversation (`commands/execute`).
@@ -79,15 +58,6 @@ final class UiCommandAction extends UiAction {
 
   @override
   Map<String, Object?> toJson() => {'type': 'command', 'name': name, 'args': ?args};
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) => other is UiCommandAction && other.name == name && other.args == args;
-
-  @override
-  int get hashCode => Object.hash(UiCommandAction, name, args);
->>>>>>> upstream/main
 }
 
 /// Opens an https link in the browser after a confirmation that shows its
@@ -99,15 +69,6 @@ final class UiLinkAction extends UiAction {
 
   @override
   Map<String, Object?> toJson() => {'type': 'link', 'url': url.toString()};
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) => other is UiLinkAction && other.url == url;
-
-  @override
-  int get hashCode => Object.hash(UiLinkAction, url);
->>>>>>> upstream/main
 }
 
 // ── Items ───────────────────────────────────────────────────────────────────
@@ -120,15 +81,12 @@ sealed class UiHeaderItem {
   const UiHeaderItem();
 
   Object toJson();
-<<<<<<< HEAD
 
   @override
   bool operator ==(Object other) => other is UiHeaderItem && jsonEncode(other.toJson()) == jsonEncode(toJson());
 
   @override
   int get hashCode => jsonEncode(toJson()).hashCode;
-=======
->>>>>>> upstream/main
 }
 
 final class UiHeaderBuiltinItem extends UiHeaderItem {
@@ -138,15 +96,6 @@ final class UiHeaderBuiltinItem extends UiHeaderItem {
 
   @override
   Object toJson() => builtin.name;
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) => other is UiHeaderBuiltinItem && other.builtin == builtin;
-
-  @override
-  int get hashCode => Object.hash(UiHeaderBuiltinItem, builtin);
->>>>>>> upstream/main
 }
 
 final class UiHeaderCustomItem extends UiHeaderItem {
@@ -161,20 +110,6 @@ final class UiHeaderCustomItem extends UiHeaderItem {
 
   @override
   Object toJson() => {'id': id, 'icon': icon, 'label': label, 'action': action.toJson()};
-<<<<<<< HEAD
-=======
-
-  @override
-  bool operator ==(Object other) =>
-      other is UiHeaderCustomItem &&
-      other.id == id &&
-      other.icon == icon &&
-      other.label == label &&
-      other.action == action;
-
-  @override
-  int get hashCode => Object.hash(UiHeaderCustomItem, id, icon, label, action);
->>>>>>> upstream/main
 }
 
 /// A capsule above the composer.

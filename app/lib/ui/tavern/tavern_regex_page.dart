@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 // 资源库 › 正则 (docs/design/roleplay-roadmap.md P0, engine T21): global regex
 // scripts, exported from SillyTavern one by one or as a list, imported as
-=======
-// 资源库 › 正则: global regex scripts, exported from SillyTavern one by one or as a list, imported as
->>>>>>> upstream/main
 // they are; each on or off, edited in place, exported or deleted. A script the engine cannot
 // run here (a JavaScript feature Dart's regex lacks) says so and is skipped.
 // The regex a card or a preset brings goes with it, not here.
@@ -32,16 +28,9 @@ import 'tavern_report_page.dart';
 import 'tavern_widgets.dart';
 
 /// The global regex scripts.
-<<<<<<< HEAD
 final tavernRegexProvider = FutureProvider.autoDispose<List<TavernRegexScript>>(
   (ref) => ref.watch(tavernProvider).listRegexScripts(),
 );
-=======
-final tavernRegexProvider = FutureProvider.autoDispose<List<TavernRegexScript>>((ref) {
-  ref.watch(tavernDisplayRulesProvider);
-  return ref.watch(tavernProvider).listRegexScripts();
-});
->>>>>>> upstream/main
 
 class TavernRegexPage extends ConsumerWidget {
   const TavernRegexPage({super.key});
@@ -51,7 +40,6 @@ class TavernRegexPage extends ConsumerWidget {
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
-<<<<<<< HEAD
     final tavern = ref.read(tavernProvider);
     final picked = await pickTavernFiles(context, ref);
     for (final file in picked) {
@@ -65,28 +53,6 @@ class TavernRegexPage extends ConsumerWidget {
       }
     }
     if (context.mounted) ref.invalidate(tavernRegexProvider);
-=======
-    final container = ProviderScope.containerOf(context, listen: false);
-    final tavern = ref.read(tavernProvider);
-    final picked = await pickTavernFiles(context, ref);
-    var changed = false;
-    for (final file in picked) {
-      try {
-        final result = await tavern.importRegexScripts(tavernTextOf(file.bytes));
-        if (result.scripts.isNotEmpty) changed = true;
-        if (messenger != null && messenger.mounted) {
-          messenger.showBriefNotice(l10n.tavernRegexImported(result.scripts.length));
-        }
-      } on Object catch (e) {
-        if (messenger != null && messenger.mounted) {
-          messenger.showBriefNotice(
-            l10n.tavernPresetImportFailed(e is FormatException ? l10n.tavernPresetNotText : '$e'),
-          );
-        }
-      }
-    }
-    if (changed) container.invalidate(tavernDisplayRulesProvider);
->>>>>>> upstream/main
   }
 
   Future<void> _export(WidgetRef ref, TavernRegexScript script, String name) async {
@@ -97,11 +63,6 @@ class TavernRegexPage extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref, TavernRegexScript script, String name) async {
     final l10n = context.l10n;
-<<<<<<< HEAD
-=======
-    final container = ProviderScope.containerOf(context, listen: false);
-    final tavern = ref.read(tavernProvider);
->>>>>>> upstream/main
     final ok = await confirmTavernDelete(
       context,
       title: l10n.tavernRegexDeleteTitle(name),
@@ -109,7 +70,6 @@ class TavernRegexPage extends ConsumerWidget {
     );
     if (!ok) return;
     Feel.thud();
-<<<<<<< HEAD
     await ref.read(tavernProvider).deleteRegex(script.id);
     ref.invalidate(tavernRegexProvider);
   }
@@ -117,16 +77,6 @@ class TavernRegexPage extends ConsumerWidget {
   Future<void> _toggle(WidgetRef ref, TavernRegexScript script) async {
     await ref.read(tavernProvider).setRegexEnabled(script.id, !script.enabled);
     ref.invalidate(tavernRegexProvider);
-=======
-    await tavern.deleteRegex(script.id);
-    container.invalidate(tavernDisplayRulesProvider);
-  }
-
-  Future<void> _toggle(WidgetRef ref, TavernRegexScript script) async {
-    final container = ProviderScope.containerOf(ref.context, listen: false);
-    await ref.read(tavernProvider).setRegexEnabled(script.id, !script.enabled);
-    container.invalidate(tavernDisplayRulesProvider);
->>>>>>> upstream/main
   }
 
   @override
@@ -161,18 +111,11 @@ class TavernRegexPage extends ConsumerWidget {
               for (final script in scripts)
                 () {
                   final name = script.name.isEmpty ? l10n.tavernRegexUnnamed : script.name;
-<<<<<<< HEAD
                   final find = '${script.raw['findRegex'] ?? ''}';
                   return SettingsTile(
                     key: ValueKey('tavern-regex-${script.id}'),
                     title: name,
                     subtitle: script.compatible ? find : l10n.tavernRegexIncompatible,
-=======
-                  return SettingsTile(
-                    key: ValueKey('tavern-regex-${script.id}'),
-                    title: name,
-                    subtitle: script.compatible ? script.patternText : l10n.tavernRegexIncompatible,
->>>>>>> upstream/main
                     value: Text(script.enabled ? l10n.tavernRegexOn : l10n.tavernRegexOff),
                     onTap: () => unawaited(
                       showTavernActions(context, [
