@@ -58,12 +58,27 @@
   <a href="https://github.com/YusuP28/dsh-Go/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/YusuP28/dsh-Go?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
+<br>
+
+<h3 align="center">Fork Features (YusuP28/dsh-Go)</h3>
+
+<p align="center">
+  <b>Model Combo</b> — combine multiple models into one virtual model with fallback/round-robin/random/fastest strategies<br>
+  <b>Indonesian Locale</b> — UI available in Indonesian (zh/en/id)<br>
+  <b>Updates via YusuP28/dsh-Go</b> — releases & updates only from this fork repo<br>
+  <b>Star Prompt to Upstream</b> — Star button points to ccch1mneyyy/dsh-Go<br>
+  <b>GitHub Engine Access</b> — optional: grant GitHub CLI access to local engine
+</p>
+
+<br>
+
 <p align="center">
   <sub>New here? Start with the <a href="docs/guide/README.md">user guide</a>, and bring questions to the <a href="#community">forum and QQ group</a>.</sub><br>
   <sub>An early test build signed with a different key can't be updated in place: uninstall it first, which clears your chats, the Linux environment and settings.</sub>
 </p>
 
 <br>
+
 
 <h3 align="center">Runs on your phone. Drives your computer.</h3>
 

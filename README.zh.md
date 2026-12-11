@@ -59,12 +59,27 @@
   <a href="https://github.com/YusuP28/dsh-Go/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/YusuP28/dsh-Go?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
+<br>
+
+<h3 align="center">Fork 功能 (YusuP28/dsh-Go)</h3>
+
 <p align="center">
-  <sub>第一次用可以先看<a href="docs/guide/README.md">使用指南</a>，遇到问题欢迎来<a href="#community">论坛和 QQ 群</a>。</sub><br>
+  <b>模型组合</b> — 将多个模型合并为一个虚拟模型，支持回退/轮询/随机/最快优先策略<br>
+  <b>印尼语</b> — 界面提供印尼语 (zh/en/id)<br>
+  <b>通过 YusuP28/dsh-Go 更新</b> — 版本发布与更新仅从此 fork 仓库<br>
+  <b>Star 引导至上游</b> — Star 按钮指向 ccch1mneyyy/dsh-Go<br>
+  <b>GitHub Engine Access</b> — 可选：授予本地引擎 GitHub CLI 权限
+</p>
+
+<br>
+
+<p align="center">
+  <sub>初次使用请先阅读<a href="docs/guide/README.md">使用指南</a>，遇到问题欢迎来<a href="#community">论坛和 QQ 群</a>。</sub><br>
   <sub>手机上装过签名不同的早期测试包时不能直接覆盖安装，需要先卸载旧版；卸载会清空对话、Linux 环境和设置。</sub>
 </p>
 
 <br>
+
 
 <h3 align="center">本机运行，也能遥控电脑</h3>
 

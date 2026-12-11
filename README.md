@@ -58,12 +58,27 @@
   <a href="https://github.com/YusuP28/dsh-Go/stargazers"><img alt="Bintang GitHub" src="https://img.shields.io/github/stars/YusuP28/dsh-Go?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
+<br>
+
+<h3 align="center">Fitur Fork (YusuP28/dsh-Go)</h3>
+
+<p align="center">
+  <b>Model Combo</b> — gabungkan beberapa model jadi satu virtual model dengan strategi fallback/round-robin/random/fastest<br>
+  <b>Bahasa Indonesia</b> — UI tersedia dalam Bahasa Indonesia (zh/en/id)<br>
+  <b>Update via YusuP28/dsh-Go</b> — rilis & update hanya dari repo fork ini<br>
+  <b>Star Prompt ke Upstream</b> — tombol Star mengarah ke ccch1mneyyy/dsh-Go<br>
+  <b>GitHub Engine Access</b> — opsional: beri akses GitHub CLI ke engine lokal
+</p>
+
+<br>
+
 <p align="center">
   <sub>Baru di sini? Mulai dari <a href="docs/guide/en/01-chat.md">panduan pengguna</a>, dan bawa pertanyaan ke <a href="#community">forum dan grup QQ</a>.</sub><br>
   <sub>Build uji awal yang ditandatangani dengan kunci berbeda tidak bisa diperbarui di tempat: hapus pemasangannya dulu, yang akan menghapus chat, lingkungan Linux, dan pengaturan.</sub>
 </p>
 
 <br>
+
 
 <h3 align="center">Berjalan di ponsel. Mengendalikan komputer.</h3>
 
