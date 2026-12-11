@@ -50,11 +50,25 @@ jobs:
             --build-name "${{ inputs.version }}" \
             --dart-define=DSH_APP_VERSION=${{ inputs.version }}
 
+      # Also build universal APK (no flavor, for compatibility)
+      - name: Build APK Release (universal)
+        run: |
+          cd app
+          flutter build apk --release --split-per-abi \
+            --build-name "${{ inputs.version }}" \
+            --dart-define=DSH_APP_VERSION=${{ inputs.version }}
+
       - name: Prepare Assets
         run: |
           cd app/build/app/outputs/flutter-apk/
+          # arm64 flavor APK
+          cp app-arm64-release.apk app-arm64-release.apk
           echo "{\"version\": \"${{ inputs.version }}\", \"apk\": \"app-arm64-release.apk\"}" > update.json
           sha256sum app-arm64-release.apk update.json > SHA256SUMS
+          # universal split APKs (one per ABI)
+          for f in app-*-release.apk; do
+            [ -f "$f" ] && sha256sum "$f" >> SHA256SUMS
+          done
           ls -la
 
       - name: Create GitHub Release
@@ -66,6 +80,8 @@ jobs:
           prerelease: false
           files: |
             app/build/app/outputs/flutter-apk/app-arm64-release.apk
+            app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            app/build/app/outputs/flutter-apk/app-x86_64-release.apk
             app/build/app/outputs/flutter-apk/update.json
             app/build/app/outputs/flutter-apk/SHA256SUMS
         env:
