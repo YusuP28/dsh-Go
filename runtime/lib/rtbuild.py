@@ -877,13 +877,9 @@ def base_drop(path):
     return False
 
 
-<<<<<<< HEAD
-# Packages whose runtime entry points all resolve outside these directories; the .ts
-# sources only feed their own builds (docs/maintenance/engine-typescript-source-pruning-contract.md).
-=======
 # Packages whose runtime entry points all resolve outside these directories;
-# their .ts sources are build-only and safe to prune from packaged runtimes.
->>>>>>> upstream/main
+# their .ts sources are build-only and safe to prune from packaged runtimes
+# (see docs/maintenance/engine-typescript-source-pruning-contract.md).
 TS_SOURCE_DIRS = ("node_modules/openai/src/", "node_modules/@anthropic-ai/sdk/src/",
                   "node_modules/@js-temporal/polyfill/lib/", "node_modules/minisearch/src/")
 
@@ -993,16 +989,11 @@ def bridge_shared_rows():
     with open(source, encoding="utf-8") as patch:
         rows = patch.read().split("    # --- shared rows ---\n", 1)[1]
     # Local runtimes load the bridge by path; it is not a profile dependency.
-<<<<<<< HEAD
     return (rows
             .replace("name: dsh-go-bridge/combo",
                      "name: %s/lib/combo.js" % DSH_GO_BRIDGE)
             .replace("name: dsh-go-bridge/companion/full-context",
                      "name: %s/lib/companion/full-context.js" % DSH_GO_BRIDGE))
-=======
-    return rows.replace("name: dsh-go-bridge/companion/full-context",
-                        "name: %s/lib/companion/full-context.js" % DSH_GO_BRIDGE)
->>>>>>> upstream/main
 
 
 def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridge=False):
