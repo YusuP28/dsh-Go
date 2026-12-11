@@ -160,10 +160,27 @@ class TavernCanvasCalls {
     final params = request['params'] ?? const <Object?, Object?>{};
     if (params is! Map || params.containsKey('contextId')) return _wire.handle(request);
     final asScript = params['asScript'];
+<<<<<<< HEAD
     void drop() => asScript is String ? _scriptContexts.remove(asScript) : _context = null;
     final String context;
     try {
       context = await (asScript is String ? _scriptContexts[asScript] ??= _openScript(asScript) : _context ??= _open());
+=======
+    final opening = asScript is String ? _scriptContexts[asScript] ??= _openScript(asScript) : _context ??= _open();
+    // A script disabled and enabled again can share its key with a retired
+    // context whose call is still being answered.
+    void drop() {
+      if (asScript is String) {
+        if (identical(_scriptContexts[asScript], opening)) _scriptContexts.remove(asScript);
+      } else if (identical(_context, opening)) {
+        _forget();
+      }
+    }
+
+    final String context;
+    try {
+      context = await opening;
+>>>>>>> upstream/main
     } on TavernScriptException catch (e) {
       drop();
       return {'id': request['id'], 'ok': false, 'error': tavernScriptErrorJson(e)};
@@ -180,6 +197,7 @@ class TavernCanvasCalls {
       'params': {...params, 'contextId': context, ..._filters(params, context)},
     });
     // The engine let it go (reopened, closed): the next call opens anew.
+<<<<<<< HEAD
     if (reply['error'] case {'code': 'closedContext' || 'noContext'}) {
       if (asScript is String) {
         _scriptContexts.remove(asScript);
@@ -187,6 +205,9 @@ class TavernCanvasCalls {
         _forget();
       }
     }
+=======
+    if (reply['error'] case {'code': 'closedContext' || 'noContext'}) drop();
+>>>>>>> upstream/main
     return reply;
   }
 
@@ -313,6 +334,7 @@ class TavernCanvasPersonaAvatars {
   /// A picture file as the page shows it.
   final Future<String?> Function(String? path) read;
 
+<<<<<<< HEAD
   final _sent = <String, String?>{};
 
   void reset() => _sent.clear();
@@ -342,5 +364,67 @@ class TavernCanvasPersonaAvatars {
       if (_sent[persona.id] == persona.avatarPath) out.add((persona.id, url));
     }
     return out;
+=======
+  final _sent = <String, ({String? path, int request, bool started})>{};
+  int _nextRequest = 0;
+
+  int _roster = 0;
+
+  void reset() {
+    _roster++;
+    _sent.clear();
+  }
+
+  /// A snapshot of the changes ready to be applied together.
+  Future<List<(String, String?)>> changes(List<TavernPersona> personas) async => (await updates(personas)).toList();
+
+  /// Check that each picture still belongs to this page and selection when the
+  /// caller advances the iterator, including after an earlier bridge write.
+  Future<Iterable<(String, String?)>> updates(List<TavernPersona> personas, {Future<void>? selection}) async {
+    final roster = ++_roster;
+    final present = <String>{};
+    for (final persona in personas) {
+      present.add(persona.id);
+      if (_sent[persona.id]?.path != persona.avatarPath) {
+        _sent[persona.id] = (path: persona.avatarPath, request: ++_nextRequest, started: false);
+      }
+    }
+    _sent.removeWhere((id, _) => !present.contains(id));
+    if (selection != null) {
+      // A page can use a picture only after it has accepted the roster.
+      // A later roster or document owns the next read when this one loses.
+      try {
+        await selection;
+      } on Object {
+        return const [];
+      }
+      if (roster != _roster) return const [];
+    }
+    final changed = <(String, String?, int)>[];
+    for (final persona in personas) {
+      final picture = _sent[persona.id];
+      if (picture == null || picture.started) continue;
+      _sent[persona.id] = (path: picture.path, request: picture.request, started: true);
+      changed.add((persona.id, picture.path, picture.request));
+    }
+    final ready = <(String, int, String?)>[];
+    for (final (id, path, request) in changed) {
+      if (_sent[id]?.request != request) continue;
+      String? url;
+      try {
+        url = await read(path);
+      } on Object {
+        url = null;
+      }
+      ready.add((id, request, url));
+    }
+    return _current(ready);
+  }
+
+  Iterable<(String, String?)> _current(List<(String, int, String?)> ready) sync* {
+    for (final (id, request, url) in ready) {
+      if (_sent[id]?.request == request) yield (id, url);
+    }
+>>>>>>> upstream/main
   }
 }

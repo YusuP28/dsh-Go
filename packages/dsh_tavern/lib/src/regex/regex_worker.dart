@@ -85,7 +85,11 @@ final class RegexWorker implements RegexExecutor {
     RegexDialect dialect = RegexDialect.script,
     bool caseSensitive = true,
   }) async {
+<<<<<<< HEAD
     final reply = regexUtf8Length(text, stopAfter: limits.maxInputBytes) > limits.maxInputBytes
+=======
+    final reply = regexExceedsUtf8Limit(text, limits.maxInputBytes)
+>>>>>>> upstream/main
         ? _skipped('input-limit', '关键词扫描输入超过保护上限。')
         : await _checkedRequest(pattern, {
             'operation': 'match',
@@ -125,7 +129,11 @@ final class RegexWorker implements RegexExecutor {
       copiedReferences.add(reference);
     }
     final Map<String, Object?> reply;
+<<<<<<< HEAD
     if (regexUtf8Length(text, stopAfter: limits.maxOutputBytes) > limits.maxOutputBytes) {
+=======
+    if (regexExceedsUtf8Limit(text, limits.maxOutputBytes)) {
+>>>>>>> upstream/main
       reply = _skipped('input-limit', '显示中间文本超过保护上限。');
     } else if (referenceBytes > limits.maxCaptureBytes) {
       reply = _skipped('capture-limit', '捕获引用描述超过内部传输上限。');
@@ -166,7 +174,11 @@ final class RegexWorker implements RegexExecutor {
   }
 
   Future<Map<String, Object?>> _checkedRequest(String pattern, Map<String, Object?> command) {
+<<<<<<< HEAD
     if (regexUtf8Length(pattern, stopAfter: limits.maxInputBytes) > limits.maxInputBytes) {
+=======
+    if (regexExceedsUtf8Limit(pattern, limits.maxInputBytes)) {
+>>>>>>> upstream/main
       return Future.value(_skipped('pattern-limit', '正则模式超过保护上限。'));
     }
     return _request(command);

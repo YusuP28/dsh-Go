@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'dart:async';
+>>>>>>> upstream/main
 import 'dart:convert';
 
 import 'package:dsh_client/dsh_client.dart';
@@ -10,6 +14,10 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../common/brief_notice.dart';
 import '../common/display_image.dart';
+<<<<<<< HEAD
+=======
+import '../common/fluid_bits.dart';
+>>>>>>> upstream/main
 
 /// Plugin icon, app-store style: a rounded square (continuous corners, about
 /// a quarter of the side) holding a lazily loaded https image or an inline
@@ -254,6 +262,27 @@ class PluginLogBox extends StatefulWidget {
 
 class _PluginLogBoxState extends State<PluginLogBox> {
   bool _open = false;
+<<<<<<< HEAD
+=======
+  bool _copied = false;
+  Timer? _copiedReset;
+
+  @override
+  void dispose() {
+    _copiedReset?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.text));
+    if (!mounted) return;
+    setState(() => _copied = true);
+    _copiedReset?.cancel();
+    _copiedReset = Timer(const Duration(milliseconds: 1600), () {
+      if (mounted) setState(() => _copied = false);
+    });
+  }
+>>>>>>> upstream/main
 
   @override
   Widget build(BuildContext context) {
@@ -274,7 +303,16 @@ class _PluginLogBoxState extends State<PluginLogBox> {
               textStyle: theme.textTheme.labelMedium,
             ),
             onPressed: () => setState(() => _open = !_open),
+<<<<<<< HEAD
             icon: Icon(_open ? AppIcons.collapse : AppIcons.expand, size: 18),
+=======
+            icon: AnimatedRotation(
+              turns: _open ? 0.5 : 0,
+              duration: AppMotion.of(context, AppMotion.collapse),
+              curve: AppMotion.collapseCurve,
+              child: const Icon(AppIcons.expand, size: 18),
+            ),
+>>>>>>> upstream/main
             label: Text(_open ? l10n.commonCollapse : (widget.title ?? l10n.pluginsViewDetails)),
           ),
         ),
@@ -295,10 +333,23 @@ class _PluginLogBoxState extends State<PluginLogBox> {
                   top: 0,
                   right: 0,
                   child: IconButton(
+<<<<<<< HEAD
                     tooltip: l10n.commonCopy,
                     visualDensity: VisualDensity.compact,
                     icon: Icon(AppIcons.copy, size: 16, color: colors.textTertiary),
                     onPressed: () => Clipboard.setData(ClipboardData(text: widget.text)),
+=======
+                    tooltip: _copied ? l10n.commonCopied : l10n.commonCopy,
+                    visualDensity: VisualDensity.compact,
+                    icon: _copied && AppMotion.fluid(context)
+                        ? DrawnCheck(size: 16, color: theme.colorScheme.primary)
+                        : Icon(
+                            _copied ? AppIcons.done : AppIcons.copy,
+                            size: 16,
+                            color: _copied ? theme.colorScheme.primary : colors.textTertiary,
+                          ),
+                    onPressed: _copy,
+>>>>>>> upstream/main
                   ),
                 ),
               ],
@@ -389,14 +440,51 @@ class PluginTrustNote extends StatelessWidget {
 }
 
 /// Monospace command with a copy button (relay hosts).
+<<<<<<< HEAD
 class PluginCommandBox extends StatelessWidget {
+=======
+class PluginCommandBox extends StatefulWidget {
+>>>>>>> upstream/main
   const PluginCommandBox({super.key, required this.command});
 
   final String command;
 
   @override
+<<<<<<< HEAD
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+=======
+  State<PluginCommandBox> createState() => _PluginCommandBoxState();
+}
+
+class _PluginCommandBoxState extends State<PluginCommandBox> {
+  bool _copied = false;
+  Timer? _copiedReset;
+
+  @override
+  void dispose() {
+    _copiedReset?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    await Clipboard.setData(ClipboardData(text: widget.command));
+    if (!mounted) return;
+    messenger?.showBriefNotice(l10n.pluginsCommandCopied);
+    setState(() => _copied = true);
+    _copiedReset?.cancel();
+    _copiedReset = Timer(const Duration(milliseconds: 1600), () {
+      if (mounted) setState(() => _copied = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+>>>>>>> upstream/main
     final colors = DshColors.of(context);
     return DecoratedBox(
       decoration: ShapeDecoration(color: colors.codeWellBg, shape: Squircle.border(AppShape.sm)),
@@ -405,6 +493,7 @@ class PluginCommandBox extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
+<<<<<<< HEAD
               child: SelectableText(command, style: AppType.monoSmall(color: colors.codeWellFg)),
             ),
           ),
@@ -416,6 +505,21 @@ class PluginCommandBox extends StatelessWidget {
               await Clipboard.setData(ClipboardData(text: command));
               messenger?.showBriefNotice(l10n.pluginsCommandCopied);
             },
+=======
+              child: SelectableText(widget.command, style: AppType.monoSmall(color: colors.codeWellFg)),
+            ),
+          ),
+          IconButton(
+            tooltip: _copied ? l10n.commonCopied : l10n.pluginsCopyCommand,
+            icon: _copied && AppMotion.fluid(context)
+                ? DrawnCheck(size: 18, color: theme.colorScheme.primary)
+                : Icon(
+                    _copied ? AppIcons.done : AppIcons.copy,
+                    size: 18,
+                    color: _copied ? theme.colorScheme.primary : colors.textTertiary,
+                  ),
+            onPressed: _copy,
+>>>>>>> upstream/main
           ),
         ],
       ),

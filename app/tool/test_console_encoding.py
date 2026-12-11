@@ -24,10 +24,16 @@ def cli(script, *args, encoding):
 class ConsoleEncodingTest(unittest.TestCase):
     def test_chinese_and_marks_pass_through_a_legacy_pipe(self):
         for encoding in LEGACY:
+<<<<<<< HEAD
             for name, args in (('l10n_merge.py', ('--check', '--locale', 'id')),
                                ('guide_sync.py', ('--help',))):
                 with self.subTest(encoding=encoding, script=name):
                     code, out, err = cli(TOOLS / name, *args, encoding=encoding)
+=======
+            for name, arg in (('l10n_merge.py', '--check'), ('guide_sync.py', '--help')):
+                with self.subTest(encoding=encoding, script=name):
+                    code, out, err = cli(TOOLS / name, arg, encoding=encoding)
+>>>>>>> upstream/main
                     self.assertEqual(code, 0, err)
                     self.assertEqual(err, '')
 

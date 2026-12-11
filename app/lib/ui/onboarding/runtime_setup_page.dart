@@ -36,7 +36,11 @@ enum _SetupView { choose, waiting, installing, done, failed }
 /// ([RuntimeChoiceView]).
 ///
 /// With [waiting], it is first run's last stop: everything else is set and
+<<<<<<< HEAD
 /// only the unpack is left (docs/design/onboarding-parallel-setup.md).
+=======
+/// only the unpack is left.
+>>>>>>> upstream/main
 class RuntimeSetupPage extends ConsumerStatefulWidget {
   const RuntimeSetupPage({
     super.key,
@@ -141,8 +145,13 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
   void _scheduleFinish() {
     if (_finishing) return;
     _finishing = true;
+<<<<<<< HEAD
     // Let the ring fill and the check land before moving on.
     _finishTimer = Timer(const Duration(milliseconds: 900), () {
+=======
+    // Let the ring fill, 100 and then the check land, and the light go out before moving on.
+    _finishTimer = Timer(const Duration(milliseconds: 1400), () {
+>>>>>>> upstream/main
       if (mounted) widget.onDone();
     });
   }
@@ -225,7 +234,12 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
             size: short ? 128 : 184,
             strokeWidth: 4,
             color: view == _SetupView.failed ? colors.danger : null,
+<<<<<<< HEAD
             child: AnimatedSwitcher(
+=======
+            // The percentage reads the ring as drawn, so the two climb together.
+            builder: (context, shown, _) => AnimatedSwitcher(
+>>>>>>> upstream/main
               duration: AppMotion.of(context, AppMotion.emphasized),
               switchInCurve: AppMotion.enter,
               transitionBuilder: (child, animation) => FadeTransition(
@@ -233,7 +247,17 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                 child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(animation), child: child),
               ),
               child: switch (view) {
+<<<<<<< HEAD
                 _SetupView.done => Icon(AppIcons.done, key: const ValueKey('done'), size: 48, color: scheme.primary),
+=======
+                // One figure from the unpack to done: it rolls on to 100 with the ring, then the check.
+                _SetupView.installing || _SetupView.done => SetupFigure(
+                  key: const ValueKey('figure'),
+                  value: shown,
+                  done: view == _SetupView.done,
+                  check: Icon(AppIcons.done, size: 48, color: scheme.primary),
+                ),
+>>>>>>> upstream/main
                 _SetupView.failed => Icon(
                   AppIcons.attention,
                   key: const ValueKey('failed'),
@@ -241,7 +265,10 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                   color: colors.danger,
                 ),
                 _SetupView.waiting || _SetupView.choose => const SizedBox.shrink(key: ValueKey('waiting')),
+<<<<<<< HEAD
                 _SetupView.installing => SetupPercent(key: const ValueKey('pct'), value: fraction ?? 0),
+=======
+>>>>>>> upstream/main
               },
             ),
           ),

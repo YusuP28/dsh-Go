@@ -10,7 +10,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../clipboard/paste_reader.dart';
+<<<<<<< HEAD
 import '../links/app_links.dart' show linkRouterProvider;
+=======
+import '../links/link_router.dart' show linkRouterProvider;
+>>>>>>> upstream/main
 import '../state/android_features.dart';
 import '../l10n/l10n.dart';
 import '../share_code/share_codec.dart';

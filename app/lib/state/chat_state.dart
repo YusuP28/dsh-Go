@@ -463,6 +463,13 @@ class ChatController extends Notifier<ChatState> {
 
   final String sessionId;
   final ChatTranscript _transcript = ChatTranscript();
+<<<<<<< HEAD
+=======
+  Map<String, ApprovalRequest>? _approvalsMap;
+  List<ApprovalRequest> _approvalsList = const [];
+  Map<String, UserQuestionRequest>? _questionsMap;
+  List<UserQuestionRequest> _questionsList = const [];
+>>>>>>> upstream/main
   int? _usageTurn;
   String? _usageAttempt;
   void Function(UsageOutcome, {UsageOperation? actual})? _usageTurnEnd;
@@ -1242,8 +1249,13 @@ class ChatController extends Notifier<ChatState> {
       resyncing: state.resyncing,
       stopping: running && state.stopping,
       title: _transcript.title,
+<<<<<<< HEAD
       approvals: _transcript.pendingApprovals.values.toList(),
       questions: _transcript.pendingQuestions.values.toList(),
+=======
+      approvals: _pendingApprovalsList(),
+      questions: _pendingQuestionsList(),
+>>>>>>> upstream/main
       hasMoreHistory: _transcript.hasMoreHistory,
       loading: false,
       loadingOlder: state.loadingOlder,
@@ -1264,6 +1276,23 @@ class ChatController extends Notifier<ChatState> {
     );
   }
 
+<<<<<<< HEAD
+=======
+  List<ApprovalRequest> _pendingApprovalsList() {
+    final map = _transcript.pendingApprovals;
+    if (identical(map, _approvalsMap)) return _approvalsList;
+    _approvalsMap = map;
+    return _approvalsList = map.isEmpty ? const [] : List<ApprovalRequest>.unmodifiable(map.values);
+  }
+
+  List<UserQuestionRequest> _pendingQuestionsList() {
+    final map = _transcript.pendingQuestions;
+    if (identical(map, _questionsMap)) return _questionsList;
+    _questionsMap = map;
+    return _questionsList = map.isEmpty ? const [] : List<UserQuestionRequest>.unmodifiable(map.values);
+  }
+
+>>>>>>> upstream/main
   /// Our pending prompts with their inbox slot, plus prompts waiting in the
   /// inbox that this device didn't send (another client, or before a restart).
   /// What DSH put there itself for the model ([PendingPrompt.isEngineNote])
@@ -2192,8 +2221,12 @@ class ChatController extends Notifier<ChatState> {
         reasoningEffort: selection.reasoningEffort,
       );
       if (!current()) return false;
+<<<<<<< HEAD
       final selectedModel = result.selected;
       _model = selectedModel;
+=======
+      _model = result.selected;
+>>>>>>> upstream/main
       switch (result.defaultSave?.status) {
         case ModelDefaultSaveStatus.failed:
           _defaultModelSaveFailed = true;
@@ -2202,7 +2235,11 @@ class ChatController extends Notifier<ChatState> {
         case ModelDefaultSaveStatus.unknown || null:
           break;
       }
+<<<<<<< HEAD
       state = state.copyWith(model: selectedModel, defaultModelSaveFailed: _defaultModelSaveFailed);
+=======
+      state = state.copyWith(model: result.selected, defaultModelSaveFailed: _defaultModelSaveFailed);
+>>>>>>> upstream/main
       // Old hosts do not acknowledge persistence; a fresh catalog is still
       // useful, but is never presented as proof that the default was saved.
       ref.invalidate(modelCatalogProvider);

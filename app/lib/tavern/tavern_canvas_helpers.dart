@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 // 酒馆助手's interfaces that stage 4 of the engine answers
 // (STAGE4-APP-INTEGRATION): world books and their bindings, world info
 // settings, presets, regexes to write, a script's buttons, the character's
 // card and picture, the synchronous macro and regex helpers, initializeGlobal,
 // and MVU's Mvu as a local module the engine's native MVU answers. A piece of
+=======
+// 酒馆助手 host interfaces answered by the engine: world books and their
+// bindings, world info settings, presets, regexes to write, a script's buttons,
+// the character's card and picture, the synchronous macro and regex helpers,
+// initializeGlobal, and MVU's Mvu as a local module the engine's native MVU answers. A piece of
+>>>>>>> upstream/main
 // the canvas page's script (tavern_canvas.dart), spliced in where its own
 // helpers are defined, so it uses theirs: call, track, attempt, clone, msgs,
 // getVariables, replaceVariables, card, cardId, callerScript…
@@ -13,21 +20,41 @@
 // delivery's (adoptResources). Synchronous getters read that; anything else
 // asks the engine, reading the version it then writes with.
 
+<<<<<<< HEAD
 /// The page's script for these interfaces; [mvu] says whether the card uses
 /// MVU (its scripts import MagVarUpdate, or it says so in its extensions).
 String tavernCanvasHelpersJs({required bool mvu}) => 'var mvuWanted=$mvu;$_js';
 
 const _js = r'''
   var res={},ctx=null,storedPresets={},presetsLoading=null;
+=======
+import 'tavern_display_format.dart';
+
+/// The page's script for these interfaces; [mvu] says whether the card uses
+/// MVU (its scripts import MagVarUpdate, or it says so in its extensions).
+String tavernCanvasHelpersJs({required bool mvu}) => 'var mvuWanted=$mvu;$tavernDisplayFormatJs$_js';
+
+const _js = r'''
+  var res={},ctx=null,storedPresets={},presetsLoading=null,preloadedPresets=new WeakSet();
+>>>>>>> upstream/main
   function adoptResources(r,context){
     if(context)ctx=context;
     if(!r||!Object.keys(r).length)return;
     var before=(res.presetLibrary||{}).version,was=res.preset;
+<<<<<<< HEAD
     res=r;
     presetDelivered(was,r.preset);
     if(card&&r.characterData&&r.characterData.data)card=r.characterData.data;
     if(r.regex)regexes=regexBuckets(r.regex);
     if((r.presetLibrary||{}).version!==before)storedPresets={};
+=======
+    if(card&&r.characterData&&r.characterData.data)card=r.characterData.data;
+    res=r;
+    if(r.regex)regexes=regexBuckets(r.regex,r.preset);
+    if((r.presetLibrary||{}).version!==before)storedPresets={};
+    // Listeners can read these resources synchronously inside either event.
+    presetDelivered(was,r.preset);
+>>>>>>> upstream/main
   }
   function chatIdNow(){return ctx&&ctx.chatId||SillyTavern.getCurrentChatId()||null;}
   function share(name,f){dsh.scripts[name]=f;if(!window[name])window[name]=f;if(shared.indexOf(name)<0)shared.push(name);}
@@ -35,6 +62,7 @@ const _js = r'''
 
   // initializeGlobal / waitGlobalInitialized: what one script shares with
   // the others (MVU shares Mvu so), on this page and in every script's frame.
+<<<<<<< HEAD
   var globals={},globalWaiters={};
   function initializeGlobal(name,value){
     name=String(name);globals[name]=value;window[name]=value;
@@ -47,6 +75,41 @@ const _js = r'''
     name=String(name);
     if(Object.prototype.hasOwnProperty.call(globals,name))return Promise.resolve(globals[name]);
     return new Promise(function(ok){(globalWaiters[name]||(globalWaiters[name]=[])).push(ok);});
+=======
+  var globals={},globalWaiters=new Map();
+  function initializeGlobal(name,value){
+    name=String(name);globals[name]=value;window[name]=value;
+    if(shared.indexOf(name)<0)shared.push(name);
+    [].forEach.call(document.querySelectorAll('iframe[data-script],iframe[data-dsh-message]:not([sandbox])'),function(f){try{f.contentWindow[name]=value;}catch(e){}});
+    var waiting=globalWaiters.get(name);globalWaiters.delete(name);
+    if(waiting)waiting.forEach(function(done){done(value);});
+  }
+  function globalWaitScope(){return {closed:false,stops:null};}
+  function closeGlobalWaits(scope){
+    if(!scope||scope.closed)return;
+    scope.closed=true;
+    if(scope.stops){scope.stops.forEach(function(stop){stop();});scope.stops=null;}
+  }
+  function waitForGlobal(name,scope){
+    name=String(name);
+    if(scope&&scope.closed)return Promise.reject(refused('noContext','The frame is closed'));
+    if(Object.prototype.hasOwnProperty.call(globals,name))return Promise.resolve(globals[name]);
+    var waiting=globalWaiters.get(name);
+    if(!waiting){waiting=new Set();globalWaiters.set(name,waiting);}
+    return new Promise(function(ok,no){
+      function done(value){if(scope)scope.stops.delete(stop);ok(value);}
+      function stop(){
+        waiting.delete(done);if(!waiting.size)globalWaiters.delete(name);
+        no(refused('noContext','The frame is closed'));
+      }
+      waiting.add(done);if(scope)(scope.stops||(scope.stops=new Set())).add(stop);
+    });
+  }
+  function waitGlobalInitialized(name){
+    if(Object.prototype.hasOwnProperty.call(globals,name))return Promise.resolve(globals[name]);
+    var script=callerScript();
+    return waitForGlobal(name,activeFront&&activeFront._dshGlobalScope||script&&script.globalScope);
+>>>>>>> upstream/main
   }
   share('initializeGlobal',initializeGlobal);share('waitGlobalInitialized',waitGlobalInitialized);
   // The bundled zod and YAML, as 酒馆助手 gives them: on every script's frame,
@@ -58,7 +121,11 @@ const _js = r'''
   // them as MVU's own does. A card's import of MagVarUpdate is this.
   var MVU_EVENTS={VARIABLE_INITIALIZED:'mag_variable_initialized',VARIABLE_UPDATE_STARTED:'mag_variable_update_started',
     COMMAND_PARSED:'mag_command_parsed',VARIABLE_UPDATE_ENDED:'mag_variable_update_ended'};
+<<<<<<< HEAD
   var mvuImport=/import\s*(?:[\w*{}\s,]+from\s*)?(['"])[^'"\n]*MagVarUpdate[^'"\n]*\1\s*;?/g;
+=======
+  var mvuImport=/import\s*(?:[\w*{}\s,]+from\s*)?(['"])[^'"\n]*MagVarUpdate[^'"\n]*\1/g;
+>>>>>>> upstream/main
   function withoutMvuImport(code){return mvuWanted?String(code).replace(mvuImport,'/* MagVarUpdate: built in */'):code;}
   function isMvuSrc(src){return mvuWanted&&/MagVarUpdate/i.test(String(src||''));}
   function reportIssues(list){if(list&&list.length)post({type:'issues',issues:list});}
@@ -117,6 +184,7 @@ const _js = r'''
   // page's copy. {{get_message_variable::path}} and
   // {{format_message_variable::path}} read the message the caller is in (or
   // the latest); a path that is not there leaves the macro as written.
+<<<<<<< HEAD
   function dig(v,path){
     if(!path)return undefined;
     for(var i=0;i<path.length;i++){
@@ -134,11 +202,19 @@ const _js = r'''
       m[2].replace(/\[(\d+)\]/g,function(all,n){out.push(+n);return all;});
     });
     return ok&&out.length?out:null;
+=======
+  function displayRules(){return (res.regex||{}).rules||[];}
+  function displayMessage(id){return msgs[id];}
+  function lastDisplayRole(role){
+    for(var i=msgs.length-1;i>=0;i--)if(!msgs[i].hidden&&msgs[i].role===role)return i;
+    return -1;
+>>>>>>> upstream/main
   }
   function messageVariables(){
     var id;try{id=getCurrentMessageId();}catch(e){id=msgs.length-1;}
     var m=msgs[id];return m&&m.data&&typeof m.data==='object'?m.data:{};
   }
+<<<<<<< HEAD
   function noDollar(v){
     if(Array.isArray(v))return v.map(noDollar);
     if(v&&typeof v==='object'){var o={};for(var k in v)if(k.charAt(0)!=='$')o[k]=noDollar(v[k]);return o;}
@@ -230,6 +306,10 @@ const _js = r'''
     });
     return out;
   }
+=======
+  share('substitudeMacros',substitudeMacros);
+  share('formatAsDisplayedMessage',formatAsDisplayedMessage);
+>>>>>>> upstream/main
   share('formatAsTavernRegexedString',formatAsTavernRegexedString);
 
   // getTavernRegexes' copy: the engine's regexes for this context by source,
@@ -246,8 +326,14 @@ const _js = r'''
     if(rule.source!=='preset')out.scope=rule.source;
     return out;
   }
+<<<<<<< HEAD
   function regexBuckets(view){
     var b={global:[],preset:[],character:[],chat:[]};
+=======
+  function regexBuckets(view,preset){
+    // The preset revision belongs to this list, including while a change listener runs.
+    var b={global:[],preset:[],character:[],chat:[],presetVersion:(preset&&preset.version)||null};
+>>>>>>> upstream/main
     (view.rules||[]).forEach(function(r){if(b[r.source])b[r.source].push(helperRegex(r));});
     return b;
   }
@@ -275,8 +361,14 @@ const _js = r'''
     if(type==='preset')return {kind:'preset',preset:{kind:'current'}};
     throw new TypeError('type is global, character or preset');
   }
+<<<<<<< HEAD
   function writeRegexes(target,list){
     return call('readTavernRegexesForWrite',{target:target}).then(function(s){
+=======
+  function writeRegexes(target,list,expectedVersion){
+    return call('readTavernRegexesForWrite',{target:target}).then(function(s){
+      if(expectedVersion!==undefined&&s.version!==expectedVersion)throw refused('revisionConflict','The preset changed while its regexes were being updated.');
+>>>>>>> upstream/main
       var byId={};s.items.forEach(function(i){if(i.raw&&i.raw.id!=null)byId[i.raw.id]=i;});
       return call('replaceTavernRegexes',{target:target,expectedVersion:s.version,items:list.map(function(h){
         var old=byId[h.id];return {engineId:old?old.engineId:undefined,raw:rawRegex(h,old&&old.raw)};
@@ -295,24 +387,48 @@ const _js = r'''
       var inline={};both[1].items.forEach(function(i){if(i.raw&&i.raw.id!=null)inline[i.raw.id]=i;});
       var library=list.filter(function(h){return inLibrary[h.id];});
       var rest=list.filter(function(h){return !inLibrary[h.id];});
+<<<<<<< HEAD
       return call('replaceTavernRegexes',{target:{kind:'globalLibrary'},expectedVersion:both[0].version,items:library.map(function(h){
         var old=inLibrary[h.id];return {engineId:old.engineId,raw:rawRegex(h,old.raw)};
       })}).then(function(){
         return call('replaceTavernRegexes',{target:{kind:'globalInline'},expectedVersion:both[1].version,items:rest.map(function(h){
           var old=inline[h.id];return {raw:rawRegex(h,old&&old.raw)};
         })});
+=======
+      var libraryItems=library.map(function(h){
+        var old=inLibrary[h.id];return {engineId:old.engineId,raw:rawRegex(h,old.raw)};
+      });
+      var inlineItems=rest.map(function(h){
+        var old=inline[h.id];return {raw:rawRegex(h,old&&old.raw)};
+      });
+      return call('replaceTavernRegexes',{target:{kind:'globalLibrary'},expectedVersion:both[0].version,items:libraryItems}).then(function(saved){
+        return call('replaceTavernRegexes',{target:{kind:'globalInline'},expectedVersion:both[1].version,items:inlineItems}).catch(function(e){
+          if(saved.version!==both[0].version)e.committed=true;
+          throw e;
+        });
+>>>>>>> upstream/main
       });
     }).then(function(){});
   });}
   function updateTavernRegexesWith(updater,o){return attempt(function(){
     var type=(o&&(o.type||o.scope))||'global';
+<<<<<<< HEAD
     var now=getTavernRegexes({type:type});
     return Promise.resolve(updater(now)).then(function(n){n=n===undefined?now:n;return replaceTavernRegexes(n,o).then(function(){return n;});});
+=======
+    var now=getTavernRegexes({type:type}),version=type==='preset'&&regexes.presetVersion;
+    return Promise.resolve(updater(now)).then(function(n){
+      n=n===undefined?now:n;
+      var write=type==='preset'?writeRegexes(regexTarget(type),[].concat(n||[]),version):replaceTavernRegexes(n,{type:type});
+      return write.then(function(){return n;});
+    });
+>>>>>>> upstream/main
   });}
   share('replaceTavernRegexes',watched(replaceTavernRegexes));share('updateTavernRegexesWith',watched(updateTavernRegexesWith));
 
   // A script's buttons (the app shows them over the composer): kept on its
   // owner, by its key; a press is the event getButtonEvent names.
+<<<<<<< HEAD
   // buttonWrites: a script's writes still out; listMoved: the list changed
   // under one, so a refused write falls back to the list, not to before.
   // buttonGen: bumped when a script's frame is taken down, so a write from
@@ -326,10 +442,30 @@ const _js = r'''
   }
   function tellButtons(key){
     post({type:'buttons',key:key,names:buttons[key].filter(function(b){return b.visible;}).map(function(b){return b.name;})});
+=======
+  var buttonLists=Object.create(null);
+  function buttonList(id){
+    var s=id==null?callerScript():scriptById(String(id));
+    if(!s)throw new Error('Buttons are a script\'s own: called from one, or by its script_id');
+    var current=scriptCatalog[s.key];
+    if(!current||current.content!==s.content)throw refused('noContext','The button owner is no longer active.');
+    s=current;
+    if(!buttonLists[s.key]){
+      var saved=clone(s.buttonList||[]);
+      buttonLists[s.key]={key:s.key,saved:saved,shown:saved,pending:null};
+    }
+    return buttonLists[s.key];
+  }
+  function showButtons(owner,list){
+    if(owner.shown===list)return;
+    owner.shown=list;
+    post({type:'buttons',key:owner.key,names:list.filter(function(b){return b.visible;}).map(function(b){return b.name;})});
+>>>>>>> upstream/main
   }
   function asButtons(list){
     return [].concat(list||[]).map(function(b){return typeof b==='string'?{name:b,visible:true}:{name:String(b.name),visible:b.visible!==false};});
   }
+<<<<<<< HEAD
   function getScriptButtons(id){return clone(buttons[buttonScript(id).key]);}
   function setButtons(s,list){
     var before=buttons[s.key],mine=buttons[s.key]=list;tellButtons(s.key);
@@ -367,6 +503,55 @@ const _js = r'''
     var s=buttonScript(id),now=clone(buttons[s.key]);
     return Promise.resolve(updater(now)).then(function(n){
       var list=asButtons(n===undefined?now:n);return setButtons(s,list).then(function(){return clone(buttons[s.key]);});
+=======
+  function getScriptButtons(id){return clone(buttonList(id).shown);}
+  function setButtons(owner,list){
+    if(buttonLists[owner.key]!==owner)return Promise.reject(refused('noContext','The button owner is no longer active.'));
+    var write={list:list,older:owner.pending,newer:null};
+    if(owner.pending)owner.pending.newer=write;
+    owner.pending=write;showButtons(owner,list);
+    function settle(accepted){
+      if(buttonLists[owner.key]!==owner||!write.list)return;
+      var older=write.older,newer=write.newer;
+      if(accepted){
+        owner.saved=accepted;
+        // This accepted edit supersedes every older overlay. Drop their
+        // links and values now, even if an older bridge answer never comes.
+        while(older){
+          var previous=older.older;
+          older.list=older.older=older.newer=null;
+          older=previous;
+        }
+      }else if(older){
+        older.newer=newer;
+      }
+      if(newer)newer.older=older;else owner.pending=older;
+      write.list=write.older=write.newer=null;
+      showButtons(owner,owner.pending?owner.pending.list:owner.saved);
+    }
+    return call('replaceScriptButtons',{asScript:owner.key,buttons:list}).then(function(r){
+      settle(r.buttons);
+    },function(e){settle(null);throw e;});
+  }
+  function listButtons(key,list){
+    var owner=buttonLists[key];if(!owner)return;
+    owner.saved=clone(list||[]);
+    if(!owner.pending)showButtons(owner,owner.saved);
+  }
+  function replaceScriptButtons(a,b){return attempt(function(){
+    var owner=b===undefined?buttonList():buttonList(a);return setButtons(owner,asButtons(b===undefined?a:b));
+  });}
+  function appendInexistentScriptButtons(a,b){return attempt(function(){
+    var owner=b===undefined?buttonList():buttonList(a),now=owner.shown.slice(),have={};
+    now.forEach(function(x){have[x.name]=true;});
+    asButtons(b===undefined?a:b).forEach(function(x){if(!have[x.name]){have[x.name]=true;now.push(x);}});
+    return setButtons(owner,now);
+  });}
+  function updateScriptButtonsWith(updater,id){return attempt(function(){
+    var owner=buttonList(id),now=clone(owner.shown);
+    return Promise.resolve(updater(now)).then(function(n){
+      var list=asButtons(n===undefined?now:n);return setButtons(owner,list).then(function(){return clone(owner.shown);});
+>>>>>>> upstream/main
     });
   });}
   share('getScriptButtons',getScriptButtons);share('replaceScriptButtons',watched(replaceScriptButtons));
@@ -495,7 +680,12 @@ const _js = r'''
     return call('resolveBook',{nameOrHandle:String(name)}).then(function(ref){return call('readBook',{ref:ref});});
   }
   function writeBook(snap,flats){
+<<<<<<< HEAD
     var book=clone(snap.book),raws={};
+=======
+    // Entries are rebuilt below. Keep the other fields from the detached read snapshot.
+    var book={...snap.book},raws={};
+>>>>>>> upstream/main
     entriesOf(snap.book).forEach(function(x){raws[x.flat.uid]=x.raw;});
     if(Array.isArray(book.entries))book.entries=flats.map(function(f){return toCardEntry(raws[f.uid],f);});
     else{book.entries={};flats.forEach(function(f){book.entries[String(f.uid)]=Object.assign({},raws[f.uid]||{},f);});}
@@ -528,7 +718,11 @@ const _js = r'''
     for(var i=0;i<l.length;i++)if(l[i].scope===scope&&(scope==='global'||l[i].targetId===targetId))return l[i];
     return null;
   }
+<<<<<<< HEAD
   function names(refs){return [].concat(refs||[]).map(bookNameOf).filter(function(n){return n!=null;});}
+=======
+  function boundBookNames(refs){return [].concat(refs||[]).map(bookNameOf).filter(function(n){return n!=null;});}
+>>>>>>> upstream/main
   function charTarget(name){
     if(cardId&&isCurrent(name==null?'current':name))return cardId;
     throw refused('notFound','Not this chat\'s character: '+name);
@@ -538,10 +732,17 @@ const _js = r'''
     if(id&&(name==null||name==='current'||name===id))return id;
     throw refused('notFound','Not this chat: '+name);
   }
+<<<<<<< HEAD
   function getGlobalWorldbookNames(){var b=bindingsOf('global');return b?names(b.additional):[];}
   function getCharWorldbookNames(name){
     var b=bindingsOf('character',charTarget(name));
     return {primary:b&&b.primary?bookNameOf(b.primary):null,additional:b?names(b.additional):[]};
+=======
+  function getGlobalWorldbookNames(){var b=bindingsOf('global');return b?boundBookNames(b.additional):[];}
+  function getCharWorldbookNames(name){
+    var b=bindingsOf('character',charTarget(name));
+    return {primary:b&&b.primary?bookNameOf(b.primary):null,additional:b?boundBookNames(b.additional):[]};
+>>>>>>> upstream/main
   }
   function getChatWorldbookName(name){var b=bindingsOf('chat',chatTarget(name));return b&&b.primary?bookNameOf(b.primary):null;}
   function refOf(name){return name==null?Promise.resolve(null):call('resolveBook',{nameOrHandle:String(name)});}
@@ -738,13 +939,30 @@ const _js = r'''
   function inUse(name){return name==null||name==='in_use';}
   function preloadPresets(){
     if(presetsLoading)return presetsLoading;
+<<<<<<< HEAD
     var token=(res.presetLibrary||{}).version;
     presetsLoading=Promise.all(((res.presetLibrary||{}).presets||[]).map(function(p){
+=======
+    var library=res.presetLibrary||{},token=library.version;
+    // Only a read confirmed against this library can skip the next fetch.
+    // A write reply can arrive after a newer library was already loaded.
+    var missing=(library.presets||[]).filter(function(p){
+      return token==null||!preloadedPresets.has(storedPresets[p.id]);
+    });
+    if(!missing.length)return;
+    presetsLoading=Promise.all(missing.map(function(p){
+>>>>>>> upstream/main
       return call('readPreset',{ref:{kind:'stored',presetId:p.id}}).then(function(s){return s;},function(){return null;});
     })).then(function(list){
       presetsLoading=null;
       if((res.presetLibrary||{}).version!==token)return;
+<<<<<<< HEAD
       list.forEach(function(s){if(s)storedPresets[s.ref.presetId]=s;});
+=======
+      list.forEach(function(s){if(s){
+        storedPresets[s.ref.presetId]=s;preloadedPresets.add(s);
+      }});
+>>>>>>> upstream/main
     });
     return presetsLoading;
   }
@@ -823,9 +1041,25 @@ const _js = r'''
     });
   });}
   function updateCharacterWith(name,updater){return attempt(function(){
+<<<<<<< HEAD
     return getCharacter(name).then(function(c){
       return Promise.resolve(updater(c)).then(function(n){n=n===undefined?c:n;return replaceCharacter(name,n).then(function(){return n;});});
     });
+=======
+    function update(){
+      var version=(res.characterData||{}).version;
+      return getCharacter(name).then(function(c){
+        if(!version)throw refused('revisionConflict','The character version is unavailable.');
+        return Promise.resolve(updater(c)).then(function(n){
+          if((res.characterData||{}).version!==version)throw refused('revisionConflict','The character changed while it was being edited.');
+          n=n===undefined?c:n;
+          return replaceCharacter(name,n).then(function(){return n;});
+        });
+      });
+    }
+    // The card embedded in the opening document has no write version yet.
+    return card&&!res.characterData?dsh.scripts.ready().then(update):update();
+>>>>>>> upstream/main
   });}
   share('replaceCharacter',watched(replaceCharacter));share('updateCharacterWith',watched(updateCharacterWith));
 ''';

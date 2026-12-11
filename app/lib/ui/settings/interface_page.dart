@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 // 界面: which home the app opens to (原生 / 网页), the native start page,
 // then everything about the
+=======
+// 界面: 精简模式 (which parts of the app show), which home the app opens to
+// (原生 / 网页), the native start page, then everything about the
+>>>>>>> upstream/main
 // web app — opening it once, its phone layout, and the display and sending
 // preferences the official General settings keep on the host's engine (only
 // the web app reads them; they were 通用设置).
@@ -16,6 +21,10 @@ import '../../state/app_mode_state.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/quick_panel_state.dart';
 import '../../state/settings_state.dart';
+<<<<<<< HEAD
+=======
+import '../../state/slim_mode_state.dart';
+>>>>>>> upstream/main
 import '../../state/table_tint_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../engine_settings/namespace_copy.dart';
@@ -28,6 +37,10 @@ import '../theme/theme.dart';
 import '../web/dsh_web_launcher.dart';
 import 'quick_panel_items_sheet.dart';
 import 'settings_widgets.dart';
+<<<<<<< HEAD
+=======
+import 'slim_mode_section.dart';
+>>>>>>> upstream/main
 
 SchemaFieldSpec _field(String ns, String key) => SchemaFieldSpec(ns, [key], copy: copyOf(ns, [key]));
 
@@ -54,11 +67,16 @@ class InterfacePage extends ConsumerWidget {
     final engine = ref.watch(engineSettingsProvider).value;
     final quickPanel = ref.watch(quickPanelProvider);
     final startup = ref.watch(appModeProvider.select((s) => s.startup));
+<<<<<<< HEAD
+=======
+    final modes = ref.watch(slimModeProvider.select((s) => s.modes));
+>>>>>>> upstream/main
     final os = ref.watch(operatingSystemProvider);
     final sounds = os != 'ohos';
     return AppPage.list(
       title: l10n.hubSettingsInterface,
       children: [
+<<<<<<< HEAD
         SettingsSection(
           title: l10n.modeSheetTitle,
           children: [
@@ -71,6 +89,27 @@ class InterfacePage extends ConsumerWidget {
             ),
           ],
         ),
+=======
+        const SlimModeSection(),
+        // Nothing to choose with 伙伴 and 酒馆 both put away.
+        if (modes.length > 1)
+          SettingsSection(
+            title: l10n.modeSheetTitle,
+            children: [
+              SettingsSegmentTile<AppMode>(
+                key: const ValueKey('interface-startup-mode'),
+                title: l10n.modeStartup,
+                segments: [for (final m in modes) PillSegment(m, appModeShortLabel(l10n, m))],
+                selected: modes.contains(startup) ? startup : AppMode.work,
+                // 工作 stands in for a mode put away: tapping it makes it the choice.
+                onReselect: modes.contains(startup)
+                    ? null
+                    : (m) => unawaited(ref.read(appModeProvider.notifier).setStartup(m)),
+                onChanged: (m) => unawaited(ref.read(appModeProvider.notifier).setStartup(m)),
+              ),
+            ],
+          ),
+>>>>>>> upstream/main
         SettingsSection(
           title: l10n.hubInterfaceHome,
           spot: Spots.uiMode,

@@ -168,9 +168,49 @@ abstract final class Feel {
 
   static bool _nativeHaptics = false;
   static bool _nativeSounds = false;
+<<<<<<< HEAD
   static Future<void>? _soundsLoading;
   static DateTime? _lastTexture;
 
+=======
+  static bool _probeDone = false;
+  static bool _restDeferred = false;
+  static Future<bool>? _launchLoading;
+  static Future<bool>? _restLoading;
+  static Future<Directory>? _soundsDirFuture;
+  static DateTime? _lastTexture;
+
+  static final _restCues = [
+    for (final cue in Cue.values)
+      if (cue != Cue.launch) cue,
+  ];
+
+  /// Precomputed FNV-1a digests for `assets/sounds/*.wav` (kept in sync by
+  /// `app/tool/make_feel_sounds.py` and verified by `test/feel/feel_test.dart`)
+  /// so cold starts can reuse cached WAV files without reading 3 MB from
+  /// [rootBundle] every time.
+  @visibleForTesting
+  static const soundDigests = <Cue, String>{
+    Cue.send: '2a8db7e4',
+    Cue.done: '3845468a',
+    Cue.approval: '991481f9',
+    Cue.question: 'ea6b830a',
+    Cue.error: '579be1ec',
+    Cue.micOn: '179df6b5',
+    Cue.micOff: '6b75ac6e',
+    Cue.launch: 'e83317b',
+    Cue.modeWork: '2650fcbc',
+    Cue.modeCompanion: 'd4725eb2',
+    Cue.modeTavern: 'b582c47a',
+    Cue.on: '69555071',
+    Cue.off: 'f20e2a9b',
+    Cue.press: '4bd1fe5a',
+    Cue.thud: '85c02e36',
+    Cue.stopped: 'b1c01f1b',
+    Cue.settle: 'bf32ca5d',
+  };
+
+>>>>>>> upstream/main
   /// The launch sound waiting for its file; [hush] drops it.
   static Object? _pendingLaunch;
 
@@ -181,6 +221,12 @@ abstract final class Feel {
   /// The launch sound reached the player.
   static bool _launchLoaded = false;
 
+<<<<<<< HEAD
+=======
+  /// The remaining non-launch sounds reached the player.
+  static bool _restLoaded = false;
+
+>>>>>>> upstream/main
   /// Done once the stored choices are read (made as [load] starts): [launch] decides with them.
   static Completer<void>? _prefsLoaded;
 
@@ -194,9 +240,20 @@ abstract final class Feel {
 
   /// At startup: the stored choices, what the platform can do, the patterns, and the sounds when
   /// they are on (the launch sound first: it is the one wanted soonest).
+<<<<<<< HEAD
   static Future<void> load() async {
     final prefsLoaded = _prefsLoaded = Completer<void>();
     _launchReady = Completer<void>();
+=======
+  ///
+  /// When [deferRest] is true, only [Cue.launch] loads immediately; call [loadRestSounds] once the
+  /// first frame / launch settles so the remaining 16 WAVs stay off the cold-start path.
+  static Future<void> load({bool deferRest = false}) async {
+    final prefsLoaded = _prefsLoaded = Completer<void>();
+    _launchReady = Completer<void>();
+    _restDeferred = deferRest;
+    _probeDone = false;
+>>>>>>> upstream/main
     try {
       final stored = await SharedPreferences.getInstance();
       prefs.value = FeelPrefs(
@@ -210,6 +267,10 @@ abstract final class Feel {
         final probe = await _channel.invokeMapMethod<String, Object?>('probe');
         _nativeHaptics = probe?['haptics'] == true;
         _nativeSounds = probe?['sounds'] == true;
+<<<<<<< HEAD
+=======
+        _probeDone = true;
+>>>>>>> upstream/main
         if (_nativeSounds) _watchPending();
         if (_nativeHaptics) {
           await _channel.invokeMethod<void>('patterns', {
@@ -219,17 +280,44 @@ abstract final class Feel {
       } on MissingPluginException {
         return;
       }
+<<<<<<< HEAD
       if (prefs.value.sounds) await _loadSounds();
+=======
+      if (prefs.value.sounds) {
+        final launchOk = await _loadLaunchSound();
+        if (launchOk && !_restDeferred && prefs.value.sounds) {
+          await _loadRestSounds();
+        }
+      }
+>>>>>>> upstream/main
     } finally {
       if (!prefsLoaded.isCompleted) prefsLoaded.complete();
       _launchSettled();
     }
   }
 
+<<<<<<< HEAD
   static Future<void> set(FeelPrefs value) async {
     if (!value.haptics) _cancelTimedBeats();
     prefs.value = value;
     if (value.sounds) unawaited(_loadSounds());
+=======
+  /// Loads the 16 non-launch WAVs deferred by `load(deferRest: true)`. Safe to
+  /// call before or after [load] finishes probing.
+  static Future<void> loadRestSounds() async {
+    _restDeferred = false;
+    if (!_probeDone || !_nativeSounds || !prefs.value.sounds) return;
+    await _loadRestSounds();
+  }
+
+  static Future<void> set(FeelPrefs value) async {
+    if (!value.haptics) _cancelTimedBeats();
+    prefs.value = value;
+    if (value.sounds) {
+      _restDeferred = false;
+      unawaited(_loadAllSounds());
+    }
+>>>>>>> upstream/main
     final stored = await SharedPreferences.getInstance();
     await Future.wait([
       stored.setBool(_hapticsKey, value.haptics),
@@ -344,6 +432,18 @@ abstract final class Feel {
   /// iPhone's silent switch) keeps it quiet.
   static void cue(Cue cue) {
     if (!prefs.value.sounds || !_nativeSounds || !_inFront) return;
+<<<<<<< HEAD
+=======
+    if (cue != Cue.launch && !_restLoaded && (_restDeferred || _restLoading != null)) {
+      unawaited(() async {
+        await loadRestSounds();
+        if (_restLoaded && prefs.value.sounds && _nativeSounds && _inFront) {
+          await _channel.invokeMethod<void>('play', cue.file).catchError((Object _) {});
+        }
+      }());
+      return;
+    }
+>>>>>>> upstream/main
     unawaited(_channel.invokeMethod<void>('play', cue.file).catchError((Object _) {}));
   }
 
@@ -407,6 +507,7 @@ abstract final class Feel {
     _ => false,
   };
 
+<<<<<<< HEAD
   // A full or unwritable cache, or a sound or player that wouldn't load: no sounds this time;
   // turning them on again retries.
   static Future<void> _loadSounds() => _soundsLoading ??= _readSounds().then<void>(
@@ -448,6 +549,86 @@ abstract final class Feel {
           _launchLoaded = true;
           _launchSettled();
         }
+=======
+  static Future<void> _loadAllSounds() async {
+    final launchOk = await _loadLaunchSound();
+    if (launchOk && prefs.value.sounds) await _loadRestSounds();
+  }
+
+  // A full or unwritable cache, or a sound or player that wouldn't load: no sounds this time;
+  // turning them on again retries.
+  static Future<bool> _loadLaunchSound() => _launchLoading ??= _readSounds(const [Cue.launch]).then<bool>(
+    (ok) {
+      if (!ok) _launchLoading = null;
+      _launchSettled();
+      return ok;
+    },
+    onError: (Object _) {
+      _launchLoading = null;
+      _launchSettled();
+      return false;
+    },
+  );
+
+  static Future<bool> _loadRestSounds() => _restLoading ??= _readSounds(_restCues).then<bool>(
+    (ok) {
+      if (ok) {
+        _restLoaded = true;
+      } else {
+        _restLoading = null;
+      }
+      return ok;
+    },
+    onError: (Object _) {
+      _restLoading = null;
+      return false;
+    },
+  );
+
+  @visibleForTesting
+  static Future<Directory> Function()? debugCacheDir;
+
+  static Future<Directory> _ensureSoundsDir() => _soundsDirFuture ??= () async {
+    final base = await (debugCacheDir ?? getApplicationCacheDirectory)();
+    final dir = Directory('${base.path}/sounds');
+    await dir.create(recursive: true);
+    return dir;
+  }().catchError((Object error, StackTrace stack) {
+    _soundsDirFuture = null;
+    Error.throwWithStackTrace(error, stack);
+  });
+
+  /// The native players read files: each sound goes to the cache once, named by what is in it, and
+  /// is written whole before it takes that name.
+  static Future<bool> _readSounds(Iterable<Cue> batch) async {
+    if (!_nativeSounds) return true;
+    try {
+      final dir = await _ensureSoundsDir();
+      final files = <String, String>{};
+      for (final cue in batch) {
+        final known = soundDigests[cue];
+        if (known != null) {
+          final cached = File('${dir.path}/${cue.file}-$known.wav');
+          if (await cached.exists()) {
+            files[cue.file] = cached.path;
+            continue;
+          }
+        }
+        final data = await rootBundle.load('assets/sounds/${cue.file}.wav');
+        final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+        final file = File('${dir.path}/${cue.file}-${_digest(bytes)}.wav');
+        if (!await file.exists()) {
+          final part = File('${file.path}.part');
+          await part.writeAsBytes(bytes, flush: true);
+          await part.rename(file.path);
+        }
+        files[cue.file] = file.path;
+      }
+      await _channel.invokeMethod<void>('load', files);
+      if (files.containsKey(Cue.launch.file)) {
+        _launchLoaded = true;
+        _launchSettled();
+>>>>>>> upstream/main
       }
       return true;
     } on FileSystemException {
@@ -465,15 +646,34 @@ abstract final class Feel {
   }
 
   @visibleForTesting
+<<<<<<< HEAD
+=======
+  static String debugDigest(Uint8List bytes) => _digest(bytes);
+
+  @visibleForTesting
+>>>>>>> upstream/main
   static void debugReset({bool native = false}) {
     prefs.value = const FeelPrefs();
     _nativeHaptics = native;
     _nativeSounds = native;
+<<<<<<< HEAD
     _soundsLoading = native ? Future.value() : null;
+=======
+    _probeDone = native;
+    _restDeferred = false;
+    _launchLoading = native ? Future.value(true) : null;
+    _restLoading = native ? Future.value(true) : null;
+    _soundsDirFuture = null;
+    debugCacheDir = null;
+>>>>>>> upstream/main
     _lastTexture = null;
     _pendingLaunch = null;
     _launchReady = native ? (Completer<void>()..complete()) : null;
     _launchLoaded = native;
+<<<<<<< HEAD
+=======
+    _restLoaded = native;
+>>>>>>> upstream/main
     _lifecycle?.dispose();
     _lifecycle = null;
     _prefsLoaded = null;

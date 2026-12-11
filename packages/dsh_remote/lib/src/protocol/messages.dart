@@ -41,7 +41,11 @@ class RemoteMessage {
 
   JsonMap toJson() => {'v': protocolVersion, 'id': id, 'type': type, 'timestamp': timestamp, 'payload': payload};
 
+<<<<<<< HEAD
   Uint8List encode() => Uint8List.fromList(utf8.encode(jsonEncode(toJson())));
+=======
+  Uint8List encode() => utf8.encode(jsonEncode(toJson()));
+>>>>>>> upstream/main
 
   /// Strict decode (fail closed): valid UTF-8 JSON without duplicate keys,
   /// v1, known type.

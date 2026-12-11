@@ -96,7 +96,11 @@ void main() {
     expect(command['possible_sent_at_ms'], isNull);
     expect((command['request']! as MemoryRow)['args'], receiptAgreement()['args']);
     expect((command['request']! as MemoryRow).containsKey('hostStoreId'), isFalse);
+<<<<<<< HEAD
     expect(database.select('PRAGMA user_version').single['user_version'], 24);
+=======
+    expect(database.select('PRAGMA user_version').single['user_version'], 25);
+>>>>>>> upstream/main
     expect(store.requests(), isEmpty);
     store.deleteMessage(id: 'source', expectedSourceRev: 1);
     reopen();

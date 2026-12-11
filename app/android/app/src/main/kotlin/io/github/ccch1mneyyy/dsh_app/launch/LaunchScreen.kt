@@ -66,9 +66,12 @@ object LaunchScreen {
     /** How long `begin` waits for the icon before answering without it. */
     private const val ICON_WAIT_MS = 600L
 
+<<<<<<< HEAD
     /** How long `begin` waits for LaunchStart to decide whether it starts the engine. */
     private const val START_WAIT_MS = 400L
 
+=======
+>>>>>>> upstream/main
     /** The engine already ran when this process's first activity was created. */
     @Volatile private var engineRunningAtLaunch = false
 
@@ -98,6 +101,7 @@ object LaunchScreen {
     /**
      * MainActivity.onCreate, before Flutter's own: [coldDart] when no engine is cached, so this
      * activity starts Dart. Picks up what the launch window shows and starts drawing its icon.
+<<<<<<< HEAD
      */
     fun onActivityCreate(activity: FlutterActivity, coldDart: Boolean) {
         if (seen) return
@@ -109,6 +113,19 @@ object LaunchScreen {
         engineRunningAtLaunch = runCatching {
             RuntimeController.get(activity).phase == RuntimeController.Phase.RUNNING
         }.getOrDefault(false)
+=======
+     * Returns the resolved launcher icon variant when read so callers don't query PackageManager twice.
+     */
+    fun onActivityCreate(activity: FlutterActivity, coldDart: Boolean): String? {
+        if (seen) return null
+        seen = true
+        if (!coldDart) return null
+        active = true
+        this.activity = WeakReference(activity)
+        // Before LaunchStart's own start (posted after its device probe): what the app found.
+        // Peek without instantiating RuntimeController on the UI thread during cold launch.
+        engineRunningAtLaunch = RuntimeController.peekPhase() == RuntimeController.Phase.RUNNING
+>>>>>>> upstream/main
         val sdk = Build.VERSION.SDK_INT
         val metrics = activity.resources.displayMetrics
         val iconPx = LaunchGeometry.iconPx(metrics.density)
@@ -133,6 +150,10 @@ object LaunchScreen {
             "backgroundBottom" to backgroundOf(activity, applied, dark, top = false),
             "dark" to dark,
         )
+<<<<<<< HEAD
+=======
+        return variant
+>>>>>>> upstream/main
     }
 
     /** The launcher icon's own resource for a 桌面图标 [variant] (LauncherIcons.mipmapOf). */
@@ -291,17 +312,26 @@ object LaunchScreen {
         }
         val task = icon
         val base = info
+<<<<<<< HEAD
         val context = appContext
+=======
+>>>>>>> upstream/main
         thread(name = "dsh-launch-begin", isDaemon = true) {
             val pixels = try {
                 task?.get(ICON_WAIT_MS, TimeUnit.MILLISECONDS)
             } catch (_: Exception) {
                 null
             }
+<<<<<<< HEAD
             val deadline = SystemClock.elapsedRealtime() + START_WAIT_MS
             while (LaunchStart.decided == null && SystemClock.elapsedRealtime() < deadline) Thread.sleep(10)
             val phaseNow = context?.let { c -> runCatching { RuntimeController.get(c).phase.wire }.getOrNull() }
             val cold = LaunchEngine.cold(engineRunningAtLaunch, LaunchStart.decided, phaseNow)
+=======
+            val decided = LaunchStart.awaitDecision(80L)
+            val phaseNow = RuntimeController.peekPhase()?.wire
+            val cold = LaunchEngine.cold(engineRunningAtLaunch, decided, phaseNow)
+>>>>>>> upstream/main
             main.post { result.success(base + mapOf("icon" to pixels, "coldEngine" to cold)) }
         }
     }

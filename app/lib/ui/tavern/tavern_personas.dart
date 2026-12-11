@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // 人设 (docs/design/roleplay-ui.md §1, §6): who you are in the tavern. A
+=======
+// 人设 (docs/design/roleplay.md): who you are in the tavern. A
+>>>>>>> upstream/main
 // persona is a name and a description the model reads. One can be the
 // default; a chat can pick its own. The composer's left key shows whose
 // voice you are writing in and switches it.
@@ -282,6 +286,10 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
   late final _name = TextEditingController(text: widget.persona?.name ?? '');
   late final _description = TextEditingController(text: widget.persona?.description ?? '');
   late String? _avatar = widget.persona?.avatarPath;
+<<<<<<< HEAD
+=======
+  late TavernPersona? _stored = widget.persona;
+>>>>>>> upstream/main
 
   /// Whether it is (to be) the default; null until the selection is read.
   bool? _default;
@@ -327,7 +335,11 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
 
   bool _dirty() {
     if (_saving) return false;
+<<<<<<< HEAD
     final p = widget.persona;
+=======
+    final p = _stored;
+>>>>>>> upstream/main
     if (p == null) return _name.text.trim().isNotEmpty || _description.text.isNotEmpty || _avatar != null;
     return _name.text != p.name ||
         _description.text != p.description ||
@@ -383,7 +395,15 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
     if (_name.text.trim().isEmpty) return setState(() => _nameError = l10n.tavernNameNeeded);
     final navigator = Navigator.of(context);
     final tavern = ref.read(tavernProvider);
+<<<<<<< HEAD
     final old = widget.persona;
+=======
+    final old = _stored;
+    final avatar = _avatar;
+    // While the profile write is pending, it owns this draft file even if
+    // the editor closes. A failed write returns ownership to the editor.
+    final pendingAvatar = _picked.remove(avatar) ? avatar : null;
+>>>>>>> upstream/main
     setState(() {
       _saving = true;
       _error = null;
@@ -391,20 +411,43 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
     try {
       final TavernPersona saved;
       if (old == null) {
+<<<<<<< HEAD
         saved = await tavern.createPersona(name: _name.text, description: _description.text, avatarPath: _avatar);
+=======
+        saved = await tavern.createPersona(name: _name.text, description: _description.text, avatarPath: avatar);
+>>>>>>> upstream/main
       } else {
         saved = await tavern.updatePersona(
           old.id,
           name: _name.text == old.name ? null : _name.text,
           description: _description.text == old.description ? null : _description.text,
+<<<<<<< HEAD
           avatarPath: _avatar != old.avatarPath ? _avatar : null,
           clearAvatar: _avatar == null && old.avatarPath != null,
         );
       }
+=======
+          avatarPath: avatar != old.avatarPath ? avatar : null,
+          clearAvatar: avatar == null && old.avatarPath != null,
+        );
+      }
+      _stored = saved;
+      if (old?.avatarPath case final previous? when previous != saved.avatarPath) unawaited(_dropAvatar(previous));
+>>>>>>> upstream/main
       if (_default case final makeDefault? when makeDefault != _wasDefault) {
         await tavern.setDefaultPersona(makeDefault ? saved.id : null);
       }
     } on Object {
+<<<<<<< HEAD
+=======
+      if (pendingAvatar != null && _stored?.avatarPath != pendingAvatar) {
+        if (mounted) {
+          _picked.add(pendingAvatar);
+        } else {
+          await _dropAvatar(pendingAvatar);
+        }
+      }
+>>>>>>> upstream/main
       if (mounted) {
         setState(() {
           _saving = false;
@@ -413,9 +456,12 @@ class _TavernPersonaEditPageState extends ConsumerState<TavernPersonaEditPage> {
       }
       return;
     }
+<<<<<<< HEAD
     // Kept now: not tidied away when the page closes. The one it replaced is.
     _picked.remove(_avatar);
     if (old?.avatarPath case final previous? when previous != _avatar) unawaited(_dropAvatar(previous));
+=======
+>>>>>>> upstream/main
     if (mounted) navigator.pop();
   }
 

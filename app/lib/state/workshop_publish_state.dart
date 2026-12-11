@@ -406,7 +406,11 @@ class WorkshopPublishController extends Notifier<WorkshopPublishState> {
       state = state.copyWith(error: const WorkshopException('workshop_source_required'));
       return;
     }
+<<<<<<< HEAD
     final errors = current.input.errors(includeRights: false);
+=======
+    final errors = current.input.errors(includeRights: false, kind: source.kind);
+>>>>>>> upstream/main
     if (errors.isNotEmpty) {
       state = state.copyWith(fieldErrors: errors, error: const WorkshopException('workshop_invalid_publication'));
       return;
@@ -482,7 +486,12 @@ class WorkshopPublishController extends Notifier<WorkshopPublishState> {
     final context = _context!;
     final known = context.intent?.result != null;
     if (!_editorReady(context, requireProfile: !known)) return;
+<<<<<<< HEAD
     final errors = known ? const <String, String>{} : current.input.errors();
+=======
+    final kind = current.source?.kind ?? context.intent?.pending.metadata.kind;
+    final errors = known ? const <String, String>{} : current.input.errors(kind: kind);
+>>>>>>> upstream/main
     if (errors.isNotEmpty) {
       state = state.copyWith(fieldErrors: errors, error: const WorkshopException('workshop_invalid_publication'));
       return;

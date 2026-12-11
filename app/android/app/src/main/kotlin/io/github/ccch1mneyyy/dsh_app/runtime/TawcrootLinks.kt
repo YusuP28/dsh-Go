@@ -38,8 +38,20 @@ class TawcrootLinks(
 ) {
     sealed class Result {
         /** [names] became real files; [storeRemoved] when the whole tree was done; [unseen] when a
+<<<<<<< HEAD
          * directory could not be read or a name's object is gone (the store then stays). */
         data class Done(val names: Int, val storeRemoved: Boolean, val unseen: Boolean = false) : Result()
+=======
+         * directory could not be read ([unreadableDirs]) or a name's object is gone ([missingObjects]),
+         * in which case the store stays. */
+        data class Done(
+            val names: Int,
+            val storeRemoved: Boolean,
+            val unseen: Boolean = false,
+            val unreadableDirs: Int = 0,
+            val missingObjects: Int = 0,
+        ) : Result()
+>>>>>>> upstream/main
         data class NotEnoughSpace(val need: Long, val free: Long) : Result()
     }
 
@@ -60,7 +72,12 @@ class TawcrootLinks(
 
         val names = ArrayList<Pair<Path, Path>>()
         // A name we could not see or whose object is gone: keep the store for it.
+<<<<<<< HEAD
         var incomplete = false
+=======
+        var unreadableDirs = 0
+        var missingObjects = 0
+>>>>>>> upstream/main
         val starts = within?.map { root.resolve(it.trimStart('/')).normalize() }?.filter { it.startsWith(root) } ?: listOf(root)
         for (start in starts) {
             try {
@@ -68,14 +85,22 @@ class TawcrootLinks(
             } catch (_: NoSuchFileException) {
                 continue
             } catch (_: IOException) {
+<<<<<<< HEAD
                 incomplete = true // can't tell: never treat it as absent
+=======
+                unreadableDirs++ // can't tell: never treat it as absent
+>>>>>>> upstream/main
                 continue
             }
             Files.walkFileTree(start, object : SimpleFileVisitor<Path>() {
                 override fun visitFileFailed(file: Path, exc: IOException): FileVisitResult {
                     // The runtime's and phone storage's bind mount points can't be read by the app,
                     // and tawcroot never stores links through a bind.
+<<<<<<< HEAD
                     if (file.parent != root || file.fileName.toString() !in MOUNT_POINTS) incomplete = true
+=======
+                    if (file.parent != root || file.fileName.toString() !in MOUNT_POINTS) unreadableDirs++
+>>>>>>> upstream/main
                     return FileVisitResult.CONTINUE
                 }
 
@@ -87,7 +112,11 @@ class TawcrootLinks(
                             val token = target.removePrefix(PREFIX)
                             val obj = objects.resolve(token)
                             if (TOKEN.matches(token) && Files.exists(obj, LinkOption.NOFOLLOW_LINKS)) names += file to obj
+<<<<<<< HEAD
                             else incomplete = true
+=======
+                            else missingObjects++
+>>>>>>> upstream/main
                         }
                     } else if (attrs.isRegularFile && TEMP.matches(file.fileName.toString())) {
                         Files.delete(file) // a copy from a run that was killed before its rename
@@ -132,7 +161,12 @@ class TawcrootLinks(
                 for ((temp, _) in copies) runCatching { Files.deleteIfExists(temp) }
             }
         }
+<<<<<<< HEAD
         if (within != null || incomplete) return Result.Done(done, false, incomplete)
+=======
+        val incomplete = unreadableDirs > 0 || missingObjects > 0
+        if (within != null || incomplete) return Result.Done(done, false, incomplete, unreadableDirs, missingObjects)
+>>>>>>> upstream/main
         flush()
         deleteTree(store)
         return Result.Done(done, true)

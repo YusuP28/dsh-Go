@@ -31,10 +31,15 @@ import '../about_page.dart';
 import '../appearance/appearance_page.dart';
 import '../background_guide_page.dart';
 import '../diagnostics_page.dart';
+<<<<<<< HEAD
 import '../github_page.dart';
 import '../interface_page.dart';
 import '../media_settings_page.dart';
 import '../model_combos_page.dart';
+=======
+import '../interface_page.dart';
+import '../media_settings_page.dart';
+>>>>>>> upstream/main
 import '../notification_settings.dart';
 import '../performance_page.dart';
 import '../personalization_page.dart';
@@ -76,7 +81,10 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.systemAccess => const SystemAccessPage(),
   SettingsPageId.diagnostics => const DiagnosticsPage(),
   SettingsPageId.models => const ProvidersPage(),
+<<<<<<< HEAD
   SettingsPageId.modelCombos => const ModelCombosPage(),
+=======
+>>>>>>> upstream/main
   SettingsPageId.engineParams => const EngineSettingsHubPage(),
   SettingsPageId.subagent => const SubagentSettingsPage(),
   SettingsPageId.agentLoop => const AgentLoopSettingsPage(),
@@ -85,7 +93,10 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.media => const MediaSettingsPage(),
   SettingsPageId.pluginInventory => const PluginInventoryPage(),
   SettingsPageId.plugins => const PluginsScreen(),
+<<<<<<< HEAD
   SettingsPageId.github => const GitHubPage(),
+=======
+>>>>>>> upstream/main
   SettingsPageId.allFeatures => const AllFeaturesPage(),
   SettingsPageId.account => const AccountPage(),
   SettingsPageId.remote => const RemoteScreen(),

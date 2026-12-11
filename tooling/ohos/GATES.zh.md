@@ -1,11 +1,16 @@
 # OHOS 单入口门禁
 
+<<<<<<< HEAD
 在仓库根执行：
+=======
+统一运行 HarmonyOS 离线完整门禁矩阵（不修改调用者源码、Android pristine 或 prepared 输入）：
+>>>>>>> upstream/main
 
 ```sh
 bash tooling/ohos/run-gates.sh --config ../gate-inputs.json --out ../gate-run-001
 ```
 
+<<<<<<< HEAD
 配置参照 `gate-inputs.example.json`，只供应工具/输入路径和受限 Flutter 环境，路径相对配置文件解析。Flutter命令默认设`CI=true`（官方bot检测直接识别本自动测试环境，避免metadata探测），使用官方禁遥测环境与`--suppress-analytics --no-version-check`参数。输出目录必须不存在且位于源码树外。入口将冻结候选分别复制为native/Android验证树和独立`flutter-source`，并把已核安装输入复制到自己的输出，调用现有测试；不修改调用者源码、Android pristine 或 prepared receipt。完整矩阵通常耗时数分钟至数十分钟，取决于机器与输入。
 
 ## 结果合同
@@ -56,6 +61,24 @@ CI现有 Python tooling 之后运行入口合同自测；runtime路径过滤含 
 | `sdk` / `java_home` / `sdk_cache` / `sdk_resources` | API26 SDK、JDK、固定hvigor/embedding缓存，以及明确标记的五张缺失编译资源PNG。入口私拷缓存，调用普通`check-arkts --hms-stubs`，不写共享work，不调用full/clean。 |
 
 OH组成输入准备：
+=======
+配置模板见 `tooling/ohos/gate-inputs.example.json`（路径相对配置文件解析）；`--out` 必须是不存在于源码树外的新目录。入口默认以 `CI=true --suppress-analytics --no-version-check` 运行 Flutter，并将候选树隔离复制到独立 `flutter-source` 与 native/Android 对照树中执行。
+
+## 结果合同
+
+- 产物：每组保存原始 `stdout`/`stderr`/`argv`/`cwd`/时间/退出码；实时写 `progress.json`，最终输出 `summary.json`、`SUMMARY.md`、`plan.json` 与 `coverage.json`（核对两个 OHOS 测试目录无遗漏 `.test.mjs`/`.test.py`）。
+- 状态定义：
+  - `PASS`：退出码 0 且零 `skip`/`todo`（含 Flutter JSON reporter `testDone.skipped` 与受控 TAP 检查）。
+  - `FAIL`：命令失败、超时或完整性/源码不变校验失败。
+  - `INCOMPLETE`：退出 0 但存在 `skip`/`todo` 或桥接清单未全覆。
+  - `BLOCKED_NOT_RUN`：必需输入/环境缺失或前置组失败。
+- 硬规则：任何非 `PASS`、源码树出现意外修改、存在未映射测试或受保护树含 symlink 均导致总退出非 0；清除父环境继承的测试覆盖变量；`gate-coverage.json` 登记由外层脚本间接调用的测试。
+- CI 中运行的是入口合同自测（`tooling/ohos/tests/run-gates.test.py`），不等价于携带完整本机输入的全量矩阵；合包与发布前须运行上述完整命令。
+
+## 必需输入准备（`gate-inputs.json`）
+
+先用官方准备器在仓库外新目录生成 OHOS 组成输入（Node 24.22.1 / npm 11.9.0，完整缓存时可加 `--offline`）：
+>>>>>>> upstream/main
 
 ```sh
 python3 -I -B runtime/ohos/package/prepare-inputs.py \
@@ -63,6 +86,7 @@ python3 -I -B runtime/ohos/package/prepare-inputs.py \
   --cache "$GATE_NPM_CACHE" --out "$GATE_PREPARED"
 ```
 
+<<<<<<< HEAD
 Node/npm、两锁及安装参数来自 `composition.json`（包含omit-optional、hoisted与install-links）。完整npm缓存存在可加原`--offline`；入口验证逐文件receipt后独立copy2，不用可写硬链接。Android pristine独立安装且保留optional。入口从它复制不同目标前缀，每次 `patch-dsh` 明写 `--target android` 或 `--target ohos`。
 
 环境必须允许本机端口、子进程、编译及原权限负控。proc-mapping-tools核父进程`/proc/self`链接与status/stat的PID、NSpid末项与实际进程PID、namespace和多次读取的稳定starttime；经过身份核验的外层procfs PID可与信号PID不同，缺失/变化/不一致仍BLOCKED。匹配的freeze控制器还须自行核child自报PID、PPid、namespace、starttime及真实停止状态；前置通过不代替这些断言。root但没有setuid/setgid能力时，相应降UID组BLOCKED，不能删除EACCES断言；不能枚举真实非loopback接口时，原网络路由组同样BLOCKED。`ownedHttpHost`须是调用者明确拥有的本机非loopback地址，不能代填公网地址。
@@ -86,3 +110,36 @@ Node/npm、两锁及安装参数来自 `composition.json`（包含omit-optional�
 `gate-coverage.json`仅列shell/Python内部间接调用的测试。两个明确排除项是旧f387 Android recipe历史比较与publication-fallback研究；本轮真实Android/当前publication门仍必需。gitfile oracle为本轮真实native录制，不冒称恢复历史记录；description前像按当前目标实际后续pin逐层逆向还原并逐层核hash。
 
 成功结论只覆盖Linux控制链、真实Dart消费者和普通SDK的实际范围。设备权限、UIAbility/系统picker时序、HUKS服务、官方HMS能力、OH AOT、完整HAP及Android APK另验。性能消费者通过也不是启动性能提升结论。
+=======
+| 配置键 | 说明 |
+|---|---|
+| `node_root` / `fetch_node` | 固定 Node 24.22.1 完整发行目录（含 `include/node`）；`fetch_node` 为已编入 Undici 修复的专用 Node |
+| `cxx` / `cc` | 本机 C++20/C 编译器，及 Python 3、Git、OpenSSL/zlib 开发库、`pdfinfo`/`pdftoppm` |
+| `prepared` | 上述 `prepare-inputs.py` 产出的 OHOS 输入目录 |
+| `android_pristine` / `android_baseline` | `runtime/locks/dsh-0.2.2-rc.1` 未补丁完整前缀（保留 optional）与基线源码，用于校验 Android 字节零漂移 |
+| `pnpm_prefix` / `typescript_prefix` / `esbuild_prefix` | 锁定版本的独立 `npm ci` 前缀（含 `esbuild@0.27.3` 与 ETS 转译适配器） |
+| `native_library_dir` / `ohos_headers` / `node_source` | Linux 夹具库（`libdsh_flock.so`、`libdsh_require_builtin.so`，禁入 HAP）、公开 OHOS NDK 头与官方 Node 源码 `src/node_version.h` + `deps/undici` |
+| `lifecycle_before_route` / `image_size` / `market_modules` | 生命周期前像文件、图片尺寸依赖与 `market/` 独立 `node_modules` |
+| `dart` / `flutter` / `app_fonts` / `secure_fork` / `picker_fork` | Linux Dart/Flutter SDK、应用字体（`DSH_TEST_FONT_DIR`）与可选固定 fork 覆盖 |
+| `webview_original` / `fork_roots` / `path_provider_source` / `embedding_har` | WebView 原包、fork 根映射、固定源码及上游 Flutter 嵌入 HAR |
+| `sdk` / `java_home` / `sdk_cache` / `sdk_resources` | OpenHarmony API 26 SDK、JDK 17、固定 hvigor/embedding 缓存与缺失编译资源 PNG |
+
+环境须允许本机端口、子进程、编译及 procfs/降 UID 负控；缺少权限或接口时对应组标 `BLOCKED_NOT_RUN`。
+
+## 覆盖矩阵
+
+| 组族 | 覆盖内容 |
+|---|---|
+| `target/Android` | Android/OHOS 补丁目标隔离、三目标树逐字节对照、重复 apply/错误 target 拒绝、Android 两 ABI 配方对照 |
+| 组成 | `compose-runtime.py`、manifest/archive/import 审计与组成 payload 过程矩阵 |
+| Host | `Host::Start` 预检、profile、strict 回合、bridge/MCP 路由 |
+| 网络 | `runtime/ohos/net` 矩阵、bootstrap、内置 Fetch/FormData/Abort |
+| `process/Git/rg` | 虚拟 Shell、受限 Git、虚拟 rg oracle、标量比较、Linux 客体/9P/TinyEMU 门禁（`tooling/ohos/research/`） |
+| `publication/lifecycle` | 原生锁与不覆盖发布、熔断、工具边界对账与崩溃/冻结恢复 |
+| 删除/调度/上传 | 组成生成的 core/route、目录同步负控与独立前缀消费者 |
+| ArkTS 通道 | 文件/媒体/PDF/语音/HMS 分享/链接/通知/运行时/剪贴板/WebView/islands 通道与静态 Dart 桥接审计、HAR 修补核验 |
+| Dart/Flutter | `diagnostics`/`performance`、`secrets`/`attachments`、`share_hosted` 测试与相关数据层 `analyze` |
+| native 协议 & SDK | Android/OHOS `run-native-tests` 与严格 `check-arkts.sh --hms-stubs`（HMS 恒标 `UNCOMPILED_HMS`） |
+
+门禁仅证明 Linux 控制链、真实 Dart 消费者与公开 SDK 静态编译；真机权限、HUKS、官方 HMS、OHOS AOT 与完整签名 HAP 仍须在真机验收。
+>>>>>>> upstream/main

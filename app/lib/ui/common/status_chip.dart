@@ -12,13 +12,18 @@ export 'status_dot.dart' show StatusTone, StatusDot;
 
 /// [StatusDot] 的渐变版:换状态时颜色在 [AppMotion.standard] 内平滑过渡,
 /// [StatusTone.busy] 时同样缓慢呼吸。系统关闭动画时直接换色、不呼吸。
+<<<<<<< HEAD
 class AnimatedStatusDot extends StatefulWidget {
+=======
+class AnimatedStatusDot extends StatelessWidget {
+>>>>>>> upstream/main
   const AnimatedStatusDot({super.key, required this.tone, this.size = 8});
 
   final StatusTone tone;
   final double size;
 
   @override
+<<<<<<< HEAD
   State<AnimatedStatusDot> createState() => _AnimatedStatusDotState();
 }
 
@@ -75,6 +80,9 @@ class _AnimatedStatusDotState extends State<AnimatedStatusDot> with SingleTicker
       ),
     );
   }
+=======
+  Widget build(BuildContext context) => StatusDot(tone: tone, size: size, animateColor: true);
+>>>>>>> upstream/main
 }
 
 /// 带色点的小胶囊:`( ● 运行中 )`。

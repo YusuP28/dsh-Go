@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // 酒馆设置 › 数据 › 用量统计 (docs/design/roleplay-roadmap.md §4, 我的 › 用量):
 // what every chat has taken, as the model reported it: the whole at a glance,
+=======
+// 酒馆设置 › 数据 › 用量统计 (我的 › 用量): what every chat has taken, as the model reported it: the whole at a glance,
+>>>>>>> upstream/main
 // then each chat, the one that took the most first. A chat opens from here.
 
 import 'dart:async';

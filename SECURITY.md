@@ -1,6 +1,10 @@
 # 安全问题报告
 
+<<<<<<< HEAD
 [English](SECURITY.en.md) · [Bahasa Indonesia](SECURITY.id.md)
+=======
+[English](SECURITY.en.md)
+>>>>>>> upstream/main
 
 请不要在公开 Issue、评论或 PR 中提交漏洞利用细节、密钥、私钥、真实用户数据或完整诊断包。
 

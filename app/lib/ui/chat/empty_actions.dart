@@ -539,15 +539,36 @@ class TipLine extends StatefulWidget {
   State<TipLine> createState() => _TipLineState();
 }
 
+<<<<<<< HEAD
 class _TipLineState extends State<TipLine> {
   late int _index = widget.tips.isEmpty ? 0 : (widget.start ?? tipStart(widget.tips.length)) % widget.tips.length;
   Timer? _turn;
+=======
+class _TipLineState extends State<TipLine> with WidgetsBindingObserver {
+  late int _index = widget.tips.isEmpty ? 0 : (widget.start ?? tipStart(widget.tips.length)) % widget.tips.length;
+  Timer? _turn;
+  bool _tickerEnabled = true;
+  bool _routeCurrent = true;
+  bool _reduced = false;
+>>>>>>> upstream/main
 
   /// The longest tip's height, for the tips and layout it was measured with.
   (List<String>, Object, double)? _tallest;
 
   bool get _many => widget.tips.length > 1;
 
+<<<<<<< HEAD
+=======
+  bool get _canTurn {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    return _many &&
+        _tickerEnabled &&
+        _routeCurrent &&
+        (lifecycle == null || lifecycle == AppLifecycleState.resumed) &&
+        !_reduced;
+  }
+
+>>>>>>> upstream/main
   double _tallestTip(BuildContext context, double width, TextStyle style) {
     final scaler = MediaQuery.textScalerOf(context);
     final direction = Directionality.of(context);
@@ -568,8 +589,22 @@ class _TipLineState extends State<TipLine> {
   }
 
   @override
+<<<<<<< HEAD
   void didChangeDependencies() {
     super.didChangeDependencies();
+=======
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _tickerEnabled = TickerMode.valuesOf(context).enabled;
+    _routeCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    _reduced = AppMotion.reduced(context);
+>>>>>>> upstream/main
     _schedule();
   }
 
@@ -577,21 +612,46 @@ class _TipLineState extends State<TipLine> {
   void didUpdateWidget(TipLine old) {
     super.didUpdateWidget(old);
     if (widget.tips.isNotEmpty) _index %= widget.tips.length;
+<<<<<<< HEAD
     _schedule();
   }
 
   @override
   void dispose() {
+=======
+    _schedule(reset: !listEquals(old.tips, widget.tips));
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) => _schedule();
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+>>>>>>> upstream/main
     _turn?.cancel();
     super.dispose();
   }
 
   /// (Re)starts the wait for the next tip, or stops it where tips don't turn.
+<<<<<<< HEAD
   void _schedule() {
     _turn?.cancel();
     _turn = null;
     if (!_many || AppMotion.reduced(context)) return;
     _turn = Timer(tipDwell, () {
+=======
+  void _schedule({bool reset = false}) {
+    if (!_canTurn) {
+      _turn?.cancel();
+      _turn = null;
+      return;
+    }
+    if (!reset && _turn != null) return;
+    _turn?.cancel();
+    _turn = Timer(tipDwell, () {
+      _turn = null;
+>>>>>>> upstream/main
       if (!mounted) return;
       _next();
     });
@@ -599,7 +659,11 @@ class _TipLineState extends State<TipLine> {
 
   void _next() {
     setState(() => _index = (_index + 1) % widget.tips.length);
+<<<<<<< HEAD
     _schedule();
+=======
+    _schedule(reset: true);
+>>>>>>> upstream/main
   }
 
   @override

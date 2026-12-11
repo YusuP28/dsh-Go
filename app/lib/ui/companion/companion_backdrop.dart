@@ -472,8 +472,21 @@ class CompanionRoomBackdrop extends StatelessWidget {
     final palette = _paletteFor(appearance: appearance, surfaces: surfaces, brightness: brightness);
     final hasImage = appearance.backdrop == CompanionBackdropKind.image && appearance.hasImage;
     final imageFile = hasImage ? File(appearance.imagePath!) : null;
+<<<<<<< HEAD
     final imageExists = imageFile != null && imageFile.existsSync();
     final duration = AppMotion.of(context, AppMotion.emphasized);
+=======
+    final duration = AppMotion.of(context, AppMotion.emphasized);
+    final subpageVeil = forSubpage
+        ? IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: (dark ? surfaces.backdropBottom : surfaces.backdropTop).withValues(alpha: dark ? 0.24 : 0.18),
+              ),
+            ),
+          )
+        : null;
+>>>>>>> upstream/main
 
     return Stack(
       fit: StackFit.expand,
@@ -489,7 +502,11 @@ class CompanionRoomBackdrop extends StatelessWidget {
             ),
           ),
         ),
+<<<<<<< HEAD
         if (imageExists)
+=======
+        if (imageFile != null)
+>>>>>>> upstream/main
           Positioned.fill(
             child: _BackdropImageLayer(
               file: imageFile,
@@ -497,6 +514,7 @@ class CompanionRoomBackdrop extends StatelessWidget {
               dim: forSubpage ? math.max(appearance.imageDim, 0.42) : appearance.imageDim,
               dark: dark,
               scrimTint: dark ? surfaces.backdropBottom : surfaces.backdropTop,
+<<<<<<< HEAD
             ),
           ),
         if (forSubpage && !imageExists)
@@ -509,6 +527,13 @@ class CompanionRoomBackdrop extends StatelessWidget {
               ),
             ),
           ),
+=======
+              fallback: subpageVeil,
+            ),
+          )
+        else if (subpageVeil != null)
+          Positioned.fill(child: subpageVeil),
+>>>>>>> upstream/main
         ?child,
       ],
     );
@@ -522,6 +547,10 @@ class _BackdropImageLayer extends StatelessWidget {
     required this.dim,
     required this.dark,
     required this.scrimTint,
+<<<<<<< HEAD
+=======
+    this.fallback,
+>>>>>>> upstream/main
   });
 
   final File file;
@@ -529,12 +558,17 @@ class _BackdropImageLayer extends StatelessWidget {
   final double dim;
   final bool dark;
   final Color scrimTint;
+<<<<<<< HEAD
+=======
+  final Widget? fallback;
+>>>>>>> upstream/main
 
   @override
   Widget build(BuildContext context) {
     final decodeWidth = (MediaQuery.sizeOf(context).width * MediaQuery.devicePixelRatioOf(context))
         .round()
         .clamp(360, 1600);
+<<<<<<< HEAD
     Widget photo = Image.file(
       file,
       fit: BoxFit.cover,
@@ -570,6 +604,50 @@ class _BackdropImageLayer extends StatelessWidget {
             ),
           ),
         ],
+=======
+    final applyBlur = blur > 0.2;
+    return RepaintBoundary(
+      child: Image.file(
+        file,
+        fit: BoxFit.cover,
+        cacheWidth: decodeWidth,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.medium,
+        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+          if (frame == null && !wasSynchronouslyLoaded) return fallback ?? const SizedBox.shrink();
+          Widget photo = child;
+          if (applyBlur) {
+            photo = ImageFiltered(
+              imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur, tileMode: TileMode.clamp),
+              child: Transform.scale(scale: 1.06, child: photo),
+            );
+          }
+          return ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                photo,
+                // Gentle top/bottom readability vignette combined with user scrim.
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        scrimTint.withValues(alpha: (dim + (dark ? 0.14 : 0.08)).clamp(0.0, 0.86)),
+                        scrimTint.withValues(alpha: dim.clamp(0.0, 0.80)),
+                        scrimTint.withValues(alpha: (dim + (dark ? 0.22 : 0.12)).clamp(0.0, 0.90)),
+                      ],
+                      stops: const [0.0, 0.48, 1.0],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+        errorBuilder: (_, _, _) => fallback ?? const SizedBox.shrink(),
+>>>>>>> upstream/main
       ),
     );
   }
@@ -685,13 +763,20 @@ class CompanionBackdropSwatch extends StatelessWidget {
     final palette = _paletteFor(appearance: appearance, surfaces: surfaces, brightness: theme.brightness);
     final hasImage = appearance.backdrop == CompanionBackdropKind.image && appearance.hasImage;
     final file = hasImage ? File(appearance.imagePath!) : null;
+<<<<<<< HEAD
     final showImage = file != null && file.existsSync();
+=======
+>>>>>>> upstream/main
 
     return Stack(
       fit: StackFit.expand,
       children: [
         CustomPaint(painter: _AtmospherePainter(palette: palette, dark: theme.brightness == Brightness.dark)),
+<<<<<<< HEAD
         if (showImage)
+=======
+        if (file != null)
+>>>>>>> upstream/main
           _BackdropImageLayer(
             file: file,
             blur: appearance.imageBlur * 0.4,

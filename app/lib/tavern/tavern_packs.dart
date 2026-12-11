@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 // 玩法包 (Pro's stage 3, STAGE3-APP-INTEGRATION): the installed versions,
 // the bindings of a scope, and how their diagnostics and failures read.
+=======
+// 玩法包: installed versions, scope bindings, and how their diagnostics and
+// failures read.
+>>>>>>> upstream/main
 
 import 'package:dsh_tavern/dsh_tavern.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,5 +1,9 @@
 // AppGallery custom-resource shortcuts. SDK declarations/phone behaviour still
+<<<<<<< HEAD
 // require local verification; see docs/design/harmonyos/picture-shortcut.md.
+=======
+// require local verification; see docs/design/harmonyos/platform-channels.md.
+>>>>>>> upstream/main
 import type { productViewManager } from '@kit.AppGalleryKit';
 import type common from '@ohos.app.ability.common';
 import type Want from '@ohos.app.ability.Want';

@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 // 世界书: the entries a card carries in its own V3 character_book (engine
 // T16), listed by order with a switch each; one opens to edit, a new one is
 // added, an old one deleted. Each edit goes to the card by the entry's place
+=======
+// 世界书: the entries a card carries in its own V3 character_book, listed by order
+// with a switch each; one opens to edit, a new one is added, an old one deleted. Each edit goes to the card by the entry's place
+>>>>>>> upstream/main
 // in the book (its index), so entries keep their identity.
 
 import 'dart:async';
@@ -39,6 +44,7 @@ final tavernCardBookProvider = FutureProvider.autoDispose
           for (final (i, e) in (book['entries'] as List).indexed)
             if (e is Map<String, Object?>) (index: i, entry: e),
       ];
+<<<<<<< HEAD
       // Stable: equal orders keep the book's own order.
       final sorted = [...entries]..sort((a, b) => _order(b.entry).compareTo(_order(a.entry)));
       final name = book is Map && book['name'] is String && (book['name'] as String).isNotEmpty
@@ -47,6 +53,21 @@ final tavernCardBookProvider = FutureProvider.autoDispose
       return (name: name, entries: sorted);
     });
 
+=======
+      entries.sort(tavernCompareBookEntries);
+      final name = book is Map && book['name'] is String && (book['name'] as String).isNotEmpty
+          ? book['name'] as String
+          : null;
+      return (name: name, entries: entries);
+    });
+
+/// Higher insertion orders come first; ties keep their place in the source book.
+int tavernCompareBookEntries(TavernBookEntry a, TavernBookEntry b) {
+  final byOrder = _order(b.entry).compareTo(_order(a.entry));
+  return byOrder == 0 ? a.index.compareTo(b.index) : byOrder;
+}
+
+>>>>>>> upstream/main
 num _order(Map<String, Object?> e) => switch (e['insertion_order']) {
   final num n => n,
   _ => 0,
@@ -529,7 +550,11 @@ class _TavernLorebookEntryPageState extends ConsumerState<TavernLorebookEntryPag
           ],
         ],
       ),
+<<<<<<< HEAD
       // 更多 (docs/design/roleplay-ui.md §9): the rest of ST's entry, as it
+=======
+      // 更多 (docs/design/roleplay.md): the rest of ST's entry, as it
+>>>>>>> upstream/main
       // counts the keys and how often it fires.
       SettingsSection(
         key: const ValueKey('tavern-lore-more'),

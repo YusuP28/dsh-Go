@@ -1986,7 +1986,11 @@ Future<Map<String, Object?>> _decodeRuntimeAuthority(Uint8List bytes) =>
 Future<TavernCard> _decodeStored(Uint8List bytes) => Isolate.run(() => const CardCodec().decode(bytes));
 
 Future<Uint8List> _encodeCard(TavernCard card, TavernCardFormat format, DateTime modifiedAt) =>
+<<<<<<< HEAD
     Isolate.run(() => const CardCodec().encode(card, format: format, modifiedAt: modifiedAt));
+=======
+    Isolate.run(() => const CardCodec.forStoredExport().encode(card, format: format, modifiedAt: modifiedAt));
+>>>>>>> upstream/main
 
 String _newId() {
   final random = Random.secure();

@@ -1,6 +1,10 @@
 // Debug-only entry: real native overlay -> Dart actions -> loopback HTTP/mux.
 // No live engine, credentials, model downloads or paid requests. See
+<<<<<<< HEAD
 // docs/testing/pet-actions-probe.md. Test fixtures are deliberately reused only
+=======
+// docs/testing/device-probes.md. Test fixtures are deliberately reused only
+>>>>>>> upstream/main
 // by this dev entry; neither production main nor the native plugin imports it.
 import 'dart:async';
 import 'dart:convert';
@@ -25,7 +29,11 @@ import '../state/hosts_state.dart';
 import '../state/notify_state.dart';
 import '../state/sessions_state.dart';
 import '../state/voice_state.dart';
+<<<<<<< HEAD
 import '../ui/chat/voice/voice_bridge.dart';
+=======
+import '../voice/voice_bridge.dart';
+>>>>>>> upstream/main
 
 const probeHost = HostRef.ssh('pet-probe');
 const probeSession = 'probe-existing';

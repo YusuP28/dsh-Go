@@ -12,8 +12,15 @@ import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../media/gallery.dart';
 import '../../common/brief_notice.dart';
+<<<<<<< HEAD
 import '../../shell/page_frame.dart' show GlassIconButton;
 import '../../theme/app_icons.dart';
+=======
+import '../../common/fluid_bits.dart';
+import '../../shell/page_frame.dart' show GlassIconButton;
+import '../../theme/app_icons.dart';
+import '../../theme/theme.dart';
+>>>>>>> upstream/main
 import 'message_menu.dart';
 
 /// Reads the bytes of the picture to save or share (as stored where it can:
@@ -143,9 +150,18 @@ class _GallerySaveButtonState extends State<GallerySaveButton> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+<<<<<<< HEAD
     return GlassIconButton(
       icon: _saved ? AppIcons.done : ImageAction.save.icon,
       tooltip: _saved ? l10n.commonSaved : ImageAction.save.label,
+=======
+    final tooltip = _saved ? l10n.commonSaved : ImageAction.save.label;
+    final color = Theme.of(context).colorScheme.onSurface;
+    return GlassIconButton(
+      icon: _saved ? AppIcons.done : ImageAction.save.icon,
+      glyph: _saved && AppMotion.fluid(context) ? DrawnCheck(size: 22, color: color) : null,
+      tooltip: tooltip,
+>>>>>>> upstream/main
       grouped: widget.grouped,
       onPressed: _save,
     );

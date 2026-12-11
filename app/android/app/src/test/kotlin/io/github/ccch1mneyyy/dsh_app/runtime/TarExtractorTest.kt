@@ -1,6 +1,10 @@
 package io.github.ccch1mneyyy.dsh_app.runtime
 
 import org.junit.Assert.assertArrayEquals
+<<<<<<< HEAD
+=======
+import org.junit.Assert.assertFalse
+>>>>>>> upstream/main
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -30,6 +34,34 @@ class TarExtractorTest {
         }
     }
 
+<<<<<<< HEAD
+=======
+    @Test fun cleanTargetCachesVerifiedParentsWithoutBypassingEscapeChecksOrOverwrites() {
+        val dir = Files.createTempDirectory("tar-clean-test").toFile()
+        val outside = File(dir.parentFile, "tar-escape-${System.nanoTime()}.txt")
+        try {
+            val tar = entry("sub/dir/first.txt", "v1".toByteArray()) +
+                entry("sub/dir/second.txt", "second".toByteArray()) +
+                entry("sub/dir/first.txt", "v2".toByteArray()) +
+                entry("sub/dir/./first.txt", "v3".toByteArray()) +
+                entry("sub/dir/../../../${outside.name}", "escaped".toByteArray()) +
+                ByteArray(1024)
+            TarExtractor(dir, cleanTarget = true) {}.extractDecoded(ByteArrayInputStream(tar))
+            assertArrayEquals("v3".toByteArray(), File(dir, "sub/dir/first.txt").readBytes())
+            assertArrayEquals("second".toByteArray(), File(dir, "sub/dir/second.txt").readBytes())
+            assertFalse(outside.exists())
+
+            // Non-empty target directory must fall back safely even if cleanTarget = true.
+            val tar2 = entry("sub/dir/second.txt", "overwritten".toByteArray()) + ByteArray(1024)
+            TarExtractor(dir, cleanTarget = true) {}.extractDecoded(ByteArrayInputStream(tar2))
+            assertArrayEquals("overwritten".toByteArray(), File(dir, "sub/dir/second.txt").readBytes())
+        } finally {
+            outside.delete()
+            dir.deleteRecursively()
+        }
+    }
+
+>>>>>>> upstream/main
     private fun entry(name: String, data: ByteArray): ByteArray {
         val header = ByteArray(512)
         name.toByteArray().copyInto(header, 0)

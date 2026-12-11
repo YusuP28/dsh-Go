@@ -8,7 +8,10 @@
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json",
+<<<<<<< HEAD
     "./combo": "./lib/combo.js",
+=======
+>>>>>>> upstream/main
     "./companion/full-context": "./lib/companion/full-context.js"
   },
   "files": [
@@ -18,10 +21,13 @@
     "lib/session-deletion.js",
     "lib/speech.js",
     "lib/usage.js",
+<<<<<<< HEAD
     "lib/combo.js",
     "lib/combo-store.js",
     "lib/combo-http.js",
     "lib/combo-test.js",
+=======
+>>>>>>> upstream/main
     "lib/config-source.js",
     "lib/client.js",
     "lib/companion/*.js",

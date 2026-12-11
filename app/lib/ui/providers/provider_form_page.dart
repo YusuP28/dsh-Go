@@ -12,17 +12,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers_state.dart';
+<<<<<<< HEAD
 import '../../state/provider_response.dart';
 import '../../state/user_provider_presets.dart';
 import '../common/app_dialog.dart' show showAppDialog;
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
+=======
+import '../common/app_dialog.dart';
+import '../common/app_sheet.dart';
+>>>>>>> upstream/main
 import '../common/discard_guard.dart';
 import '../common/expand_reveal.dart';
 import '../common/field_paste.dart';
 import '../common/sheet_title_bar.dart';
 import '../common/smooth_size.dart';
+<<<<<<< HEAD
 import '../settings/model_combos_page.dart';
+=======
+>>>>>>> upstream/main
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -56,6 +64,7 @@ const _protocols = [
   PillSegment(ProviderApi.openaiResponses, 'Responses'),
 ];
 
+<<<<<<< HEAD
 const _providerPresets = <String, ({String name, String baseUrl, ProviderApi api})>{
   'agnes': (name: 'Agnes AI', baseUrl: 'https://apihub.agnes-ai.com/v1', api: ProviderApi.openaiCompletions),
   'alibaba': (name: 'Alibaba', baseUrl: 'https://coding.dashscope.aliyuncs.com/v1', api: ProviderApi.openaiCompletions),
@@ -169,6 +178,8 @@ const _providerPresets = <String, ({String name, String baseUrl, ProviderApi api
 };
 
 
+=======
+>>>>>>> upstream/main
 /// Pops with the provider id once saved.
 class ProviderFormPage extends ConsumerStatefulWidget {
   const ProviderFormPage({super.key, this.existing});
@@ -197,7 +208,10 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   late final _baseUrl = TextEditingController(text: widget.existing?.baseUrl ?? '');
   final _key = TextEditingController();
   late ProviderApi _api = widget.existing?.api ?? ProviderApi.openaiCompletions;
+<<<<<<< HEAD
   String _preset = 'manual';
+=======
+>>>>>>> upstream/main
   late List<ProviderModelSpec> _models = [...?widget.existing?.models];
   late final _headers = [
     for (final entry in (widget.existing?.headers ?? const <String, String>{}).entries)
@@ -212,7 +226,10 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   bool _obscure = true;
   bool _saving = false;
   bool _discovering = false;
+<<<<<<< HEAD
   bool _testingAuto = false;
+=======
+>>>>>>> upstream/main
 
   Map<_F, String> _errors = const {};
 
@@ -407,6 +424,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     }
   }
 
+<<<<<<< HEAD
   Future<void> _autoTestAndAddWorking() async {
     final l10n = context.l10n;
     final api = _api;
@@ -508,6 +526,8 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ModelCombosPage()));
   }
 
+=======
+>>>>>>> upstream/main
   Future<void> _addByHand() async {
     final id = await showAppDialog<String>(
       context: context,
@@ -598,6 +618,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     final busy = _saving || _discovering;
     final modelsMessage = _errors[_F.models] ?? _modelsError;
 
+<<<<<<< HEAD
     // Combine built-in and user presets.
     final userPresets = ref.watch(userProviderPresetsProvider);
     final allPresets = <String, ({String name, String baseUrl, ProviderApi api})>{
@@ -612,6 +633,8 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     // Track which presets are user-defined.
     final isUserPreset = <String, bool>{for (final p in userPresets) p.id: true};
 
+=======
+>>>>>>> upstream/main
     final page = AppPage.list(
       title: _isEdit ? l10n.engineProviderEdit : l10n.engineProviderAdd,
       // One column, not a lazy list: every field stays built so the first one
@@ -625,6 +648,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
               children: [
                 FormFieldGroup(
                   children: [
+<<<<<<< HEAD
                     if (widget.existing == null)
                       FormFieldBlock(
                         label: l10n.engineProviderPreset,
@@ -693,6 +717,9 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                         ),
                       ],
                       FormFieldBlock(
+=======
+                    FormFieldBlock(
+>>>>>>> upstream/main
                       label: l10n.commonName,
                       child: TextField(
                         controller: _name,
@@ -775,7 +802,16 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 SettingsTile(
                   key: _fieldKeys[_F.headers],
                   title: l10n.engineProviderHeaders,
+<<<<<<< HEAD
                   trailing: Icon(_headersOpen ? AppIcons.collapse : AppIcons.expand, size: 18),
+=======
+                  trailing: AnimatedRotation(
+                    turns: _headersOpen ? 0.5 : 0,
+                    duration: AppMotion.of(context, AppMotion.collapse),
+                    curve: AppMotion.collapseCurve,
+                    child: const Icon(AppIcons.expand, size: 18),
+                  ),
+>>>>>>> upstream/main
                   onTap: () => setState(() => _headersOpen = !_headersOpen),
                 ),
                 ExpandReveal(
@@ -857,6 +893,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 models: _models,
                 defaults: _editing?.defaults ?? const ModelDefaults(),
                 discovering: _discovering,
+<<<<<<< HEAD
                 testingAuto: _testingAuto,
                 onDiscover: backend == null || busy ? null : _discover,
                 onAutoTest: busy ? null : _autoTestAndAddWorking,
@@ -864,6 +901,12 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 onOpen: busy ? null : _editModel,
                 onRemove: busy ? null : _remove,
                 onManageCombos: busy ? null : _manageCombos,
+=======
+                onDiscover: backend == null || busy ? null : _discover,
+                onAdd: busy ? null : _addByHand,
+                onOpen: busy ? null : _editModel,
+                onRemove: busy ? null : _remove,
+>>>>>>> upstream/main
                 message: modelsMessage,
               ),
             ),
@@ -921,12 +964,16 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
 
 /// 「模型」: the fetch action, the chosen models (each opens its settings),
 /// 「手动添加」; discovery's outcome right under the card.
+<<<<<<< HEAD
 /// Plus combo management (9router-style model combos).
+=======
+>>>>>>> upstream/main
 class _ModelsCard extends StatelessWidget {
   const _ModelsCard({
     required this.models,
     required this.defaults,
     required this.discovering,
+<<<<<<< HEAD
     required this.testingAuto,
     required this.onDiscover,
     required this.onAutoTest,
@@ -934,12 +981,19 @@ class _ModelsCard extends StatelessWidget {
     required this.onOpen,
     required this.onRemove,
     required this.onManageCombos,
+=======
+    required this.onDiscover,
+    required this.onAdd,
+    required this.onOpen,
+    required this.onRemove,
+>>>>>>> upstream/main
     this.message,
   });
 
   final List<ProviderModelSpec> models;
   final ModelDefaults defaults;
   final bool discovering;
+<<<<<<< HEAD
   final bool testingAuto;
   final VoidCallback? onDiscover;
   final VoidCallback? onAutoTest;
@@ -947,6 +1001,12 @@ class _ModelsCard extends StatelessWidget {
   final ValueChanged<ProviderModelSpec>? onOpen;
   final ValueChanged<ProviderModelSpec>? onRemove;
   final VoidCallback? onManageCombos;
+=======
+  final VoidCallback? onDiscover;
+  final VoidCallback? onAdd;
+  final ValueChanged<ProviderModelSpec>? onOpen;
+  final ValueChanged<ProviderModelSpec>? onRemove;
+>>>>>>> upstream/main
 
   /// An error (danger colour).
   final String? message;
@@ -976,6 +1036,7 @@ class _ModelsCard extends StatelessWidget {
               : null,
           onTap: onDiscover,
         ),
+<<<<<<< HEAD
         SettingsTile(
           icon: AppIcons.testConnection,
           tinted: false,
@@ -1000,6 +1061,8 @@ class _ModelsCard extends StatelessWidget {
           chevron: false,
           onTap: onManageCombos,
         ),
+=======
+>>>>>>> upstream/main
         for (final model in models)
           _ModelRow(
             model: model,
@@ -1105,8 +1168,11 @@ class _ManualModelDialogState extends State<_ManualModelDialog> {
   }
 }
 
+<<<<<<< HEAD
 // ── Combo manager dialog ────────────────────────────────────────────────────
 
+=======
+>>>>>>> upstream/main
 // ── Model picker ─────────────────────────────────────────────────────────────
 
 /// The models an endpoint listed, to tick and add. Models already in the form

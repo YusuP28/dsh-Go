@@ -197,6 +197,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(appL10n.pluginsBrowseMarket));
     await tester.pumpAndSettle();
+<<<<<<< HEAD
+=======
+    expect(find.text(appL10n.marketViewOfficial), findsOneWidget);
+    await tester.tap(find.text(appL10n.marketViewCommunity));
+    await tester.pumpAndSettle();
+>>>>>>> upstream/main
     expect(find.text('novel-writer'), findsOneWidget);
   });
 

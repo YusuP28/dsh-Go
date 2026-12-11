@@ -2,14 +2,26 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+<<<<<<< HEAD
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
+=======
+import 'package:dsh_app/remote/secret_store.dart';
+import 'package:dsh_app/state/connection_state.dart';
+import 'package:dsh_app/state/hosts_state.dart';
+import 'package:dsh_app/state/market_stats.dart';
+>>>>>>> upstream/main
 import 'package:dsh_app/state/plugins_state.dart';
 import 'package:dsh_app/state/read_list_identity.dart';
 import 'package:dsh_app/ui/plugins/market_disclaimer.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+<<<<<<< HEAD
+=======
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+>>>>>>> upstream/main
 
 /// `PluginsApi` is an extension on [DshClient], so fakes sit one level down:
 /// a [DshCarrier] answering `pluginManager/*` from [handlers] and a mux link
@@ -139,8 +151,18 @@ class _SelectedHost extends ActiveHostController {
 List<Override> pluginOverrides(
   HostConnection? host, {
   Map<String, Object?>? index,
+<<<<<<< HEAD
   OfficialMarketFetcher? official,
   NpmIntegrityReader? npmIntegrity,
+=======
+  MarketIndexFetcher? fetchIndex,
+  OfficialMarketFetcher? official,
+  NpmIntegrityReader? npmIntegrity,
+  MarketStatsSnapshot? marketStats,
+  Future<MarketStatsSnapshot> Function()? fetchMarketStats,
+  SecretStore? voterStore,
+  http.Client? marketApiHttp,
+>>>>>>> upstream/main
   bool safeMode = false,
   bool selectHost = true,
   bool bypassMarketDisclaimer = true,
@@ -152,9 +174,26 @@ List<Override> pluginOverrides(
   readListIdentityProvider.overrideWithValue(null),
   localSafeModeProvider.overrideWithValue(safeMode),
   if (bypassMarketDisclaimer) marketDisclaimerProvider.overrideWithBuild((ref, notifier) => true),
+<<<<<<< HEAD
   marketIndexFetcherProvider.overrideWithValue((url) async => parseMarketIndex(index ?? sampleIndex, url)),
   officialMarketFetcherProvider.overrideWithValue(official ?? () async => emptyOfficialMarket),
   npmIntegrityProvider.overrideWithValue(npmIntegrity ?? (_, _) async => null),
+=======
+  marketIndexFetcherProvider.overrideWithValue(
+    fetchIndex ?? (url) async => parseMarketIndex(index ?? sampleIndex, url),
+  ),
+  officialMarketFetcherProvider.overrideWithValue(official ?? () async => emptyOfficialMarket),
+  npmIntegrityProvider.overrideWithValue(npmIntegrity ?? (_, _) async => null),
+  if (fetchMarketStats != null)
+    marketStatsFetcherProvider.overrideWithValue(fetchMarketStats)
+  else
+    marketStatsProvider.overrideWithValue(AsyncData(marketStats ?? MarketStatsSnapshot.empty)),
+  marketVoterIdentityStoreProvider.overrideWithValue(voterStore ?? MemorySecretStore()),
+  marketApiHttpClientProvider.overrideWithValue(
+    marketApiHttp ??
+        MockClient((request) async => http.Response('{"error":"offline"}', 503)),
+  ),
+>>>>>>> upstream/main
 ];
 
 /// The official market before anything is published (index.json is a 404).
@@ -164,7 +203,11 @@ final emptyOfficialMarket = MarketCatalog(
 
 /// The official fixtures (`fixtures/official-index.json` and
 /// `fixtures/dsh-go.json`), written to the contract in
+<<<<<<< HEAD
 /// docs/design/plugin-market.md §3.
+=======
+/// docs/design/plugin-seams.md.
+>>>>>>> upstream/main
 Map<String, Object?> officialIndexJson() =>
     jsonDecode(File('test/plugins/fixtures/official-index.json').readAsStringSync()) as Map<String, Object?>;
 Map<String, Object?> officialSidecarJson() =>

@@ -285,9 +285,17 @@ class LaunchController extends ChangeNotifier {
   /// screen this time (no native side, a warm start).
   static Future<LaunchController?> begin({LaunchChannel channel = const LaunchChannel(), Size? screen}) async {
     try {
+<<<<<<< HEAD
       final snapshot = await LaunchSnapshot.fromMap(await channel.begin());
       if (snapshot == null) return null;
       final stored = await CustomLaunch.load();
+=======
+      final customFuture = CustomLaunch.load().catchError((Object _) => null);
+      unawaited(customFuture);
+      final snapshot = await LaunchSnapshot.fromMap(await channel.begin());
+      if (snapshot == null) return null;
+      final stored = await customFuture;
+>>>>>>> upstream/main
       final custom = stored != null && stored.on ? stored : null;
       if (_gaveUp) {
         snapshot.icon?.dispose();

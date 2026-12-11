@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 // What a card's HTML in an island may read of the story (docs/design/
 // roleplay-compat.md §5.3): a status bar asks its floor's variables
+=======
+// What a card's HTML in an island may read of the story (docs/design/roleplay.md):
+// a status bar asks its floor's variables
+>>>>>>> upstream/main
 // (getVariables, getAllVariables, MVU's Mvu.getMvuData) to draw them, a
 // styled story reads its floor's words (getChatMessages, SillyTavern's
 // chat). Islands do not run the card's scripts or write anything — that is
@@ -33,6 +38,10 @@ final class TavernIslandStory {
     this.character = const {},
     this.characterName = '',
     this.characterId,
+<<<<<<< HEAD
+=======
+    this.displayRules,
+>>>>>>> upstream/main
   });
 
   final Map<String, TavernIslandFloor> floors;
@@ -50,6 +59,11 @@ final class TavernIslandStory {
   /// The chat's character (SillyTavern's name2), and its id; none for a group.
   final String characterName;
   final String? characterId;
+<<<<<<< HEAD
+=======
+  final List<Object?> Function()? displayRules;
+
+>>>>>>> upstream/main
 
   factory TavernIslandStory.of(TavernScriptSnapshot s) {
     final floors = <String, TavernIslandFloor>{};
@@ -57,10 +71,17 @@ final class TavernIslandStory {
     var last = (floor: -1, data: const <String, Object?>{});
     var characterName = '';
     for (final m in s.messages) {
+<<<<<<< HEAD
       final floor = (floor: m.messageId, data: m.data ?? const <String, Object?>{});
       floors[m.ref.nodeId] = floor;
       for (final swipe in m.swipes) {
         floors[swipe.ref.nodeId] = (floor: floor.floor, data: swipe.data ?? const <String, Object?>{});
+=======
+      final floor = (floor: m.messageId, data: m.deferredData() ?? const <String, Object?>{});
+      floors[m.ref.nodeId] = floor;
+      for (final swipe in m.swipes) {
+        floors[swipe.ref.nodeId] = (floor: floor.floor, data: swipe.deferredData() ?? const <String, Object?>{});
+>>>>>>> upstream/main
       }
       words[m.messageId] = (name: m.name, role: m.role.name, hidden: m.hidden, message: m.message, data: floor.data);
       if (m.role == TavernScriptRole.assistant) characterName = m.name;
@@ -70,7 +91,15 @@ final class TavernIslandStory {
       for (final v in s.variableSnapshots)
         if (v.resolvedTarget.scope == scope) ...v.value,
     };
+<<<<<<< HEAD
     return TavernIslandStory(
+=======
+    // Materialize this narrow view only for an island that formats messages.
+    final readRegex = s.resourceReader('regex');
+    late final rules = _displayRules(readRegex());
+    return TavernIslandStory(
+      displayRules: () => rules,
+>>>>>>> upstream/main
       floors: floors,
       last: last,
       words: words,
@@ -78,16 +107,56 @@ final class TavernIslandStory {
       global: scope(TavernVariableScope.global),
       character: scope(TavernVariableScope.character),
       characterName: characterName,
+<<<<<<< HEAD
       characterId: s.memberCharacterIds.length == 1 ? s.memberCharacterIds.single : null,
     );
   }
 
   /// What the island in [nodeId]'s message is told (its page's
+=======
+      characterId: s.context.characterId,
+    );
+  }
+
+  static bool _displayPhase(Map<String, Object?> raw) {
+    if (raw['placement'] case final List placement when placement.contains(0)) return true;
+    // Imported flags use JavaScript truthiness, as in the regex engine.
+    return switch (raw['markdownOnly']) {
+      null || false || '' => false,
+      num value => value != 0 && !value.isNaN,
+      _ => true,
+    };
+  }
+
+  static List<Object?> _displayRules(Object? view) {
+    if (view case {'rules': final List<Object?> rules}) {
+      return [
+        for (final rule in rules)
+          if (rule case {'effective': true, 'raw': final Map<String, Object?> raw})
+            if (_displayPhase(raw))
+              {
+                'effective': true,
+                'raw': {
+                  for (final key in const [
+                    'placement', 'markdownOnly', 'minDepth', 'maxDepth', 'findRegex',
+                    'substituteRegex', 'replaceString', 'trimStrings',
+                  ])
+                    if (raw.containsKey(key)) key: raw[key],
+                },
+              },
+      ];
+    }
+    return const [];
+  }
+
+  /// What the island in [message] is told (its page's
+>>>>>>> upstream/main
   /// TavernIslandStory script): its floor, its variables, the latest's, the
   /// chat's, the character's and the global ones, its words, and the words
   /// of the floors it may read — its own, the first and the latest (each
   /// with its variables); [persona] is the reader's name (name1). Null for a
   /// message not on the path.
+<<<<<<< HEAD
   Map<String, Object?>? forMessage(
     String nodeId, {
     required String text,
@@ -97,6 +166,10 @@ final class TavernIslandStory {
     String? chatId,
   }) {
     final at = floors[nodeId];
+=======
+  Map<String, Object?>? forMessage(TavernMessage message, {String persona = '', String? chatId, bool format = false}) {
+    final at = floors[message.nodeId];
+>>>>>>> upstream/main
     if (at == null) return null;
     Map<String, Object?> floor(TavernIslandWords w) => {
       'name': w.name,
@@ -105,8 +178,25 @@ final class TavernIslandStory {
       'message': w.message,
       'data': w.data,
     };
+<<<<<<< HEAD
     final role = user ? 'user' : 'assistant';
     return {
+=======
+    // A sibling swipe can still be on screen while the selected path changes.
+    // Its floor number is shared, but its own role, hidden flag and words are physical.
+    final role = switch (message.role) {
+      TavernRole.user => 'user',
+      TavernRole.character => 'assistant',
+      TavernRole.narrator || TavernRole.system => 'system',
+    };
+    return {
+      if (format)
+        'display': {
+          'rules': displayRules?.call() ?? const [],
+          for (final role in ['assistant', 'user'])
+            role: words.entries.where((e) => !e.value.hidden && e.value.role == role).lastOrNull?.key ?? -1,
+        },
+>>>>>>> upstream/main
       'messageId': at.floor,
       'last': last.floor,
       'data': at.data,
@@ -114,8 +204,13 @@ final class TavernIslandStory {
       'chat': chat,
       'global': global,
       'character': character,
+<<<<<<< HEAD
       'message': text,
       'name': name,
+=======
+      'message': message.text,
+      'name': message.speaker,
+>>>>>>> upstream/main
       'role': role,
       'name1': persona,
       'name2': characterName,
@@ -124,7 +219,17 @@ final class TavernIslandStory {
       'floors': {
         for (final n in {0, last.floor})
           if (words[n] case final w? when n != at.floor) '$n': floor(w),
+<<<<<<< HEAD
         '${at.floor}': floor((name: name, role: role, hidden: false, message: text, data: at.data)),
+=======
+        '${at.floor}': floor((
+          name: message.speaker,
+          role: role,
+          hidden: message.hidden,
+          message: message.text,
+          data: at.data,
+        )),
+>>>>>>> upstream/main
       },
     };
   }
@@ -138,6 +243,15 @@ final tavernIslandStoryProvider = StreamProvider.autoDispose.family<TavernIsland
   Future<String>? context;
   Timer? again;
   var reading = false, stale = false;
+<<<<<<< HEAD
+=======
+  void closeContext() {
+    final opened = context;
+    context = null;
+    if (opened != null) unawaited(opened.then(scripts.closeContext).catchError((_) {}));
+  }
+
+>>>>>>> upstream/main
   Future<void> read() async {
     if (reading) {
       stale = true;
@@ -148,12 +262,20 @@ final tavernIslandStoryProvider = StreamProvider.autoDispose.family<TavernIsland
       final id = await (context ??= scripts
           .openContext(TavernScriptContextSpec(instanceId: 'islands', chatId: chatId))
           .then((c) => c.id));
+<<<<<<< HEAD
       final snapshot = await scripts.snapshot(id);
       if (!out.isClosed) out.add(TavernIslandStory.of(snapshot));
     } on Object catch (e, stack) {
       final opened = context;
       context = null;
       if (opened != null) unawaited(opened.then(scripts.closeContext).catchError((_) {}));
+=======
+      if (out.isClosed) return;
+      final snapshot = await scripts.snapshot(id);
+      if (!out.isClosed) out.add(TavernIslandStory.of(snapshot));
+    } on Object catch (e, stack) {
+      closeContext();
+>>>>>>> upstream/main
       if (!out.isClosed) out.addError(e, stack);
     } finally {
       reading = false;
@@ -174,8 +296,12 @@ final tavernIslandStoryProvider = StreamProvider.autoDispose.family<TavernIsland
     again?.cancel();
     unawaited(events.cancel());
     unawaited(out.close());
+<<<<<<< HEAD
     final opened = context;
     if (opened != null) unawaited(opened.then(scripts.closeContext).catchError((_) {}));
+=======
+    closeContext();
+>>>>>>> upstream/main
   });
   return out.stream;
 });

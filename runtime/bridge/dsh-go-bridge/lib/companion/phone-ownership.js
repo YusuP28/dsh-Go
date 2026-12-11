@@ -12,12 +12,31 @@ const unsupported = Object.freeze({ supported: false, read: () => undefined,
 const stale = () => new CompanionError(409, 'memory-context-stale', 'Use a new clean companion session after memory control changes');
 const unavailable = () => new CompanionError(503, 'phone-memory-unavailable', 'Phone session ownership could not be persisted');
 
+<<<<<<< HEAD
 function bindingOf(data) {
   if (!fields(data, ['v', 'sessionId', 'archiveId', 'controlRevision', 'historyAfterSeq']) || data.v !== 1) return;
+=======
+function bindingOf(data, { allowAdopt = false } = {}) {
+  const version = data?.v;
+  if (!fields(data, ['v', 'sessionId', 'archiveId', 'controlRevision', 'historyAfterSeq']) ||
+      (version !== 1 && !(allowAdopt && version === 2))) return;
+>>>>>>> upstream/main
   const { v, ...binding } = data;
   try { return validatePhoneBinding(binding); } catch { return; }
 }
 
+<<<<<<< HEAD
+=======
+const samePhone = (a, b) => a != null && b != null && a.archiveId === b.archiveId &&
+  a.controlRevision === b.controlRevision && a.historyAfterSeq === b.historyAfterSeq;
+
+const olderInArchive = (phone, known) => known != null && known.archiveId === phone.archiveId && (
+  phone.controlRevision < known.controlRevision ||
+  phone.historyAfterSeq < known.historyAfterSeq ||
+  phone.controlRevision === known.controlRevision && phone.historyAfterSeq !== known.historyAfterSeq
+);
+
+>>>>>>> upstream/main
 // Model restoration may follow partial creation and its successful phone bind.
 // Keep the route's existing event scan separate from first-binding cleanliness,
 // and reuse the validated events for its intervening-model-selection check.
@@ -49,7 +68,11 @@ export function mountCompanionPhoneOwnership(ctx) {
   return {
     get supported() { return current().supported; },
     read(session) { return current().read(session); },
+<<<<<<< HEAD
     bind(session, phone) { return current().bind(session, phone); },
+=======
+    bind(session, phone, options) { return current().bind(session, phone, options); },
+>>>>>>> upstream/main
     flush(session, options) { return current().flush(session, options); },
   };
 }
@@ -66,6 +89,7 @@ export async function createCompanionPhoneOwnership(ctx) {
     if (typeof engine.appendPluginRecord !== 'function' || typeof engine.pluginRecordOf !== 'function') return unsupported;
     ctx.effect(() => () => projection?.dispose(), 'dsh-go-bridge: phone session ownership');
     projection = await registry.register({
+<<<<<<< HEAD
       key: 'dshGoCompanionPhoneOwnership', stateVersion: 1,
       stateSchema: { parse(value) {
         if (!fields(value, ['sessionId', 'clean', 'phone']) || typeof value.sessionId !== 'string' ||
@@ -86,6 +110,44 @@ export async function createCompanionPhoneOwnership(ctx) {
           }
           const { sessionId, ...phone } = binding;
           return { sessionId, clean: false, phone };
+=======
+      key: 'dshGoCompanionPhoneOwnership', stateVersion: 2,
+      stateSchema: { parse(value) {
+        if (!fields(value, ['sessionId', 'clean', 'adoptable', 'phone']) || typeof value.sessionId !== 'string' ||
+            typeof value.clean !== 'boolean' || typeof value.adoptable !== 'boolean' ||
+            (value.clean && !value.adoptable) || (value.phone !== null &&
+              (value.clean || !value.adoptable ||
+                !fields(value.phone, ['archiveId', 'controlRevision', 'historyAfterSeq']) ||
+                !bindingOf({ v: 1, sessionId: value.sessionId, ...value.phone })))) throw unavailable();
+        return value;
+      } },
+      init: (header, inheritedEventCount) => {
+        const eligible = header.isSeeded === false && header.parentSession === undefined && inheritedEventCount === 0;
+        return { sessionId: header.id, clean: eligible, adoptable: eligible, phone: null };
+      },
+      apply(state, event) {
+        if (event.type === RECORD) {
+          const record = engine.pluginRecordOf(event);
+          const version = record?.data?.v;
+          if (version === 1) {
+            const binding = bindingOf(record.data);
+            if (!state.clean || !binding || binding.sessionId !== state.sessionId) {
+              return { ...state, clean: false, adoptable: false, phone: null };
+            }
+            const { sessionId, ...phone } = binding;
+            return { sessionId, clean: false, adoptable: true, phone };
+          }
+          if (version === 2) {
+            const binding = bindingOf(record.data, { allowAdopt: true });
+            if (!state.adoptable || !binding || binding.sessionId !== state.sessionId ||
+                olderInArchive(binding, state.phone)) {
+              return { ...state, clean: false, adoptable: false, phone: null };
+            }
+            const { sessionId, ...phone } = binding;
+            return { sessionId, clean: false, adoptable: true, phone };
+          }
+          return { ...state, clean: false, adoptable: false, phone: null };
+>>>>>>> upstream/main
         }
         if (!state.clean || phoneConfigEvents.has(event.type)) return state;
         return { ...state, clean: false };
@@ -100,10 +162,25 @@ export async function createCompanionPhoneOwnership(ctx) {
           return undefined;
         }
       },
+<<<<<<< HEAD
       bind(session, phone) {
         const state = projection.stateOf(session);
         if (!state.clean) throw stale();
         engine.appendPluginRecord(session, RECORD, { v: 1, sessionId: session.id, ...phone });
+=======
+      bind(session, phone, { adopt = false, ifUnowned = false } = {}) {
+        const state = projection.stateOf(session);
+        if (!adopt) {
+          if (!state.clean) throw stale();
+          engine.appendPluginRecord(session, RECORD, { v: 1, sessionId: session.id, ...phone });
+          return;
+        }
+        if (!state.adoptable || olderInArchive(phone, state.phone)) throw stale();
+        if (samePhone(state.phone, phone)) return;
+        if (ifUnowned && state.phone !== null) throw stale();
+        const v = state.clean ? 1 : 2;
+        engine.appendPluginRecord(session, RECORD, { v, sessionId: session.id, ...phone });
+>>>>>>> upstream/main
       },
       async flush(session, { bestEffort = false } = {}) {
         try {

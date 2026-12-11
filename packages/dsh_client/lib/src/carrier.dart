@@ -21,6 +21,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+<<<<<<< HEAD
+=======
+import 'dart:typed_data';
+>>>>>>> upstream/main
 
 import 'binary_response.dart';
 import 'connection.dart';
@@ -169,9 +173,13 @@ class DshHttpCarrier extends DshCarrier {
       }
       decoded = decodeBinaryResponse(response.body, boundary);
     } else {
+<<<<<<< HEAD
       final json = endpoint == 'session/page' && response.body.length < _largeJson
           ? _parseJsonBody(response.body)
           : _decodeJsonText(response.text);
+=======
+      final json = _decodeJsonBody(response.body);
+>>>>>>> upstream/main
       decoded = asMap(json is Future<Object?> ? await json : json);
     }
     tracer?.call(
@@ -299,6 +307,16 @@ Object? _parseJsonBody(List<int> bytes) {
   }
 }
 
+<<<<<<< HEAD
+=======
+/// Large JSON HTTP bodies decode directly from UTF-8 bytes inside a worker
+/// isolate, avoiding an intermediate multi-megabyte String on the UI isolate.
+FutureOr<Object?> _decodeJsonBody(Uint8List bytes) {
+  if (bytes.length < _largeJson) return _parseJsonBody(bytes);
+  return Isolate.run(() => _parseJsonBody(bytes), debugName: 'dsh-large-json');
+}
+
+>>>>>>> upstream/main
 /// Large JSON (follow snapshots, HTTP results with images) must not block
 /// input while decoding; small texts stay synchronous.
 FutureOr<Object?> _decodeJsonText(String text) {

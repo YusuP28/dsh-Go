@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // 导入 › 从文件 (docs/design/roleplay-roadmap.md §4): one door. Each picked
 // file goes where it belongs — cards to the shelf, presets, lorebooks and
+=======
+// 导入 › 从文件: one door. Each picked file goes where it belongs — cards to the shelf, presets, lorebooks and
+>>>>>>> upstream/main
 // regex to the library, 酒馆助手 scripts to 脚本库, an ST quick reply set to
 // 快速回复, a chat to the character it names — and one non-card file opens its 体检.
 
@@ -20,7 +24,10 @@ import '../common/brief_notice.dart';
 import 'tavern_chat_files.dart';
 import 'tavern_lorebooks_page.dart';
 import 'tavern_presets_page.dart';
+<<<<<<< HEAD
 import 'tavern_regex_page.dart';
+=======
+>>>>>>> upstream/main
 import 'tavern_report_page.dart';
 import 'tavern_scripts_page.dart' show tavernScriptCount;
 
@@ -35,6 +42,10 @@ Future<TavernCharacter?> importTavernFiles(BuildContext context, WidgetRef ref) 
   final picked = await pickTavernFiles(context, ref);
   if (picked.isEmpty) return null;
   TavernCharacter? card;
+<<<<<<< HEAD
+=======
+  var regexChanged = false;
+>>>>>>> upstream/main
   ({TavernImportKind kind, String id, String name})? report;
   for (final file in picked) {
     String notice;
@@ -56,6 +67,10 @@ Future<TavernCharacter?> importTavernFiles(BuildContext context, WidgetRef ref) 
           notice = l10n.tavernLorebookImported(result.book.name, result.book.entryCount);
         case TavernFileKind.regex:
           final result = await tavern.importRegexScripts(tavernTextOf(file.bytes));
+<<<<<<< HEAD
+=======
+          if (result.scripts.isNotEmpty) regexChanged = true;
+>>>>>>> upstream/main
           if (result.scripts case [final script]) {
             final name = script.name.isEmpty ? l10n.tavernRegexUnnamed : script.name;
             report = (kind: TavernImportKind.regex, id: script.id, name: name);
@@ -63,6 +78,7 @@ Future<TavernCharacter?> importTavernFiles(BuildContext context, WidgetRef ref) 
           notice = l10n.tavernRegexImported(result.scripts.length);
         case TavernFileKind.quickReplies:
           final (:replies, :skipped) = tavernQuickRepliesOf(file.bytes);
+<<<<<<< HEAD
           final kept = ref.read(tavernQuickRepliesProvider);
           final added = [
             for (final r in {...replies})
@@ -72,6 +88,12 @@ Future<TavernCharacter?> importTavernFiles(BuildContext context, WidgetRef ref) 
           notice = skipped == 0
               ? l10n.tavernQuickRepliesAdded(added.length)
               : l10n.tavernQuickRepliesAddedSkipped(added.length, skipped);
+=======
+          final added = await ref.read(tavernQuickRepliesProvider.notifier).addImported(replies);
+          notice = skipped == 0
+              ? l10n.tavernQuickRepliesAdded(added)
+              : l10n.tavernQuickRepliesAddedSkipped(added, skipped);
+>>>>>>> upstream/main
         case TavernFileKind.chat:
           notice = await _importChat(ref, tavern, file, l10n);
         case TavernFileKind.stTheme:
@@ -99,8 +121,13 @@ Future<TavernCharacter?> importTavernFiles(BuildContext context, WidgetRef ref) 
   }
   ref
     ..invalidate(tavernPresetSelectionProvider)
+<<<<<<< HEAD
     ..invalidate(tavernLorebooksProvider)
     ..invalidate(tavernRegexProvider);
+=======
+    ..invalidate(tavernLorebooksProvider);
+  if (regexChanged) ref.invalidate(tavernDisplayRulesProvider);
+>>>>>>> upstream/main
   if (picked.length == 1 && card == null && report != null && navigator.mounted) {
     unawaited(navigator.push(TavernImportReportPage.route(kind: report.kind, assetId: report.id, name: report.name)));
   }

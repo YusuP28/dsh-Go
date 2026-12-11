@@ -243,11 +243,27 @@ class OnboardingSwitcher extends StatelessWidget {
 
 /// Top of a first-run form step: a soft icon tile, the title, one short line.
 class OnboardingHeader extends StatelessWidget {
+<<<<<<< HEAD
   const OnboardingHeader({super.key, required this.icon, required this.title, this.message});
+=======
+  const OnboardingHeader({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.message,
+    this.iconBackground,
+    this.iconColor,
+  });
+>>>>>>> upstream/main
 
   final IconData icon;
   final String title;
   final String? message;
+<<<<<<< HEAD
+=======
+  final Color? iconBackground;
+  final Color? iconColor;
+>>>>>>> upstream/main
 
   @override
   Widget build(BuildContext context) {
@@ -258,8 +274,19 @@ class OnboardingHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         DecoratedBox(
+<<<<<<< HEAD
           decoration: ShapeDecoration(color: scheme.primaryContainer, shape: Squircle.border(AppShape.md)),
           child: SizedBox.square(dimension: 52, child: Icon(icon, size: 26, color: scheme.onPrimaryContainer)),
+=======
+          decoration: ShapeDecoration(
+            color: iconBackground ?? scheme.primaryContainer,
+            shape: Squircle.border(AppShape.md),
+          ),
+          child: SizedBox.square(
+            dimension: 52,
+            child: Icon(icon, size: 26, color: iconColor ?? scheme.onPrimaryContainer),
+          ),
+>>>>>>> upstream/main
         ),
         const SizedBox(height: 22),
         Text(title, style: theme.textTheme.headlineMedium),

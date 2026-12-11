@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // SPDX-FileCopyrightText: 2026 CikeSeven
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
@@ -458,3 +459,6 @@ class AppAccent {
   @override
   String toString() => 'AppAccent($id)';
 }
+=======
+export '../../themes/accent.dart';
+>>>>>>> upstream/main

@@ -1,11 +1,22 @@
 import 'dart:async';
 import 'dart:convert';
 
+<<<<<<< HEAD
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'companion_agent_loop.dart';
 import 'companion_context.dart';
+=======
+import 'package:dsh_client/companion.dart' show CompanionScreenUsageStore;
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
+import 'package:sqlite3/sqlite3.dart' show SqlError, SqliteException;
+
+import 'companion_agent_loop.dart';
+import 'companion_context.dart';
+import 'companion_initiative.dart';
+>>>>>>> upstream/main
 import 'companion_light.dart';
 import 'companion_memory.dart';
 import 'companion_notice_channel.dart';
@@ -49,12 +60,20 @@ class CompanionNoticeModel implements CompanionNoticeModelTransport {
     required this.apiKey,
     required this.profile,
     required this.defaultPersona,
+<<<<<<< HEAD
+=======
+    this.clock,
+>>>>>>> upstream/main
     this.onUsage,
     this.onUsageSettled,
     this.loadPrompt = _prompt,
   });
 
   final CompanionMemoryOwner owner;
+<<<<<<< HEAD
+=======
+  final CompanionInitiativeClock Function()? clock;
+>>>>>>> upstream/main
   final http.Client Function() client;
   final String Function() apiKey, defaultPersona;
   final CompanionContextProfile Function() profile;
@@ -85,6 +104,10 @@ class CompanionNoticeModel implements CompanionNoticeModelTransport {
     required String Function(String kind, String value) fingerprint,
   }) async {
     const maxTokens = 1600;
+<<<<<<< HEAD
+=======
+    final batchClock = clock?.call();
+>>>>>>> upstream/main
     final prompt = await loadPrompt();
     if (!current() || !await authorize() || !current()) {
       throw const CompanionNoticeFailure('cancelled');
@@ -96,15 +119,27 @@ class CompanionNoticeModel implements CompanionNoticeModelTransport {
       {'role': 'user', 'content': companionNoticeInput(batch)},
     ];
     final body = companionAgentRequestBody(system: system, messages: messages, maxTokens: maxTokens);
+<<<<<<< HEAD
     final id = owner.store.reserveRequest(
       category: 'notice',
       provider: 'deepseek',
       model: companionLightModel,
+=======
+    final model = companionLightModel;
+    final id = owner.store.reserveRequest(
+      category: 'notice',
+      provider: 'deepseek',
+      model: model,
+>>>>>>> upstream/main
       inputTokens: estimateCompanionMemoryTokens(jsonEncode(body)),
       outputTokens: maxTokens,
     );
     if (id == null) throw const CompanionNoticeFailure('budget');
+<<<<<<< HEAD
     final request = _active = CompanionAgentModelRequest(id);
+=======
+    final request = _active = CompanionAgentModelRequest(id, lightModel: model);
+>>>>>>> upstream/main
     owner.retainReceipt(request.settled.future);
     try {
       final message = await request.read(
@@ -143,8 +178,21 @@ class CompanionNoticeModel implements CompanionNoticeModelTransport {
             'end_turn' || 'max_tokens' || 'refusal' || 'tool_use' => usage.stopReason,
             _ => null,
           };
+<<<<<<< HEAD
           owner.store.recordUsage(id, receipt);
           owner.store.finishRequest(id, terminal: usage.terminal);
+=======
+          try {
+            owner.store.recordUsage(id, receipt);
+            owner.store.finishRequest(id, terminal: usage.terminal);
+          } on SqliteException catch (error) {
+            if (request.sent && const [SqlError.SQLITE_BUSY, SqlError.SQLITE_LOCKED, SqlError.SQLITE_READONLY]
+                .contains(error.resultCode)) {
+              request.finalized = owner.store.deferNoticeUsage(requestId: id, model: model, usage: receipt);
+            }
+            rethrow;
+          }
+>>>>>>> upstream/main
           request.finalized = true;
           owner.changed();
           onUsage?.call(usage);
@@ -164,6 +212,10 @@ class CompanionNoticeModel implements CompanionNoticeModelTransport {
         message.content.map((block) => block['text'] as String).join(),
         batch,
         fingerprint: fingerprint,
+<<<<<<< HEAD
+=======
+        batchClock: batchClock,
+>>>>>>> upstream/main
       );
     } on CompanionLightError catch (error) {
       throw CompanionNoticeFailure('model_${error.failure.name}');

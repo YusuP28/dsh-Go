@@ -15,11 +15,14 @@ import 'package:flutter_test/flutter_test.dart';
 import '../shell/golden_harness.dart' show goldenApp, loadGoldenFonts;
 import 'support.dart';
 
+<<<<<<< HEAD
 Finder _field(String label) => find.descendant(
   of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
   matching: find.byType(TextField),
 );
 
+=======
+>>>>>>> upstream/main
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
 
@@ -53,8 +56,13 @@ void main() {
     await settle(tester);
     expect(find.byType(ProviderFormPage), findsOneWidget);
 
+<<<<<<< HEAD
     await tester.enterText(_field('Base URL'), 'https://api.siliconflow.cn/v1');
     await tester.enterText(_field('API Key'), 'sk-sf-1');
+=======
+    await tester.enterText(find.byType(TextField).at(1), 'https://api.siliconflow.cn/v1');
+    await tester.enterText(find.byType(TextField).at(2), 'sk-sf-1');
+>>>>>>> upstream/main
     await tester.tap(find.text('手动添加'));
     await settle(tester);
     await tester.enterText(

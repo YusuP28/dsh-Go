@@ -266,9 +266,16 @@ def main(argv):
                     errors.append(f'{area}: "{k}" placeholders differ: zh {sorted(source_names)} '
                                   f'{lang} {sorted(names)}')
                 merged[lang][k] = value
+<<<<<<< HEAD
                 meta = zh.get('@' + k) or {}
                 if meta:
                     merged[lang]['@' + k] = meta
+=======
+                if lang == 'zh':
+                    meta = zh.get('@' + k) or {}
+                    if meta:
+                        merged['zh']['@' + k] = meta
+>>>>>>> upstream/main
     if only is not None:
         errors = [e for e in errors if e.startswith(only + ':')]
     else:

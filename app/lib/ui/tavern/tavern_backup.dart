@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 // 酒馆设置 › 数据 (docs/design/roleplay-roadmap.md P0, engine T24): the whole
 // tavern backed up to one ZIP and handed to the share sheet; a ZIP restored
 // over it after asking. Files go by path, not through memory: a backup holds
 // every card, chat and Live2D model.
+=======
+// 酒馆设置 › 数据: the whole tavern backed up to one ZIP and handed to the share
+// sheet; a ZIP restored over it after asking. Files go by path, not through
+// memory: a backup holds every card, chat and Live2D model.
+>>>>>>> upstream/main
 
 import 'dart:async';
 import 'dart:io';
@@ -66,6 +72,25 @@ String tavernBackupName(DateTime at) {
   return 'dshgo-tavern-${at.year}${two(at.month)}${two(at.day)}-${two(at.hour)}${two(at.minute)}.zip';
 }
 
+<<<<<<< HEAD
+=======
+// A recipient may still read a previous share by path. Reserve both the path
+// and its basename before the engine atomically publishes the next ZIP.
+Future<File> _reserveBackupFile(Directory directory, String name) async {
+  await directory.create(recursive: true);
+  final stem = name.substring(0, name.length - '.zip'.length);
+  for (var number = 1; ; number++) {
+    final candidate = number == 1 ? name : '$stem-$number.zip';
+    final file = File('${directory.path}/$candidate');
+    try {
+      return await file.create(exclusive: true);
+    } on PathExistsException {
+      continue;
+    }
+  }
+}
+
+>>>>>>> upstream/main
 /// Backs the tavern up and hands the ZIP on; says how it went.
 Future<void> backupTavern(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
@@ -73,6 +98,7 @@ Future<void> backupTavern(BuildContext context, WidgetRef ref) async {
   final tavern = ref.read(tavernProvider);
   final share = ref.read(tavernBackupShareProvider);
   final name = tavernBackupName(DateTime.now());
+<<<<<<< HEAD
   final dir = await ref.read(tavernBackupDirProvider)();
   final path = '${dir.path}/$name';
   messenger?.showBriefNotice(l10n.tavernBackingUp);
@@ -80,12 +106,33 @@ Future<void> backupTavern(BuildContext context, WidgetRef ref) async {
   try {
     info = await tavern.backup(path);
   } on Object catch (e) {
+=======
+  final getDirectory = ref.read(tavernBackupDirProvider);
+  messenger?.showBriefNotice(l10n.tavernBackingUp);
+  File? file;
+  final TavernBackupInfo info;
+  try {
+    file = await _reserveBackupFile(await getDirectory(), name);
+    info = await tavern.backup(file.path);
+  } on Object catch (e) {
+    if (file != null) {
+      try {
+        await file.delete();
+      } on FileSystemException {
+        // A temporary file may already have been cleaned up.
+      }
+    }
+>>>>>>> upstream/main
     messenger?.showBriefNotice(l10n.tavernBackupFailed('$e'));
     return;
   }
   messenger?.showBriefNotice(l10n.tavernBackedUp(info.fileCount, tavernSize(info.totalBytes)));
   try {
+<<<<<<< HEAD
     await share(path, name);
+=======
+    await share(file.path, file.uri.pathSegments.last);
+>>>>>>> upstream/main
   } on Object catch (e) {
     messenger?.showBriefNotice(l10n.tavernBackupFailed('$e'));
   }

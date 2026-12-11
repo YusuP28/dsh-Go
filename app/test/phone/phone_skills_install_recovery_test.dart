@@ -186,7 +186,11 @@ Future<_Harness> _pump(
   await tester.pumpWidget(
     goldenApp(
       brightness: Brightness.light,
+<<<<<<< HEAD
       prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, localDeclined: true),
+=======
+      prefs: const OnboardingPrefs(loaded: true, welcomeSeen: true, officialChannelsSeen: true, localDeclined: true),
+>>>>>>> upstream/main
       overrides: [
         operatingSystemProvider.overrideWithValue('android'),
         if (phonePlugin) phoneChannelProvider.overrideWithValue(PhoneChannel(events: phoneEvents)),

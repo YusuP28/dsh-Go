@@ -7,7 +7,11 @@
 
 import 'package:dsh_client/dsh_client.dart';
 
+<<<<<<< HEAD
 import '../ui/chat/secret_mask.dart' show findSecrets;
+=======
+import '../diagnostics/secret_mask.dart' show findSecrets;
+>>>>>>> upstream/main
 
 /// Namespaces bound to an account, a machine or telemetry: never offered.
 final _deniedNamespace = RegExp(

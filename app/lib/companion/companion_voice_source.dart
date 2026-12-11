@@ -10,6 +10,10 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+<<<<<<< HEAD
+=======
+import 'package:dsh_client/dsh_client.dart' show DshHttpAbort;
+>>>>>>> upstream/main
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -529,7 +533,11 @@ Future<CompanionVoiceAudio> fetchCompanionVoice(
   Duration timeout = const Duration(seconds: 20),
   DeepSeekSpeechResolver? deepseek,
 }) async {
+<<<<<<< HEAD
   if (settings.source == CompanionVoiceSource.deepseek) return _deepseek(settings, text, deepseek, timeout);
+=======
+  if (settings.source == CompanionVoiceSource.deepseek) return fetchDeepSeekCompanionVoice(settings, text, deepseek, timeout: timeout);
+>>>>>>> upstream/main
   if (settings.cloning) {
     final voice = await companionCloneVoice(settings.cloneSample);
     settings = settings.copyWith(presetVoices: {...settings.presetVoices, settings.preset: voice});
@@ -582,6 +590,7 @@ Future<CompanionVoiceAudio> fetchCompanionVoice(
 }
 
 /// One sentence from DeepSeek, as a WAV (her mouth reads its loudness).
+<<<<<<< HEAD
 Future<CompanionVoiceAudio> _deepseek(
   CompanionVoiceSettings settings,
   String text,
@@ -597,12 +606,64 @@ Future<CompanionVoiceAudio> _deepseek(
     }
     if (pcm.isEmpty) throw const CompanionVoiceError('empty reply');
     return CompanionVoiceAudio(deepSeekWav(pcm.takeBytes()), 'wav');
+=======
+Future<CompanionVoiceAudio> fetchDeepSeekCompanionVoice(
+  CompanionVoiceSettings settings,
+  String text,
+  DeepSeekSpeechResolver? resolve, {
+  Duration timeout = const Duration(seconds: 20),
+  Stream<void>? stopped,
+}) async {
+  final retired = Completer<CompanionVoiceAudio>();
+  final abort = stopped == null ? null : DshHttpAbort();
+  DeepSeekSpeech? owner;
+  StreamIterator<Uint8List>? chunks;
+  void release() {
+    final speech = owner;
+    owner = null;
+    speech?.close();
+    chunks?.cancel().ignore();
+    chunks = null;
+  }
+
+  final stop = stopped?.listen((_) {
+    if (retired.isCompleted) return;
+    retired.completeError(const CompanionVoiceError('cancelled'));
+    abort!.abort();
+    release();
+  });
+  Future<CompanionVoiceAudio> collect() async {
+    final speech = resolve is CancellableDeepSeekSpeechResolver ? await resolve(abort: abort) : await resolve?.call();
+    if (retired.isCompleted) {
+      // A resolver supplied by an older caller may finish after its preview.
+      speech?.close();
+      throw const CompanionVoiceError('cancelled');
+    }
+    if (speech == null) throw const CompanionVoiceError('no-deepseek');
+    owner = speech;
+    final pcm = BytesBuilder(copy: false);
+    final reader = chunks = StreamIterator(speech.synthesize(text, voice: settings.deepseekVoice));
+    while (await reader.moveNext().timeout(timeout)) {
+      pcm.add(reader.current);
+    }
+    if (pcm.isEmpty) throw const CompanionVoiceError('empty reply');
+    return CompanionVoiceAudio(deepSeekWav(pcm.takeBytes()), 'wav');
+  }
+
+  try {
+    return await Future.any([collect(), if (stop != null) retired.future]);
+>>>>>>> upstream/main
   } on DeepSeekSpeechError catch (error) {
     throw CompanionVoiceError('deepseek ${error.failure.name}${error.detail.isEmpty ? '' : ' ${error.detail}'}');
   } on TimeoutException {
     throw const CompanionVoiceError('timeout');
   } finally {
+<<<<<<< HEAD
     speech.close();
+=======
+    await stop?.cancel();
+    release();
+>>>>>>> upstream/main
   }
 }
 
@@ -772,11 +833,20 @@ List<double>? companionLoudness(Uint8List wav, {int frameMs = 40}) {
   for (var first = 0; first < count; first += frameSamples) {
     var sum = 0.0;
     final last = min(count, first + frameSamples);
+<<<<<<< HEAD
     for (var i = first; i < last; i++) {
       final sample = data.getInt16(start + i * stride, Endian.little) / 32768.0;
       sum += sample * sample;
     }
     levels.add(sqrt(sum / (last - first)));
+=======
+    final end = start + last * stride;
+    for (var at = start + first * stride; at < end; at += 2) {
+      final sample = data.getInt16(at, Endian.little) / 32768.0;
+      sum += sample * sample;
+    }
+    levels.add(sqrt(sum / ((last - first) * channels)));
+>>>>>>> upstream/main
   }
   final peak = levels.fold<double>(0, max);
   if (peak < 1e-4) return List.filled(levels.length, 0);

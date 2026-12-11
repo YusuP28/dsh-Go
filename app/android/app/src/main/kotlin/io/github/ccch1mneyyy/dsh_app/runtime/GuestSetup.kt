@@ -17,12 +17,20 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.nio.file.Files
 import java.nio.file.LinkOption
+<<<<<<< HEAD
+=======
+import java.nio.file.Path
+>>>>>>> upstream/main
 
 /** Small files inside the rootfs that must reflect the device before each start. */
 object GuestSetup {
     private val FALLBACK_DNS = listOf("223.5.5.5", "119.29.29.29", "8.8.8.8")
 
     private const val AGENTS_MARKER = "<!-- dsh-app:managed"
+<<<<<<< HEAD
+=======
+    private const val MAX_LINKS = 40
+>>>>>>> upstream/main
 
     // l10n:keep agent prompt
     private val AGENTS_MD = ("""
@@ -133,6 +141,7 @@ object GuestSetup {
         |- The complete troubleshooting workflow (symptom checklist, issue template, and privacy boundaries) is in the `dsh-go-support` skill; load it before starting when the user reports a problem.
         |""".trimMargin()
 
+<<<<<<< HEAD
     /**
      * Appended while the person lets the local agent use their GitHub account. The account is
      * already in `~/.config/gh`; this tells the agent to use it instead of asking for a token.
@@ -156,6 +165,8 @@ object GuestSetup {
         |- Before touching someone else's repository, force pushing, or deleting branches or repositories, explain the change and confirm first.
         |""".trimMargin()
 
+=======
+>>>>>>> upstream/main
     // l10n:keep guest path
     private const val STORAGE_GRANTED_EN = "The user has authorized access to phone storage: internal phone storage is mounted at `/sdcard` (`/root/手机存储` is a shortcut to it; photos are in `/sdcard/DCIM`, and downloads are in `/sdcard/Download`). Before modifying or deleting user files, explain the change and obtain confirmation; put files produced for the user in `/sdcard/Download/DSH-Go/`."
     private const val STORAGE_UNAVAILABLE_EN = "User files such as phone photos and downloads are not in this environment and cannot be seen here; if access is needed, ask the user to turn on \"Access phone files\" in the App's settings."
@@ -191,7 +202,10 @@ object GuestSetup {
         visualReplies: Boolean = true,
         directEngine: Boolean = false,
         nativeLocale: String = "zh-CN",
+<<<<<<< HEAD
         githubLogin: String? = null,
+=======
+>>>>>>> upstream/main
     ) {
         try {
             val file = File(rootfs, "root/.dsh/AGENTS.md")
@@ -237,16 +251,59 @@ object GuestSetup {
                 "{PATH}",
                 if (directEngine) "${rootfs.canonicalPath}/root/.dsh/dsh-app/diagnostics.md"
                 else "\$DSH_HOME/dsh-app/diagnostics.md",
+<<<<<<< HEAD
             ) + (if (githubLogin != null) {
                 (if (english) GITHUB_SECTION_EN else GITHUB_SECTION).replace("{LOGIN}", githubLogin)
             } else "")
             file.parentFile?.mkdirs()
             // Resolve tawc tokens for reading only; atomic replacement keeps backups unchanged.
             if (existing != text) SafeMode.writeAtomic(file.canonicalFile, text)
+=======
+            )
+            file.parentFile?.mkdirs()
+            // Read shared contents, but publish changes at their guest name.
+            if (existing != text) SafeMode.writeAtomic(agentsWriteTarget(rootfs, file), text)
+>>>>>>> upstream/main
         } catch (_: Exception) {
         }
     }
 
+<<<<<<< HEAD
+=======
+    private fun agentsWriteTarget(rootfs: File, file: File): File {
+        val pool = File(rootfs, "root/.l2s")
+        if (!Files.isDirectory(pool.toPath(), LinkOption.NOFOLLOW_LINKS)) return file.canonicalFile
+        val directory = pool.canonicalFile.toPath()
+        fun entry(path: Path): Path =
+            path.parent?.toFile()?.canonicalFile?.toPath()?.resolve(path.fileName) ?: path
+        fun target(path: Path, value: Path): Path = entry(path.resolveSibling(value))
+        fun completePool(first: Path): Boolean {
+            var current = first
+            repeat(MAX_LINKS) {
+                if (current.parent != directory) return false
+                if (Files.isRegularFile(current, LinkOption.NOFOLLOW_LINKS)) return true
+                if (!Files.isSymbolicLink(current)) return false
+                current = target(current, Files.readSymbolicLink(current))
+            }
+            return false
+        }
+        var current = entry(file.toPath().toAbsolutePath())
+        repeat(MAX_LINKS) {
+            if (current.startsWith(directory)) throw IOException("Cannot replace a shared PRoot object")
+            if (!Files.isSymbolicLink(current)) return file.canonicalFile
+            val value = Files.readSymbolicLink(current)
+            if (value.toString().startsWith(TawcrootLinks.PREFIX)) return file.canonicalFile
+            val next = target(current, value)
+            if (next.parent == directory) {
+                if (!completePool(next)) throw IOException("Incomplete PRoot instructions link")
+                return current.toFile()
+            }
+            current = next
+        }
+        throw IOException("Too many instructions links")
+    }
+
+>>>>>>> upstream/main
     /** glibc in the guest reads /etc/resolv.conf; Android has none, so mirror the active network's DNS. */
     fun writeResolvConf(context: Context, rootfs: File): DnsConfigReport =
         writeResolvConfFromNetwork(rootfs, {

@@ -24,6 +24,7 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
   let activeBinding;
   let tail = Promise.resolve();
   const bindings = new Map();
+<<<<<<< HEAD
   const operations = new Map();
   const prepared = new WeakMap();
   const permits = new WeakMap();
@@ -32,6 +33,21 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
       .every((key) => typeof value[key] === 'function')) return;
     engine = value;
   }).catch(() => {});
+=======
+  const boundSessionIds = new Set();
+  const operations = new Map();
+  const prepared = new WeakMap();
+  const permits = new WeakMap();
+  const resolveAdapter = (source) => Promise.resolve()
+    .then(() => typeof source === 'function' ? source() : source)
+    .then((value) => {
+      if (closed || value?.version !== 1 || !['capability', 'resolveTarget', 'isCurrent', 'isClean', 'markBound', 'stop']
+        .every((key) => typeof value[key] === 'function')) return;
+      engine = value;
+    }).catch(() => {});
+  let adapterReady = typeof adapter === 'function' ? undefined : resolveAdapter(adapter);
+  const ensureAdapter = () => adapterReady ??= resolveAdapter(adapter);
+>>>>>>> upstream/main
 
   const queue = (work) => {
     const result = tail.then(work);
@@ -207,7 +223,11 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
     let marker;
     try { marker = markers.readSync(sessionId); }
     catch { retireNow(binding, 'tag-unavailable'); throw tagFailure(); }
+<<<<<<< HEAD
     const known = [...bindings.values()].some((binding) => binding.sessionId === sessionId);
+=======
+    const known = boundSessionIds.has(sessionId);
+>>>>>>> upstream/main
     const protectedSession = marker !== null || recallHistory || known;
     if (!protectedSession) return;
     if (operation === 'fork' || !binding || binding.agent !== agent) throw retired();
@@ -217,7 +237,11 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
   return {
     bridgeEpoch,
     async capability() {
+<<<<<<< HEAD
       await adapterReady;
+=======
+      await ensureAdapter();
+>>>>>>> upstream/main
       const binding = activeBinding;
       if (binding) await queue(() => refresh(binding));
       const support = route();
@@ -235,7 +259,11 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
         if (old) return replay(old);
         if (bindings.size >= maxBindings || operations.size >= maxOperations - 1 || epoch >= Number.MAX_SAFE_INTEGER - 1) throw capacity();
         return remember(input, fingerprint, async () => {
+<<<<<<< HEAD
           await adapterReady;
+=======
+          await ensureAdapter();
+>>>>>>> upstream/main
           if (!route().supported) throw unavailable();
           if (!await markers.available()) throw tagFailure();
           if (activeBinding) await refresh(activeBinding);
@@ -247,7 +275,11 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
           catch { throw unavailable(); }
           clean(actual);
           if (actual.agent.id !== input.sessionId || actual.agent.session?.id !== input.sessionId
+<<<<<<< HEAD
             || [...bindings.values()].some((binding) => binding.sessionId === input.sessionId)) {
+=======
+            || boundSessionIds.has(input.sessionId)) {
+>>>>>>> upstream/main
             throw recallError(409, 'session-not-clean', 'Use a new clean session for automatic recall');
           }
           const session = actual.agent.session;
@@ -278,7 +310,11 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
             consumerId: input.consumerId, status: 'ready', reason: null,
             agent: actual.agent, scope: actual.scope, session,
             expiresAt: null, turn: undefined, timer: undefined };
+<<<<<<< HEAD
           bindings.set(bindingId, binding); activeBinding = binding;
+=======
+          bindings.set(bindingId, binding); boundSessionIds.add(binding.sessionId); activeBinding = binding;
+>>>>>>> upstream/main
           return binding;
         });
       });
@@ -375,8 +411,12 @@ export function createRecallCoordinator({ store, adapter, markers = createRecall
     allowsQueryContext(agent) {
       if (closed || !agent || agent.session?.id !== agent.id) return false;
       try {
+<<<<<<< HEAD
         return markers.readSync(agent.id) === null &&
           ![...bindings.values()].some(binding => binding.sessionId === agent.id);
+=======
+        return markers.readSync(agent.id) === null && !boundSessionIds.has(agent.id);
+>>>>>>> upstream/main
       } catch { return false; }
     },
     retireAgent(agent, reason = 'agent-changed') {

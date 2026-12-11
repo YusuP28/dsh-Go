@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Words and numbers of the media card, viewer and details: the metadata line,
 // costs, clip lengths, failures. One place, so they all say it the same way.
 
@@ -108,3 +109,6 @@ String chatTitleShown(String title) => switch (GenerateHeader.splitTitle(title))
   (:final rest, kind: _) when rest.isNotEmpty => rest,
   (:final kind, rest: _) => kind == GenerateKind.video ? appL10n.mediaTitleVideo : appL10n.mediaTitleImage,
 };
+=======
+export '../../../media/media_format.dart';
+>>>>>>> upstream/main

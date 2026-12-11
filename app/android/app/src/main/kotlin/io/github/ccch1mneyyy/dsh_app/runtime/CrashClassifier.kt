@@ -136,6 +136,14 @@ object CrashClassifier {
 
     fun isFatal(line: String): Boolean = FATAL.any { it.containsMatchIn(line) }
 
+<<<<<<< HEAD
+=======
+    fun isNoSpaceError(error: Throwable): Boolean =
+        generateSequence(error) { it.cause }
+            .take(16)
+            .any { NO_SPACE.containsMatchIn(it.message.orEmpty()) }
+
+>>>>>>> upstream/main
     fun isProotCompatibilityFailure(failure: RunFailure, tail: List<String>): Boolean =
         failure.kind == FailureKind.LAUNCH_FAILED && failure.exitCode == 126 &&
             "sh: 0: getcwd() failed: Function not implemented" in tail &&

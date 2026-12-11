@@ -1,7 +1,11 @@
 // Settings search: one query against every page and row of the settings
 // index and every 全部功能 card, in Chinese and English at once whatever the
 // app's language, by title, synonyms (old names among them) and the way
+<<<<<<< HEAD
 // there. docs/design/settings-ia.md §4.5.
+=======
+// there.
+>>>>>>> upstream/main
 
 import '../../../l10n/l10n.dart';
 import '../../features/feature_catalog.dart' show FeatureItem, FeatureSection;

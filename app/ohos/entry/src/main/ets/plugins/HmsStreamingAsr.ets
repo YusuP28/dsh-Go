@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // External 16kHz PCM captions. Public Core Speech API; UNCOMPILED_HMS/device unverified.
+=======
+// External 16kHz PCM captions via Core Speech Kit (compiled via --hms-stubs; verify on device).
+>>>>>>> upstream/main
 import type { speechRecognizer } from '@kit.CoreSpeechKit';
 import { loadSpeechKit, SpeechKit } from './HmsKits';
 import { HmsVoiceRecognizer } from './HmsVoiceRecognizer';

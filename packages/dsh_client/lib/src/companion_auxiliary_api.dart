@@ -620,8 +620,18 @@ Future<CompanionAuxiliaryResult> _postAuxiliary(
     );
     if (response.statusCode != 200) {
       final bytes = await _boundedBytes(response.body, 16384);
+<<<<<<< HEAD
       if (response.contentType == 'application/json') {
         final map = _map(jsonDecode(utf8.decode(bytes)));
+=======
+      if (bytes != null && response.contentType == 'application/json') {
+        Map<String, Object?>? map;
+        try {
+          map = _map(jsonDecode(utf8.decode(bytes)));
+        } on FormatException {
+          // Malformed metadata cannot prove dispatch or erase the observed HTTP status.
+        }
+>>>>>>> upstream/main
         final error = _map(map?['error']);
         final code = error?['code'];
         // These refer to an earlier request/generation. Even a malformed
@@ -955,10 +965,18 @@ Map<String, Object?>? _agentMessage(Object? value, String provider, String model
   });
 }
 
+<<<<<<< HEAD
 Future<Uint8List> _boundedBytes(Stream<Uint8List> body, int limit) async {
   final result = BytesBuilder(copy: false);
   await for (final chunk in body) {
     if (result.length + chunk.length > limit) _protocol();
+=======
+// Oversized error bodies provide no metadata; the caller keeps the HTTP status.
+Future<Uint8List?> _boundedBytes(Stream<Uint8List> body, int limit) async {
+  final result = BytesBuilder(copy: false);
+  await for (final chunk in body) {
+    if (result.length + chunk.length > limit) return null;
+>>>>>>> upstream/main
     result.add(chunk);
   }
   return result.takeBytes();

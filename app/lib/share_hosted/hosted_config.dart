@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // Where hosted conversation links live (docs/design/share-links.md). Same level
+=======
+// Where hosted conversation links live (docs/design/sharing.md). Same level
+>>>>>>> upstream/main
 // as `shareLandingUrl` in share_code/share_link.dart: change the host here, in
 // services/share-worker/wrangler.jsonc, and redeploy.
 

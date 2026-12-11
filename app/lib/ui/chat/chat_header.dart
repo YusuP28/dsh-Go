@@ -12,11 +12,23 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+<<<<<<< HEAD
 import '../../state/header_schedule_state.dart';
 import '../agents/header_agents.dart';
 import '../common/fluid_bits.dart';
 import '../common/smooth_size.dart';
 import '../common/status_dot.dart';
+=======
+import '../../state/agents_state.dart' show headerAgentsProvider;
+import '../../state/header_schedule_state.dart';
+import '../../state/sessions_state.dart' show currentSessionProvider;
+import '../agents/header_agents.dart';
+import '../common/fluid_bits.dart';
+import '../common/progressive_blur.dart';
+import '../common/smooth_size.dart';
+import '../common/status_dot.dart';
+import '../common/text_scramble.dart';
+>>>>>>> upstream/main
 import '../shell/adaptive/adaptive_scaffold.dart' show AdaptiveChrome;
 import '../shell/adaptive/detail_panel_keys.dart';
 import '../theme/app_icons.dart';
@@ -153,7 +165,11 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
     // Wide windows: next to the rail (it has its own ≡) the key goes, and ≡
     // says what it does there (fold or unfold the list).
     final chrome = AdaptiveChrome.maybeOf(context);
+<<<<<<< HEAD
     // The stack is only as tall as the bar; the fade runs 12dp past it, so it
+=======
+    // The stack is only as tall as the bar; the fade runs 14dp past it, so it
+>>>>>>> upstream/main
     // must not clip (a clipped fade is a hard line right under the pills).
     return Stack(
       clipBehavior: Clip.none,
@@ -166,8 +182,44 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
               ? const SizedBox.shrink()
               : ValueListenableBuilder<double>(
                   valueListenable: widget.scrolledUnder!,
+<<<<<<< HEAD
                   builder: (context, t, child) => Opacity(opacity: t, child: child),
                   child: TopFade(height: top + barHeight + 12),
+=======
+                  builder: (context, t, child) {
+                    if (t <= 0) return const SizedBox.shrink();
+                    final fadeHeight = top + barHeight + 24;
+                    final feather = math.min(fadeHeight, 56.0);
+                    final blurHeight = math.min(fadeHeight, feather + 6.0);
+                    final blurTop = fadeHeight - blurHeight;
+                    return SizedBox(
+                      height: fadeHeight,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          // Align ProgressiveBlur 1:1 with TopFade's visible feather zone
+                          // (+6dp tucked behind the solid status-bar veil) and keep it
+                          // outside Opacity so BackdropFilter samples the chat pass directly.
+                          Positioned(
+                            top: blurTop,
+                            left: 0,
+                            right: 0,
+                            height: blurHeight,
+                            child: ProgressiveBlur(
+                              key: const ValueKey('chat-top-progressive-blur'),
+                              direction: AxisDirection.up,
+                              height: blurHeight,
+                              maxSigma: 8,
+                              intensity: t,
+                            ),
+                          ),
+                          Opacity(opacity: t, child: child),
+                        ],
+                      ),
+                    );
+                  },
+                  child: TopFade(height: top + barHeight + 24, feather: math.min(top + barHeight + 24, 56.0)),
+>>>>>>> upstream/main
                 ),
         ),
         Padding(
@@ -234,7 +286,11 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+<<<<<<< HEAD
                                     HeaderTitleText(widget.title, style: titleStyle),
+=======
+                                    _ChatHeaderTitle(widget.title, style: titleStyle),
+>>>>>>> upstream/main
                                     _StatusLine(
                                       status: Row(
                                         mainAxisSize: MainAxisSize.min,
@@ -741,6 +797,28 @@ class _RenderStatusLine extends RenderBox
       defaultHitTestChildren(result, position: position);
 }
 
+<<<<<<< HEAD
+=======
+/// 顶栏标题文字：开启 `AppMotion.textScramble` 时零抖动解码过渡，关闭时保持原 [HeaderTitleText]。
+class _ChatHeaderTitle extends ConsumerWidget {
+  const _ChatHeaderTitle(this.title, {this.style});
+
+  final String title;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!AppMotion.textScramble(context)) {
+      return HeaderTitleText(title, style: style);
+    }
+    final sessionId = ref.watch(currentSessionProvider);
+    final parent = sessionId == null ? null : ref.watch(headerAgentsProvider(sessionId)).parent;
+    final shown = parent?.label ?? title;
+    return TextScramble(shown, style: style, maxLines: 1, overflow: TextOverflow.ellipsis);
+  }
+}
+
+>>>>>>> upstream/main
 class _StatusLabel extends StatelessWidget {
   const _StatusLabel({required this.status, required this.style, this.prefix = ''});
 
@@ -749,6 +827,7 @@ class _StatusLabel extends StatelessWidget {
   final String prefix;
 
   @override
+<<<<<<< HEAD
   Widget build(BuildContext context) => Semantics(
     container: true,
     liveRegion: true,
@@ -759,4 +838,22 @@ class _StatusLabel extends StatelessWidget {
       child: Text('$prefix${status.label}', maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
     ),
   );
+=======
+  Widget build(BuildContext context) {
+    final full = '$prefix${status.label}';
+    final child = AppMotion.textScramble(context)
+        ? TextScramble(full, style: style, maxLines: 1, overflow: TextOverflow.ellipsis)
+        : FluidTextSwap(
+            value: status.label,
+            child: Text(full, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+          );
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: status.spoken ?? status.label,
+      excludeSemantics: true,
+      child: child,
+    );
+  }
+>>>>>>> upstream/main
 }

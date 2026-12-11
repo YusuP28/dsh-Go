@@ -243,6 +243,7 @@
   "engineProviderConfigFile": "由引擎配置文件提供，无法在这里删除",
   "engineProviderTesting": "正在测试",
   "engineProviderTestConnection": "测试连接",
+<<<<<<< HEAD
   "engineProviderResponseTitle": "测试响应",
   "engineProviderResponseTestHint": "向每个模型发一次很小的请求",
   "engineProviderResponseIntro": "向每个模型发一次很小的请求。有响应的模型可以使用，没有响应的不能用。",
@@ -291,6 +292,8 @@
   "engineProviderResponseUnknownProtocol": "无法识别渠道协议。",
   "engineProviderResponseKeyHint": "手机上没有保存 Key 时在这里填写",
   "engineProviderResponseKeyStored": "留空则使用已保存的 Key",
+=======
+>>>>>>> upstream/main
   "engineProviderKeyFirst": "先填写 API Key",
   "engineProviderNoDiscoveredModels": "服务没有列出模型，请手动添加",
   "engineProviderNeedModel": "至少添加一个模型",
@@ -305,6 +308,7 @@
   "engineProviderFetchingModels": "正在获取模型",
   "engineProviderFetchModels": "获取模型",
   "engineProviderAddManually": "手动添加",
+<<<<<<< HEAD
   "engineProviderComboTitle": "模型组合",
   "engineProviderComboDesc": "将多个模型组合为单个回退/集成/并行组",
   "engineProviderCreateCombo": "创建组合",
@@ -326,6 +330,8 @@
       }
     }
   },
+=======
+>>>>>>> upstream/main
   "engineProviderManualModel": "手动添加模型",
   "engineProviderModelId": "模型 ID",
   "engineProviderSelectModels": "选择模型",
@@ -609,6 +615,7 @@
     }
   },
   "engineProviderCandidateCount": "共 {count} 个",
+<<<<<<< HEAD
   "engineProviderTestAndAddWorking": "自动测试并添加可用",
   "engineProviderTestingModels": "正在测试模型…",
   "engineProviderTestComplete": "测试完成：{added} 个已添加，{failed} 个失败",
@@ -623,6 +630,8 @@
     }
   },
   "engineProviderNoWorkingModels": "未找到可用模型",
+=======
+>>>>>>> upstream/main
   "@engineProviderCandidateCount": {
     "placeholders": {
       "count": {
@@ -638,6 +647,17 @@
       }
     }
   },
+<<<<<<< HEAD
+=======
+  "engineProviderModels": "{count} 个模型",
+  "@engineProviderModels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+>>>>>>> upstream/main
   "engineProvidersSummary": "{total} 个渠道 · {ready} 个可用",
   "@engineProvidersSummary": {
     "placeholders": {
@@ -794,6 +814,7 @@
         "type": "int"
       }
     }
+<<<<<<< HEAD
   },
   "engineProviderPreset": "预设渠道",
   "engineProviderPresetNone": "手动",
@@ -950,5 +971,7 @@
       "failed": { "type": "int" },
       "free": { "type": "int" }
     }
+=======
+>>>>>>> upstream/main
   }
 }

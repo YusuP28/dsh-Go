@@ -9,7 +9,11 @@
 import 'dart:async';
 
 import 'package:dsh_app/l10n/l10n.dart';
+<<<<<<< HEAD
 import 'package:dsh_app/state/plugin_config/plugin_config_memory.dart';
+=======
+import 'plugin_config_memory.dart';
+>>>>>>> upstream/main
 import 'package:dsh_app/state/plugin_config/plugin_config_state.dart';
 import 'package:dsh_app/state/plugins_state.dart' show installedPluginsProvider;
 import 'package:dsh_app/ui/engine_settings/engine_settings_hub.dart';

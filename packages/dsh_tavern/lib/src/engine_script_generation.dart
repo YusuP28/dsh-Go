@@ -78,6 +78,11 @@ class _ScriptGenerationRecord implements TavernScriptGeneration {
   void emit(TavernScriptGenerationEventKind kind, {String? delta}) {
     if (terminal != null) return;
     seq++;
+<<<<<<< HEAD
+=======
+    // A late observer gets the current sequence and buffered text in its own snapshot.
+    if (observers.isEmpty) return;
+>>>>>>> upstream/main
     final event = _event(kind, delta: delta);
     for (final observer in observers.toList()) {
       observer.add(event);

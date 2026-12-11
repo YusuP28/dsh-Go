@@ -2,6 +2,10 @@
   "localeTitle": "Language",
   "localeSystem": "System",
   "localeZh": "简体中文",
+<<<<<<< HEAD
   "localeEn": "English",
   "localeId": "Indonesia"
+=======
+  "localeEn": "English"
+>>>>>>> upstream/main
 }

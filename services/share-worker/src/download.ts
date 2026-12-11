@@ -15,11 +15,19 @@
 // token downloads) and signed links work the same either way.
 
 import { type Build, FILE, VERSION, edgeKey, inAppBrowser, latestBuild } from './beta';
+<<<<<<< HEAD
 import { type Mode, pageResponse, pickLang, publicPage } from './download-page';
 import type { Env } from './env';
 import { COMMON, type Ctx, plain, serveObject } from './files';
 import { burstAllowed, clientKey } from './limits';
 import { type Route, countryOf, dlUrl, pickRoute, routesFor } from './routes';
+=======
+import { type Lang, type Mode, asLang, pageResponse, pickLang, publicPage } from './download-page';
+import type { Env } from './env';
+import { COMMON, type Ctx, plain, serveObject } from './files';
+import { burstAllowed, clientKey } from './limits';
+import { type Route, type RouteId, countryOf, dlUrl, pickRoute, routesFor } from './routes';
+>>>>>>> upstream/main
 import { countDownload } from './stats';
 
 /** DOWNLOAD_ACCESS: "public" opens /download; anything else keeps the key. */
@@ -41,7 +49,12 @@ export const PUBLIC_SUMS_CACHE = 'public, max-age=3600';
 /** The Global route's file: on the public bucket (no Worker in between) when it's there. */
 const globalUrl = (env: Env, build: Build) =>
   dlUrl(env, build) ?? `/download/${encodeURIComponent(build.version)}/${encodeURIComponent(build.name)}`;
+<<<<<<< HEAD
 const getUrl = (route: Route, version: string) => `/download/get?via=${route.id}&v=${encodeURIComponent(version)}`;
+=======
+const getUrl = (route: Route, version: string, lang: Lang | null) =>
+  `/download/get?via=${route.id}&v=${encodeURIComponent(version)}${lang ? `&lang=${lang}` : ''}`;
+>>>>>>> upstream/main
 
 function found(location: string): Response {
   return new Response(null, { status: 302, headers: { ...COMMON, Location: location, 'Cache-Control': 'no-store' } });
@@ -54,7 +67,17 @@ async function get(request: Request, env: Env, ctx: Ctx, url: URL): Promise<Resp
   const via = url.searchParams.get('via');
   const build = await latestBuild(env, ctx);
   const route = build && url.searchParams.get('v') === build.version ? routesFor(env, build, globalUrl(env, build)).find((r) => r.id === via) : undefined;
+<<<<<<< HEAD
   if (!build || !route) return found(via && /^(cn|global|github)$/.test(via) ? `/download?via=${via}` : '/download');
+=======
+  if (!build || !route) {
+    const back = new URLSearchParams();
+    if (via && /^(cn|global|github)$/.test(via)) back.set('via', via);
+    const lang = asLang(url.searchParams.get('lang'));
+    if (lang) back.set('lang', lang);
+    return found(`/download${back.size ? `?${back}` : ''}`);
+  }
+>>>>>>> upstream/main
   // HEAD (publish-release.sh checking the links) and floods aren't counted;
   // the redirect happens either way.
   if (request.method === 'GET' && (await burstAllowed(env.READ_LIMIT, `dlc:${clientKey(request)}`))) {
@@ -72,12 +95,24 @@ export async function download(request: Request, env: Env, ctx: Ctx): Promise<Re
     const inApp = inAppBrowser(request);
     const build = inApp ? null : await latestBuild(env, ctx);
     let card = null;
+<<<<<<< HEAD
     if (build) {
       // The buttons go through /download/get, which counts and redirects.
       const routes = routesFor(env, build, globalUrl(env, build)).map((r) => ({ id: r.id, url: getUrl(r, build.version) }));
       card = { build, routes, selected: pickRoute(routes, countryOf(request), url.searchParams.get('via')) };
     }
     return pageResponse(request, publicPage(pickLang(request), inApp, card));
+=======
+    let explicitRoute: RouteId | undefined;
+    if (build) {
+      // The buttons go through /download/get, which counts and redirects.
+      const lang = asLang(url.searchParams.get('lang'));
+      const routes = routesFor(env, build, globalUrl(env, build)).map((r) => ({ id: r.id, url: getUrl(r, build.version, lang) }));
+      card = { build, routes, selected: pickRoute(routes, countryOf(request), url.searchParams.get('via')) };
+      if (card.selected === url.searchParams.get('via')) explicitRoute = card.selected;
+    }
+    return pageResponse(request, publicPage(pickLang(request), inApp, card, explicitRoute));
+>>>>>>> upstream/main
   }
   if (path === '/download/get') return get(request, env, ctx, url);
   if (path === '/download/') {

@@ -15,7 +15,11 @@
 
 import 'package:dsh_client/dsh_client.dart';
 
+<<<<<<< HEAD
 import '../ui/chat/media/generate_header.dart';
+=======
+import '../media/generate_header.dart';
+>>>>>>> upstream/main
 
 /// The metadata key the catalogue sits under.
 const mediaCatalogMetaKey = 'dsh-go/media/catalog';
@@ -499,6 +503,7 @@ const fallbackMediaPresets = <MediaPreset>[
     kind: GenerateKind.image,
     keyGroup: 'gemini',
   ),
+<<<<<<< HEAD
   // ─── New providers added ──────────────────────────────────────────────────
   // Agnes AI
   MediaPreset(
@@ -1749,6 +1754,8 @@ const fallbackMediaPresets = <MediaPreset>[
     kind: GenerateKind.image,
     keyGroup: 'you',
   ),
+=======
+>>>>>>> upstream/main
 ];
 
 final _presetId = RegExp(r'^[a-z][a-z0-9-]{0,31}$');

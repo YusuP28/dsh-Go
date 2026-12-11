@@ -66,6 +66,15 @@ Future<void> _openSettings(WidgetTester tester) async {
   Navigator.of(tester.element(find.byType(ChatScreen)))
       .push(MaterialPageRoute<void>(builder: (_) => const InterfacePage()));
   await pumpFrames(tester);
+<<<<<<< HEAD
+=======
+  // Under 精简模式 at the top: below what the list has built yet.
+  final page = find.descendant(
+    of: find.byType(InterfacePage),
+    matching: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down),
+  );
+  await tester.scrollUntilVisible(_switch(), 200, scrollable: page.first);
+>>>>>>> upstream/main
   await tester.ensureVisible(_switch());
 }
 

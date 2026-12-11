@@ -583,6 +583,32 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     return rows.isEmpty ? null : _rawEraseResult(_agentResult(rows.single, replayed: true));
   }
 
+<<<<<<< HEAD
+=======
+  // A later pin or grouped revision may advance a stored edge. Preserve
+  // the reference grants actually used when this particular write succeeded.
+  String? _organizeReferenceRevisions(Row turn, MemoryRow input) {
+    final ids = <String>{};
+    void collect(Object? value) {
+      if (value is Map) {
+        final references = value['references'];
+        if (references is List) ids.addAll(references.whereType<String>());
+        for (final child in value.values) {
+          if (child is List || child is Map) collect(child);
+        }
+      } else if (value is List) {
+        for (final child in value) {
+          if (child is Map || child is List) collect(child);
+        }
+      }
+    }
+    collect(input);
+    if (ids.isEmpty) return null;
+    final granted = _agentRevisions(turn['shown_cards'] as String);
+    return _canonicalJson({for (final id in ids) id: granted[id]});
+  }
+
+>>>>>>> upstream/main
   /// This transaction is the shared path for chat and the memory keeper.
   /// The model decides meaning; this layer validates identities and write bounds.
   CompanionAgentMemoryResult applyAgentMemoryTool({
@@ -594,13 +620,55 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
   }) {
     _PendingRawErase? candidate;
     String? runtimeState;
+<<<<<<< HEAD
     final result = _transaction(() {
       final turn = _agentTurn(turnId);
+=======
+    final organizeWrite = toolName != 'recall' && toolName != 'related' && _pendingOrganizeWrite(turnId, callId);
+    Row? extraction;
+    var ownerChanged = false;
+    CompanionAgentMemoryResult apply() {
+      final turn = _agentTurn(turnId);
+      if (turn['origin_kind'] == 'extract') extraction = turn;
+>>>>>>> upstream/main
       if (toolName == 'forget' && input['deleteChat'] == true) {
         runtimeState = turn['origin_kind'] == 'chat' ? 'unavailable' : 'maintenance';
       }
       final (call, repeated) = _agentCall(turn, callId, toolName, input);
+<<<<<<< HEAD
       if (repeated) {
+=======
+      final references = turn['origin_kind'] == 'organize' ? _organizeReferenceRevisions(turn, input) : null;
+      final revisiting = turn['origin_kind'] == 'organize' && turn['closed'] == 0 && _repairingOrganizeTurn == turnId &&
+          turn['control_revision'] == archive['control_revision'] && _agentParentCurrent(_agentClaim(turn['claim_id'] as String));
+      final retrying = call['code'] == 'storage_full' || call['code'] == 'storage_full_retry';
+      if (revisiting && (!repeated || retrying) && organizeWrite) {
+        final creating = input['card'] == null && const {'remember', 'person', 'diary', 'impression'}.contains(toolName);
+        // Without a per-call snapshot, revision one proves that the parent
+        // has never changed. The claim's card grants advance over time.
+        final applied = _db.select('''
+          SELECT c.* FROM memory_agent_calls c
+          LEFT JOIN memory_agent_organize_references g ON g.turn_id=c.turn_id AND g.call_id=c.call_id
+          WHERE c.turn_id=?1 AND c.tool_name=?2 AND c.input_sha256=?3 AND c.state='applied'
+            AND (c.changed_cards!='[]' OR c.before_control_revision!=c.after_control_revision OR c.tool_name='relationship')
+            AND (?4 IS NULL OR ((g.revisions=?4 OR (g.call_id IS NULL AND NOT EXISTS(
+              SELECT 1 FROM json_each(?4) old WHERE old.value IS NOT 1)))
+              AND NOT EXISTS(SELECT 1 FROM json_each(?4) proof LEFT JOIN memory_cards m ON m.id=proof.key
+                WHERE proof.value IS NULL OR m.row_rev IS NOT proof.value)))
+            AND (?5 OR $_unreplacedAgentCall)
+          ORDER BY c.item_no DESC LIMIT 1
+        ''', [turnId, toolName, call['input_sha256'], references, creating ? 1 : 0, turn['control_revision']]);
+        if (applied.isNotEmpty) {
+          final prior = applied.single;
+          final control = archive['control_revision'] as int;
+          _finishAgentCall(turnId, callId, state: 'applied', before: control, after: control,
+              targetId: prior['target_id'] as String?, code: prior['code'] as String?);
+          _finishFullOrganizeWrite(turnId, toolName, call['input_sha256'] as String);
+          return _agentResult(_agentStoredCall(turnId, callId), replayed: true);
+        }
+      }
+      if (repeated && !retrying) {
+>>>>>>> upstream/main
         MemorySelection? selection;
         MemoryRow? control;
         List<MemoryRow>? related;
@@ -644,7 +712,11 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         final ({Set<String> changed, String? target}) effect;
         switch (toolName) {
           case 'remember':
+<<<<<<< HEAD
             effect = _agentRemember(turn, input, inputDigest: call['input_sha256'] as String);
+=======
+            effect = _agentRemember(turn, call, input);
+>>>>>>> upstream/main
           case 'forget':
             if (input.containsKey('rawEraseRetry')) {
               retry = _prepareRawRetry(turn, input);
@@ -658,6 +730,7 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
               if (runtimeState == 'unavailable' && rawPlan == null) runtimeState = 'no_originals';
             }
           case 'revise':
+<<<<<<< HEAD
             final result = _agentControlGroup(turn, input, forgetting: false);
             effect = (changed: result.changed, target: result.target);
             forgotten = result.forgotten;
@@ -667,6 +740,17 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
             effect = _agentRemember(turn, {...input, 'collection': 'diary'});
           case 'impression':
             effect = _agentRemember(turn, {...input, 'collection': 'impression'});
+=======
+            final result = _agentControlGroup(turn, input, forgetting: false, call: call);
+            effect = (changed: result.changed, target: result.target);
+            forgotten = result.forgotten;
+          case 'person':
+            effect = _agentRemember(turn, call, {...input, 'collection': 'person'});
+          case 'diary':
+            effect = _agentRemember(turn, call, {...input, 'collection': 'diary'});
+          case 'impression':
+            effect = _agentRemember(turn, call, {...input, 'collection': 'impression'});
+>>>>>>> upstream/main
           case 'merge':
             effect = _agentMerge(turn, input);
           case 'related':
@@ -676,7 +760,11 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
           case 'relationship':
             effect = _agentRelationship(turn, input);
           case 'quiet':
+<<<<<<< HEAD
             effect = _agentQuiet(turn, input);
+=======
+            effect = _agentQuiet(turn, call, input);
+>>>>>>> upstream/main
           case 'cancel' || 'postpone':
             final card = _agentCard(turn, _agentText(input, 'card'));
             final id = card['id']! as String;
@@ -722,6 +810,20 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
           'UPDATE memory_agent_turns SET control_revision=?,memory_revision=?,shown_cards=?,changed_cards=? WHERE id=?',
           [after, archive['memory_revision'], _canonicalJson(shown), jsonEncode(changed.toList()..sort()), turnId],
         );
+<<<<<<< HEAD
+=======
+        if (turn['origin_kind'] == 'extract' && effect.changed.isNotEmpty &&
+            (input.containsKey('references') || input['changes'] is List)) {
+          final claim = _agentClaim(turn['claim_id'] as String);
+          final proofs = _fullWriteProofs(toolName, input, _agentRevisions(claim['source_revisions'] as String).keys.toSet());
+          if (proofs != null && proofs.references.isNotEmpty) {
+            // A grouped revision can write the parent its child now references.
+            _db.execute('INSERT INTO memory_agent_extraction_references(turn_id,call_id,revisions) VALUES(?,?,?)', [
+              turnId, callId, _canonicalJson({for (final id in proofs.references) if (shown.containsKey(id)) id: shown[id]}),
+            ]);
+          }
+        }
+>>>>>>> upstream/main
         _finishAgentCall(
           turnId,
           callId,
@@ -732,7 +834,22 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
           targetId: effect.target,
           code: forgotten ? 'forgotten' : null,
         );
+<<<<<<< HEAD
       } on _AgentMemoryRejected catch (error) {
+=======
+        if (references != null && effect.changed.isNotEmpty) {
+          _db.execute('INSERT INTO memory_agent_organize_references(turn_id,call_id,revisions) VALUES(?,?,?)',
+              [turnId, callId, references]);
+        }
+        if (revisiting) {
+          _finishFullOrganizeWrite(turnId, toolName, call['input_sha256'] as String);
+        }
+      } on _AgentMemoryRejected catch (error) {
+        if (error.code == 'card_not_in_turn' && turn['origin_kind'] == 'extract' &&
+            (toolName == 'revise' || toolName == 'quiet' || input['card'] != null)) {
+          _repeatedExtractionWrite(turn, call, input, onOwnerChanged: () => ownerChanged = true);
+        }
+>>>>>>> upstream/main
         _finishAgentCall(turnId, callId, state: 'ignored', before: before, after: before, code: error.code);
       }
       if (rawPlan != null && _agentStoredCall(turnId, callId)['state'] == 'applied') {
@@ -757,7 +874,43 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         recalledControl: recalledControl,
         relatedCards: relatedCards,
       );
+<<<<<<< HEAD
     });
+=======
+    }
+    final CompanionAgentMemoryResult result;
+    (String, String)? repaired;
+    try {
+      result = _transaction(() {
+        final result = apply();
+        if (organizeWrite && result.applied && _repairingOrganizeTurn == turnId && _unrecordedOrganizeWrites.isNotEmpty) {
+          final key = (toolName, _agentStoredCall(turnId, callId)['input_sha256'] as String);
+          if (_unrecordedOrganizeWrites.contains(key)) {
+            repaired = key;
+            if (_unrecordedOrganizeWrites.length == 1) {
+              _db.execute("UPDATE memory_organize_write_outcomes SET phase='redo' WHERE turn_id=? AND phase='full'", [turnId]);
+            }
+          }
+        }
+        return result;
+      });
+    } catch (error) {
+      if (organizeWrite && error is SqliteException && error.resultCode == SqlError.SQLITE_FULL) {
+        _recordFullOrganizeWrite(turnId, callId, toolName, input);
+      }
+      final turn = extraction;
+      if (turn != null && error is SqliteException && error.resultCode == SqlError.SQLITE_FULL && toolName != 'recall' && toolName != 'related') {
+        final digest = sha256.convert(utf8.encode(_canonicalJson(input))).toString();
+        final calls = _fullExtractionWrites.putIfAbsent(turnId, () => {});
+        calls.putIfAbsent((toolName, digest), () => {}).add(_extractionWritePosition(turn, toolName, input));
+      }
+      rethrow;
+    }
+    if ((ownerChanged || result.code == 'owner_changed') && extraction != null) {
+      _overriddenExtractionWrites.putIfAbsent(turnId, () => {}).add((toolName, _canonicalJson(input)));
+    }
+    if (repaired != null) _unrecordedOrganizeWrites.remove(repaired);
+>>>>>>> upstream/main
     // A read-only rejection or rollback never replaces another valid pending.
     // Only a committed ordinary forget or fresh retry publishes a new confirmation.
     if (candidate != null) _pendingRawErase = candidate;
@@ -969,7 +1122,11 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     }
   }
 
+<<<<<<< HEAD
   ({Set<String> changed, String? target}) _agentRemember(Row turn, MemoryRow input, {String? inputDigest}) {
+=======
+  ({Set<String> changed, String? target}) _agentRemember(Row turn, Row call, MemoryRow input) {
+>>>>>>> upstream/main
     final collection = input['collection'] ?? 'about_you';
     if (collection is! String ||
         !const ['about_you', 'person', 'our_story', 'diary', 'impression'].contains(collection)) {
@@ -1010,13 +1167,23 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
           ).where((source) => raw.contains(source['id'])),
         );
       }
+<<<<<<< HEAD
       final result = _agentControlGroup(turn, input, forgetting: false);
+=======
+      final result = _agentControlGroup(turn, input, forgetting: false, call: call);
+>>>>>>> upstream/main
       return (changed: result.changed, target: result.target);
     }
     final id = _createId();
     final write = _agentPrepareEntry(turn, id, null, {...input, 'collection': collection}, const {}, const {});
+<<<<<<< HEAD
     if (turn['origin_kind'] == 'extract' && inputDigest != null &&
         (_appliedScreenExtraction(turn, write, input, inputDigest) || _appliedOrdinaryExtraction(turn, write, input))) {
+=======
+    if ((turn['origin_kind'] == 'extract' && call['tool_name'] == 'remember' &&
+            (_appliedScreenExtraction(turn, write, input, call['input_sha256'] as String) ||
+                _appliedOrdinaryExtraction(turn, write, input))) || _repeatedExtractionWrite(turn, call, input)) {
+>>>>>>> upstream/main
       // The original receipt committed with the card. Do not grant an old
       // target or mark the source done: the turn may still discover other facts.
       return (changed: <String>{}, target: null);
@@ -1029,6 +1196,34 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     return (changed: {id}, target: id);
   }
 
+<<<<<<< HEAD
+=======
+  bool _repeatedExtractionWrite(Row turn, Row call, MemoryRow input, {void Function()? onOwnerChanged}) {
+    if (turn['origin_kind'] != 'extract') return false;
+    final claim = _agentClaim(turn['claim_id'] as String);
+    final events = _agentRevisions(claim['event_sequences'] as String);
+    final tool = call['tool_name'] as String;
+    final revisions = _agentRevisions(claim['source_revisions'] as String);
+    final proofs = _fullWriteProofs(tool, input, revisions.keys.toSet());
+    if (proofs == null) return false;
+    final allQueued = proofs.sources.isNotEmpty && proofs.sources.every(events.containsKey);
+    final owners = allQueued
+        ? proofs.sources
+        : _fullWriteOwners(claim, proofs.sources, events, _agentMaintenanceSources(claim, turn['character_id'] as String?));
+    // Most new user messages have no earlier extraction to look up.
+    if (allQueued && proofs.references.isEmpty && _db.select('''
+      SELECT 1 FROM json_each(?) event JOIN memory_events e ON e.seq=event.value
+      WHERE e.applied_extraction_turn IS NOT NULL LIMIT 1
+    ''', [jsonEncode([for (final id in owners) events[id]])]).isEmpty) {
+      return false;
+    }
+    return _priorExtractionCall(turn, tool, call['input_sha256'] as String, revisions, proofs, events, owners,
+        sameTurn: _fullExtractionWrites.containsKey(turn['id']), editsCard: tool == 'revise' || tool == 'quiet' || input['card'] != null,
+        at: _extractionWritePosition(turn, tool, input), expectedMode: input['mode'],
+        onOwnerChanged: onOwnerChanged ?? () => throw const _AgentMemoryRejected('owner_changed'));
+  }
+
+>>>>>>> upstream/main
   bool _appliedScreenExtraction(Row turn, _AgentEntryWrite write, MemoryRow input, String inputDigest) {
     if (write.collection != 'our_story' || write.references.isNotEmpty ||
         !write.proofSources.any(isCompanionScreenMemorySource)) {
@@ -1041,6 +1236,7 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
       (null, [final String id]) => {...input, 'source': id}..remove('sources'),
       _ => null,
     };
+<<<<<<< HEAD
     String digest(MemoryRow value) => sha256.convert(utf8.encode(_canonicalJson(value))).toString();
     final digests = {inputDigest, if (alternate != null) digest(alternate)};
     if (!input.containsKey('kind') || input['kind'] == 'fact') {
@@ -1054,6 +1250,27 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         digests.add(digest(other));
       }
     }
+=======
+    final digests = {inputDigest};
+    void includeSpelling(MemoryRow spelling) {
+      for (final candidate in [
+        spelling,
+        if (!spelling.containsKey('kind')) {...spelling, 'kind': 'fact'}
+        else if (spelling['kind'] == 'fact') Map.of(spelling)..remove('kind'),
+      ]) {
+        void include(MemoryRow value) => digests.add(sha256.convert(utf8.encode(_canonicalJson(value))).toString());
+        include(candidate);
+        // An omitted reference list and an empty one both create this source-only story.
+        if (!candidate.containsKey('references')) {
+          include({...candidate, 'references': <String>[]});
+        } else if (candidate['references'] case []) {
+          include(Map.of(candidate)..remove('references'));
+        }
+      }
+    }
+    includeSpelling(input);
+    if (alternate != null) includeSpelling(alternate);
+>>>>>>> upstream/main
     final claim = _agentClaim(turn['claim_id'] as String);
     final sources = {for (final row in write.proofSources) row['id'] as String: row['source_rev'] as int};
     // Creating a proof group keeps each source once. For a pair, both possible
@@ -1065,6 +1282,7 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         if (listed.length > 2) pair,
         if (!input.containsKey('event_time')) [pair.last, pair.first],
       ]) {
+<<<<<<< HEAD
         final spelling = {...input, 'sources': order};
         for (final candidate in [
           spelling,
@@ -1073,6 +1291,9 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         ]) {
           digests.add(sha256.convert(utf8.encode(_canonicalJson(candidate))).toString());
         }
+=======
+        includeSpelling({...input, 'sources': order});
+>>>>>>> upstream/main
       }
     }
     // A new extraction can legitimately receive an old, already completed
@@ -1186,6 +1407,10 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     Row turn,
     MemoryRow input, {
     required bool forgetting,
+<<<<<<< HEAD
+=======
+    Row? call,
+>>>>>>> upstream/main
   }) {
     if (forgetting && input['deleteChat'] != null && input['deleteChat'] is! bool) {
       throw const _AgentMemoryRejected('invalid_delete_chat');
@@ -1197,6 +1422,12 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         ? _agentPlanControlGroup(turn, input, forgetting: forgetting, deleteChat: true)
         : null;
     final ordinary = _agentPlanControlGroup(turn, input, forgetting: forgetting, deleteChat: false);
+<<<<<<< HEAD
+=======
+    if (call != null && _repeatedExtractionWrite(turn, call, input)) {
+      return (changed: <String>{}, target: null, forgotten: false, raw: null);
+    }
+>>>>>>> upstream/main
     final pending = raw == null || raw.rawMessages.isEmpty ? null : _RawErasePlan(raw, ordinary);
     if (ordinary.deleted.isNotEmpty) {
       if (turn['origin_kind'] == 'extract') {
@@ -1511,7 +1742,11 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         'stale': stale,
         'required_effect': requiredEffects.contains(id),
         if (stale) 'reason': 'reference_changed',
+<<<<<<< HEAD
         if (card['collection'] == 'recent') 'source': _noticeSource(id),
+=======
+        if (card['source'] != null) 'source': card['source'],
+>>>>>>> upstream/main
         if (!stale) ...{
           'text': card['text'],
           'keywords': card['keywords'],
@@ -2241,13 +2476,21 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     return (changed: <String>{}, target: ticket?['id'] as String? ?? source?['id'] as String?);
   }
 
+<<<<<<< HEAD
   ({Set<String> changed, String? target}) _agentQuiet(Row turn, MemoryRow input) {
+=======
+  ({Set<String> changed, String? target}) _agentQuiet(Row turn, Row call, MemoryRow input) {
+>>>>>>> upstream/main
     if (input.containsKey('card') == input.containsKey('topic')) {
       throw const _AgentMemoryRejected('invalid_quiet_target');
     }
     if (input.containsKey('topic')) {
       final topic = _agentText(input, 'topic');
       if (input['mode'] != 'normal') throw const _AgentMemoryRejected('invalid_mode');
+<<<<<<< HEAD
+=======
+      if (_repeatedExtractionWrite(turn, call, input)) return (changed: <String>{}, target: topic);
+>>>>>>> upstream/main
       final reads = _db.select(
         '''
         SELECT 1 FROM memory_agent_calls WHERE turn_id=? AND tool_name='recall'
@@ -2273,6 +2516,10 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     if (mode != 'less' && mode != 'never' && mode != 'normal') throw const _AgentMemoryRejected('invalid_mode');
     final cards = _db.select('SELECT id FROM memory_cards WHERE topic_id=?', [topic]);
     if (cards.isEmpty) throw const _AgentMemoryRejected('topic_not_in_turn');
+<<<<<<< HEAD
+=======
+    if (_repeatedExtractionWrite(turn, call, input)) return (changed: <String>{}, target: topic);
+>>>>>>> upstream/main
     final ids = cards.map((row) => row['id']! as String).toSet();
     _agentBudget(turn, ids);
     if (mode == 'never') _skipRemovedFactSources(ids, ids);
@@ -2316,6 +2563,7 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     final topic = _db.select('SELECT mode FROM memory_topics WHERE id=?', [card['topic_id']]).single;
     if (topic['mode'] != 'normal') throw const _AgentMemoryRejected('topic_quiet');
     if (turn['origin_kind'] == 'extract') {
+<<<<<<< HEAD
       // An interrupted extraction can request the same appointment with a new call ID.
       final shown = _db.select('''
         SELECT f.id FROM memory_followups f
@@ -2327,6 +2575,10 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
         ORDER BY f.presented_at_ms,f.id LIMIT 1
       ''', [turn['archive_id'], turn['character_id'], turn['id'], source['id'], source['source_rev'], id, when]);
       if (shown.isNotEmpty) return (changed: <String>{}, target: shown.single['id'] as String);
+=======
+      final existing = _appliedExtractionInvitation(turn, source, id, when);
+      if (existing != null) return (changed: <String>{}, target: existing);
+>>>>>>> upstream/main
     }
     _db.execute('UPDATE memory_cards SET followup=NULL,plan_state=NULL,row_rev=row_rev+1,updated_at_ms=? WHERE id=?', [
       at,
@@ -2361,6 +2613,30 @@ extension CompanionAgentMemoryStore on CompanionMemoryStore {
     return (changed: {id}, target: opportunity);
   }
 
+<<<<<<< HEAD
+=======
+  // The source revision, card and opening time identify the original invitation,
+  // including older receipts that did not mark the source's extraction event.
+  String? _appliedExtractionInvitation(Row turn, MemoryRow source, String card, int when) {
+    final rows = _db.select('''
+      SELECT f.*,EXISTS (SELECT 1 FROM memory_initiative_spends spend
+        WHERE spend.opportunity_id=f.id AND spend.state IN ('reserved','shown','unknown')) AS possible_delivery
+      FROM memory_followups f
+      JOIN memory_agent_calls c ON c.target_id=f.id AND c.tool_name='ask_later' AND c.state='applied'
+      JOIN memory_agent_turns t ON t.id=c.turn_id AND t.origin_kind='extract' AND t.archive_id=? AND t.character_id IS ?
+      WHERE f.agent_origin=1 AND f.message_id=? AND f.source_rev=? AND f.card_id=? AND f.opens_at_ms=?
+      ORDER BY f.presented_at_ms IS NULL,f.presented_at_ms,f.id
+    ''', [turn['archive_id'], turn['character_id'], source['id'], source['source_rev'], card, when]);
+    for (final row in rows) {
+      if (row['presented_at_ms'] != null || row['possible_delivery'] == 1 || row['state'] == 'maybe_shown' ||
+          row['reason'] == 'presentation_unknown' || isFollowupCurrent(row, nowMs: math.max(when, _checkedNow()))) {
+        return row['id'] as String;
+      }
+    }
+    return null;
+  }
+
+>>>>>>> upstream/main
   void _closeAgentFollowups(String cardId, String reason) => _db.execute(
     "UPDATE memory_followups SET state='closed',reason=?,row_rev=row_rev+1,local_line=NULL "
     "WHERE card_id=? AND agent_origin=1 AND state IN ('pending','reserved','asked')",

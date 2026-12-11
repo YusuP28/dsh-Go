@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // The measurements, colors and small motions the dsh-ui components share
 // (docs/design/page-design.md §4–§5).
+=======
+// Shared measurements, colors and small motions for dsh-ui components.
+>>>>>>> upstream/main
 
 import 'package:flutter/material.dart';
 

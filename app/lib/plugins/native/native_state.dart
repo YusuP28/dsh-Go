@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 // The active host's native plugin contributions (docs/design/native-plugins.md
 // §3.6): read once the host is connected, read again when a plugin is turned on
 // or off (the bridge's revisions key a cache, so an unchanged answer changes
+=======
+// The active host's native plugin contributions: read once the host is
+// connected, read again when a plugin is turned on or off (the bridge's revisions key a cache, so an unchanged answer changes
+>>>>>>> upstream/main
 // nothing on screen), and one multiplexed stream that sleeps 60 s after the app
 // leaves the foreground. Also what the person decided: surfaces switched off
 // per plugin, and the one-time 「要读取剪贴板」 notice. Nothing here runs until a
@@ -52,11 +57,15 @@ final nativeLocaleProvider = Provider<String>((ref) {
     ref.onDispose(() => binding.removeObserver(observer));
   }
   final locale = AppLocale.resolve(chosen, binding.platformDispatcher.locales);
+<<<<<<< HEAD
   return switch (locale.languageCode) {
     'en' => 'en',
     'id' => 'id',
     _ => 'zh-CN',
   };
+=======
+  return locale.languageCode == 'en' ? 'en' : 'zh-CN';
+>>>>>>> upstream/main
 });
 
 class _SystemLocales with WidgetsBindingObserver {

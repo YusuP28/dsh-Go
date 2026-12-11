@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // 资源库 › 正则 › 试一下 (docs/design/roleplay-ui §9): one rule tried on a
 // piece of text, its result shown before and after. It runs through the
+=======
+// 资源库 › 正则 › 试一下 (docs/design/roleplay.md): one rule tried on a piece of text, its result shown before and after. It runs through the
+>>>>>>> upstream/main
 // engine's protected display path (its own worker, with the engine's time
 // and size limits), so a pattern that never ends cannot hang the page.
 
@@ -89,9 +93,14 @@ class _TavernRegexTestPageState extends State<TavernRegexTestPage> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
+<<<<<<< HEAD
     final raw = widget.script.raw;
     final find = '${raw['findRegex'] ?? ''}';
     final replace = '${raw['replaceString'] ?? ''}';
+=======
+    final find = widget.script.patternText;
+    final replace = widget.script.replacementText;
+>>>>>>> upstream/main
     final code = theme.textTheme.bodyMedium?.copyWith(fontFamily: 'monospace', height: 1.5);
     final note = theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary, height: 1.5);
     final result = _result;

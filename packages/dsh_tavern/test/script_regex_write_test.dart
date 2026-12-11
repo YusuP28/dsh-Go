@@ -201,6 +201,10 @@ void main() {
     const currentTarget = TavernScriptRegexWriteTarget.preset(preset: TavernScriptPresetRef.current());
     final currentBefore = await h.bridge.readTavernRegexesForWrite(context.id, currentTarget);
     final beforeWorkingView = await h.bridge.snapshot(context.id);
+<<<<<<< HEAD
+=======
+    expect(currentBefore.version, scriptMap(beforeWorkingView.resourceRefs['preset'])['version']);
+>>>>>>> upstream/main
     final beforeWorkingRegex = scriptMap(beforeWorkingView.resourceRefs['regex']);
     expect(scriptMap((await h.bridge.snapshot(context.id)).resourceRefs['regex']), beforeWorkingRegex);
     await h.bridge.replaceTavernRegexes(context.id, currentTarget, [
