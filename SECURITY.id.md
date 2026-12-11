@@ -6,7 +6,7 @@ Jangan kirim detail eksploitasi, kunci API, kunci privat, data pengguna nyata, a
 
 ## Cara melapor secara privat
 
-Buka halaman [Security Advisories](https://github.com/ccch1mneyyy/dsh-go/security/advisories) milik repo:
+Buka halaman [Security Advisories](https://github.com/YusuP28/dsh-Go/security/advisories) milik repo:
 
 - Jika tersedia **Report a vulnerability**, gunakan tautan itu untuk mengirim laporan privat.
 - Jika tidak ada, buka Issue yang hanya menanyakan "bagaimana cara menghubungi maintainer secara privat" dan tunggu informasi kontak privat. Jangan jelaskan detail kerentanan, sertakan data reproduksi, atau umumkan alamat deployment yang terdampak di Issue tersebut.

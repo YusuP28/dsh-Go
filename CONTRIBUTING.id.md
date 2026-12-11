@@ -7,7 +7,7 @@
 Saat ini repo ini **tidak menerima Pull Request eksternal apa pun**, baik kode, dokumentasi, konfigurasi, maupun template.
 
 - PR eksternal ditutup otomatis oleh pemeriksaan pintu masuk, lihat `.github/workflows/pr-gate.yml`.
-- Untuk usulan fitur, ide perbaikan, atau laporan masalah, [buka Issue](https://github.com/ccch1mneyyy/dsh-Go/issues/new/choose). Jelaskan skenario penggunaan dan perilaku yang diharapkan.
+- Untuk usulan fitur, ide perbaikan, atau laporan masalah, [buka Issue](https://github.com/YusuP28/dsh-Go/issues/new/choose). Jelaskan skenario penggunaan dan perilaku yang diharapkan.
 - PR internal dari maintainer dan agen yang bekerja atas nama maintainer tidak terkena pembatasan ini.
 
 Pembatasan ini bersifat sementara. Halaman ini akan diperbarui saat PR eksternal kembali diterima.
