@@ -1765,9 +1765,6 @@
   "botsPluginCatalogFailed": "插件目录没打开",
   "botsTapRetry": "点一下重试",
   "botsFeaturedPlugins": "精选插件",
-<<<<<<< HEAD
-  "botsPluginSource": "插件信息来自 dshfind",
-=======
   "botsPluginSource": "插件信息来自 {source}",
   "@botsPluginSource": {
     "placeholders": {
@@ -1776,7 +1773,6 @@
       }
     }
   },
->>>>>>> upstream/main
   "botsPromptIdeas": "玩法",
   "botsUpdates": "更新动态",
   "botsLink": "链接",
@@ -3288,13 +3284,10 @@
   "companionLogScreenTag": "看屏",
   "companionLogExpand": "展开聊天记录",
   "companionLogCollapse": "回到小屋",
-<<<<<<< HEAD
-=======
   "companionLogHalf": "半屏看记录",
   "companionOrbFrameHint": "拖动挪她，双指缩放",
   "companionOrbFrameReset": "复位",
   "companionOrbFrameDone": "完成",
->>>>>>> upstream/main
   "companionMenuHistory": "查看聊天记录",
   "companionMenuRestart": "清空对话",
   "companionMenuRestartHint": "开始一段新对话",
@@ -3344,8 +3337,6 @@
   "companionGreetLate": "这么晚还没睡呀？",
   "companionGreetLong": "好久不见，我还以为你把我忘啦。",
   "companionGreetBack": "嗯？又回来啦。",
-<<<<<<< HEAD
-=======
   "companionGreetEasterEgg": "刚才听见你在关于页敲了十下门……找到藏起来的船票啦？",
   "companionGreetStargazer": "哇，看到你给 DSH Go 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。",
   "companionGreetWorkshopLikes": "好消息呀！你的工坊作品已经收获 {total} 个喜欢啦，大家都挺喜欢的呢。",
@@ -3386,7 +3377,6 @@
       }
     }
   },
->>>>>>> upstream/main
   "companionWake": "嗯……我没睡着，就是眯了一下。",
   "companionPat1": "嘿嘿……再摸一会儿也可以。",
   "companionPat2": "唔，好舒服。",
@@ -3474,11 +3464,7 @@
   "companionModeFull": "完整",
   "companionModeFullHint": "主机上的 DSH 引擎，带工具和手机操控",
   "companionModelTitle": "她的模型",
-<<<<<<< HEAD
-  "companionModelFullHint": "她这个会话的模型，看屏吐槽和整理记忆也跟着用",
-=======
   "companionModelFullHint": "看屏吐槽、整理记忆也用它",
->>>>>>> upstream/main
   "companionModelFlash": "DeepSeek Flash",
   "companionModelFlashHint": "快，也省",
   "companionModelPro": "DeepSeek V4 Pro",
@@ -4665,8 +4651,6 @@
   "companionBackdropImageFailed": "这张图片暂时无法读取，换一张试试",
   "companionAppearanceReset": "恢复默认",
   "companionSpeechPullHint": "下拉看对话记录",
-<<<<<<< HEAD
-=======
   "companionBindSessionTitle": "绑定已有会话",
   "companionBindSessionHint": "切回之前留在主机上的伙伴小屋对话",
   "companionBindSessionSheetHint": "显示这台主机上原有的伙伴小屋对话（含已归档）。",
@@ -4690,7 +4674,6 @@
   "companionBindSessionUnsupported": "这台主机的引擎版本太旧，先升级主机再绑定旧会话吧。",
   "companionBindSessionInUse": "这段对话正绑在另一位伙伴身上。",
   "companionBindSessionFailed": "没绑上，稍后再试一次。",
->>>>>>> upstream/main
   "automaticDiagnosticsRecover": "恢复本地记录",
   "automaticDiagnosticsRecoverHint": "仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。",
   "automaticDiagnosticsTitle": "自动故障分析",
@@ -4981,57 +4964,6 @@
   "engineProviderConfigFile": "由引擎配置文件提供，无法在这里删除",
   "engineProviderTesting": "正在测试",
   "engineProviderTestConnection": "测试连接",
-<<<<<<< HEAD
-  "engineProviderResponseTitle": "测试响应",
-  "engineProviderResponseTestHint": "向每个模型发一次很小的请求",
-  "engineProviderResponseIntro": "向每个模型发一次很小的请求。有响应的模型可以使用，没有响应的不能用。",
-  "engineProviderResponseNotice": "测试会消耗服务方的额度或余额。有响应不等于免费，请以服务方的计费为准。",
-  "engineProviderResponseStart": "测试全部模型",
-  "engineProviderResponseStop": "停止",
-  "engineProviderResponseTesting": "正在测试…",
-  "engineProviderResponseProgress": "正在测试 {done}/{total}",
-  "@engineProviderResponseProgress": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderResponseSummary": "{ok} 个有响应 · {failed} 个没有响应",
-  "@engineProviderResponseSummary": {
-    "placeholders": {
-      "ok": {
-        "type": "int"
-      },
-      "failed": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderResponseOk": "有响应",
-  "engineProviderResponseTimeout": "没有响应 · 超时",
-  "engineProviderResponseNetwork": "没有响应 · 网络失败",
-  "engineProviderResponseUnauthorized": "没有响应 · Key 被拒绝",
-  "engineProviderResponsePayment": "没有响应 · 需要付费",
-  "engineProviderResponseNotFound": "没有响应 · 找不到模型",
-  "engineProviderResponseRateLimited": "没有响应 · 触发限额",
-  "engineProviderResponseHttp": "没有响应 · HTTP {status}",
-  "@engineProviderResponseHttp": {
-    "placeholders": {
-      "status": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderResponseNoModels": "这个渠道还没有模型。",
-  "engineProviderResponseUnknownProtocol": "无法识别渠道协议。",
-  "engineProviderResponseKeyHint": "手机上没有保存 Key 时在这里填写",
-  "engineProviderResponseKeyStored": "留空则使用已保存的 Key",
-=======
->>>>>>> upstream/main
   "engineProviderKeyFirst": "先填写 API Key",
   "engineProviderNoDiscoveredModels": "服务没有列出模型，请手动添加",
   "engineProviderNeedModel": "至少添加一个模型",
@@ -5046,30 +4978,6 @@
   "engineProviderFetchingModels": "正在获取模型",
   "engineProviderFetchModels": "获取模型",
   "engineProviderAddManually": "手动添加",
-<<<<<<< HEAD
-  "engineProviderComboTitle": "模型组合",
-  "engineProviderComboDesc": "将多个模型组合为单个回退/集成/并行组",
-  "engineProviderCreateCombo": "创建组合",
-  "engineProviderComboName": "组合名称",
-  "engineProviderComboMode": "组合模式",
-  "engineProviderComboModeFallback": "回退链",
-  "engineProviderComboModeParallel": "并行（首个成功）",
-  "engineProviderComboModeEnsemble": "集成（合并回答）",
-  "engineProviderComboModels": "组合中的模型",
-  "engineProviderComboAddModel": "向组合添加模型",
-  "engineProviderComboDelete": "删除组合",
-  "engineProviderComboNameHint": "如 fallback-chain, ensemble-group",
-  "engineProviderNoCombos": "暂无组合。创建一个以组合模型。",
-  "engineProviderComboDeleteConfirm": "删除组合 \"{name}\"？",
-  "@engineProviderComboDeleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-=======
->>>>>>> upstream/main
   "engineProviderManualModel": "手动添加模型",
   "engineProviderModelId": "模型 ID",
   "engineProviderSelectModels": "选择模型",
@@ -5360,24 +5268,6 @@
       }
     }
   },
-<<<<<<< HEAD
-  "engineProviderTestAndAddWorking": "自动测试并添加可用",
-  "engineProviderTestingModels": "正在测试模型…",
-  "engineProviderTestComplete": "测试完成：{added} 个已添加，{failed} 个失败",
-  "@engineProviderTestComplete": {
-    "placeholders": {
-      "added": {
-        "type": "String"
-      },
-      "failed": {
-        "type": "String"
-      }
-    }
-  },
-  "engineProviderNoWorkingModels": "未找到可用模型",
-  "engineProviderAddModels": "添加 {count} 个模型",
-  "@engineProviderAddModels": {
-=======
   "engineProviderAddModels": "添加 {count} 个模型",
   "@engineProviderAddModels": {
     "placeholders": {
@@ -5388,7 +5278,6 @@
   },
   "engineProviderModels": "{count} 个模型",
   "@engineProviderModels": {
->>>>>>> upstream/main
     "placeholders": {
       "count": {
         "type": "int"
@@ -5552,191 +5441,6 @@
       }
     }
   },
-<<<<<<< HEAD
-  "engineProviderPreset": "预设渠道",
-  "engineProviderPresetNone": "手动",
-  "engineProviderPresetHint": "自动填写名称和 Base URL，API Key 仍需自行填写。",
-  "engineProviderPresetSearchHint": "搜索预设…",
-  "engineProviderSaveAsPreset": "保存为预设",
-  "engineProviderDeletePreset": "删除预设",
-  "engineProviderPresetNameRequired": "请输入预设名称。",
-  "engineProviderPresetSaved": "预设 '{name}' 已保存。",
-  "@engineProviderPresetSaved": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "engineProviderDeletePresetConfirm": "删除预设 '{preset}'？",
-  "@engineProviderDeletePresetConfirm": {
-    "placeholders": {
-      "preset": {
-        "type": "String"
-      }
-    }
-  },
-  "engineProviderPresetDeleted": "预设已删除。",
-  "engineComboTitle": "组合模型",
-  "engineComboDescription": "组合模型是一个虚拟模型，按顺序尝试多个模型。若首个遇到限额或错误，自动切换到下一个。",
-  "engineComboCreate": "新建组合",
-  "engineComboEdit": "编辑组合",
-  "engineComboDelete": "删除组合",
-  "engineComboName": "组合名称",
-  "engineComboNameHint": "如 coding-combo",
-  "engineComboMembers": "成员（按优先级）",
-  "engineComboAddMember": "添加成员",
-  "engineComboMemberPreset": "预设",
-  "engineComboMemberEnabled": "启用",
-  "engineComboCooldown": "冷却时间（秒）",
-  "engineComboCooldownHint": "失败后跳过该成员的时长",
-  "engineComboNoMembers": "暂无成员，请至少添加一个模型。",
-  "engineComboDeleteConfirm": "删除此组合？使用它的会话需要另选模型。",
-  "engineComboEmpty": "暂无组合，新建一个以开始使用。",
-  "engineComboResolvedAs": "解析为 {preset}",
-  "engineComboMemberHealthy": "正常",
-  "engineComboMemberCooldown": "冷却中（{seconds}s）",
-  "@engineComboMemberCooldown": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboMemberDisabled": "已禁用",
-  "engineComboMemberError": "错误：{error}",
-  "@engineComboMemberError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboFallbackNotice": "已回退到 {preset}，因 {previous} 失败",
-  "engineComboAllFailed": "所有成员均失败。最后错误：{error}",
-  "engineComboManage": "管理组合",
-  "engineComboNotFound": "未找到组合",
-  "engineComboGone": "此组合已不存在",
-  "engineProviderNoModelsForCombo": "暂无来自渠道的模型。请先添加渠道并获取模型。",
-  "engineProviderComboCreate": "新建组合",
-  "engineProviderComboUpdate": "编辑组合",
-  "engineComboReadFailed": "读取组合失败",
-  "engineComboWriteFailed": "保存组合失败：{error}",
-  "@engineComboWriteFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboUnsupported": "当前主机的桥接还不支持模型组合。",
-  "engineComboConflict": "其他设备先保存了。列表已刷新，请重试。",
-  "engineComboNameTaken": "已有同名组合。",
-  "engineComboNameRequired": "请输入组合名称。",
-  "engineComboCooldownValue": "{seconds} 秒冷却",
-  "@engineComboCooldownValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "engineComboSelectModel": "选择模型",
-  "engineComboMoveUp": "上移",
-  "engineComboMoveDown": "下移",
-  "engineComboStrategy": "策略",
-  "engineComboStrategyFallback": "回退链（顺序）",
-  "engineComboStrategyRoundRobin": "轮询",
-  "engineComboStrategyRandom": "随机",
-  "engineComboStrategyFastest": "最快优先",
-  "engineComboStrategyHint": "所有成员正常时的排序方式",
-  "engineComboTest": "测试组合",
-  "engineComboTesting": "测试中…",
-  "engineComboTestResults": "{name} 的测试结果",
-  "@engineComboTestResults": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboTestOk": "成功",
-  "engineComboTestFailed": "失败",
-  "engineComboTestLatency": "{ms} 毫秒",
-  "@engineComboTestLatency": {
-    "placeholders": {
-      "ms": {
-        "type": "int"
-      }
-    }
-  },
-  "engineComboTestNoResults": "无结果",
-  "engineComboTestErrorCode": "错误码：{code}",
-  "@engineComboTestErrorCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboTestErrorMessage": "{message}",
-  "@engineComboTestErrorMessage": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
-  "engineComboAddSelected": "添加选中 ({count})",
-  "@engineComboAddSelected": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "engineComboMultiSelectHint": "点击选择模型，然后点击添加",
-  "engineComboMultiSelectEmpty": "无可用模型",
-  "engineProviderModels": "{count, plural, =1{1 个模型} other{{count} 个模型}}",
-  "@engineProviderModels": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderAutoTestAndAdd": "测试并添加可用模型",
-  "engineProviderAutoTestAndAddHint": "向每个发现的模型发送微小请求，仅保留有响应的模型",
-  "engineProviderAutoTestProgress": "正在测试 {done}/{total}…",
-  "@engineProviderAutoTestProgress": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderAutoTestDone": "已添加 {added} 个响应 ({free} 个免费)，{failed} 个失败",
-  "@engineProviderAutoTestDone": {
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "failed": {
-        "type": "int"
-      },
-      "free": {
-        "type": "int"
-      }
-    }
-  },
-  "engineProviderAutoTestNoWorking": "没有模型响应。请检查 API Key 和基础 URL。",
-  "engineProviderAutoTestRunning": "正在测试中…",
-  "engineProviderAutoTestConfirm": "这会向每个模型发送真实请求并可能消耗额度。是否继续？",
-=======
->>>>>>> upstream/main
   "featuresCordisSubtitle": "动态插件 · 引擎重启后清空",
   "featuresCordisUnavailable": "这个连接看不到 Cordis",
   "featuresCordisRemoteUnavailable": "经 DSH Remote 中转时不可用",
@@ -6680,29 +6384,6 @@
     }
   },
   "fileUploadFailed": "没能传到电脑",
-<<<<<<< HEAD
-  "githubTitle": "GitHub",
-  "githubAccount": "GitHub 账号",
-  "githubAccountSection": "账号",
-  "githubSignIn": "登录",
-  "githubSignOut": "退出登录",
-  "githubSignInHint": "登录后可读取私有仓库的 PR，并允许本地 agent 使用这个账号。",
-  "githubSignInTitle": "使用 GitHub 登录",
-  "githubSignInLead": "登录后，本地 agent 可以 clone 和 push 私有仓库。GitHub 的 repo 权限包含写入；令牌只留在这台手机上，只发给 api.github.com 和本地引擎。可在 GitHub 的 Settings › Applications 撤销。",
-  "githubAgentSection": "Agent 访问",
-  "githubAgentAccess": "允许本地 agent 使用此账号",
-  "githubAgentHint": "Agent 可以 clone 和 push 你有写权限的仓库，并使用 gh。令牌保存在这台手机上。",
-  "githubAgentSignInFirst": "请先登录账号。",
-  "githubAgentFooter": "退出登录会关闭此开关并从这台手机删除令牌。要撤销 App 在 GitHub 的授权，打开 Settings › Applications。",
-  "githubEngineReady": "引擎已登录 @{login}。",
-  "githubEnginePending": "正在把账号交给引擎…",
-  "githubEngineFailed": "账号没有写进引擎。关掉再打开「Agent 访问」重试。",
-  "githubEngineCheck": "检查引擎访问",
-  "githubEngineCheckHint": "向引擎确认它当前持有的账号。",
-  "githubEngineCheckReady": "引擎里有你的账号。",
-  "githubEngineCheckMissing": "引擎里没有账号。打开「Agent 访问」写入。",
-  "githubAgentRestartHint": "Agent 会在引擎下次启动时读到这些 GitHub 说明。",
-=======
   "fileSharingTitle": "Ubuntu 目录共享",
   "fileSharingWorkspaceTitle": "开放工作区共享",
   "fileSharingWorkspaceHint": "允许外部文件管理器或其他应用读写 /root/workspace（支持引擎运行期并发访问）。",
@@ -6731,7 +6412,6 @@
   "fileSharingSaveFailed": "保存共享开关失败，请稍后重试。",
   "fileSharingErrorLocked": "根目录维护模式已开启，请先关闭维护模式再启动引擎。",
   "fileSharingErrorFailed": "操作未完成，请查看引擎状态和日志。",
->>>>>>> upstream/main
   "harmonyUnknownResults": "有工具调用中断、结果未知（可能已执行）。先处理它们，才能继续在此对话调用工具。",
   "harmonyUnknownResultsReview": "处理",
   "harmonyUnknownResultsTitle": "这些工具调用的结果未知",
@@ -6872,11 +6552,8 @@
   "hubSessionChangedFiles": "改动文件",
   "hubSessionTrajectoryHint": "每一轮的步骤和用时会排在这里",
   "hubSessionLoadEarlier": "加载更早的轮次",
-<<<<<<< HEAD
-=======
   "hubSessionShowInChat": "在对话中查看",
   "hubSessionShowSteps": "查看步骤",
->>>>>>> upstream/main
   "hubSessionError": "出错",
   "hubSessionInterrupted": "被中断",
   "hubSessionOutputLimit": "达到输出上限",
@@ -6931,10 +6608,6 @@
   "hubSettingsEngineExtensions": "引擎与扩展",
   "hubSettingsEngine": "本机引擎",
   "hubSettingsProviders": "模型",
-<<<<<<< HEAD
-  "hubSettingsModelCombos": "模型组合",
-=======
->>>>>>> upstream/main
   "hubSettingsEngineSettings": "引擎参数",
   "hubSettingsShareConfig": "分享配置",
   "hubSettingsAllFeatures": "全部功能",
@@ -6950,11 +6623,7 @@
   "hubSettingsOrApiKey": "或填写 API Key",
   "hubPluginShare": "分享插件",
   "hubPluginDetails": "插件详情",
-<<<<<<< HEAD
-  "hubPluginFeatured": "dshfind 推荐",
-=======
   "hubPluginFeatured": "编辑推荐",
->>>>>>> upstream/main
   "hubPluginWebOnly": "仅网页版",
   "hubPluginStars": "星标",
   "hubPluginSource": "来源",
@@ -7181,10 +6850,7 @@
   "hubTableTintNoneHint": "只剩网格线，最轻",
   "hubAbout": "关于 DSH Go",
   "hubAboutAuthor": "DSH Go 原作者",
-<<<<<<< HEAD
-=======
   "hubAboutWebsite": "个人网站",
->>>>>>> upstream/main
   "hubAboutBilibili": "B站主页",
   "hubAboutX": "X 主页",
   "hubAboutGithub": "GitHub 主页",
@@ -7222,8 +6888,6 @@
   "hubQuickPanelSwipeHint": "在对话里从右向左滑。代码块、表格这些能横向滚动的内容不受影响。",
   "hubQuickPanelItems": "显示的入口",
   "hubQuickPanelItemsNone": "没有选择，左滑不会打开",
-<<<<<<< HEAD
-=======
   "easterEggKnockHint": "再敲 {remaining} 下",
   "@easterEggKnockHint": {
     "placeholders": {
@@ -7418,7 +7082,6 @@
   "whaleIslandCardVerseSunsetAmber": "太阳落下去的时候，\n屋子亮了起来。",
   "whaleIslandCardVerseDeepseaCabin": "舱外是很深的海，\n舱里是很暖的灯。",
   "whaleIslandCardVerseSakuraLoft": "茶凉了一半，\n花还在落。",
->>>>>>> upstream/main
   "iosSaveToFiles": "存到「文件」",
   "iosFilesFolderHint": "文件 App 的 DSH Go 文件夹",
   "iosSavingToFiles": "正在存到「文件」…",
@@ -7717,10 +7380,6 @@
   "localeSystem": "跟随系统",
   "localeZh": "简体中文",
   "localeEn": "English",
-<<<<<<< HEAD
-  "localeId": "Indonesia",
-=======
->>>>>>> upstream/main
   "localEnvChooseTitle": "DSH 在哪里运行？",
   "localEnvChooseMessage": "之后可以在设置里更改",
   "localEnvThisPhoneDetail": "存储约 {storage} MB · 内存约 {memory} MB",
@@ -7915,8 +7574,6 @@
       }
     }
   },
-<<<<<<< HEAD
-=======
   "marketViewOfficial": "DSH Go 市场",
   "marketViewCommunity": "社区目录",
   "marketAllCategories": "全部分类",
@@ -7957,7 +7614,6 @@
   "marketReactionCute": "颜值在线",
   "marketReactionPolished": "细节精致",
   "marketReactionFun": "好玩有趣",
->>>>>>> upstream/main
   "mediaGenerateTile": "生成",
   "mediaAiGenerated": "AI 生成",
   "mediaCostEstimate": "约 {amount}",
@@ -8312,8 +7968,6 @@
   "performanceSystemMotion": "同时遵循系统的移除动画设置",
   "performanceFluid": "灵动动效",
   "performanceFluidHint": "弹性回弹、按压光晕、卡片展开成页面。几乎不增加耗电",
-<<<<<<< HEAD
-=======
   "performanceMotionDetails": "动效细节",
   "performanceMotionDetailsHint": "按需开启渐进模糊、扫光与文字出场",
   "performanceProgressiveBlur": "渐进边缘模糊",
@@ -8324,7 +7978,6 @@
   "performanceTextScrambleHint": "标题与状态切换时字符轻度解码过渡",
   "performanceDynamicToolbar": "弹出工具栏动效",
   "performanceDynamicToolbarHint": "工具栏展开与回落使用弹簧过渡",
->>>>>>> upstream/main
   "performanceFollowMode": "效果跟随性能模式",
   "performanceRemoteHint": "推荐连接电脑或服务器，减少本机负担",
   "performanceRefresh": "刷新率",
@@ -10097,21 +9750,14 @@
   "pluginsMarketLoadFailed": "插件目录没打开",
   "pluginsMarketInvalid": "目录格式有误",
   "pluginsAll": "全部",
-<<<<<<< HEAD
-  "pluginsMarketCount": "{count} 个插件 · 来自 dshfind",
-=======
   "pluginsMarketCount": "{count} 个插件 · 来自 {source}",
->>>>>>> upstream/main
   "@pluginsMarketCount": {
     "placeholders": {
       "count": {
         "type": "int"
-<<<<<<< HEAD
-=======
       },
       "source": {
         "type": "String"
->>>>>>> upstream/main
       }
     }
   },
@@ -10804,8 +10450,6 @@
   "pluginsLoadUnreported": "状态未报告",
   "pluginsLoadNoRuntimeDetail": "主机未返回运行时错误详情，请查看引擎日志。",
   "pluginsLoadRemoteLogs": "请在这台主机上查看引擎日志。",
-<<<<<<< HEAD
-=======
   "pluginsWorkshopSection": "创意工坊作品",
   "pluginsWorkshopCount": "{count} 件工坊作品",
   "@pluginsWorkshopCount": {
@@ -10825,7 +10469,6 @@
   "pluginsWorkshopKindCompanion": "伙伴",
   "pluginsWorkshopKindTheme": "主题包",
   "pluginsWorkshopInstallFailed": "没能从工坊安装",
->>>>>>> upstream/main
   "plugslotsSurfaceComposerTools": "加号面板",
   "plugslotsSurfaceSessionActions": "对话操作",
   "plugslotsSurfaceTurnNote": "回合尾注",
@@ -12654,10 +12297,6 @@
   "searchKwSystemAccess": "权限一览,授权,悬浮窗,无障碍,后台弹出界面,麦克风,文件访问,通知权限,受限制的设置,补开权限",
   "searchKwDiagnostics": "日志,排障,诊断包,问题反馈,报错",
   "searchKwModels": "模型渠道,渠道,供应商,换模型,OpenRouter,ChatGPT,Claude",
-<<<<<<< HEAD
-  "searchKwModelCombos": "模型组合,组合,回退,免费模型,限流",
-=======
->>>>>>> upstream/main
   "searchKwEngineParams": "引擎设置,高级,参数,子代理,命令执行",
   "searchKwSubagent": "子代理设置,递归,并发,子任务",
   "searchKwAgentLoop": "循环,并行,工具调用",
@@ -12666,10 +12305,6 @@
   "searchKwGeneral": "通用,网页版设置",
   "searchKwPluginInventory": "插件清单,已装插件",
   "searchKwPlugins": "扩展,市场,安装插件,插件市场",
-<<<<<<< HEAD
-  "searchKwGithub": "github,git,仓库,克隆,推送,拉取请求,pr,gh,账号",
-=======
->>>>>>> upstream/main
   "searchKwAllFeatures": "功能,目录,所有功能",
   "searchKwAccount": "账号,余额,充值,登录,退出登录,API Key,用量,DeepSeek",
   "searchKwRemote": "远程,SSH,电脑,服务器,DSH Remote,连接电脑",
@@ -12708,10 +12343,7 @@
   "searchKwBlur": "模糊,毛玻璃,玻璃",
   "searchKwAnimations": "动画,动效,减少动画",
   "searchKwFluidMotion": "灵动,弹性,回弹,光晕,丝滑",
-<<<<<<< HEAD
-=======
   "searchKwMotionDetails": "动效细节,渐进模糊,扫光,乱序,工具栏",
->>>>>>> upstream/main
   "searchKwNotifyEnabled": "通知开关,关闭通知",
   "searchKwNotifyDone": "完成提醒,回复完成",
   "searchKwNotifyFailed": "出错提醒,失败",
@@ -12730,12 +12362,9 @@
   "searchKwEngineReset": "重置,清空,恢复",
   "searchKwEngineUninstall": "卸载,删除运行环境,释放空间",
   "searchKwWorkspaceRecovery": "工作区,索引,救援,对话打不开,对话不见了,恢复对话",
-<<<<<<< HEAD
-=======
   "searchKwWorkspaceShare": "工作区共享,SAF,文件夹,MT管理器,目录共享,外部访问,workspace",
   "searchKwRootMaintenance": "根目录,维护模式,rootfs,修库,libc,SAF,抢修,锁定启动",
   "searchKwOpenDocumentsUi": "文件管理器,挂载,SAF,Material Files,MT管理器,查看目录",
->>>>>>> upstream/main
   "searchKwAddProvider": "添加模型,新渠道,自定义模型,Base URL",
   "searchKwSubagentDepth": "递归深度,层数",
   "searchKwParallelCalls": "并行,同时调用",
@@ -12774,11 +12403,8 @@
   "searchKwPluginsMarket": "插件市场,安装插件,市场,获取插件",
   "searchKwUsageStats": "统计,使用统计,匿名,隐私,数据,改进,遥测,分析",
   "searchKwQuickPanel": "左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口",
-<<<<<<< HEAD
-=======
   "searchNeedsSlimShown": "已在精简模式里收起",
   "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
->>>>>>> upstream/main
   "selfUpdateTransport": "安装路线",
   "selfUpdateSystem": "正常安装（默认）",
   "selfUpdateShizuku": "Shizuku",
@@ -13046,8 +12672,6 @@
   "shellEngineLogs": "引擎日志",
   "shellWelcomeMessage": "把 DeepSeek 智能体\n装进口袋",
   "shellGetStarted": "开始",
-<<<<<<< HEAD
-=======
   "shellOfficialChannelsTitle": "认准官方下载渠道",
   "shellOfficialChannelsMessage": "近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。",
   "shellOfficialDownloadSection": "唯一官方下载渠道",
@@ -13062,7 +12686,6 @@
     }
   },
   "shellOfficialChannelsContinue": "我已了解，继续",
->>>>>>> upstream/main
   "shellUsagePrivacyNotice": "使用与隐私说明",
   "shellUsageTermsTitle": "开源许可与使用",
   "shellUsageTermsBody": "DSH Go 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。",
@@ -13635,8 +13258,6 @@
       }
     }
   },
-<<<<<<< HEAD
-=======
   "slimTitle": "精简模式",
   "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。",
   "slimInterfaceValue": "{mode} · 精简",
@@ -13989,7 +13610,6 @@
   "porchHostCapNote": "超出的客人照样能来，这趟由对方的伙伴在她自己那边走完，不用你的额度。",
   "porchShareMemories": "串门时可以聊起你们的事",
   "porchShareMemoriesHint": "挑一件最近的小事聊，隐去私人信息",
->>>>>>> upstream/main
   "speechReadAloud": "朗读",
   "speechReadAloudStop": "停止朗读",
   "speechReadSection": "朗读",
@@ -15115,15 +14735,9 @@
   "tavernDeleteFrom": "删除这条及以后",
   "tavernPrevious": "上一个回答",
   "tavernNext": "下一个回答",
-<<<<<<< HEAD
-  "tavernErrorNoKey": "先在设置里填 DeepSeek API Key",
-  "tavernKeyMissing": "还没填 DeepSeek API Key",
-  "tavernKeyMissingAction": "去填写",
-=======
   "tavernErrorNoKey": "先在酒馆设置里配好模型：填 DeepSeek API Key，或加一个渠道",
   "tavernKeyMissing": "还没配模型：填 DeepSeek Key，或加一个渠道",
   "tavernKeyMissingAction": "去配置",
->>>>>>> upstream/main
   "tavernErrorBadKey": "API Key 不对，去设置里检查一下",
   "tavernErrorBusy": "模型现在有点忙，稍后再试",
   "tavernErrorNetwork": "连不上，检查网络后重试",
@@ -16289,11 +15903,7 @@
       }
     }
   },
-<<<<<<< HEAD
-  "tavernComposerNoKey": "填好 Key 就能开始",
-=======
   "tavernComposerNoKey": "配好模型就能开始",
->>>>>>> upstream/main
   "tavernWriteOwn": "自己写一个角色",
   "tavernWriteOwnSubtitle": "从一张空白卡开始",
   "tavernNewCharacterName": "新角色",
@@ -16993,8 +16603,6 @@
   },
   "tavernChannelDeleteMessage": "它的 Key 也会一起删掉。正在用它的话，换回 DeepSeek 官方。",
   "tavernChannelCopyFromApp": "从 App 的渠道复制",
-<<<<<<< HEAD
-=======
   "tavernSetupDeepSeek": "填 DeepSeek API Key",
   "tavernSetupChannelNote": "第三方、中转站或自己电脑上的模型",
   "tavernChannelFromApp": "酒馆改用 App 里的「{name}」",
@@ -17005,7 +16613,6 @@
       }
     }
   },
->>>>>>> upstream/main
   "tavernModelName": "模型名",
   "tavernNumberCustom": "自定义",
   "tavernNumberType": "输入数值",
@@ -19128,8 +18735,6 @@
   "viewAudioBack": "后退 15 秒",
   "viewAudioForward": "前进 15 秒",
   "viewPlaybackSpeed": "播放速度",
-<<<<<<< HEAD
-=======
   "visitCalendarTitle": "来过的日子",
   "visitStreakLabel": "连续来了",
   "visitDaysUnit": "{count, plural, other{天}}",
@@ -19176,7 +18781,6 @@
       }
     }
   },
->>>>>>> upstream/main
   "voiceSettingsTitle": "语音",
   "voiceModeAuto": "自动",
   "voiceModeSystem": "系统",
@@ -19443,9 +19047,6 @@
   "workshopKindAll": "全部",
   "workshopKindPet": "像素宠物",
   "workshopKindCompanion": "伙伴",
-<<<<<<< HEAD
-  "workshopSearchHint": "搜索名称或作者",
-=======
   "workshopKindTheme": "主题包",
   "workshopSearchHint": "搜索作品、作者或标签",
   "workshopCategoryAll": "全部分类",
@@ -19461,7 +19062,6 @@
   "workshopCategoryOriginal": "原创",
   "workshopCategoryOther": "其他",
   "workshopResetFilters": "重置筛选",
->>>>>>> upstream/main
   "workshopGet": "获取",
   "workshopRefresh": "刷新",
   "workshopByAuthor": "{author} 制作",
@@ -19475,11 +19075,7 @@
   "workshopEmptyTitle": "这里还空着",
   "workshopEmptyMessage": "暂时还没人投稿，来做第一个分享作品的人吧。",
   "workshopNoMatchTitle": "没有找到",
-<<<<<<< HEAD
-  "workshopNoMatchMessage": "换个名字或作者再试试。",
-=======
   "workshopNoMatchMessage": "换个关键词或调整筛选再试试。",
->>>>>>> upstream/main
   "workshopUnavailableTitle": "暂时打不开工坊",
   "workshopNotOpenTitle": "工坊还没有开放",
   "workshopNotOpenMessage": "这个版本还没有接入工坊服务。",
@@ -19495,10 +19091,7 @@
   "workshopStatVersion": "版本",
   "workshopStatSize": "大小",
   "workshopStatLicense": "许可",
-<<<<<<< HEAD
-=======
   "workshopStatUpdated": "更新",
->>>>>>> upstream/main
   "workshopAbout": "简介",
   "workshopNoDescription": "作者没有写简介。",
   "workshopSource": "来源",
@@ -19545,8 +19138,6 @@
   "workshopInstallDone": "装好了",
   "workshopInstallDonePet": "装好了！去「宠物」页就能换上。",
   "workshopInstallDoneCompanion": "装好了！去「伙伴小屋」就能见到她。",
-<<<<<<< HEAD
-=======
   "workshopInstallDoneTheme": "装好了！去「外观」页就能换上。",
   "workshopThemePreviewAction": "临时预览",
   "workshopThemePreviewTitle": "主题临时预览",
@@ -19560,7 +19151,6 @@
   "workshopThemePreviewStop": "结束预览",
   "workshopThemePreviewInstall": "直接安装",
   "workshopThemePreviewActiveBanner": "正在全 App 试看，关闭后自动还原",
->>>>>>> upstream/main
   "workshopInstallDoneRefreshIssue": "装好了，但列表没能刷新，重新进来就能看到。",
   "workshopInstallCancelled": "已取消，没有改动本机的内容。",
   "workshopInstallBusy": "上一个安装或卸载还没结束，等它完成再试。",
@@ -19642,20 +19232,6 @@
   "workshopSignInNetwork": "连不上 GitHub，检查网络后再试。",
   "workshopSignInUnconfigured": "这个工坊还没开通 GitHub 登录。",
   "workshopSignInAgain": "重新获取验证码",
-<<<<<<< HEAD
-  "workshopSignInManualCodeLabel": "GitHub 设备验证码",
-  "workshopSignInManualCodeHint": "粘贴你在 github.com/device 获得的验证码",
-  "workshopSignInManualSubmit": "登录",
-  "workshopSignInManualDesc": "或手动输入 GitHub 凭据：",
-  "workshopSignInManualEmailLabel": "电子邮箱",
-  "workshopSignInManualEmailHint": "您的 GitHub 邮箱",
-  "workshopSignInManualUsernameLabel": "GitHub 用户名",
-  "workshopSignInManualUsernameHint": "您的 GitHub 用户名",
-  "workshopSignInManualTokenLabel": "Personal Access Token",
-  "workshopSignInManualTokenHint": "ghp_... (classic PAT 带 repo scope)",
-  "workshopSignInManualTokenInvalid": "Token 必须以 ghp_ 开头",
-=======
->>>>>>> upstream/main
   "workshopAccountLine": "GitHub 账号 {login}",
   "@workshopAccountLine": {
     "placeholders": {
@@ -19724,10 +19300,6 @@
   "workshopInstalledRemovedRefreshIssue": "已卸载，但列表没能刷新，下拉刷新一下。",
   "workshopInstalledRemovedLocalIssue": "已卸载，但有些地方没能跟着更新，重新打开 App 就好。",
   "workshopInstalledDismissFailure": "知道了",
-<<<<<<< HEAD
-  "workshopMinePublish": "投稿",
-  "workshopMinePublishHint": "审核通过后出现在「发现」里",
-=======
   "workshopInstalledShareSetup": "分享我的桌搭",
   "workshopInstalledShareSetupHint": "把已装工坊作品与插件打包成分享码",
   "workshopMinePublish": "投稿",
@@ -19736,7 +19308,6 @@
   "workshopMineCreatorWorks": "已通过作品",
   "workshopMineCreatorDownloads": "总安装",
   "workshopMineCreatorLikes": "总获赞",
->>>>>>> upstream/main
   "workshopMineSignInTitle": "投稿记在 GitHub 账号上",
   "workshopMineSignInMessage": "登录后就能看到自己发过的作品。",
   "workshopMineConsentTitle": "还差一步确认",
@@ -19867,16 +19438,11 @@
   "workshopPublishSourceLink": "来源链接",
   "workshopPublishSourceHelper": "选填，留空就用你的 GitHub 主页；以 https:// 开头",
   "workshopPublishSectionAbout": "介绍（选填）",
-<<<<<<< HEAD
-  "workshopPublishTags": "标签",
-  "workshopPublishTagsHelper": "用逗号分开，最多 8 个",
-=======
   "workshopPublishCategory": "分类",
   "workshopPublishCategoryHelper": "选填，方便大家按分类找到你的作品",
   "workshopPublishTags": "标签",
   "workshopPublishTagsHelper": "用逗号分开，最多 8 个",
   "workshopPublishRecommendedTags": "推荐标签",
->>>>>>> upstream/main
   "workshopPublishNext": "下一步",
   "workshopPublishPreparing": "正在打包…",
   "workshopPublishBadTitle": "名称不能为空，最多 120 个字",
@@ -19886,10 +19452,7 @@
   "workshopPublishBadLicense": "选一个许可",
   "workshopPublishBadSource": "填一个以 https:// 开头的链接",
   "workshopPublishBadDescription": "简介最多 512 个字",
-<<<<<<< HEAD
-=======
   "workshopPublishBadCategory": "选一个有效分类",
->>>>>>> upstream/main
   "workshopPublishBadTags": "最多 8 个标签，每个不超过 32 个字，不能重复",
   "workshopPublishBadRights": "先确认你有权分享这份内容",
   "workshopPublishFiles": "包里的文件",
@@ -19994,5 +19557,298 @@
   "workspaceRecoveryUnavailable": "当前版本不支持索引救援，请检查引擎状态或更新 App。",
   "workspaceRecoveryRestartIncomplete": "模式已切，但还没确认旧引擎停稳，暂未重启。请等它停完再手动启动。",
   "workspaceRecoverySaveFailed": "保存索引模式失败，未重启引擎。请看引擎状态和日志。",
-  "workspaceRecoveryFailed": "操作未完成，请查看引擎状态和日志；当前模式以本页为准。"
+  "workspaceRecoveryFailed": "操作未完成，请查看引擎状态和日志；当前模式以本页为准。",
+  "engineProviderResponseNoModels": "Penyedia ini belum punya model.",
+  "githubEngineCheckReady": "Engine memegang akunmu.",
+  "githubEngineCheckHint": "Menanyakan akun mana yang dipegang engine.",
+  "engineComboNameHint": "mis. coding-combo",
+  "githubAccount": "Akun GitHub",
+  "engineComboSelectModel": "Pilih model",
+  "engineProviderResponseKeyHint": "Isi jika kunci API belum tersimpan di ponsel",
+  "engineProviderResponseUnknownProtocol": "Protokol penyedia tidak dikenal.",
+  "engineProviderTestComplete": "Uji selesai: {added} ditambah, {failed} gagal",
+  "engineComboName": "Nama combo",
+  "engineProviderResponseTestHint": "Kirim satu permintaan kecil ke setiap model",
+  "githubSignIn": "Masuk",
+  "workshopSignInManualSubmit": "Masuk",
+  "engineProviderPreset": "Preset",
+  "githubAgentSignInFirst": "Masuk ke akun dulu.",
+  "engineComboMultiSelectHint": "Tekan untuk memilih model, lalu tekan Tambah",
+  "engineComboDeleteConfirm": "Hapus combo ini? Obrolan yang pakai butuh model lain.",
+  "engineProviderNoWorkingModels": "Tidak ditemukan model yang berfungsi",
+  "githubTitle": "GitHub",
+  "engineComboEmpty": "Belum ada combo. Buat satu untuk memulai.",
+  "engineProviderComboTitle": "Kombinasi Model",
+  "engineProviderComboModels": "Model dalam combo",
+  "engineProviderPresetSaved": "Preset '{name}' disimpan.",
+  "workshopSignInManualUsernameHint": "Nama pengguna GitHub Anda",
+  "engineProviderComboMode": "Mode combo",
+  "githubAgentHint": "Agent bisa clone dan push repo yang boleh kamu tulis, dan memakai gh. Token disimpan di ponsel ini.",
+  "engineComboTitle": "Combo",
+  "engineProviderComboModeFallback": "Rantai fallback",
+  "engineComboStrategyFastest": "Tercepat dulu",
+  "engineComboTestOk": "OK",
+  "githubSignInTitle": "Masuk dengan GitHub",
+  "githubAgentFooter": "Keluar akan mematikan ini dan menghapus token dari ponsel ini. Untuk mencabut aplikasi di GitHub, buka Settings › Applications.",
+  "engineProviderResponseStart": "Uji semua model",
+  "engineProviderDeletePreset": "Hapus preset",
+  "githubEnginePending": "Menyalin akun ke engine…",
+  "engineProviderNoModelsForCombo": "Belum ada model dari provider. Tambah provider dan ambil model dulu.",
+  "engineProviderAutoTestNoWorking": "Tidak ada model yang merespons. Periksa API key dan Base URL.",
+  "engineComboNotFound": "Combo tidak ditemukan",
+  "hubSettingsModelCombos": "Kombinasi model",
+  "workshopSignInManualUsernameLabel": "Nama pengguna GitHub",
+  "workshopSignInManualCodeHint": "Tempel kode yang Anda dapatkan dari github.com/device",
+  "engineProviderAutoTestProgress": "Menguji {done} dari {total}…",
+  "githubEngineFailed": "Akun tidak sampai ke engine. Matikan lalu nyalakan lagi Akses agent untuk mengulang.",
+  "engineProviderComboDeleteConfirm": "Hapus combo \"{name}\"?",
+  "engineProviderTestingModels": "Menguji model…",
+  "workshopSignInManualTokenLabel": "Personal Access Token",
+  "engineProviderResponseNetwork": "Tidak ada respons · jaringan gagal",
+  "engineComboMoveDown": "Turunkan",
+  "engineProviderResponseSummary": "{ok} menjawab · {failed} tidak menjawab",
+  "engineComboTestErrorCode": "Kode: {code}",
+  "engineComboEdit": "Ubah combo",
+  "engineProviderResponseTesting": "Menguji…",
+  "engineProviderResponseOk": "Ada respons",
+  "engineComboMemberError": "Error: {error}",
+  "engineComboAddSelected": "Tambah terpilih ({count})",
+  "engineProviderResponseTimeout": "Tidak ada respons · waktu habis",
+  "engineComboStrategyHint": "Cara mengurutkan anggota saat semua sehat",
+  "githubEngineReady": "Engine sudah masuk sebagai @{login}.",
+  "githubAgentRestartHint": "Agent membaca petunjuk GitHub ini saat engine mulai berikutnya.",
+  "engineProviderComboAddModel": "Tambah model ke combo",
+  "engineProviderResponseIntro": "Kirim satu permintaan kecil ke setiap model. Yang menjawab bisa dipakai; yang tidak menjawab tidak bisa dipakai.",
+  "engineComboUnsupported": "Bridge host ini belum mendukung combo model.",
+  "engineComboTesting": "Menguji…",
+  "engineComboCooldownValue": "cooldown {seconds} dtk",
+  "engineComboTestResults": "Hasil uji untuk {name}",
+  "engineProviderPresetDeleted": "Preset dihapus.",
+  "githubSignInLead": "Masuk agar agent lokal bisa clone dan push repo privat. Izin repo GitHub mencakup tulis; token tetap di ponsel ini dan hanya dikirim ke api.github.com dan engine lokal. Cabut lewat Settings › Applications di GitHub.",
+  "engineProviderAutoTestAndAddHint": "Kirim permintaan kecil ke setiap model terdeteksi dan simpan hanya yang merespons",
+  "engineComboTestLatency": "{ms} ms",
+  "engineComboResolvedAs": "Terpilih sebagai {preset}",
+  "engineComboStrategyRoundRobin": "Round-robin",
+  "engineProviderNoCombos": "Belum ada combo. Buat satu untuk gabungkan model.",
+  "engineComboTest": "Uji combo",
+  "engineComboStrategyFallback": "Fallback (berurutan)",
+  "engineProviderDeletePresetConfirm": "Hapus preset '{preset}'?",
+  "engineProviderResponseProgress": "Menguji {done} dari {total}",
+  "engineComboConflict": "Perangkat lain menyimpan lebih dulu. Daftar sudah dimuat ulang, coba lagi.",
+  "engineProviderComboDesc": "Gabungkan beberapa model jadi satu grup fallback/ensemble/paralel",
+  "engineComboWriteFailed": "Gagal menyimpan combo: {error}",
+  "engineProviderPresetNone": "Manual",
+  "engineProviderCreateCombo": "Buat combo",
+  "engineComboManage": "Kelola combo",
+  "engineProviderResponsePayment": "Tidak ada respons · perlu pembayaran",
+  "engineProviderResponseHttp": "Tidak ada respons · HTTP {status}",
+  "engineComboCooldownHint": "Berapa lama anggota dilewati setelah gagal",
+  "engineComboMemberCooldown": "Cooldown ({seconds}ds)",
+  "engineComboTestErrorMessage": "{message}",
+  "engineComboMemberPreset": "Preset",
+  "engineComboDelete": "Hapus combo",
+  "engineComboNameTaken": "Combo dengan nama ini sudah ada.",
+  "githubEngineCheckMissing": "Engine belum punya akun. Nyalakan Akses agent untuk menulisnya.",
+  "engineProviderSaveAsPreset": "Simpan sebagai preset",
+  "githubAgentAccess": "Izinkan agent lokal memakai akun ini",
+  "engineProviderResponseKeyStored": "Kosongkan untuk memakai kunci yang tersimpan",
+  "engineProviderTestAndAddWorking": "Uji otomatis & tambah yang berfungsi",
+  "githubEngineCheck": "Periksa akses engine",
+  "engineProviderPresetNameRequired": "Isi nama preset.",
+  "engineProviderComboModeParallel": "Paralel (sukses pertama)",
+  "engineComboFallbackNotice": "Beralih ke {preset} setelah {previous} gagal",
+  "workshopSignInManualCodeLabel": "Kode perangkat dari GitHub",
+  "engineProviderResponseUnauthorized": "Tidak ada respons · kunci ditolak",
+  "engineProviderComboCreate": "Buat combo",
+  "workshopSignInManualDesc": "Atau masukkan kredensial GitHub Anda secara manual:",
+  "engineComboNameRequired": "Isi nama combo.",
+  "engineProviderComboNameHint": "mis. fallback-chain, ensemble-group",
+  "githubAccountSection": "Akun",
+  "searchKwGithub": "github,git,repo,repositori,clone,push,pull request,pr,gh,akun",
+  "engineComboGone": "Combo ini sudah tidak ada",
+  "engineProviderResponseRateLimited": "Tidak ada respons · batas/kuota",
+  "githubAgentSection": "Akses agent",
+  "engineComboMemberHealthy": "Sehat",
+  "workshopSignInManualEmailHint": "Email GitHub Anda",
+  "engineComboNoMembers": "Belum ada anggota. Tambahkan minimal satu model.",
+  "engineComboTestFailed": "Gagal",
+  "engineComboMemberEnabled": "Aktif",
+  "engineComboMemberDisabled": "Nonaktif",
+  "engineComboMembers": "Anggota (urutan prioritas)",
+  "githubSignInHint": "Masuk untuk membaca pull request privat dan mengizinkan agent lokal memakai akunmu.",
+  "engineComboMultiSelectEmpty": "Tidak ada model tersedia",
+  "githubSignOut": "Keluar",
+  "workshopSignInManualEmailLabel": "Email",
+  "localeId": "Indonesia",
+  "engineComboTestNoResults": "Tidak ada hasil",
+  "engineProviderAutoTestAndAdd": "Uji & tambah yang responsif",
+  "searchKwModelCombos": "combo model,combo,fallback,model gratis,limit",
+  "engineProviderResponseTitle": "Uji respons",
+  "engineComboAddMember": "Tambah anggota",
+  "engineProviderAutoTestRunning": "Sedang menguji…",
+  "engineComboStrategyRandom": "Acak",
+  "engineProviderAutoTestDone": "Ditambah {added} responsif ({free} gratis), {failed} gagal",
+  "workshopSignInManualTokenInvalid": "Token harus diawali ghp_",
+  "engineComboStrategy": "Strategi",
+  "engineProviderPresetSearchHint": "Cari preset…",
+  "engineProviderComboModeEnsemble": "Ensemble (gabung jawaban)",
+  "engineProviderResponseNotice": "Uji ini memakai kuota atau biaya sesuai penyedia. Respons berhasil belum tentu gratis; cek tagihan penyedia.",
+  "engineComboReadFailed": "Gagal membaca combo",
+  "engineComboCreate": "Buat combo",
+  "engineProviderAutoTestConfirm": "Ini akan mengirim permintaan nyata ke setiap model dan bisa memakai kuota. Lanjutkan?",
+  "engineProviderResponseNotFound": "Tidak ada respons · model tidak ditemukan",
+  "workshopSignInManualTokenHint": "ghp_... (classic PAT dengan scope repo)",
+  "engineProviderPresetHint": "Mengisi nama dan Base URL. API key tetap diisi sendiri.",
+  "engineProviderResponseStop": "Hentikan",
+  "engineComboCooldown": "Cooldown (detik)",
+  "engineProviderComboName": "Nama combo",
+  "engineProviderComboUpdate": "Ubah combo",
+  "engineComboAllFailed": "Semua anggota combo gagal. Error terakhir: {error}",
+  "engineProviderComboDelete": "Hapus combo",
+  "engineComboDescription": "Combo adalah model virtual yang mencoba beberapa model secara berurutan. Jika yang pertama kena limit atau error, otomatis lanjut ke yang berikutnya.",
+  "engineComboMoveUp": "Naikkan",
+  "@engineProviderTestComplete": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderPresetSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderAutoTestProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineProviderComboDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderResponseSummary": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineComboTestErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineComboMemberError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineComboAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineComboCooldownValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineComboTestResults": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineComboTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineProviderDeletePresetConfirm": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderResponseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineComboWriteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderResponseHttp": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "@engineComboMemberCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineComboTestErrorMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "@engineProviderAutoTestDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      },
+      "free": {
+        "type": "int"
+      }
+    }
+  }
 }
