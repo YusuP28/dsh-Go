@@ -168,7 +168,7 @@ jobs:
       # dulu; tanpa manifest.json di runtime/out, build mode release berhenti.
       - name: Cache unduhan runtime
         id: runtime-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66c329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: runtime/.cache
           key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
@@ -179,7 +179,7 @@ jobs:
 
       - name: Simpan cache unduhan runtime
         if: always() && steps.runtime-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66c329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: runtime/.cache
           key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
