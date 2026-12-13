@@ -13,8 +13,20 @@
   A mobile client for DeepSeek Harness. Android is released; iOS is in development and device testing, and currently needs a Mac build signed with your own team (<a href="app/ios/README.md">iOS project</a> · <a href="docs/architecture.md">architecture</a>).
 </p>
 
+<blockquote>
+<p><b>Personal fork.</b> This repo is a fork of
+<a href="https://github.com/ccch1mneyyy/dsh-go">ccch1mneyyy/dsh-go</a>. APKs here
+are built and signed by the fork's owner, and the in-app updater only reads this
+repo's Releases. App features remain upstream's; what differs is the release
+pipeline (asset names, <code>update.json</code>, signing), the Android toolchain,
+and CI.</p>
+<p>Because <code>v1.8.3</code> uses a fixed release key, the older
+(<code>v1.8.2+5</code>, debug-signed) build must be uninstalled before installing
+this one.</p>
+</blockquote>
+
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/YusuP28/dsh-Go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://forum.chimneys.ai"><img alt="Forum" src="https://img.shields.io/badge/forum-forum.chimneys.ai-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://qm.qq.com/q/OEy2RqZnqY"><img alt="QQ group 1132118290" src="https://img.shields.io/badge/QQ%20group-1132118290-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
@@ -44,14 +56,14 @@
 <a id="download"></a>
 <h3 align="center">Download DSH Go</h3>
 
-<p align="center">Get the latest APK from GitHub Releases or the download page at go.chimneys.ai. Most phones need the arm64 package.</p>
+<p align="center">The fork's APK is on this repo's GitHub Releases. Only an arm64 package is published; there is no x64 or 32-bit ARM build.</p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Download from GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Download from go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
+  <a href="https://github.com/YusuP28/dsh-Go/releases/latest"><img alt="Download from GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
-  <b>Thank you for supporting DSH Go! The download page currently provides Android APKs. iOS is still in development and device testing, with no public install package yet; HarmonyOS work continues too.</b>
+  <b>This fork only ships Android arm64 APKs through GitHub Actions. iOS and HarmonyOS are not built here; they continue to be developed upstream.</b>
 </p>
 
 <p align="center">
@@ -184,9 +196,9 @@ Capabilities depend on the host and connection. DSHarness Remote currently accep
 
 ## Install
 
-Installation requires Android 8.0 (API 26) or later. The **arm64** package on the Releases page is for typical 64-bit Android phones; the x64 package for x86_64 devices and emulators is under “Other builds” at the end of the release notes. This repository has no 32-bit ARM build.
+Installation requires Android 8.0 (API 26) or later. This fork publishes only an **arm64** package (`dsh-go-<version>-arm64.apk`); there is no x64 build for emulators and no 32-bit ARM build.
 
-1. Download the APK for your device architecture from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) or the [download page](https://go.chimneys.ai/download), and follow Android's prompt to allow that installation source.
+1. Download `dsh-go-<version>-arm64.apk` from [this repo's GitHub Releases](https://github.com/YusuP28/dsh-Go/releases/latest) and follow Android's prompt to allow that installation source. If `v1.8.2+5` is installed, uninstall it first.
 2. On first launch, choose an on-device runtime or a remote host.
 3. Configure a model and its credentials for the selected host, then start a conversation. Some remote providers must be configured on the host itself.
 
@@ -259,7 +271,7 @@ The following workflow targets **Linux x86_64**. The toolchain script currently 
 Start with the complete source tree and project assets. Fonts, images and other files declared in `app/pubspec.yaml` are build inputs. The following script generates the runtime bundle.
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git
+git clone https://github.com/YusuP28/dsh-Go.git
 cd dsh-go
 
 bash tooling/setup-toolchain.sh
@@ -307,7 +319,7 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 
 ## Contribute
 
-Report bugs and suggest improvements in [Issues](https://github.com/ccch1mneyyy/dsh-go/issues). For code, documentation and translation changes, start with [CONTRIBUTING.en.md](CONTRIBUTING.en.md). Plugin authors can use the [plugin guides](docs/plugins/en/README.md) and [SDK](sdk/plugin-kit/README.en.md).
+Report bugs and suggest improvements in [this repo's Issues](https://github.com/YusuP28/dsh-Go/issues); app-feature bugs can still be filed at [upstream](https://github.com/ccch1mneyyy/dsh-go/issues). For code, documentation and translation changes, start with [CONTRIBUTING.en.md](CONTRIBUTING.en.md). Plugin authors can use the [plugin guides](docs/plugins/en/README.md) and [SDK](sdk/plugin-kit/README.en.md).
 
 Report security issues through [SECURITY.en.md](SECURITY.en.md). Keep vulnerability details and credentials out of public issues.
 
