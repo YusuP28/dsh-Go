@@ -1,0 +1,65 @@
+name: Fork CI
+
+# Gate ringan untuk fork: analyze + tes yang menyentuh updater dan konfigurasi.
+# Suite penuh (~2000 file, 12 shard) tetap di CI upstream; runner fork tidak
+# perlu menanggung itu untuk setiap push.
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'tooling/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'tooling/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.7'
+  JAVA_VERSION: '17'
+
+jobs:
+  verify:
+    name: Analyze + tes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Dependensi
+        run: cd app && flutter pub get
+
+      - name: Analyze
+        run: cd app && flutter analyze --no-pub
+
+      - name: Tes updater dan konfigurasi
+        run: cd app && flutter test --no-pub --concurrency=4 test/update test/ui_config
+
+      - name: Cek tooling rilis
+        run: |
+          python3 -m py_compile tooling/release_assets.py tooling/build_number.py
+          tooling/build-apk.sh --dry-run --build-name 0.0.1 --build-number 1000001 --no-companion
