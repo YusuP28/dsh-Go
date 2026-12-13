@@ -26,7 +26,7 @@ env:
 
 jobs:
   build:
-    name: Build debug arm64
+    name: Build release arm64
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -51,15 +51,31 @@ jobs:
           echo "---"
           grep -E '^distributionUrl|^distributionSha256Sum' app/android/gradle/wrapper/gradle-wrapper.properties
 
+      - name: NDK 28.2 untuk tawcroot
+        run: |
+          set -euo pipefail
+          ndk=28.2.13676358
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$sdk/ndk/$ndk" ]; then
+            sm="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            [ -x "$sm" ] || sm="$(command -v sdkmanager)"
+            yes | "$sm" --licenses >/dev/null 2>&1 || true
+            "$sm" --install "ndk;$ndk"
+          fi
+          test -d "$sdk/ndk/$ndk"
+          echo "ANDROID_NDK_HOME=$sdk/ndk/$ndk" >> "$GITHUB_ENV"
+
       - name: Dependensi
         run: cd app && flutter pub get
 
-      - name: Build debug arm64
-        run: tooling/build-apk.sh --debug --no-companion
+      # Release, bukan debug: build release menuntut libtawcroot.so, jadi jalur
+      # yang diuji di sini sama dengan jalur rilis (kecuali keystore & publikasi).
+      - name: Build release arm64
+        run: tooling/build-apk.sh --no-companion
 
       - name: Simpan APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-check-apk
-          path: app/build/app/outputs/flutter-apk/app-arm64-debug.apk
+          path: app/build/app/outputs/flutter-apk/app-arm64-release.apk
           retention-days: 7

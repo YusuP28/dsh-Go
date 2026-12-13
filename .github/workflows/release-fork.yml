@@ -150,6 +150,20 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
+      - name: NDK 28.2 untuk tawcroot
+        run: |
+          set -euo pipefail
+          ndk=28.2.13676358
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$sdk/ndk/$ndk" ]; then
+            sm="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            [ -x "$sm" ] || sm="$(command -v sdkmanager)"
+            yes | "$sm" --licenses >/dev/null 2>&1 || true
+            "$sm" --install "ndk;$ndk"
+          fi
+          test -d "$sdk/ndk/$ndk"
+          echo "ANDROID_NDK_HOME=$sdk/ndk/$ndk" >> "$GITHUB_ENV"
+
       - name: Dependensi
         run: cd app && flutter pub get
 
