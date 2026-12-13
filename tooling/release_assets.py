@@ -44,7 +44,13 @@ FLAVOR_ABI = {"arm64": "arm64-v8a", "x64": "x86_64"}
 CHANNEL_PACKAGES = {"release": "io.github.ccch1mneyyy.dsh_app", "run": "io.github.ccch1mneyyy.dsh_app.run"}
 CHANNEL_PREFIX = {"release": "dsh-go", "run": "dsh-run"}
 CHANNEL_TITLE = {"release": "DSH Go", "run": "DSH Run"}
-REPO = "ccch1mneyyy/dsh-go"
+# Fork merilis dari repo sendiri; GITHUB_REPOSITORY diisi Actions. DSH_RELEASE_REPO
+# dipakai untuk build lokal yang ingin menunjuk repo lain.
+REPO = (
+    os.environ.get("DSH_RELEASE_REPO")
+    or os.environ.get("GITHUB_REPOSITORY")
+    or "ccch1mneyyy/dsh-go"
+)
 VERSION_RE = re.compile(r"^(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:\+(\d+))?$")
 BADGING_RE = re.compile(r"^package: .*?\bversionCode='(\d*)' versionName='([^']*)'", re.MULTILINE)
 PACKAGE_RE = re.compile(r"^package: .*?\bname='([^']*)'", re.MULTILINE)
