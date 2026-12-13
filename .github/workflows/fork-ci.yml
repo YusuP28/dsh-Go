@@ -28,6 +28,8 @@ concurrency:
 env:
   FLUTTER_VERSION: '3.47.7'
   JAVA_VERSION: '17'
+  # test/support/test_fonts.dart membaca NotoSansCJK-{Light,Regular,Bold}.ttc.
+  DSH_TEST_FONT_DIR: /usr/share/fonts/opentype/noto
 
 jobs:
   verify:
@@ -52,6 +54,11 @@ jobs:
 
       - name: Dependensi
         run: cd app && flutter pub get
+
+      - name: Font tes (golden)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra
 
       - name: Analyze
         run: cd app && flutter analyze --no-pub
