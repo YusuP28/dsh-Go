@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  DEFAULT_FLUTTER_VERSION: '3.50.3'
+  DEFAULT_FLUTTER_VERSION: '3.47.7'
   JAVA_VERSION: '17'
 
 jobs:

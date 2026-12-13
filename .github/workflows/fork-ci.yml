@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_VERSION: '3.47.7'
   JAVA_VERSION: '17'
   # test/support/test_fonts.dart membaca NotoSansCJK-{Light,Regular,Bold}.ttc.
   DSH_TEST_FONT_DIR: /usr/share/fonts/opentype/noto
