@@ -23,6 +23,8 @@ concurrency:
 env:
   DEFAULT_FLUTTER_VERSION: '3.47.7'
   JAVA_VERSION: '17'
+  # Mirror dipakai di CI: repo.maven.apache.org membalas 429 untuk IP runner bersama.
+  DSH_MAVEN_MIRRORS: '1'
 
 jobs:
   build:
