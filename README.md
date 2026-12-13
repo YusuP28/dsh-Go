@@ -13,8 +13,20 @@
   Aplikasi klien seluler untuk DeepSeek Harness. Android sudah dirilis; iOS masih dalam pengembangan dan pengujian perangkat, dan saat ini memerlukan build Mac yang ditandatangani dengan tim Anda sendiri (<a href="app/ios/README.md">proyek iOS</a> · <a href="docs/architecture.md">arsitektur</a>).
 </p>
 
+<blockquote>
+<p><b>Fork pribadi.</b> Repo ini turunan dari
+<a href="https://github.com/ccch1mneyyy/dsh-go">ccch1mneyyy/dsh-go</a>. APK di sini
+dibangun dan ditandatangani sendiri oleh pemilik fork, dan pembaruan otomatis di
+aplikasi hanya membaca Releases repo ini. Fitur aplikasi tetap milik upstream;
+yang berbeda adalah pipeline rilis (nama aset, <code>update.json</code>, tanda
+tangan), toolchain Android, dan CI.</p>
+<p>Karena <code>v1.8.3</code> memakai kunci rilis tetap, versi lama
+(<code>v1.8.2+5</code>, bertanda tangan debug) harus di-uninstall dulu sebelum
+memasang versi ini.</p>
+</blockquote>
+
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/YusuP28/dsh-Go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="Lisensi AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://forum.chimneys.ai"><img alt="Forum" src="https://img.shields.io/badge/forum-forum.chimneys.ai-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://qm.qq.com/q/OEy2RqZnqY"><img alt="Grup QQ 1132118290" src="https://img.shields.io/badge/QQ%20group-1132118290-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
@@ -44,14 +56,14 @@
 <a id="download"></a>
 <h3 align="center">Unduh DSH Go</h3>
 
-<p align="center">Dapatkan APK terbaru dari GitHub Releases atau halaman unduh di go.chimneys.ai. Sebagian besar ponsel membutuhkan paket arm64.</p>
+<p align="center">APK fork tersedia di GitHub Releases repo ini. Hanya ada paket arm64; tidak ada build x64 atau ARM 32-bit.</p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Unduh dari GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Unduh dari go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
+  <a href="https://github.com/YusuP28/dsh-Go/releases/latest"><img alt="Unduh dari GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download%20APK-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
-  <b>Terima kasih telah mendukung DSH Go! Halaman unduh saat ini menyediakan APK Android. iOS masih dalam pengembangan dan pengujian perangkat, belum ada paket instalasi publik; pekerjaan HarmonyOS juga berlanjut.</b>
+  <b>Fork ini hanya merilis APK Android arm64 lewat GitHub Actions. iOS dan HarmonyOS tidak dibangun di sini; keduanya masih dikembangkan di upstream.</b>
 </p>
 
 <p align="center">
@@ -184,9 +196,9 @@ Kemampuan bergantung pada host dan koneksi. DSHarness Remote saat ini hanya mene
 
 ## Instalasi
 
-Pemasangan memerlukan Android 8.0 (API 26) atau lebih baru. Paket **arm64** di halaman Releases ditujukan untuk ponsel Android 64-bit pada umumnya; paket x64 untuk perangkat x86_64 dan emulator ada di "Build lain" di akhir catatan rilis. Repo ini tidak menyediakan build ARM 32-bit.
+Pemasangan memerlukan Android 8.0 (API 26) atau lebih baru. Fork ini hanya menerbitkan paket **arm64** (`dsh-go-<versi>-arm64.apk`); tidak ada build x64 untuk emulator dan tidak ada ARM 32-bit.
 
-1. Unduh APK sesuai arsitektur perangkat dari [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) atau [halaman unduh](https://go.chimneys.ai/download), lalu ikuti petunjuk Android untuk mengizinkan sumber pemasangan tersebut.
+1. Unduh `dsh-go-<versi>-arm64.apk` dari [GitHub Releases repo ini](https://github.com/YusuP28/dsh-Go/releases/latest), lalu ikuti petunjuk Android untuk mengizinkan sumber pemasangan tersebut. Kalau sebelumnya terpasang `v1.8.2+5`, uninstall dulu.
 2. Saat pertama kali dibuka, pilih runtime di perangkat atau host remote.
 3. Konfigurasikan model dan kredensialnya untuk host yang dipilih, lalu mulai percakapan. Beberapa penyedia remote harus dikonfigurasi langsung di host.
 
@@ -259,7 +271,7 @@ Alur kerja berikut menargetkan **Linux x86_64**. Skrip toolchain saat ini defaul
 Mulai dari pohon sumber lengkap dan aset proyek. Font, gambar, dan file lain yang dideklarasikan di `app/pubspec.yaml` adalah input build. Skrip berikut menghasilkan bundel runtime.
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git
+git clone https://github.com/YusuP28/dsh-Go.git
 cd dsh-go
 
 bash tooling/setup-toolchain.sh
@@ -307,7 +319,7 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 
 ## Berkontribusi
 
-Laporkan bug dan usulkan perbaikan di [Issues](https://github.com/ccch1mneyyy/dsh-go/issues). Untuk perubahan kode, dokumentasi, dan terjemahan, mulai dari [CONTRIBUTING.id.md](CONTRIBUTING.id.md). Pembuat plugin bisa memakai [panduan plugin](docs/plugins/en/README.md) dan [SDK](sdk/plugin-kit/README.en.md).
+Laporkan bug dan usulkan perbaikan di [Issues repo ini](https://github.com/YusuP28/dsh-Go/issues); bug fitur aplikasi tetap bisa dilaporkan ke [upstream](https://github.com/ccch1mneyyy/dsh-go/issues). Untuk perubahan kode, dokumentasi, dan terjemahan, mulai dari [CONTRIBUTING.id.md](CONTRIBUTING.id.md). Pembuat plugin bisa memakai [panduan plugin](docs/plugins/en/README.md) dan [SDK](sdk/plugin-kit/README.en.md).
 
 Laporkan masalah keamanan lewat [SECURITY.id.md](SECURITY.id.md). Jangan cantumkan detail kerentanan dan kredensial di issue publik.
 
