@@ -47,3 +47,6 @@ runtime/ohos/process/build/
 # NodeMobile, the runtime archive and addon sources: tooling/ios/prepare-engine.sh
 app/ios/Engine/
 graphify-out/
+
+# Dihasilkan `flutter gen-l10n` (l10n.yaml), bukan sumber.
+app/lib/l10n/gen/

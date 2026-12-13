@@ -1,0 +1,72 @@
+name: Fork CI
+
+# Gate ringan untuk fork: analyze + tes yang menyentuh updater dan konfigurasi.
+# Suite penuh (~2000 file, 12 shard) tetap di CI upstream; runner fork tidak
+# perlu menanggung itu untuk setiap push.
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'tooling/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'tooling/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.7'
+  JAVA_VERSION: '17'
+  # test/support/test_fonts.dart membaca NotoSansCJK-{Light,Regular,Bold}.ttc.
+  DSH_TEST_FONT_DIR: /usr/share/fonts/opentype/noto
+
+jobs:
+  verify:
+    name: Analyze + tes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Dependensi
+        run: cd app && flutter pub get
+
+      - name: Font tes (golden)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra
+
+      - name: Analyze
+        run: cd app && flutter analyze --no-pub
+
+      - name: Tes updater dan konfigurasi
+        run: cd app && flutter test --no-pub --concurrency=4 test/update test/ui_config
+
+      - name: Cek tooling rilis
+        run: |
+          python3 -m py_compile tooling/release_assets.py tooling/build_number.py
+          tooling/build-apk.sh --dry-run --build-name 0.0.1 --build-number 1000001 --no-companion

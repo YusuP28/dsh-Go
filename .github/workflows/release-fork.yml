@@ -1,67 +1,193 @@
 name: Release Fork APK
 
+# Rilis APK fork: gate tes -> build bertanda tangan -> aset dengan nama yang
+# dikenali updater (`dsh-go-<versi>-arm64.apk`) + update.json schema 1.
+#
+# Sebelum workflow ini jalan, isi 4 secret (sekali saja):
+#   ANDROID_KEYSTORE_BASE64     `base64 -w0 release.jks`
+#   ANDROID_KEYSTORE_PASSWORD   password keystore
+#   ANDROID_KEY_ALIAS           alias kunci
+#   ANDROID_KEY_PASSWORD        password kunci
+# Tanpa itu job build berhenti: APK bertanda tangan debug tidak bisa dipakai
+# untuk update di tempat (kunci debug dibuat ulang tiap runner).
+
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versi rilis (contoh: 1.8.0)'
+        description: 'Versi rilis tanpa build number (contoh: 1.8.3)'
         required: true
         type: string
+      build_number:
+        description: 'versionCode; kosong = build minute tooling/build_number.py'
+        required: false
+        type: string
+        default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-fork-${{ inputs.version }}
   cancel-in-progress: false
 
+env:
+  FLUTTER_VERSION: '3.47.7'
+  JAVA_VERSION: '17'
+
 jobs:
-  build-and-release:
+  verify:
+    name: Analyze + tes rilis
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 45
+    env:
+      # test/support/test_fonts.dart membaca NotoSansCJK-{Light,Regular,Bold}.ttc.
+      DSH_TEST_FONT_DIR: /usr/share/fonts/opentype/noto
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          distribution: 'zulu'
-          java-version: '17'
+          persist-credentials: false
 
-      - uses: subosito/flutter-action@v2
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: '3.47.7'
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
-      - name: Flutter Pub Get
+      - name: Dependensi
         run: cd app && flutter pub get
 
-      # No --split-per-abi: the arm64 flavor already carries only arm64-v8a, and
-      # Gradle rejects the x64 flavor's abiFilters when split filters are set.
-      - name: Build APK Release (arm64)
+      - name: Font tes (golden)
         run: |
-          cd app
-          flutter build apk --release --flavor arm64 --target-platform android-arm64 \
-            --build-name "${{ inputs.version }}" \
-            --dart-define=DSH_APP_VERSION=${{ inputs.version }}
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra
 
-      - name: Prepare Assets
-        run: |
-          cd app/build/app/outputs/flutter-apk/
-          echo "{\"version\": \"${{ inputs.version }}\", \"apk\": \"app-arm64-release.apk\"}" > update.json
-          sha256sum app-arm64-release.apk update.json > SHA256SUMS
-          ls -la
+      - name: Analyze
+        run: cd app && flutter analyze --no-pub
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      # Suite penuh ada di CI upstream (12 shard, ~2000 file); di sini hanya
+      # bagian yang menentukan jalannya rilis: updater, manifest, versi.
+      - name: Tes updater
+        run: cd app && flutter test --no-pub --concurrency=4 test/update test/ui_config
+
+  build-and-release:
+    name: Build + rilis
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          tag_name: v${{ inputs.version }}
-          name: v${{ inputs.version }}
-          draft: false
-          prerelease: false
-          files: |
-            app/build/app/outputs/flutter-apk/app-arm64-release.apk
-            app/build/app/outputs/flutter-apk/update.json
-            app/build/app/outputs/flutter-apk/SHA256SUMS
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tentukan versi
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_INPUT: ${{ inputs.version }}
+          BUILD_NUMBER_INPUT: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          v="$VERSION_INPUT"
+          v="${v#v}"
+          if ! [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::version harus X.Y.Z (boleh -prerelease), dapat: $v"
+            exit 1
+          fi
+          code="$BUILD_NUMBER_INPUT"
+          if [ -z "$code" ]; then
+            code="$(python3 tooling/build_number.py)"
+          fi
+          python3 tooling/build_number.py --check "$code"
+          echo "VERSION_NAME=$v" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=v$v" >> "$GITHUB_ENV"
+
+      - name: Tag belum terpakai
+        run: |
+          set -euo pipefail
+          if git ls-remote --tags origin "refs/tags/${RELEASE_TAG}" | grep -q .; then
+            echo "::error::tag ${RELEASE_TAG} sudah ada; naikkan version atau build_number"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: zulu
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Siapkan keystore rilis
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::secret $name kosong. Tanpa keystore rilis, APK bertanda tangan debug dan update di tempat gagal."
+              exit 1
+            fi
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > app/android/app/release.jks
+          cat > app/android/key.properties <<EOF
+          storeFile=release.jks
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Dependensi
+        run: cd app && flutter pub get
+
+      # Lewat tooling/build-apk.sh supaya versionCode/versionName diverifikasi
+      # (aapt2) dan JNI check R8 ikut jalan. --no-companion: paket berlisensi
+      # tidak ada di repo fork.
+      - name: Build APK arm64
+        run: >-
+          tooling/build-apk.sh
+          --build-name "$VERSION_NAME"
+          --build-number "$VERSION_CODE"
+          --no-companion
+
+      # tooling/release_assets.py yang menentukan nama aset dan isi update.json
+      # (dsh-go-<versi>-arm64.apk, schema 1) — kontrak yang dibaca
+      # app/lib/update/release.dart. --delta-from 0: rilis lama memakai nama
+      # aset lain, jadi belum ada basis patch.
+      - name: Susun artefak rilis
+        run: |
+          set -euo pipefail
+          git log -1 --pretty=%B | sed '/^$/d' > release-notes.md
+          python3 tooling/release_assets.py \
+            --version "${VERSION_NAME}+${VERSION_CODE}" \
+            --notes release-notes.md \
+            --delta-from 0
+          cat dist/update.json
+
+      - name: Buat GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" \
+            dist/*.apk dist/update.json dist/SHA256SUMS \
+            --title "$RELEASE_TAG" \
+            --notes-file release-notes.md \
+            --latest
+
+      - name: Bersihkan kunci
+        if: always()
+        run: rm -f app/android/key.properties app/android/app/release.jks
