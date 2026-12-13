@@ -236,7 +236,10 @@ jobs:
             app/build/app/outputs/flutter-apk/app-arm64-release.apk > "$report" 2>&1 || { cat "$report"; exit 1; }
           expected="$(keytool -list -v -keystore app/android/app/release.jks -alias "$KEY_ALIAS" \
             -storepass:env STORE_PASSWORD | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
-          actual="$(sed -n 's/.*Signer #1 certificate SHA-256 digest: //p' "$report" | head -n 1 | tr -d ':' | tr 'A-F' 'a-f')"
+          # apksigner menamai penandatangan "Signer #1", "V3.0 Signer", dst.
+          # Ambil barisnya berdasarkan label digest saja; jangan bergantung
+          # pada penomoran yang berubah antar versi build-tools.
+          actual="$(sed -n 's/.*certificate SHA-256 digest:[[:space:]]*//p' "$report" | head -n 1 | awk '{print $1}' | tr -d ':' | tr 'A-F' 'a-f')"
           if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
             echo "::error::APK ditandatangani sertifikat lain (sertifikat debug?)"
             echo "keystore: $expected"
