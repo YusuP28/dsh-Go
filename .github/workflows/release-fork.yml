@@ -316,8 +316,10 @@ jobs:
         run: |
           set +e
           df -h /
-          du -sh ~/.gradle app/build runtime/out app/android/.gradle 2>/dev/null
+          du -sh ~/.gradle app/build runtime/out app/android/.gradle runtime/.cache 2>/dev/null
           ls -l app/build/app/outputs/flutter-apk/ 2>/dev/null
+          echo "symlink di runtime/out:"; find runtime/out -type l | head -n 5
+          echo "file > 50MB:"; find runtime/out app/build -type f -size +50M | head -n 5
 
       - name: Bersihkan kunci
         if: always()
