@@ -164,6 +164,26 @@ jobs:
           test -d "$sdk/ndk/$ndk"
           echo "ANDROID_NDK_HOME=$sdk/ndk/$ndk" >> "$GITHUB_ENV"
 
+      # build-apk.sh mengepak runtime (Node + DSH + proot) yang dibangun lebih
+      # dulu; tanpa manifest.json di runtime/out, build mode release berhenti.
+      - name: Cache unduhan runtime
+        id: runtime-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66c329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-v1-
+
+      - name: Build runtime arm64
+        run: bash runtime/build-runtime.sh arm64-v8a
+
+      - name: Simpan cache unduhan runtime
+        if: always() && steps.runtime-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66c329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+
       - name: Dependensi
         run: cd app && flutter pub get
 
