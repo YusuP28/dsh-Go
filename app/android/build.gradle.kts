@@ -1,6 +1,7 @@
 allprojects {
     repositories {
-        if (System.getenv("DSH_MAVEN_MIRRORS") != "0") {
+        // Lihat settings.gradle.kts: mirror hanya saat DSH_MAVEN_MIRRORS=1.
+        if (System.getenv("DSH_MAVEN_MIRRORS") == "1") {
             maven { url = uri("https://maven.aliyun.com/repository/google") }
             maven { url = uri("https://maven.aliyun.com/repository/central") }
         }

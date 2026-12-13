@@ -11,8 +11,10 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
-        // Keep local mirror defaults; cloud CI can use the official upstreams.
-        if (System.getenv("DSH_MAVEN_MIRRORS") != "0") {
+        // Default: repo resmi, urutan menentukan asal artefak. Mirror Aliyun
+        // hanya saat diminta lewat DSH_MAVEN_MIRRORS=1, untuk jaringan yang
+        // memblokir repo resmi; saat aktif ia dicoba lebih dulu.
+        if (System.getenv("DSH_MAVEN_MIRRORS") == "1") {
             maven { url = uri("https://maven.aliyun.com/repository/google") }
             maven { url = uri("https://maven.aliyun.com/repository/central") }
             maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
