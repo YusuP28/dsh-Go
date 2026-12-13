@@ -28,6 +28,11 @@ on:
         required: false
         type: boolean
         default: false
+      notes:
+        description: 'Catatan rilis untuk pengguna (markdown); kosong = pesan commit terakhir'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -246,9 +251,15 @@ jobs:
       # app/lib/update/release.dart. --delta-from 0: rilis lama memakai nama
       # aset lain, jadi belum ada basis patch.
       - name: Susun artefak rilis
+        env:
+          NOTES_INPUT: ${{ inputs.notes }}
         run: |
           set -euo pipefail
-          git log -1 --pretty=%B | sed '/^$/d' > release-notes.md
+          if [ -n "$NOTES_INPUT" ]; then
+            printf '%s\n' "$NOTES_INPUT" > release-notes.md
+          else
+            git log -1 --pretty=%B | sed '/^$/d' > release-notes.md
+          fi
           python3 tooling/release_assets.py \
             --version "${VERSION_NAME}+${VERSION_CODE}" \
             --notes release-notes.md \
