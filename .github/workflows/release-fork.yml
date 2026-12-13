@@ -228,6 +228,25 @@ jobs:
       - name: Dependensi
         run: cd app && flutter pub get
 
+      # Mirror untuk seluruh build tree, termasuk included build Flutter
+      # (packages/flutter_tools/gradle) yang mendaftarkan repo sendiri dan
+      # mengabaikan settings.gradle.kts kita.
+      - name: Init script mirror Maven
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/init-mirrors.gradle ~/.gradle/init.d/dsh-mirrors.gradle
+
+      # Begitu cache hangat, 429 dari Maven Central tidak lagi menggagalkan build.
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/android/**/*.gradle*', 'app/android/gradle.properties', 'app/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       # Lewat tooling/build-apk.sh supaya versionCode/versionName diverifikasi
       # (aapt2) dan JNI check R8 ikut jalan. --no-companion: paket berlisensi
       # tidak ada di repo fork.

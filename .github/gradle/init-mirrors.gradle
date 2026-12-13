@@ -1,0 +1,30 @@
+// Dipasang ke ~/.gradle/init.d di CI (lihat release-fork.yml / build-check.yml).
+//
+// Kenapa perlu: mirror di app/android/settings.gradle.kts hanya berlaku untuk
+// build kita. Flutter punya included build sendiri
+// (packages/flutter_tools/gradle) yang mendaftarkan google()/mavenCentral()/
+// gradlePluginPortal() sendiri, jadi saat repo.maven.apache.org membalas 429,
+// build mati di "A problem occurred configuring project ':gradle'".
+//
+// Init script berlaku untuk semua build dalam build tree. beforeSettings()
+// membuat repo mirror terdaftar lebih dulu, sehingga artefak diambil dari
+// mirror sebelum Gradle menyentuh repo resmi.
+def enabled = System.getenv("DSH_MAVEN_MIRRORS") == "1"
+
+if (enabled) {
+    def mirrors = [
+        "https://maven-central.storage-download.googleapis.com/maven2/",
+        "https://maven.aliyun.com/repository/google",
+        "https://maven.aliyun.com/repository/central",
+        "https://maven.aliyun.com/repository/gradle-plugin",
+    ]
+
+    beforeSettings { settings ->
+        settings.pluginManagement.repositories {
+            mirrors.each { m -> maven { url = uri(m) } }
+        }
+        settings.dependencyResolutionManagement.repositories {
+            mirrors.each { m -> maven { url = uri(m) } }
+        }
+    }
+}
