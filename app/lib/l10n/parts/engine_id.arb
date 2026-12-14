@@ -917,6 +917,15 @@
       "message": { "type": "String" }
     }
   },
+  "engineComboTestDelete": "Hapus model",
+  "engineComboTestDeleteConfirm": "Hapus {model} dari combo ini?",
+  "@engineComboTestDeleteConfirm": {
+    "placeholders": {
+      "model": { "type": "String" }
+    }
+  },
+  "engineComboTestDeleteLast": "Combo harus menyisakan setidaknya satu model.",
+  "engineComboTestDeleteFailed": "Model gagal dihapus.",
   "engineComboAddSelected": "Tambah terpilih ({count})",
   "@engineComboAddSelected": {
     "placeholders": {

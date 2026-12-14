@@ -917,6 +917,15 @@
       "message": { "type": "String" }
     }
   },
+  "engineComboTestDelete": "删除模型",
+  "engineComboTestDeleteConfirm": "从此组合中删除 {model}？",
+  "@engineComboTestDeleteConfirm": {
+    "placeholders": {
+      "model": { "type": "String" }
+    }
+  },
+  "engineComboTestDeleteLast": "组合至少要保留一个模型。",
+  "engineComboTestDeleteFailed": "模型删除失败。",
   "engineComboAddSelected": "添加选中 ({count})",
   "@engineComboAddSelected": {
     "placeholders": {

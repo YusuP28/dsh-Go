@@ -142,63 +142,127 @@ class _ModelCombosPageState extends ConsumerState<ModelCombosPage> {
 
   Future<void> _showTestResults(ComboTestResult result) async {
     final l10n = context.l10n;
+    var currentResults = [...result.results];
+    var deleting = false;
+
+    Future<void> deleteMember(ComboProbeResult probe, void Function(VoidCallback) setSheetState) async {
+      if (deleting || !mounted) return;
+      final confirmed = await showAppDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l10n.engineComboTestDelete),
+          content: Text(l10n.engineComboTestDeleteConfirm(probe.label)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+            FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonDelete)),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+
+      final store = _store;
+      final comboIndex = store?.combos.indexWhere((combo) => combo.name == result.name) ?? -1;
+      if (store == null || comboIndex < 0) {
+        showBriefNotice(context, l10n.engineComboTestDeleteFailed);
+        return;
+      }
+      final combo = store.combos[comboIndex];
+      if (combo.models.length <= 1) {
+        showBriefNotice(context, l10n.engineComboTestDeleteLast);
+        return;
+      }
+      final models = combo.models.where((model) => model.provider != probe.provider || model.model != probe.model).toList();
+      if (models.length == combo.models.length) {
+        showBriefNotice(context, l10n.engineComboTestDeleteFailed);
+        return;
+      }
+
+      setSheetState(() => deleting = true);
+      final updated = ModelCombo(
+        name: combo.name,
+        strategy: combo.strategy,
+        models: models,
+        cooldownSeconds: combo.cooldownSeconds,
+        mode: combo.mode,
+      );
+      final combos = [...store.combos]..[comboIndex] = updated;
+      final error = await _save(combos);
+      if (!mounted) return;
+      if (error != null) {
+        setSheetState(() => deleting = false);
+        showBriefNotice(context, error);
+        return;
+      }
+      setSheetState(() {
+        deleting = false;
+        currentResults = currentResults.where((item) => item.provider != probe.provider || item.model != probe.model).toList();
+      });
+    }
+
     await showAppSheet<void>(
       context,
       isScrollControlled: true,
-      builder: (_) => SafeArea(
-        top: false,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SheetTitleBar(l10n.engineComboTestResults(result.name)),
-              Flexible(
-                child: result.results.isEmpty
-                    ? Center(child: Text(l10n.engineComboTestNoResults))
-                    : ListView.builder(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.only(bottom: 12),
-                        itemCount: result.results.length,
-                        itemBuilder: (_, i) {
-                          final r = result.results[i];
-                          final theme = Theme.of(context);
-                          final colors = theme.colorScheme;
-                          return ListTile(
-                            leading: CircleAvatar(
-                              radius: 14,
-                              backgroundColor: r.ok ? colors.primaryContainer : colors.errorContainer,
-                              child: Icon(
-                                r.ok ? AppIcons.done : AppIcons.close,
-                                size: 18,
-                                color: r.ok ? colors.onPrimaryContainer : colors.onErrorContainer,
+      builder: (_) => StatefulBuilder(
+        builder: (sheetContext, setSheetState) => SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SheetTitleBar(l10n.engineComboTestResults(result.name)),
+                Flexible(
+                  child: currentResults.isEmpty
+                      ? Center(child: Text(l10n.engineComboTestNoResults))
+                      : ListView.builder(
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.only(bottom: 12),
+                          itemCount: currentResults.length,
+                          itemBuilder: (_, i) {
+                            final r = currentResults[i];
+                            final theme = Theme.of(sheetContext);
+                            final colors = theme.colorScheme;
+                            return ListTile(
+                              leading: CircleAvatar(
+                                radius: 14,
+                                backgroundColor: r.ok ? colors.primaryContainer : colors.errorContainer,
+                                child: Icon(
+                                  r.ok ? AppIcons.done : AppIcons.close,
+                                  size: 18,
+                                  color: r.ok ? colors.onPrimaryContainer : colors.onErrorContainer,
+                                ),
                               ),
-                            ),
-                            title: Text(r.label),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('${l10n.engineComboTestLatency(r.latencyMs)}  ${r.ok ? l10n.engineComboTestOk : l10n.engineComboTestFailed}'),
-                                if (r.code != null) Text(l10n.engineComboTestErrorCode(r.code!), style: theme.textTheme.bodySmall),
-                                if (r.message != null && r.message != (r.ok ? 'ok' : 'no response'))
-                                  Text(l10n.engineComboTestErrorMessage(r.message!), style: theme.textTheme.bodySmall),
-                                if (r.text != null && r.text!.isNotEmpty)
-                                  Text(r.text!, style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant), maxLines: 2),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 12),
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(l10n.commonCancel),
+                              title: Text(r.label),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('${l10n.engineComboTestLatency(r.latencyMs)}  ${r.ok ? l10n.engineComboTestOk : l10n.engineComboTestFailed}'),
+                                  if (r.code != null) Text(l10n.engineComboTestErrorCode(r.code!), style: theme.textTheme.bodySmall),
+                                  if (r.message != null && r.message != (r.ok ? 'ok' : 'no response'))
+                                    Text(l10n.engineComboTestErrorMessage(r.message!), style: theme.textTheme.bodySmall),
+                                  if (r.text != null && r.text!.isNotEmpty)
+                                    Text(r.text!, style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant), maxLines: 2),
+                                ],
+                              ),
+                              trailing: IconButton(
+                                icon: const Icon(AppIcons.delete),
+                                tooltip: l10n.commonDelete,
+                                onPressed: deleting ? null : () => unawaited(deleteMember(r, setSheetState)),
+                              ),
+                            );
+                          },
+                        ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(kSheetGutter, 4, kSheetGutter, 12),
+                  child: FilledButton(
+                    onPressed: deleting ? null : () => Navigator.pop(sheetContext),
+                    child: Text(l10n.commonCancel),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

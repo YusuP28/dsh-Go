@@ -586,6 +586,15 @@
       "message": { "type": "String" }
     }
   },
+  "engineComboTestDelete": "Delete model",
+  "engineComboTestDeleteConfirm": "Delete {model} from this combo?",
+  "@engineComboTestDeleteConfirm": {
+    "placeholders": {
+      "model": { "type": "String" }
+    }
+  },
+  "engineComboTestDeleteLast": "A combo must keep at least one model.",
+  "engineComboTestDeleteFailed": "The model could not be deleted.",
   "engineComboAddSelected": "Add selected ({count})",
   "@engineComboAddSelected": {
     "placeholders": {
